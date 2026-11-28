@@ -1,0 +1,57 @@
+# Cem Yıldız — cemyildiz.net
+
+> Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, expected graduation 2028) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building AI agent harnesses, robotics/control simulations, applied machine learning pipelines, and offline-first products.
+
+- Location: Eskişehir, Turkey (39.77°N)
+- Email: cemyildizcy@hotmail.com
+- GitHub: https://github.com/cemyildizcy
+- LinkedIn: https://www.linkedin.com/in/cemyildizcy/
+- CV: https://cemyildiz.net/documents/Cem_Yildiz_CV.pdf
+- Website: https://cemyildiz.net
+
+## Selected Engineering Projects
+
+1. **Earendil Rover — Autonomous Navigation & Control Station** (`/work/earendil-rover`)
+   - Domain: Robotics & Simulation (IEEE ESTÜ Earendil Rover Team)
+   - Architecture: 4-profile GUI (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP), single-owner safety arbiter, kinematic/control bridge.
+   - Verified Results: `200.0/200.0` score in ARC'26 mission simulation, `0` collisions, `95/95` pytest suite passing.
+   - Known Limitation: Physical field hardware validation on the rover chassis remains open.
+
+2. **GündemAI — Android & News Platform** (`/work/gundem-ai`)
+   - Domain: Product / Mobile Engineering
+   - Stack: Kotlin, Jetpack Compose, Room, WorkManager, Media3, Firebase.
+   - Verified Results: Live on Google Play (`com.gundemai.app`) and web (`https://gundemai.web.app`); `562` tests across `76` suites, `0` `lintDebug` errors.
+   - Known Limitation: Store availability varies by region/device; summarized news items always link back to original publishers.
+
+3. **Apex Agent — Cognitive Memory & Agent Harness** (`/work/apex-agent`)
+   - Domain: AI & Agent Systems
+   - Architecture: 3-layer memory ($M_{ep}$, $M_{sem}$, $M_{rule} \le 250$ tokens), PPMI + Personalized PageRank (PPR) retrieval, MCDM decision gate, Bubblewrap sandbox & `git worktree` isolation.
+   - Verified Results: `259` unit tests passing.
+
+4. **Türkiye Earthquake Early Warning System (EEWS)** (`/work/deprem-eews`)
+   - Domain: Simulation & Deep Learning
+   - Data & Stack: Real USGS + EarthScope `IU.ANTO` (Ankara) 3-axis seismograms, MATLAB R2026a / Simulink (`53` blocks), dual Deep Learning Toolbox pipelines (LSTM sequence classifier + $M_w$ regression), 3-tier `Uyari_Kodu (0/1/2)`.
+
+5. **VERBA — Offline-First Language Exam App** (`/work/verba`)
+   - Domain: Product / Applied Cognitive Systems
+   - Stack: Expo / React Native, local SQLite, FSRS v4.5 spaced repetition, AST syntax x-ray.
+   - Grounding: Built on analysis of 4,619 ÖSYM questions, 96 instructional videos, and 44 forum threads; 60 canonical tactics and 360 structured cards.
+
+6. **Bike Demand — Temporal ML** (`/work/bike-demand-temporal-ml`)
+   - Domain: Applied ML
+   - Protocol: Chronological `70%/15%/15%` split on 17,379 hourly UCI records (`10.24432/C5W894`), preprocessing fit strictly on training fold.
+   - Verified Results: Final test MAE `77.79` bikes/hr (calendar + observed weather Ridge) vs `103.54` seasonal baseline.
+   - Repository: https://github.com/cemyildizcy/bike-demand-temporal-ml
+
+7. **Fashion-MNIST — Pure NumPy MLP** (`/work/fashion-mnist-numpy-capacity`)
+   - Domain: Applied ML
+   - Architecture: Two-hidden-layer `128-64` ReLU MLP vs linear softmax baseline implemented in pure NumPy.
+   - Verified Results: `87.03%` accuracy (`macro-F1 0.8692`) vs `83.56%` on the official 10,000-sample test split (single seed/split; synthetic Gaussian & salt-and-pepper noise benchmarks also reported).
+   - Repository: https://github.com/cemyildizcy/fashion-mnist-numpy-capacity
+
+## Archive & Secondary Routes
+
+- Archive Case Studies: `/work/wc2026-ai-simulator`, `/work/sleepinfo`
+- Work Journal: `/updates`
+- Technical Writing: `/blog` (ML evaluation metrics, overfitting, cross-validation strategy, probability calibration, data leakage)
+- AI Review Desk (Experimental SSE claim-verification bench): `/ai-inceleme-masasi`

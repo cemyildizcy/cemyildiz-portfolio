@@ -20,13 +20,13 @@
 }
 
 .review-desk-page {
-  min-height: calc(100vh - 72px);
-  background-color: var(--desk-mat);
+  min-height: calc(100vh - 48px);
+  background-color: var(--bg-canvas);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #ffffff;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink-primary);
   padding: clamp(1.25rem, 3vw, 2.5rem);
   box-sizing: border-box;
   width: 100%;
@@ -35,7 +35,7 @@
 }
 
 .review-desk-shell {
-  max-width: 1320px;
+  max-width: 1120px;
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -43,17 +43,17 @@
 
 /* Header & Editorial Banner */
 .review-desk-header {
-  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid var(--border-hairline);
   padding-bottom: 1.5rem;
   margin-bottom: 1.75rem;
 }
 
 .review-desk-kicker {
   font-family: var(--font-geist-mono, monospace);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #dbeafe;
+  color: var(--accent-primary);
   margin: 0 0 0.5rem;
 }
 
@@ -66,19 +66,19 @@
 }
 
 .review-desk-title-row h1 {
-  font-family: "Arial Narrow", Arial, sans-serif;
-  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   margin: 0;
-  color: #ffffff;
+  color: var(--ink-primary);
 }
 
 .review-desk-dek {
-  font-size: 1.05rem;
-  line-height: 1.5;
-  color: #e2e8f0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
   max-width: 580px;
   margin: 0;
 }

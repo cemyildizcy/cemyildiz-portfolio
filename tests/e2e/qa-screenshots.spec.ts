@@ -5,11 +5,13 @@ import path from "node:path";
 
 async function loadPageImages(page: Page) {
   const images = page.locator("main img");
-  for (let index = 0; index < await images.count(); index += 1) {
+  for (let index = 0; index < (await images.count()); index += 1) {
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
 }
@@ -27,7 +29,9 @@ test.describe("QA Screenshots and Audits", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await loadPageImages(page);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
     expect(overflow).toBe(true);
 
     const axe = await new AxeBuilder({ page }).analyze();
@@ -42,16 +46,16 @@ test.describe("QA Screenshots and Audits", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await loadPageImages(page);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
     expect(overflow).toBe(true);
 
-    // Initial mobile viewport must show hero and real GündemAI screenshot
-    const gundemImg = page.locator(".hero-product img");
-    await expect(gundemImg).toBeVisible();
-    const box = await gundemImg.boundingBox();
+    const topology = page.getByTestId("hero-topology");
+    await expect(topology).toBeVisible();
+    const box = await topology.boundingBox();
     expect(box).not.toBeNull();
     if (box) {
-      // Must be partially or wholly within initial 844px height viewport
       expect(box.y).toBeLessThan(844);
     }
 
@@ -64,7 +68,9 @@ test.describe("QA Screenshots and Audits", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await loadPageImages(page);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
     expect(overflow).toBe(true);
 
     await page.screenshot({ path: "docs/qa/homepage-320x844-full.png", fullPage: true });
@@ -72,12 +78,13 @@ test.describe("QA Screenshots and Audits", () => {
   });
 
   test("Capture 200% zoom reflow", async ({ page }) => {
-    // 200% zoom on 1280x800 viewport is effectively 640x400 CSS pixels
     await page.setViewportSize({ width: 640, height: 800 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await loadPageImages(page);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
     expect(overflow).toBe(true);
 
     await page.screenshot({ path: "docs/qa/homepage-zoom200-full.png", fullPage: true });
