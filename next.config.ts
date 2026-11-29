@@ -16,6 +16,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/rover",
+        destination: "/rover/index.html",
+      },
+      {
+        source: "/rover/",
+        destination: "/rover/index.html",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

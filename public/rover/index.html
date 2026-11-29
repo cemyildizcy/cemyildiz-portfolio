@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earendil Rover Team | IEEE Eskişehir Teknik Üniversitesi</title>
+  <meta name="description" content="IEEE Eskişehir Teknik Üniversitesi bünyesinde faaliyet gösteren Earendil Rover Team — ARC Junior 2025 Tüm Kategoriler Şampiyonu gezegen keşif aracı takımı." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rover/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <img src="/rover/assets/images/logo.png" alt="Earendil Rover Team Logo" />
+        <div class="brand-text">
+          <span class="brand-name">EARENDIL <span>ROVER</span></span>
+          <span class="brand-sub">IEEE ESTÜ • Gezegen Keşif Takımı</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#basarilar">Başarılar</a>
+        <a href="#birimler">Birimler</a>
+        <a href="#teknoloji">Mimari</a>
+        <a href="#galeri">Galeri & Video</a>
+        <a href="#arc27">ARC'27</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="stand-mode-btn" class="btn btn-ghost btn-sm btn-stand" title="Stand ekranında bölümler arası otomatik geçiş">▶ Stand Modu</button>
+        <button id="fullscreen-btn" class="btn btn-ghost btn-sm" title="Tam Ekran">⛶</button>
+        <a href="https://www.instagram.com/earendilroverteam/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">@earendilroverteam</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline poster="/rover/assets/images/slide-29-image-05.jpg">
+        <source src="/rover/assets/videos/vpr-arc26.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            IEEE Eskişehir Teknik Üniversitesi Öğrenci Kolu
+          </div>
+          <h1>
+            Ay ve Mars Yüzeyleri İçin
+            <span class="accent">Otonom Keşif Araçları</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>Earendil Rover Team</strong>, Kasım 2023'ten bu yana Eskişehir Teknik Üniversitesi
+            bünyesinde mekanik, donanım, yazılım, bilim ve proje yönetimi disiplinlerini bir araya getirerek
+            ulusal ve uluslararası gezegen keşif aracı yarışmaları için sıfırdan rover tasarlayıp üretmektedir.
+          </p>
+          <div class="hero-cta">
+            <a href="#galeri" class="btn btn-primary">▶ Tanıtım Filmi &amp; Galeri</a>
+            <a href="#birimler" class="btn btn-ghost">Birimleri Keşfet</a>
+            <a href="#basarilar" class="btn btn-ghost">Başarılarımız</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <img
+            src="/rover/assets/images/slide-29-image-05.jpg"
+            alt="Earendil Rover açık arazi saha testinde"
+            data-zoom
+            data-caption="Earendil Rover — Açık arazi saha testi ve sondaj düzeneği entegrasyonu"
+          />
+          <div class="hero-showcase-caption">
+            <div>
+              <strong>Açık Arazi Saha Testi</strong>
+              <span>4×4 Skid-Steer • Sondaj &amp; Otonomi Platformu</span>
+            </div>
+            <span class="badge-champion">🏆 ARC JR'25 Şampiyonu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-value">1.lik × 3</div>
+          <div class="metric-label">ARC Junior 2025 Şampiyonu</div>
+          <div class="metric-sub">14 takım arasında 308 puanla tüm kategorilerde 1.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">5 Birim</div>
+          <div class="metric-label">Disiplinlerarası Yapı</div>
+          <div class="metric-sub">Mekanik, Donanım, Yazılım, Bilim, Proje Yönetimi</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">30+ Üye</div>
+          <div class="metric-label">Aktif Mühendis Adayı</div>
+          <div class="metric-sub">Kasım 2023'ten bu yana kesintisiz Ar-Ge</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">ARC '27</div>
+          <div class="metric-label">Yeni Sezon Hedefi</div>
+          <div class="metric-sub">Standart + Micro Rover ortak görev mimarisi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAŞARILAR & YOLCULUK -->
+  <section id="basarilar">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Geçmişten Bugüne</span>
+        <h2>Yarışma Geçmişimiz ve Başarılarımız</h2>
+        <p>İlk prototipten tüm kategorilerde genel şampiyonluğa, fuar sahnelerinden tam ölçekli gezegen keşif araçlarına uzanan yolculuğumuz.</p>
+      </div>
+
+      <div class="achievements-highlight">
+        <div>
+          <span class="trophy-pill">🏆 Resmi Tescilli Genel Şampiyonluk</span>
+          <h3>Anatolian Rover Challenge (ARC) Junior 2025 Birinciliği</h3>
+          <p>
+            23–27 Temmuz 2025 tarihlerinde düzenlenen <strong>ARC Junior 2025</strong> yarışmasında
+            Mark II roverımız ile 14 takım arasında yarışarak hem genel sıralamada şampiyon olduk hem de
+            yarışmadaki üç ana görevin tamamında birincilik elde ettik.
+          </p>
+          <div class="cat-badges">
+            <span class="cat-badge">🥇 Lunar Cultivation — 1.lik</span>
+            <span class="cat-badge">🥇 Lunar Drilling — 1.lik</span>
+            <span class="cat-badge">🥇 Autonomous Pathfinding — 1.lik</span>
+          </div>
+        </div>
+        <div class="highlight-score">
+          <div class="big">308</div>
+          <div class="sub">Genel Sıralama Puanı • 14 Takım Arasında 1.</div>
+          <div class="note">Eskişehir Teknik Üniversitesi resmî duyurusu ile tescilli</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>Kasım 2023</span>
+            <span class="timeline-pill">Kuruluş</span>
+          </div>
+          <h4>IEEE ESTÜ Bünyesinde Doğuş</h4>
+          <p>Eskişehir Teknik Üniversitesi IEEE Öğrenci Kolu altında gezegen keşif robotiği ve otonom sistemler odağıyla Earendil Rover Team kuruldu.</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>Temmuz 2024</span>
+            <span class="timeline-pill gold">🥉 3.lük</span>
+          </div>
+          <h4>ARC Junior 2024 — Mark I</h4>
+          <p>İlk roverımız Mark I ile ilk yarışma deneyimimizde <strong>Delivery</strong> görevinde <strong>üçüncülük</strong> derecesi alarak sahada kendimizi kanıtladık.</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>Temmuz 2025</span>
+            <span class="timeline-pill gold">🥇 Şampiyon</span>
+          </div>
+          <h4>ARC Junior 2025 — Mark II</h4>
+          <p>Lunar Cultivation, Lunar Drilling ve Autonomous Pathfinding kulvarlarının üçünde de 1. olarak 308 puanla Genel Şampiyonluk kupasını Eskişehir'e getirdik.</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>2025</span>
+            <span class="timeline-pill">TEKNOFEST &amp; Etkinlik</span>
+          </div>
+          <h4>Earendil OKTA &amp; Teknoloji Sahnesi</h4>
+          <p>Otonom tarım robotumuz <strong>Earendil OKTA</strong> ile TEKNOFEST Tarım Teknolojileri'nde yarı finalist olduk; ÇİMSA Teknoloji Merkezi, DevFest'25 ve ESTÜ Havacılık Zirvesi'nde roverımızı sergiledik.</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>Mayıs–Temmuz 2026</span>
+            <span class="timeline-pill gold">🏆 En İyi Bilim</span>
+          </div>
+          <h4>SAHA EXPO, ARC'26 Final &amp; MRC'26 Ödülü</h4>
+          <p>SAHA EXPO 2026'da Ay yüzeyi parkurunda roverımızı sergiledik. Aynı sezonda hem ARC (ilk başvuruda <strong>Finalist</strong>) hem MRC'de yarışan ilk takım olduk; <strong>MRC'26'da Genel 6.'lık</strong> ve <strong>En İyi Bilim Görevi Ödülü</strong> kazandık. NASA Space Apps'te mentor olarak yer aldık.</p>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-year">
+            <span>2026–2027</span>
+            <span class="timeline-pill gold">🚀 Aktif Hedef</span>
+          </div>
+          <h4>ARC 2027 &amp; Uluslararası Vizyon</h4>
+          <p>Standart Rover + Micro Rover iş birliğine dayalı yeni nesil sistemimizi geliştiriyoruz. Uzun vadeli uluslararası hedeflerimiz: <strong>ERC</strong> (Avrupa) ve <strong>URC</strong> (ABD).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BİRİMLER -->
+  <section id="birimler">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Takım Yapısı</span>
+        <h2>Hangi Birim Ne Yapar?</h2>
+        <p>Bir gezegen keşif aracı tek bir mühendislik dalıyla üretilemez. Earendil Rover Team, akademik danışman ve takım kaptanı liderliğinde 5 uzman birimin uyumlu çalışmasıyla ilerler.</p>
+      </div>
+
+      <div class="dept-tabs" role="tablist">
+        <button class="dept-tab active" data-dept="mekanik">⚙️ Mekanik</button>
+        <button class="dept-tab" data-dept="donanim">⚡ Donanım &amp; Elektronik</button>
+        <button class="dept-tab" data-dept="yazilim">💻 Yazılım &amp; Otonomi</button>
+        <button class="dept-tab" data-dept="bilim">🔬 Bilim (Science)</button>
+        <button class="dept-tab" data-dept="yonetim">📢 Proje Yönetimi &amp; Medya</button>
+      </div>
+
+      <!-- 1. MEKANİK -->
+      <div class="dept-panel active" id="dept-mekanik">
+        <div class="dept-info">
+          <h3>⚙️ Mekanik Birimi</h3>
+          <p class="dept-summary">
+            Rover'ın zorlu Ay ve Mars benzeri engebeli arazilerde dengeli ilerlemesini sağlayan şasi, süspansiyon, robot kol ve sondaj mekanizmalarını sıfırdan tasarlar, analiz eder ve üretir.
+          </p>
+          <ul class="dept-list">
+            <li><strong>Hareket &amp; Süspansiyon:</strong> 4 tekerlekli skid-steer şasi, bar-differential süspansiyon sistemi ve 30°+ eğim tırmanış geometrisi.</li>
+            <li><strong>5-DoF Robot Kol:</strong> 64:1 cycloidal omuz/dirsek ve 5:1 planetary taban redüksiyonu ile hassas ekipman servisi ve numune taşıma.</li>
+            <li><strong>Sondaj &amp; Numune Sistemi:</strong> En az 10–30 cm derinlikten toprak ve kayaç örneği alabilen çift dikey kızaklı sondaj düzeneği.</li>
+            <li><strong>Yapısal Analiz &amp; Üretim:</strong> CAD modelleme, sonlu elemanlar (FEA) dayanım analizleri, CNC, 3D baskı ve atölye montajı.</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">SolidWorks / CAD</span>
+            <span class="tech-tag">FEA Analiz</span>
+            <span class="tech-tag">5-DoF Cycloidal Kol</span>
+            <span class="tech-tag">Bar-Differential Şasi</span>
+            <span class="tech-tag">Sondaj Mekanizması</span>
+          </div>
+        </div>
+        <div class="dept-visuals">
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-25-image-05.png" alt="Atölyede robot kol montajı" data-zoom data-caption="Mekanik Birimi — 5-DoF robot kol atölye montaj ve entegrasyon testi" />
+            <figcaption>5-DoF Robot Kol Atölye Entegrasyonu</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/slide-17-image-04.png" alt="Rover şasi prototipi" data-zoom data-caption="Mekanik Birimi — 4 tekerlekli profil şasi ve süspansiyon prototipi" />
+            <figcaption>Şasi &amp; Süspansiyon</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/slide-29-image-04.png" alt="Sondaj düzeneği CAD tasarımı" data-zoom data-caption="Mekanik Birimi — Çift dikey kızaklı sondaj ve numune toplama CAD tasarımı" />
+            <figcaption>Sondaj Sistemi CAD</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 2. DONANIM -->
+      <div class="dept-panel" id="dept-donanim">
+        <div class="dept-info">
+          <h3>⚡ Donanım &amp; Elektronik Birimi</h3>
+          <p class="dept-summary">
+            Rover'ın sinir sistemi ve güç altyapısından sorumludur. Özel tasarım motor sürücü kartlarından gömülü kontrolcülere, batarya güvenliğinden uzun menzilli telemetriye kadar tüm elektronikleri geliştirir.
+          </p>
+          <ul class="dept-list">
+            <li><strong>Özel Motor Sürücü PCB:</strong> 4× bağımsız BLDC hub motor için özel tasarım STM32F411CEU6 + MOSFET güç kartları ve akım/gerilim izleme.</li>
+            <li><strong>Ana Gömülü Kontrol:</strong> STM32H723ZG ana kartı, fiziksel acil durdurma (E-STOP), 1 Hz aktivite ışığı ve donanımsal güvenlik katmanı.</li>
+            <li><strong>Güç &amp; Batarya Yönetimi:</strong> 24V / 36V batarya paketleri, regülatör dağıtımı (19V, 18V, 5V) ve koruma devreleri.</li>
+            <li><strong>Haberleşme &amp; Micro Rover:</strong> 2.4/5 GHz Ubiquiti anten bağlantısı, ARC RSCP seri köprüsü ve Micro Rover'da ESP32 + BTS7960 mimarisi.</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">STM32H723ZG</span>
+            <span class="tech-tag">STM32F411CEU6</span>
+            <span class="tech-tag">ESP32 + BTS7960</span>
+            <span class="tech-tag">Özel PCB Tasarımı</span>
+            <span class="tech-tag">2.4/5 GHz Ubiquiti</span>
+          </div>
+        </div>
+        <div class="dept-visuals">
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-17-image-05.png" alt="Özel tasarım BLDC motor sürücü PCB" data-zoom data-caption="Donanım Birimi — Özel tasarım STM32 + BLDC motor sürücü PCB kartı" />
+            <figcaption>Özel Tasarım STM32 BLDC Motor Sürücü PCB</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/slide-21-image-04.jpg" alt="Güç ve kontrol dağıtım paneli" data-zoom data-caption="Donanım Birimi — Kablolu güç dağıtımı ve kontrol paneli" />
+            <figcaption>Kontrol &amp; Güç Paneli</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/slide-33-image-04.jpg" alt="Haberleşme anten kulesi" data-zoom data-caption="Donanım Birimi — Yer istasyonu 2.4/5 GHz Ubiquiti haberleşme kulesi" />
+            <figcaption>Haberleşme Anten İstasyonu</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 3. YAZILIM -->
+      <div class="dept-panel" id="dept-yazilim">
+        <div class="dept-info">
+          <h3>💻 Yazılım &amp; Otonomi Birimi</h3>
+          <p class="dept-summary">
+            Rover'a görme, konum bulma, karar verme ve insan müdahalesi olmadan görev tamamlama yeteneği kazandırır. Simülasyondan gerçek saha sürüşüne kadar tüm otonomi ve yer kontrol yazılımını geliştirir.
+          </p>
+          <ul class="dept-list">
+            <li><strong>Otonom Navigasyon:</strong> NVIDIA Jetson Orin Nano ve Raspberry Pi 5 üzerinde <strong>ROS 2 (Jazzy/Humble)</strong>, Nav2, SLAM Toolbox ve A* yol planlama.</li>
+            <li><strong>Algı &amp; Görüntü İşleme:</strong> LiDAR, stereo/RGB kamera, YOLOv8 nesne tespiti, ArUco işaretçi takibi, RTK GNSS + IMU + pusula sensör füzyonu.</li>
+            <li><strong>Simülasyon &amp; Doğrulama:</strong> Gazebo Harmonic dijital ikiz ortamında saha öncesi kapsamlı görev ve engel kaçınma testleri.</li>
+            <li><strong>Yer Kontrol İstasyonu (GCS):</strong> Foxglove Studio canlı telemetri panelleri, özel Qt kontrol arayüzü, heartbeat watchdog ve acil durdurma güvenliği.</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">ROS 2 Jazzy</span>
+            <span class="tech-tag">Jetson Orin Nano</span>
+            <span class="tech-tag">Raspberry Pi 5</span>
+            <span class="tech-tag">Nav2 &amp; SLAM</span>
+            <span class="tech-tag">YOLOv8 / OpenCV</span>
+            <span class="tech-tag">Gazebo &amp; Foxglove</span>
+          </div>
+        </div>
+        <div class="dept-visuals">
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-37-image-04.png" alt="Gazebo Ay yüzeyi simülasyonu" data-zoom data-caption="Yazılım Birimi — Gazebo ortamında Ay yüzeyi otonom navigasyon simülasyonu" />
+            <figcaption>Gazebo Ay Yüzeyi Otonom Navigasyon Simülasyonu</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/foxglove-lidar.jpeg" alt="Foxglove LiDAR görselleştirme" data-zoom data-caption="Yazılım Birimi — Foxglove Studio üzerinde canlı LiDAR nokta bulutu ve telemetri" />
+            <figcaption>Foxglove LiDAR Telemetri</figcaption>
+          </figure>
+          <figure class="dept-visual-card">
+            <img src="/rover/assets/images/gcs-console.png" alt="Yer kontrol istasyonu arayüzü" data-zoom data-caption="Yazılım Birimi — Earendil Yer Kontrol İstasyonu (GCS) güvenlik ve kontrol konsolu" />
+            <figcaption>Yer Kontrol İstasyonu (GCS)</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 4. BİLİM -->
+      <div class="dept-panel" id="dept-bilim">
+        <div class="dept-info">
+          <h3>🔬 Bilim (Science) Birimi</h3>
+          <p class="dept-summary">
+            Yarışmanın astrobiyoloji ve gezegen jeolojisi boyutunu yönetir. Mars ve Ay analog arazilerinde yaşam izi, mineral yapısı ve jeolojik geçmişi analiz eden bilimsel deney protokollerini tasarlar.
+          </p>
+          <ul class="dept-list">
+            <li><strong>İniş Bölgesi Seçimi (Landing Site Proposal):</strong> Uydu verileri ve jeolojik haritalarla bilimsel açıdan en verimli görev alanının belirlenmesi.</li>
+            <li><strong>Toprak &amp; Kayaç Analizi:</strong> Sondajla çıkarılan numunelerin mineralojik, kimyasal ve biyolojik inceleme yöntemlerinin geliştirilmesi.</li>
+            <li><strong>Gece Görevi &amp; UV Floresans:</strong> Karanlık ortamda UV ışık altında floresan özellik gösteren taşların tespiti ve Numune Analiz Odası (SAC) protokolleri.</li>
+            <li><strong>Bilimsel Raporlama &amp; Jüri Savunması:</strong> Science Report hazırlanması ve saha bulgularının uluslararası jüri önünde savunulması.</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Gezegen Jeolojisi</span>
+            <span class="tech-tag">Astrobiyoloji</span>
+            <span class="tech-tag">UV Floresans</span>
+            <span class="tech-tag">Numune Analizi</span>
+            <span class="tech-tag">Landing Site Proposal</span>
+          </div>
+        </div>
+        <div class="dept-visuals">
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-29-image-05.jpg" alt="Sahada sondaj ve bilim testi" data-zoom data-caption="Bilim &amp; Mekanik — Açık arazide toprak sondajı ve numune toplama testi" />
+            <figcaption>Açık Arazi Sondaj &amp; Numune Toplama Testi</figcaption>
+          </figure>
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/vpr-frame-4.jpg" alt="ESTÜ kampüsünde saha testi" data-zoom data-caption="Earendil Rover — Eskişehir Teknik Üniversitesi kampüsünde saha denemesi" />
+            <figcaption>ESTÜ Kampüsü Saha Doğrulama Testi</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 5. PROJE YÖNETİMİ -->
+      <div class="dept-panel" id="dept-yonetim">
+        <div class="dept-info">
+          <h3>📢 Proje Yönetimi &amp; Medya Birimi</h3>
+          <p class="dept-summary">
+            Takımın sürdürülebilir büyümesini, sponsorluk ağını, yarışma takvimini ve dış iletişimini yönetir. Mühendislik çıktılarımızı kurumsal iş ortakları, üniversite ve teknoloji topluluklarıyla buluşturur.
+          </p>
+          <ul class="dept-list">
+            <li><strong>Sponsorluk &amp; Kurumsal İlişkiler:</strong> Sanayi firmaları, teknoloji destekçileri ve üniversite birimleriyle ayni/nakdi destek iş birlikleri.</li>
+            <li><strong>Bütçe, Tedarik &amp; Takvim:</strong> Maliyet raporu (Cost Report), parça tedarik zinciri ve sezonluk Gantt kilometre taşlarının takibi.</li>
+            <li><strong>Teknik Dokümantasyon:</strong> Design Report, Video Presentation (VPR) ve yarışma başvuru dosyalarının koordinasyonu.</li>
+            <li><strong>Medya &amp; Etkinlik Standları:</strong> Instagram, LinkedIn iletişimi; SAHA EXPO, DevFest Eskişehir ve Havacılık Zirvesi gibi etkinliklerde takım temsili.</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Sponsorluk</span>
+            <span class="tech-tag">Bütçe &amp; Tedarik</span>
+            <span class="tech-tag">Sosyal Medya</span>
+            <span class="tech-tag">Etkinlik &amp; Stand</span>
+            <span class="tech-tag">Design &amp; Cost Report</span>
+          </div>
+        </div>
+        <div class="dept-visuals">
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-08-image-03.jpg" alt="Earendil Rover Team toplu fotoğrafı" data-zoom data-caption="Earendil Rover Team — Takım buluşması ve ekip birlikteliği" />
+            <figcaption>Earendil Rover Team Ekibimiz</figcaption>
+          </figure>
+          <figure class="dept-visual-card wide">
+            <img src="/rover/assets/images/slide-11-image-04.jpg" alt="Earendil atölyesi" data-zoom data-caption="ESTÜ Earendil Rover Atölyesi — Tasarım, üretim ve test alanımız" />
+            <figcaption>Earendil Rover Atölyemiz</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEKNİK MİMARİ -->
+  <section id="teknoloji">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mühendislik Altyapısı</span>
+        <h2>Sistem Mimarisi &amp; Çift Platform Yaklaşımı</h2>
+        <p>Hem tam ölçekli büyük roverımızda hem de hızlı test ve dar alan görevleri için geliştirdiğimiz Micro Rover platformumuzda modüler ve güvenli bir mimari kuruyoruz.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-diagram-card">
+          <img
+            src="/rover/assets/images/slide-20-image-04.png"
+            alt="Earendil Rover donanım ve haberleşme sistem mimarisi"
+            data-zoom
+            data-caption="Büyük Rover Sistem Mimarisi — Jetson Orin Nano, STM32H723ZG, 4× STM32F411CEU6 BLDC sürücüler ve güç/anten katmanı"
+          />
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            <strong>Büyük Rover Sistem Şeması:</strong> Üst seviye algı/otonomi (Jetson Orin Nano) → Ana gerçek zamanlı kontrolcü (STM32H723ZG) → 4 bağımsız STM32F411CEU6 BLDC tekerlek sürücüsü. <em>(Büyütmek için tıklayın)</em>
+          </p>
+        </div>
+
+        <div class="arch-specs">
+          <div class="spec-box">
+            <h4>🛰️ Büyük Rover (ARC Standart Platform)</h4>
+            <p>NVIDIA Jetson Orin Nano, STM32H723ZG, 4× STM32F411CEU6 BLDC hub motor sürücüleri, LiDAR + Stereo/RGB Kamera + Dual RTK GNSS, 5-DoF cycloidal robot kol, sondaj düzeneği ve 2.4/5 GHz Ubiquiti haberleşme.</p>
+          </div>
+          <div class="spec-box">
+            <h4>🤖 Micro Rover (ARC'27 Ortak Görev Platformu)</h4>
+            <p>Raspberry Pi 5 (Ubuntu 24.04 + ROS 2 Jazzy) + ESP32 + çift BTS7960 motor sürücü, M8N GPS/Pusula, 1080p canlı kamera akışı, Foxglove Studio köprüsü ve dar lava tüpü/ArUco keşif kabiliyeti.</p>
+          </div>
+          <div class="spec-box">
+            <h4>🛡️ Güvenlik &amp; Standartlar</h4>
+            <p>Fiziksel kilitlenen kırmızı mantar E-STOP, 500 ms haberleşme watchdog, DISARM / MANUAL / AUTONOMOUS durum makinesi ve 1 Hz kesintisiz renk kodlu aktivite ışığı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERİ & VİDEO -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Geçmiş Görüntüler</span>
+        <h2>Sahadan, Atölyeden ve Simülasyondan Kareler</h2>
+        <p>Tasarım masamızdan kampüs saha testlerine, özel tasarım kartlarımızdan tanıtım videolarımıza kadar gerçek üretim sürecimiz.</p>
+      </div>
+
+      <!-- Videolar -->
+      <div class="video-showcase">
+        <div class="video-card">
+          <video controls preload="metadata" poster="/rover/assets/images/vpr-frame-4.jpg">
+            <source src="/rover/assets/videos/vpr-arc26.mp4" type="video/mp4" />
+          </video>
+          <div class="video-card-body">
+            <h4>🎬 ARC'26 Resmi Video Sunumu (VPR)</h4>
+            <p>Eskişehir Teknik Üniversitesi kampüsünden atölyemize, tüm birimlerimizin ve roverımızın kapsamlı tanıtım filmi.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" poster="/rover/assets/images/slide-11-image-04.jpg">
+            <source src="/rover/assets/videos/atolye-rover.mp4" type="video/mp4" />
+          </video>
+          <div class="video-card-body">
+            <h4>🔧 Atölye Rover Test Görüntüsü</h4>
+            <p>Earendil Rover atölyemizde araç entegrasyonu ve hareket testinden doğrudan kesit.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fotoğraf Filtreleri -->
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">Tümü (21)</button>
+        <button class="filter-btn" data-filter="saha">Saha &amp; Fuar</button>
+        <button class="filter-btn" data-filter="ekip">Atölye &amp; Ekip</button>
+        <button class="filter-btn" data-filter="donanim">Mekanik &amp; Elektronik</button>
+        <button class="filter-btn" data-filter="yazilim">Yazılım &amp; Simülasyon</button>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item" data-cat="saha">
+          <img src="/rover/assets/images/ieee-rover.jpg" alt="IEEE ESTÜ Earendil Mars Rover" data-zoom data-caption="IEEE ESTÜ — Earendil Mars Rover Takımı resmi araç fotoğrafı" />
+          <figcaption class="gallery-caption"><strong>Earendil Mars Rover</strong><span>Saha &amp; Fuar</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="saha">
+          <img src="/rover/assets/images/saha-expo-1.jpg" alt="SAHA EXPO 2026 Ay yüzeyi parkuru" data-zoom data-caption="SAHA EXPO 2026 — Ay yüzeyi temalı özel alanda Earendil Rover sergilemesi" />
+          <figcaption class="gallery-caption"><strong>SAHA EXPO 2026 — Ay Parkuru</strong><span>Saha &amp; Fuar</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="saha">
+          <img src="/rover/assets/images/saha-expo-2.jpg" alt="SAHA EXPO 2026 rover sergileme" data-zoom data-caption="SAHA EXPO 2026 — Savunma ve uzay profesyonellerine rover tanıtımı" />
+          <figcaption class="gallery-caption"><strong>SAHA EXPO 2026 Sergileme</strong><span>Saha &amp; Fuar</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/devfest-2025.jpg" alt="DevFest Eskişehir 2025 standı" data-zoom data-caption="DevFest Eskişehir 2025 — Earendil Rover Team standı ve ekip fotoğrafı" />
+          <figcaption class="gallery-caption"><strong>DevFest Eskişehir Standı</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/havacilik-2025.jpg" alt="ESTÜ Havacılık Zirvesi standı" data-zoom data-caption="ESTÜ Havacılık Zirvesi — Earendil Rover proje tanıtım standı" />
+          <figcaption class="gallery-caption"><strong>ESTÜ Havacılık Zirvesi</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/mrc-sezon-1.jpg" alt="MRC 2026 sezon ve ödül karesi" data-zoom data-caption="MRC'26 En İyi Bilim Görevi Ödülü ve yeni sezon çalışmaları" />
+          <figcaption class="gallery-caption"><strong>MRC'26 &amp; Yeni Sezon</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/mrc-sezon-2.jpg" alt="Earendil Rover ekip ve etkinlik" data-zoom data-caption="Earendil Rover Team — 2026 sezon ve etkinlik karesi" />
+          <figcaption class="gallery-caption"><strong>2026 Sezon Anıları</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="saha">
+          <img src="/rover/assets/images/slide-29-image-05.jpg" alt="Açık arazi saha testi" data-zoom data-caption="Açık arazi saha testinde Earendil Rover ve sondaj düzeneği" />
+          <figcaption class="gallery-caption"><strong>Açık Arazi Sondaj Testi</strong><span>Saha &amp; Fuar</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="saha">
+          <img src="/rover/assets/images/vpr-frame-4.jpg" alt="ESTÜ kampüsünde rover" data-zoom data-caption="Eskişehir Teknik Üniversitesi kampüsünde saha sürüş ve mekanik test" />
+          <figcaption class="gallery-caption"><strong>ESTÜ Kampüs Saha Testi</strong><span>Saha &amp; Rover</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/slide-08-image-03.jpg" alt="Earendil Rover Team ekip fotoğrafı" data-zoom data-caption="Earendil Rover Team — Disiplinlerarası ekip buluşması" />
+          <figcaption class="gallery-caption"><strong>Earendil Rover Ekibi</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/slide-11-image-04.jpg" alt="Earendil Rover atölyesi" data-zoom data-caption="ESTÜ Earendil Rover çalışma atölyesi ve üretim alanı" />
+          <figcaption class="gallery-caption"><strong>ESTÜ Rover Atölyemiz</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="ekip">
+          <img src="/rover/assets/images/vpr-frame-1.jpg" alt="ESTÜ önünde takım tanıtımı" data-zoom data-caption="Eskişehir Teknik Üniversitesi önünde ARC'26 takım tanıtım çekimi" />
+          <figcaption class="gallery-caption"><strong>ESTÜ Tanıtım Çekimi</strong><span>Atölye &amp; Ekip</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="donanim">
+          <img src="/rover/assets/images/slide-25-image-05.png" alt="5-DoF robot kol montajı" data-zoom data-caption="Atölyede 5-DoF cycloidal robot kol montaj ve mekanik ayarı" />
+          <figcaption class="gallery-caption"><strong>5-DoF Robot Kol Montajı</strong><span>Mekanik &amp; Elektronik</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="donanim">
+          <img src="/rover/assets/images/slide-17-image-04.png" alt="Profil şasi ve süspansiyon" data-zoom data-caption="4 tekerlekli skid-steer şasi ve süspansiyon üretimi" />
+          <figcaption class="gallery-caption"><strong>Şasi &amp; Süspansiyon Prototipi</strong><span>Mekanik &amp; Elektronik</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="donanim">
+          <img src="/rover/assets/images/slide-17-image-05.png" alt="STM32 BLDC motor sürücü PCB" data-zoom data-caption="Özel tasarım STM32 + MOSFET BLDC motor sürücü kartı" />
+          <figcaption class="gallery-caption"><strong>Özel BLDC Sürücü PCB</strong><span>Mekanik &amp; Elektronik</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="donanim">
+          <img src="/rover/assets/images/slide-21-image-04.jpg" alt="Güç ve kontrol dağıtım paneli" data-zoom data-caption="Rover içi güç dağıtımı ve gömülü kontrol paneli" />
+          <figcaption class="gallery-caption"><strong>Güç &amp; Kontrol Paneli</strong><span>Mekanik &amp; Elektronik</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="donanim">
+          <img src="/rover/assets/images/slide-33-image-04.jpg" alt="Haberleşme anten istasyonu" data-zoom data-caption="Yer istasyonu 2.4/5 GHz Ubiquiti haberleşme kulesi" />
+          <figcaption class="gallery-caption"><strong>Haberleşme Anten Kulesi</strong><span>Mekanik &amp; Elektronik</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="yazilim">
+          <img src="/rover/assets/images/slide-37-image-04.png" alt="Gazebo Ay yüzeyi simülasyonu" data-zoom data-caption="Gazebo ortamında Ay krateri otonom navigasyon testi" />
+          <figcaption class="gallery-caption"><strong>Gazebo Ay Simülasyonu</strong><span>Yazılım &amp; Simülasyon</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="yazilim">
+          <img src="/rover/assets/images/sim-rviz-nav2.png" alt="RViz Nav2 haritalama ve yol planlama" data-zoom data-caption="ROS 2 RViz &amp; Nav2 costmap ve otonom yol planlama" />
+          <figcaption class="gallery-caption"><strong>ROS 2 Nav2 &amp; Costmap</strong><span>Yazılım &amp; Simülasyon</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="yazilim">
+          <img src="/rover/assets/images/foxglove-lidar.jpeg" alt="Foxglove LiDAR tarama" data-zoom data-caption="Foxglove Studio canlı LiDAR nokta bulutu ve sensör telemetrisi" />
+          <figcaption class="gallery-caption"><strong>Foxglove LiDAR Telemetri</strong><span>Yazılım &amp; Simülasyon</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item" data-cat="yazilim">
+          <img src="/rover/assets/images/gcs-console.png" alt="Yer kontrol istasyonu" data-zoom data-caption="Earendil Yer Kontrol İstasyonu (GCS) — çoklu profil ve güvenlik kilidi" />
+          <figcaption class="gallery-caption"><strong>Yer Kontrol İstasyonu (GCS)</strong><span>Yazılım &amp; Simülasyon</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARC 2027 VİZYONU -->
+  <section id="arc27">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Yeni Sezon • 500 Puanlık Görev</span>
+        <h2>ARC 2027: Standart + Micro Rover İş Birliği</h2>
+        <p>Yeni sezonda Standart Rover ile Micro Rover tek bir operasyonda ortak çalışıyor. 5 zorlu görev kulvarı için tüm birimlerimizle hazırlanıyoruz.</p>
+      </div>
+
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-pts">160 P</div>
+          <h4>Otonom Görev</h4>
+          <p>RSCP protokolü üzerinden manyetik taş tespiti, Mors ışıklı fener çözümü ve Micro Rover ile ArUco lava tüpü keşfi.</p>
+          <div class="mission-env">🌙 Moon • 30 dk</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-pts">100 P</div>
+          <h4>Bilim Görevi</h4>
+          <p>İniş bölgesi önerisi, min 10 cm derinlikten toprak sondajı, jeolojik analiz ve gizemli kayaç savunması.</p>
+          <div class="mission-env">🔴 Mars • Bilim</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-pts">100 P</div>
+          <h4>Gece Görevi</h4>
+          <p>Tam karanlıkta UV ışıkla floresan taş bulma, Numune Analiz Odası'na (SAC) taşıma ve analiz sistemi operasyonu.</p>
+          <div class="mission-env">🌌 Mars • 15 dk</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-pts">100 P</div>
+          <h4>İş Birliği Görevi</h4>
+          <p>Güneş paneli temizliği, PIN resetleme, yakıt ikmali, Yagi anten montajı ve çift rover ortak RTG değişimi.</p>
+          <div class="mission-env">🤝 Moon • Ortak</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-pts">40 P</div>
+          <h4>Rapor &amp; Video</h4>
+          <p>Tasarım Raporu (Design Report), Maliyet Raporu (Cost Report) ve mühendislik doğrulama tanıtım filmi (VPR).</p>
+          <div class="mission-env">📄 Ön Eleme</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTEKÇİLER & İLETİŞİM -->
+  <section id="iletisim">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <span class="section-tag">Paydaşlar &amp; İletişim</span>
+        <h2>Destekçilerimiz ve Bize Ulaşın</h2>
+        <p>Yolculuğumuza güç katan kurum ve destekçilerimize teşekkür ederiz.</p>
+      </div>
+
+      <div class="supporters-bar">
+        <span class="supporter-chip">🏛️ Eskişehir Teknik Üniversitesi (ESTÜ)</span>
+        <span class="supporter-chip">⚡ IEEE ESTÜ Öğrenci Kolu</span>
+        <span class="supporter-chip">🛡️ SAHA İstanbul</span>
+        <span class="supporter-chip">🔌 KomponentGetir</span>
+        <span class="supporter-chip">⚙️ Gençler Kablo</span>
+        <span class="supporter-chip">🏭 EPTA Eskişehir Metal ve Kablo</span>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3>Takımımıza Katıl veya Sponsor Ol</h3>
+          <p>
+            Gezegen keşif araçları, otonom sürüş, gömülü sistemler, mekanik tasarım veya bilim görevlerinde yer almak ya da takımımıza destek olmak için sosyal medya hesaplarımızdan bize hemen ulaşabilirsin.
+          </p>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/earendilroverteam/" target="_blank" rel="noopener" class="btn btn-primary">📸 Instagram: @earendilroverteam</a>
+          <a href="https://www.linkedin.com/company/earendil-rover-team/" target="_blank" rel="noopener" class="btn btn-ghost">💼 LinkedIn</a>
+          <a href="https://www.youtube.com/watch?v=ym5CbcGVxF0" target="_blank" rel="noopener" class="btn btn-ghost">▶️ YouTube VPR</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2023–2026 <strong>Earendil Rover Team</strong> • IEEE Eskişehir Teknik Üniversitesi</span>
+      <span>ARC Junior 2025 Genel Şampiyonu • Hedef: ARC 2027</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Kapat">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Önceki">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Sonraki">›</button>
+  </div>
+
+  <script src="/rover/script.js"></script>
+</body>
+</html>
