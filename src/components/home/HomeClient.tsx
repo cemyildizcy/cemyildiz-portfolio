@@ -21,6 +21,7 @@ import type { BlogPost } from "@/lib/blog";
 import type { Publication } from "@/lib/publications";
 import { useApp } from "@/components/providers/AppProviders";
 import { ProjectDrawer } from "@/components/home/ProjectDrawer";
+import { HeroShowcase } from "@/components/home/HeroShowcase";
 import { PidSimulatorLab } from "@/components/lab/PidSimulatorLab";
 import { FsrsCurveLab } from "@/components/lab/FsrsCurveLab";
 
@@ -275,40 +276,8 @@ export function HomeClient({
           </div>
         </div>
 
-        {/* Right column: Real field artifact (Earendil Rover) instead of a SaaS widget */}
-        <figure data-testid="hero-artifact" className="space-y-2.5 lg:col-span-5">
-          <a
-            href="/rover"
-            className="block overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-colors hover:border-[var(--border-strong)]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/rover/assets/images/hero-rover.jpg"
-              alt={
-                locale === "tr"
-                  ? "IEEE ESTÜ Earendil Rover arazi prototipi"
-                  : "IEEE ESTÜ Earendil Rover field prototype"
-              }
-              width={1200}
-              height={800}
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </a>
-          <figcaption className="flex items-center justify-between gap-2 font-mono-tech text-xs text-[var(--ink-muted)]">
-            <span>
-              {locale === "tr"
-                ? "IEEE ESTÜ Earendil Rover · ARC'26 saha"
-                : "IEEE ESTÜ Earendil Rover · ARC'26 field"}
-            </span>
-            <a
-              href="/rover"
-              className="inline-flex items-center gap-0.5 text-[var(--ink-primary)] no-underline hover:text-[var(--accent-primary)]"
-            >
-              <span>/rover</span>
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </figcaption>
-        </figure>
+        {/* Right column: Rotating showcase of Cem's own built products */}
+        <HeroShowcase locale={locale} />
       </section>
 
       {/* ── 2. SELECTED WORK (#projects): EDITORIAL FEATURED + SCANNABLE INDEX ── */}
