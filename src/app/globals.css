@@ -30,7 +30,7 @@
   --accent-primary: #A4351D;
   --accent-ink: #ffffff;
   --accent-soft: rgba(164, 53, 29, 0.1);
-  --status-live: #15803d;
+  --status-live: #166534;
   --selection-bg: rgba(164, 53, 29, 0.2);
   --grid-line: rgba(20, 20, 19, 0.04);
 }
@@ -51,8 +51,8 @@ body {
   min-height: 100svh;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
@@ -67,12 +67,15 @@ body {
   outline-offset: 2px;
 }
 
-.font-serif-display {
-  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+.font-serif-display,
+.font-display {
+  font-family: var(--font-display), var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .font-mono-tech {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -80,14 +83,30 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle 1.5% drafting-paper / telemetry SVG noise texture */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.015;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Subtle top specular depth for elevated surfaces */
+.card-surface {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .card-surface {
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+}
+
+/* Subtle warm radial focus behind hero */
+.hero-ambient {
+  background-image: radial-gradient(
+    ellipse 55% 45% at 78% 18%,
+    rgba(232, 106, 51, 0.08),
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .hero-ambient {
+  background-image: radial-gradient(
+    ellipse 55% 45% at 78% 18%,
+    rgba(164, 53, 29, 0.05),
+    transparent 70%
+  );
 }
 
 /* Skip link */
@@ -101,9 +120,9 @@ body {
   color: var(--accent-ink);
   min-height: 44px;
   padding: 0.65rem 1rem;
-  border-radius: 4px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.8125rem;
+  border-radius: 6px;
+  font-family: var(--font-sans-body), sans-serif;
+  font-size: 0.875rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -135,11 +154,11 @@ body {
 
 .article-body h2 {
   margin: 2.5rem 0 0.85rem;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display), var(--font-sans-body), sans-serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
 
@@ -187,7 +206,7 @@ body {
 }
 
 .article-body code {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono-code), monospace;
   font-size: 0.875em;
 }
 
@@ -257,7 +276,7 @@ body {
 
 .article-body th {
   background: var(--bg-surface);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono-code), monospace;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;

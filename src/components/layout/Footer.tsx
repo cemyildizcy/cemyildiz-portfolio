@@ -7,7 +7,7 @@ import { uiCopy } from "@/data/site-copy";
 import { useApp } from "@/components/providers/AppProviders";
 
 export function Footer() {
-  const { locale } = useApp();
+  const { locale, openCv } = useApp();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -20,10 +20,10 @@ export function Footer() {
     <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
       <div className="mx-auto flex max-w-[1120px] flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div className="space-y-1">
-          <p className="font-mono-tech text-xs font-medium text-[var(--ink-primary)]">
+          <p className="text-sm font-medium text-[var(--ink-primary)]">
             {uiCopy.footer.location[locale]}
           </p>
-          <p className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+          <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
             {uiCopy.footer.updated[locale]}
           </p>
         </div>
@@ -32,7 +32,7 @@ export function Footer() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 font-mono-tech text-xs text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-[var(--status-live)]" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function Footer() {
             href="https://github.com/cemyildizcy"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
           >
             GitHub
           </a>
@@ -57,34 +57,41 @@ export function Footer() {
             href="https://www.linkedin.com/in/cemyildizcy/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
           >
             LinkedIn
           </a>
+
+          <button
+            type="button"
+            onClick={openCv}
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+          >
+            {uiCopy.footer.cv[locale]}
+          </button>
+
+          <Link
+            href="/os"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+          >
+            CemYildizOS
+          </Link>
+
+          <Link
+            href="/ai-inceleme-masasi"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+          >
+            {uiCopy.footer.reviewDesk[locale]}
+          </Link>
 
           <a
             href="/llms.txt"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
           >
             /llms.txt
           </a>
-
-          <a
-            href="/documents/Cem_Yildiz_CV.pdf"
-            download
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
-          >
-            {uiCopy.footer.cv[locale]}
-          </a>
-
-          <Link
-            href="/ai-inceleme-masasi"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-hairline)] px-3 font-mono-tech text-xs text-[var(--ink-muted)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
-          >
-            {uiCopy.footer.reviewDesk[locale]}
-          </Link>
         </div>
       </div>
     </footer>

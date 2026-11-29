@@ -155,7 +155,12 @@ export const primaryProjects: Project[] = [
       { label: { tr: "Profiller", en: "Profiles" }, value: "4" },
     ],
     stack: ["Python", "ROS 2 Jazzy", "Gazebo Harmonic", "ESP32 TCP", "PySide/GUI", "pytest"],
-    links: [],
+    links: [
+      {
+        label: { tr: "Rover Vitrini", en: "Rover Showcase" },
+        href: "/rover",
+      },
+    ],
     caseHref: "/work/earendil-rover",
   },
   {
@@ -217,13 +222,13 @@ export const primaryProjects: Project[] = [
     ],
     evidence: {
       tr: [
-        "Google Play production kanalında (`com.gundemai.app`) ve `gundemai.web.app` üzerinde yayında.",
-        "76 test paketinde 562 test geçiyor; `lintDebug` 0 hata ile tamamlanıyor.",
+        "Google Play production kanalında (com.gundemai.app) ve gundemai.web.app üzerinde yayında.",
+        "76 test paketinde 562 test geçiyor; lintDebug 0 hata ile tamamlanıyor.",
         "Kotlin, Jetpack Compose, Room, WorkManager, Media3 ve Firebase ile uçtan uca kuruldu.",
       ],
       en: [
-        "Published on Google Play production (`com.gundemai.app`) and web (`gundemai.web.app`).",
-        "562 passing tests across 76 test suites with 0 `lintDebug` errors.",
+        "Published on Google Play production (com.gundemai.app) and web (gundemai.web.app).",
+        "562 passing tests across 76 test suites with 0 lintDebug errors.",
         "Built end-to-end with Kotlin, Jetpack Compose, Room, WorkManager, Media3, and Firebase.",
       ],
     },
@@ -302,8 +307,8 @@ export const primaryProjects: Project[] = [
       en: "How can an agent retrieve relevant long-horizon memory within strict token budgets while executing code inside deterministic filesystem and git boundaries?",
     },
     architectureSummary: {
-      tr: "Bellek katmanı epik ($M_{ep}$), anlamsal ($M_{sem}$) ve sıkı bütçeli kural ($M_{rule} \\le 250$ token) depolarına ayrılır. Erişim motoru PPMI ortak-geçiş grafı üzerinde Personalized PageRank (PPR) koşar; MCDM kapısı eylem maliyet/riskini puanlar ve yürütme Bubblewrap sandbox + git worktree içinde gerçekleşir.",
-      en: "Memory splits into episodic ($M_{ep}$), semantic ($M_{sem}$), and compact rule ($M_{rule} \\le 250$ tokens) stores. Retrieval runs Personalized PageRank over a PPMI co-occurrence graph, an MCDM gate scores action risk, and execution runs inside Bubblewrap + git worktree sandboxes.",
+      tr: "Bellek katmanı epizodik (M_ep), anlamsal (M_sem) ve sıkı bütçeli kural (M_rule ≤ 250 token) depolarına ayrılır. Erişim motoru PPMI ortak-geçiş grafı üzerinde Personalized PageRank (PPR) koşar; MCDM kapısı eylem maliyet/riskini puanlar ve yürütme Bubblewrap sandbox + git worktree içinde gerçekleşir.",
+      en: "Memory splits into episodic (M_ep), semantic (M_sem), and compact rule (M_rule ≤ 250 tokens) stores. Retrieval runs Personalized PageRank over a PPMI co-occurrence graph, an MCDM gate scores action risk, and execution runs inside Bubblewrap + git worktree sandboxes.",
     },
     diagramType: "apex",
     tradeoffs: [
@@ -332,10 +337,10 @@ export const primaryProjects: Project[] = [
       tr: [
         "3 katmanlı bellek mimarisi: M_ep (epizodik), M_sem (anlamsal) ve M_rule (<= 250 token sınırı).",
         "PPMI + Personalized PageRank (PPR) graf erişimi ve çok kriterli MCDM karar kapısı uygulandı.",
-        "Bubblewrap sandbox + `git worktree` izolasyonu üzerinde 259 birim testi geçiyor.",
+        "Bubblewrap sandbox + git worktree izolasyonu üzerinde 259 birim testi geçiyor.",
       ],
       en: [
-        "3-tier memory architecture: M_ep (episodic), M_sem (semantic), and M_rule (<= 250 token cap).",
+        "3-tier memory architecture: M_ep (episodic), M_sem (semantic), and M_rule (≤ 250 token cap).",
         "Implemented PPMI + Personalized PageRank (PPR) retrieval and multi-criteria MCDM decision gating.",
         "259 unit tests passing across memory tiers, retrieval math, and Bubblewrap/git worktree isolation.",
       ],
@@ -360,8 +365,8 @@ export const primaryProjects: Project[] = [
     },
     metrics: [
       { label: { tr: "Birim Test", en: "Unit Tests" }, value: "259" },
-      { label: { tr: "Kural Bütçesi", en: "Rule Cap" }, value: "<=250 tok" },
-      { label: { tr: "Bellek", en: "Memory" }, value: "3 katman" },
+      { label: { tr: "Kural Bütçesi", en: "Rule Cap" }, value: "≤250 tok" },
+      { label: { tr: "Bellek", en: "Memory" }, value: "3-Tier" },
     ],
     stack: ["Python", "PPMI + PPR", "MCDM", "Bubblewrap", "git worktree", "pytest"],
     links: [],
@@ -425,14 +430,14 @@ export const primaryProjects: Project[] = [
     ],
     evidence: {
       tr: [
-        "Gerçek USGS olay kataloğu ve EarthScope `IU.ANTO` (Ankara) 3 eksenli sismogram verileri üzerinde çalıştırıldı.",
+        "Gerçek USGS olay kataloğu ve EarthScope IU.ANTO (Ankara) 3 eksenli sismogram verileri üzerinde çalıştırıldı.",
         "MATLAB R2026a / Simulink ortamında 53 bloklu uçtan uca sinyal işleme ve karar modeli kuruldu.",
-        "Çift Deep Learning Toolbox ağı (LSTM + M_w regresyonu) ile 3 kademeli `Uyari_Kodu (0/1/2)` üretimi doğrulandı.",
+        "Çift Deep Learning Toolbox ağı (LSTM + Mw regresyonu) ile 3 kademeli Uyari_Kodu (0/1/2) üretimi doğrulandı.",
       ],
       en: [
-        "Evaluated on real USGS event records paired with EarthScope `IU.ANTO` (Ankara) 3-axis seismograms.",
+        "Evaluated on real USGS event records paired with EarthScope IU.ANTO (Ankara) 3-axis seismograms.",
         "Built a 53-block end-to-end DSP and decision pipeline in MATLAB R2026a / Simulink.",
-        "Integrated dual Deep Learning Toolbox networks (LSTM + M_w regression) driving 3-tier `Uyari_Kodu (0/1/2)`.",
+        "Integrated dual Deep Learning Toolbox networks (LSTM + Mw regression) driving 3-tier Uyari_Kodu (0/1/2).",
       ],
     },
     contribution: {
@@ -450,13 +455,13 @@ export const primaryProjects: Project[] = [
       en: "Used AI support for MATLAB/Simulink scripting and documentation; signal routing and simulation runs were verified directly in MATLAB R2026a.",
     },
     limits: {
-      tr: "Bu çalışma akademik/simülasyon prototipidir ve tek istasyon (`IU.ANTO`) replay verisine dayanır; gerçek zamanlı sismik ağ operasyonu veya resmi afet uyarısı yerine geçmez.",
-      en: "This is an academic simulation prototype based on single-station (`IU.ANTO`) historical replay; it is not a certified operational public warning system.",
+      tr: "Bu çalışma akademik/simülasyon prototipidir ve tek istasyon (IU.ANTO) replay verisine dayanır; gerçek zamanlı sismik ağ operasyonu veya resmi afet uyarısı yerine geçmez.",
+      en: "This is an academic simulation prototype based on single-station (IU.ANTO) historical replay; it is not a certified operational public warning system.",
     },
     metrics: [
-      { label: { tr: "Simulink", en: "Simulink" }, value: "53 blok" },
+      { label: { tr: "Simulink", en: "Simulink" }, value: "53" },
       { label: { tr: "İstasyon", en: "Station" }, value: "IU.ANTO" },
-      { label: { tr: "Çıktı", en: "Output" }, value: "Uyari 0/1/2" },
+      { label: { tr: "Uyarı", en: "Alert Tier" }, value: "0 / 1 / 2" },
     ],
     stack: ["MATLAB R2026a", "Simulink", "Deep Learning Toolbox", "LSTM", "USGS / EarthScope"],
     links: [],

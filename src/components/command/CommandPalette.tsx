@@ -1,16 +1,18 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Check,
   Code2,
   Copy,
+  Cpu,
   FileText,
   FolderGit2,
   Languages,
   Moon,
+  Rocket,
   Search,
   Sun,
   Terminal,
@@ -30,7 +32,13 @@ interface CommandItem {
 }
 
 export function CommandPalette() {
-  const { paletteOpen, closePalette, theme, toggleTheme, locale, toggleLocale } = useApp();
+  const { paletteOpen } = useApp();
+  if (!paletteOpen) return null;
+  return <CommandPaletteDialog />;
+}
+
+function CommandPaletteDialog() {
+  const { closePalette, openCv, theme, toggleTheme, locale, toggleLocale } = useApp();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
@@ -40,33 +48,36 @@ export function CommandPalette() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (paletteOpen) {
-      previousFocusRef.current = document.activeElement as HTMLElement | null;
-      setQuery("");
-      setActiveIndex(0);
-      setCopiedNotice(false);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    } else if (previousFocusRef.current) {
-      previousFocusRef.current.focus();
-      previousFocusRef.current = null;
-    }
-  }, [paletteOpen]);
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => inputRef.current?.focus());
 
-  const navigateWithQuery = (params: Record<string, string>, hash?: string) => {
-    const sp = new URLSearchParams();
-    Object.entries(params).forEach(([k, v]) => sp.set(k, v));
-    const url = `/${sp.toString() ? `?${sp.toString()}` : ""}${hash ? `#${hash}` : ""}`;
-    if (pathname === "/") {
-      window.history.replaceState(null, "", url);
-      window.dispatchEvent(new CustomEvent("portfolio-url-sync"));
-      if (hash) {
-        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    };
+  }, []);
+
+  const navigateWithQuery = useCallback(
+    (params: Record<string, string>, hash?: string) => {
+      const sp = new URLSearchParams();
+      Object.entries(params).forEach(([k, v]) => sp.set(k, v));
+      const url = `/${sp.toString() ? `?${sp.toString()}` : ""}${hash ? `#${hash}` : ""}`;
+      if (pathname === "/") {
+        window.history.replaceState(null, "", url);
+        window.dispatchEvent(new CustomEvent("portfolio-url-sync"));
+        if (hash) {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        router.push(url);
       }
-    } else {
-      router.push(url);
-    }
-    closePalette();
-  };
+      closePalette();
+    },
+    [pathname, router, closePalette],
+  );
 
   const items = useMemo<CommandItem[]>(() => {
     const projectItems: CommandItem[] = allProjects.map((project) => ({
@@ -123,9 +134,33 @@ export function CommandPalette() {
         },
       },
       {
+        id: "page-os",
+        group: "pages",
+        label: locale === "tr" ? "CemYildizOS — İkinci Beyin Kurulumu" : "CemYildizOS — Second Brain Setup",
+        hint: "/os",
+        keywords: "os cemyildizos second brain obsidian markdown agent",
+        icon: <Cpu className="h-4 w-4 shrink-0" />,
+        run: () => {
+          router.push("/os");
+          closePalette();
+        },
+      },
+      {
+        id: "page-rover",
+        group: "pages",
+        label: locale === "tr" ? "Earendil Rover — Saha & Görev Vitrini" : "Earendil Rover — Field Showcase",
+        hint: "/rover",
+        keywords: "rover earendil arc26 robotics showcase",
+        icon: <Rocket className="h-4 w-4 shrink-0" />,
+        run: () => {
+          router.push("/rover");
+          closePalette();
+        },
+      },
+      {
         id: "page-lab",
         group: "pages",
-        label: locale === "tr" ? "Craft & Lab (PID & FSRS Simülatörü)" : "Craft & Lab (PID & FSRS Simulator)",
+        label: locale === "tr" ? "İnteraktif Lab (PID & FSRS Simülatörü)" : "Interactive Lab (PID & FSRS Simulator)",
         hint: "/#lab",
         keywords: "lab pid fsrs simulator experiment",
         icon: <Terminal className="h-4 w-4 shrink-0" />,
@@ -178,16 +213,28 @@ export function CommandPalette() {
 
     const actionItems: CommandItem[] = [
       {
+        id: "action-cv",
+        group: "actions",
+        label: locale === "tr" ? "CV / Özgeçmiş Önizle (PDF)" : "Preview CV / Resume (PDF)",
+        hint: "PDF",
+        keywords: "cv resume ozgecmis pdf download",
+        icon: <FileText className="h-4 w-4 shrink-0" />,
+        run: () => {
+          closePalette();
+          openCv();
+        },
+      },
+      {
         id: "action-theme",
         group: "actions",
         label:
           theme === "dark"
             ? locale === "tr"
-              ? "Tema: Açık (Drafting Paper) Moduna Geç"
-              : "Theme: Switch to Light (Drafting Paper)"
+              ? "Tema: Açık Moda Geç"
+              : "Theme: Switch to Light Mode"
             : locale === "tr"
-              ? "Tema: Koyu (OLED Telemetry) Moduna Geç"
-              : "Theme: Switch to Dark (OLED Telemetry)",
+              ? "Tema: Koyu Moda Geç"
+              : "Theme: Switch to Dark Mode",
         hint: theme === "dark" ? "DARK -> LIGHT" : "LIGHT -> DARK",
         keywords: "theme dark light tema mod",
         icon: theme === "dark" ? <Sun className="h-4 w-4 shrink-0" /> : <Moon className="h-4 w-4 shrink-0" />,
@@ -270,7 +317,7 @@ export function CommandPalette() {
     ];
 
     return [...projectItems, ...techItems, ...pageItems, ...actionItems];
-  }, [locale, theme, copiedNotice, pathname, router, closePalette, toggleTheme, toggleLocale]);
+  }, [locale, theme, copiedNotice, pathname, router, closePalette, openCv, toggleTheme, toggleLocale, navigateWithQuery]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -283,11 +330,7 @@ export function CommandPalette() {
     );
   }, [items, query]);
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  if (!paletteOpen) return null;
+  const safeActiveIndex = filtered.length === 0 ? 0 : Math.min(activeIndex, filtered.length - 1);
 
   const groupLabels: Record<CommandItem["group"], string> = {
     projects: locale === "tr" ? "Projeler" : "Projects",
@@ -314,15 +357,15 @@ export function CommandPalette() {
       );
       return;
     }
-    if (event.key === "Enter" && filtered[activeIndex]) {
+    if (event.key === "Enter" && filtered[safeActiveIndex]) {
       event.preventDefault();
-      filtered[activeIndex].run();
+      filtered[safeActiveIndex].run();
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={locale === "tr" ? "Komut Paleti" : "Command Palette"}
@@ -332,16 +375,19 @@ export function CommandPalette() {
       onKeyDown={handleKeyDown}
     >
       <div
-        className="w-full max-w-[640px] overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-2xl"
+        className="w-full max-w-[640px] overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-2xl"
         data-testid="command-palette"
       >
-        <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-2.5">
           <Search className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             placeholder={
               locale === "tr"
                 ? "Proje, teknoloji, sayfa veya aksiyon ara..."
@@ -354,9 +400,9 @@ export function CommandPalette() {
             type="button"
             onClick={closePalette}
             aria-label={locale === "tr" ? "Komut paletini kapat" : "Close command palette"}
-            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[4px] border border-[var(--border-hairline)] px-2 font-mono-tech text-xs text-[var(--ink-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -366,7 +412,7 @@ export function CommandPalette() {
           className="max-h-[60vh] overflow-y-auto p-2"
         >
           {filtered.length === 0 ? (
-            <p className="px-3 py-8 text-center font-mono-tech text-xs text-[var(--ink-muted)]">
+            <p className="px-3 py-8 text-center text-sm text-[var(--ink-muted)]">
               {locale === "tr" ? "Eşleşen sonuç bulunamadı." : "No matching commands found."}
             </p>
           ) : (
@@ -375,12 +421,12 @@ export function CommandPalette() {
               if (groupItems.length === 0) return null;
               return (
                 <div key={group} className="mb-2 last:mb-0">
-                  <div className="px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  <div className="px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)]">
                     {groupLabels[group]}
                   </div>
                   {groupItems.map((item) => {
                     const globalIndex = filtered.indexOf(item);
-                    const isActive = globalIndex === activeIndex;
+                    const isActive = globalIndex === safeActiveIndex;
                     return (
                       <button
                         key={item.id}
@@ -389,7 +435,7 @@ export function CommandPalette() {
                         aria-selected={isActive}
                         onMouseEnter={() => setActiveIndex(globalIndex)}
                         onClick={() => item.run()}
-                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-left text-sm transition-colors ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                           isActive
                             ? "bg-[var(--accent-soft)] text-[var(--ink-primary)]"
                             : "text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
@@ -401,7 +447,7 @@ export function CommandPalette() {
                           </span>
                           <span className="truncate font-medium">{item.label}</span>
                         </span>
-                        <span className="shrink-0 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                        <span className="shrink-0 font-mono-tech text-xs text-[var(--ink-muted)]">
                           {item.hint}
                         </span>
                       </button>
@@ -413,9 +459,9 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono-tech text-xs text-[var(--ink-muted)]">
           <span>↑↓ {locale === "tr" ? "gezin" : "navigate"} · ↵ {locale === "tr" ? "seç" : "select"} · Esc {locale === "tr" ? "kapat" : "close"}</span>
-          <span>⌘K / Ctrl+K</span>
+          <span>Ctrl+K / ⌘K</span>
         </div>
       </div>
     </div>

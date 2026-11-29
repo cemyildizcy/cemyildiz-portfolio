@@ -127,7 +127,7 @@
 }
 
 .desk-tray h2,
-.desk-workbench-sheet h2,
+.desk-workbench-sheet > h2,
 .desk-ledger h2 {
   font-family: "Arial Narrow", Arial, sans-serif;
   font-size: 1.15rem;

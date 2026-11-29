@@ -22,7 +22,12 @@ export function ProjectDrawer({
   useEffect(() => {
     if (project) {
       openerRef.current = document.activeElement as HTMLElement | null;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
       requestAnimationFrame(() => closeBtnRef.current?.focus());
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
     } else if (openerRef.current) {
       openerRef.current.focus();
       openerRef.current = null;

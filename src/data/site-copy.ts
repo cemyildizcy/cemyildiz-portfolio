@@ -75,7 +75,7 @@ export const topologyNodes: TopologyNode[] = [
 
 export interface TimelineEntry {
   id: string;
-  period: string;
+  period: { tr: string; en: string };
   title: { tr: string; en: string };
   org: { tr: string; en: string };
   summary: { tr: string; en: string };
@@ -86,7 +86,7 @@ export interface TimelineEntry {
 export const timelineEntries: TimelineEntry[] = [
   {
     id: "earendil-team",
-    period: "2026 — DEVAM",
+    period: { tr: "2026 — DEVAM", en: "2026 — PRESENT" },
     title: {
       tr: "Yazılım Ekibi Üyesi · Otonom Seyrüsefer & Kontrol",
       en: "Software Team Member · Autonomous Navigation & Control",
@@ -113,7 +113,7 @@ export const timelineEntries: TimelineEntry[] = [
   },
   {
     id: "esogu-math-cs",
-    period: "2024 — 2028",
+    period: { tr: "2024 — 2028", en: "2024 — 2028" },
     title: {
       tr: "Matematik ve Bilgisayar Bilimleri (3. Sınıf)",
       en: "Mathematics & Computer Science (3rd Year)",
@@ -140,18 +140,18 @@ export const timelineEntries: TimelineEntry[] = [
   },
   {
     id: "independent-engineering",
-    period: "2025 — 2026",
+    period: { tr: "2025 — 2026", en: "2025 — 2026" },
     title: {
       tr: "Bağımsız AI/ML, Ajan Harness & Ürün Mühendisliği",
       en: "Independent AI/ML, Agent Harness & Product Engineering",
     },
     org: {
-      tr: "Eskişehir · Açık Kaynak & Production Ürünler",
+      tr: "Eskişehir · Açık Kaynak & Canlı Ürünler",
       en: "Eskişehir · Open Source & Production Releases",
     },
     summary: {
-      tr: "GündemAI (Google Play yayında), Apex Agent, Türkiye Deprem EEWS, VERBA ve sızıntısız ML karşılaştırma deneyleri.",
-      en: "GündemAI (live on Google Play), Apex Agent, Türkiye Earthquake EEWS, VERBA, and leakage-free ML benchmark studies.",
+      tr: "GündemAI (Google Play yayında), CemYildizOS, Apex Agent, Türkiye Deprem EEWS, VERBA ve sızıntısız ML karşılaştırma deneyleri.",
+      en: "GündemAI (live on Google Play), CemYildizOS, Apex Agent, Türkiye Earthquake EEWS, VERBA, and leakage-free ML benchmark studies.",
     },
     details: {
       tr: [
@@ -167,7 +167,7 @@ export const timelineEntries: TimelineEntry[] = [
   },
   {
     id: "nhbvu-math",
-    period: "2023 — 2024",
+    period: { tr: "2023 — 2024", en: "2023 — 2024" },
     title: {
       tr: "Matematik Lisans Başlangıcı",
       en: "Undergraduate Mathematics Foundation",
@@ -196,7 +196,7 @@ export interface CompetencyColumn {
   id: string;
   code: string;
   title: { tr: string; en: string };
-  items: { name: string; detail: { tr: string; en: string } }[];
+  items: { name: { tr: string; en: string }; detail: { tr: string; en: string } }[];
 }
 
 export const competencyMatrix: CompetencyColumn[] = [
@@ -205,10 +205,22 @@ export const competencyMatrix: CompetencyColumn[] = [
     code: "01",
     title: { tr: "AI & Ajan Sistemleri", en: "AI & Agent Systems" },
     items: [
-      { name: "Cognitive Memory", detail: { tr: "M_ep / M_sem / M_rule <=250 tok", en: "M_ep / M_sem / M_rule <=250 tok" } },
-      { name: "Graph Retrieval", detail: { tr: "PPMI + Personalized PageRank", en: "PPMI + Personalized PageRank" } },
-      { name: "Decision & Evals", detail: { tr: "MCDM Gate, SSE Claim Verification", en: "MCDM Gate, SSE Claim Verification" } },
-      { name: "Execution Isolation", detail: { tr: "Bubblewrap Sandbox, git worktree", en: "Bubblewrap Sandbox, git worktree" } },
+      {
+        name: { tr: "Bilişsel Bellek Mimarisi", en: "Cognitive Memory" },
+        detail: { tr: "M_ep / M_sem / M_rule ≤250 tok", en: "M_ep / M_sem / M_rule ≤250 tok" },
+      },
+      {
+        name: { tr: "Graf Tabanlı Erişim", en: "Graph Retrieval" },
+        detail: { tr: "PPMI + Personalized PageRank", en: "PPMI + Personalized PageRank" },
+      },
+      {
+        name: { tr: "Karar & Doğrulama", en: "Decision & Evals" },
+        detail: { tr: "MCDM Kapısı, SSE İddia Sınama", en: "MCDM Gate, SSE Claim Verification" },
+      },
+      {
+        name: { tr: "Yürütme İzolasyonu", en: "Execution Isolation" },
+        detail: { tr: "Bubblewrap Sandbox, git worktree", en: "Bubblewrap Sandbox, git worktree" },
+      },
     ],
   },
   {
@@ -216,10 +228,22 @@ export const competencyMatrix: CompetencyColumn[] = [
     code: "02",
     title: { tr: "Robotik & Simülasyon", en: "Robotics & Simulation" },
     items: [
-      { name: "ROS 2 Jazzy & Gazebo", detail: { tr: "Gazebo Harmonic, 4-profile bridge", en: "Gazebo Harmonic, 4-profile bridge" } },
-      { name: "Safety & Control", detail: { tr: "Single-owner arbiter, PID loop", en: "Single-owner arbiter, PID loop" } },
-      { name: "MATLAB / Simulink", detail: { tr: "53-block DSP, Deep Learning Toolbox", en: "53-block DSP, Deep Learning Toolbox" } },
-      { name: "Embedded Link", detail: { tr: "ESP32 TCP telemetry & framing", en: "ESP32 TCP telemetry & framing" } },
+      {
+        name: { tr: "ROS 2 Jazzy & Gazebo", en: "ROS 2 Jazzy & Gazebo" },
+        detail: { tr: "Gazebo Harmonic, 4 profilli köprü", en: "Gazebo Harmonic, 4-profile bridge" },
+      },
+      {
+        name: { tr: "Güvenlik & Kontrol", en: "Safety & Control" },
+        detail: { tr: "Tek sahipli arbiter, PID döngüsü", en: "Single-owner arbiter, PID loop" },
+      },
+      {
+        name: { tr: "MATLAB / Simulink", en: "MATLAB / Simulink" },
+        detail: { tr: "53 bloklu DSP, Deep Learning Toolbox", en: "53-block DSP, Deep Learning Toolbox" },
+      },
+      {
+        name: { tr: "Gömülü İletişim", en: "Embedded Link" },
+        detail: { tr: "ESP32 TCP telemetri & paketleme", en: "ESP32 TCP telemetry & framing" },
+      },
     ],
   },
   {
@@ -227,10 +251,22 @@ export const competencyMatrix: CompetencyColumn[] = [
     code: "03",
     title: { tr: "Matematik & Temel CS", en: "Mathematics & Core CS" },
     items: [
-      { name: "Linear Algebra & Calc", detail: { tr: "Backprop, Jacobian, NumPy matrices", en: "Backprop, Jacobian, NumPy matrices" } },
-      { name: "Temporal Evaluation", detail: { tr: "Leakage-free chronological splits", en: "Leakage-free chronological splits" } },
-      { name: "Spaced Repetition", detail: { tr: "FSRS v4.5 retention modeling", en: "FSRS v4.5 retention modeling" } },
-      { name: "Probability & Stats", detail: { tr: "Calibration, Poisson, Monte Carlo", en: "Calibration, Poisson, Monte Carlo" } },
+      {
+        name: { tr: "Lineer Cebir & Analiz", en: "Linear Algebra & Calc" },
+        detail: { tr: "Geri yayılım, Jacobian, NumPy", en: "Backprop, Jacobian, NumPy matrices" },
+      },
+      {
+        name: { tr: "Zamansal Değerlendirme", en: "Temporal Evaluation" },
+        detail: { tr: "Sızıntısız kronolojik ayrım", en: "Leakage-free chronological splits" },
+      },
+      {
+        name: { tr: "Aralıklı Tekrar", en: "Spaced Repetition" },
+        detail: { tr: "FSRS v4.5 hatırlama modelleme", en: "FSRS v4.5 retention modeling" },
+      },
+      {
+        name: { tr: "Olasılık & İstatistik", en: "Probability & Stats" },
+        detail: { tr: "Kalibrasyon, Poisson, Monte Carlo", en: "Calibration, Poisson, Monte Carlo" },
+      },
     ],
   },
   {
@@ -238,19 +274,46 @@ export const competencyMatrix: CompetencyColumn[] = [
     code: "04",
     title: { tr: "Sistemler & Ürün", en: "Systems & Product" },
     items: [
-      { name: "Android Production", detail: { tr: "Kotlin, Jetpack Compose, Room, Media3", en: "Kotlin, Jetpack Compose, Room, Media3" } },
-      { name: "Offline-First Mobile", detail: { tr: "Expo / React Native, AST X-Ray", en: "Expo / React Native, AST X-Ray" } },
-      { name: "Web & TypeScript", detail: { tr: "Next.js App Router, Tailwind, SSE", en: "Next.js App Router, Tailwind, SSE" } },
-      { name: "Verification Culture", detail: { tr: "pytest, Vitest, Playwright, lintDebug", en: "pytest, Vitest, Playwright, lintDebug" } },
+      {
+        name: { tr: "Canlı Android Ürünleri", en: "Android Production" },
+        detail: { tr: "Kotlin, Jetpack Compose, Room, Media3", en: "Kotlin, Jetpack Compose, Room, Media3" },
+      },
+      {
+        name: { tr: "Çevrimdışı Mobil", en: "Offline-First Mobile" },
+        detail: { tr: "Expo / React Native, AST X-Ray", en: "Expo / React Native, AST X-Ray" },
+      },
+      {
+        name: { tr: "Web & TypeScript", en: "Web & TypeScript" },
+        detail: { tr: "Next.js App Router, Tailwind, SSE", en: "Next.js App Router, Tailwind, SSE" },
+      },
+      {
+        name: { tr: "Doğrulama Kültürü", en: "Verification Culture" },
+        detail: { tr: "pytest, Vitest, Playwright, lintDebug", en: "pytest, Vitest, Playwright, lintDebug" },
+      },
     ],
+  },
+];
+
+export const currentFocusItems = [
+  {
+    label: { tr: "Robotik", en: "Robotics" },
+    value: { tr: "IEEE ESTÜ Earendil Rover · ARC'26 & ROS 2", en: "IEEE ESTÜ Earendil Rover · ARC'26 & ROS 2" },
+  },
+  {
+    label: { tr: "AI & Sistem", en: "AI & Systems" },
+    value: { tr: "CemYildizOS v3 · Apex Agent bellek & eval", en: "CemYildizOS v3 · Apex Agent memory & evals" },
+  },
+  {
+    label: { tr: "Akademik", en: "Academic" },
+    value: { tr: "ESOGÜ Matematik & Bilgisayar Bilimleri ('28)", en: "ESOGÜ Math & Computer Science ('28)" },
   },
 ];
 
 export const uiCopy = {
   header: {
     status: {
-      tr: "Eskişehir · 39.77°N · AI & Rover SW",
-      en: "Eskişehir · 39.77°N · AI & Rover SW",
+      tr: "Eskişehir · AI & Robotik",
+      en: "Eskişehir · AI & Robotics",
     },
     nav: {
       projects: { tr: "Projeler", en: "Projects" },
@@ -262,7 +325,10 @@ export const uiCopy = {
     menuToggle: { tr: "Menüyü aç/kapat", en: "Toggle navigation" },
   },
   hero: {
-    eyebrow: "MATH & CS · ESOGÜ · AI AGENTS & ROBOTICS SW",
+    eyebrow: {
+      tr: "ESOGÜ Matematik & Bilgisayar Bilimleri · Eskişehir",
+      en: "ESOGÜ Math & Computer Science · Eskişehir",
+    },
     titlePre: {
       tr: "Merakı ",
       en: "Turning curiosity into ",
@@ -280,11 +346,13 @@ export const uiCopy = {
       en: "Cem Yıldız — 3rd-year Mathematics & Computer Science student at ESOGÜ (expected 2028) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building AI agent harnesses, robotics/simulation software, and shipping products.",
     },
     ctaProjects: { tr: "Projeleri İncele", en: "Explore Projects" },
+    ctaCv: { tr: "CV Önizle", en: "Preview CV" },
     ctaPalette: { tr: "Komut Paleti", en: "Command Palette" },
     ctaCopyEmail: { tr: "E-posta Kopyala", en: "Copy Email" },
     ctaCopied: { tr: "Kopyalandı", en: "Copied" },
     ctaLlms: "/llms.txt",
-    topologyTitle: { tr: "SİSTEM TOPOLOJİSİ · TELEMETRİ", en: "SYSTEM TOPOLOGY · TELEMETRY" },
+    focusHeading: { tr: "Şu an masada", en: "Current focus" },
+    topologyTitle: { tr: "SİSTEM TOPOLOJİSİ", en: "SYSTEM TOPOLOGY" },
     topologyHint: {
       tr: "Bir düğüme tıkla veya üzerine gel — mimari odak ve proje filtresi güncellenir.",
       en: "Click or hover a node to inspect domain focus and jump to filtered projects.",
@@ -292,7 +360,7 @@ export const uiCopy = {
     topologyJump: { tr: "Bu alandaki projeleri filtrele", en: "Filter projects in this domain" },
   },
   showcase: {
-    kicker: { tr: "01 / SEÇİLMİŞ MÜHENDİSLİK İŞLERİ", en: "01 / ENGINEERING SHOWCASE" },
+    kicker: { tr: "Seçilmiş İşler", en: "Selected Work" },
     title: { tr: "Doğrulanmış sistemler ve deneyler.", en: "Verified systems and experiments." },
     subtitle: {
       tr: "Her kart gerçek kod, test sonucu, simülasyon çıktısı ve açık sınırlamalarıyla listelenir.",
@@ -305,8 +373,8 @@ export const uiCopy = {
       "applied-ml": { tr: "Uygulamalı ML", en: "Applied ML" },
       product: { tr: "Ürün", en: "Product" },
     } as Record<"all" | ProjectCategory, { tr: string; en: string }>,
-    featuredBadge: { tr: "ÖNE ÇIKAN", en: "FEATURED" },
-    openDrawer: { tr: "Vaka Çekmecesi", en: "Inspect Case" },
+    featuredBadge: { tr: "Öne Çıkan", en: "Featured" },
+    openDrawer: { tr: "Hızlı İncele", en: "Quick Inspect" },
     fullPage: { tr: "Tam Vaka", en: "Full Case" },
     limitLabel: { tr: "Sınır", en: "Limitation" },
   },
@@ -322,14 +390,14 @@ export const uiCopy = {
     openFullCase: { tr: "Tam vaka sayfasını aç", en: "Open full case study" },
   },
   lab: {
-    kicker: { tr: "02 / CRAFT & LAB", en: "02 / CRAFT & LAB" },
-    title: { tr: "Tarayıcıda çalışan iki matematiksel model.", en: "Two live mathematical instruments in the browser." },
+    kicker: { tr: "İnteraktif Lab", en: "Interactive Lab" },
+    title: { tr: "Tarayıcıda çalışan iki matematiksel model.", en: "Two live mathematical models in the browser." },
     subtitle: {
       tr: "Statik ekran görüntüleri yerine gerçek zamanlı ayrık Euler PID çözücüsü ve FSRS v4.5 unutma eğrisi simülatörü.",
       en: "Interactive discrete-time Euler PID step-response solver and FSRS v4.5 memory retention scheduler.",
     },
     pid: {
-      tag: "LAB 01 · CONTROL LOOP",
+      tag: "LAB 01 · PID",
       title: { tr: "PID Kontrol Tepkisi Simülatörü", en: "PID Control Response Simulator" },
       desc: {
         tr: "2. mertebe kütle-yay-sönümleyici / rover hız-yönelim modelinde Kp, Ki, Kd kazançlarının birim basamak tepkisine etkisini anlık hesaplar.",
@@ -347,7 +415,7 @@ export const uiCopy = {
       },
     },
     fsrs: {
-      tag: "LAB 02 · SPACED REPETITION",
+      tag: "LAB 02 · FSRS v4.5",
       title: { tr: "FSRS Bellek Unutma Eğrisi & Tekrar Zamanlayıcı", en: "FSRS Memory Forgetting Curve & Scheduler" },
       desc: {
         tr: "VERBA motorunda kullanılan R(t) = (1 + t/(9S))⁻¹ modeliyle kararlılık (S) ve hedef hatırlama eşiğine (R_target) göre optimum tekrar gününü hesaplar.",
@@ -360,17 +428,17 @@ export const uiCopy = {
     },
   },
   timeline: {
-    kicker: { tr: "03 / DENEYİM & YOLCULUK", en: "03 / EXPERIENCE & JOURNEY" },
+    kicker: { tr: "Deneyim & Eğitim", en: "Experience & Education" },
     title: { tr: "Eğitim, ekip üretimi ve mühendislik hattı.", en: "Education, team engineering, and build log." },
     expand: { tr: "Detayları aç", en: "Expand details" },
     collapse: { tr: "Detayları gizle", en: "Hide details" },
   },
   stack: {
-    kicker: { tr: "04 / YETKİNLİK MATRİSİ", en: "04 / CAPABILITY MATRIX" },
+    kicker: { tr: "Yetkinlik Matrisi", en: "Capability Matrix" },
     title: { tr: "Dört ana eksende üretim araçları.", en: "Four engineering pillars without fake percentages." },
   },
   journal: {
-    kicker: { tr: "05 / GÜNCELLEMELER & YAZILAR", en: "05 / UPDATES & WRITING" },
+    kicker: { tr: "Güncellemeler & Yazılar", en: "Updates & Writing" },
     title: { tr: "Masanın üstünde ve teknik notlar.", en: "Active journal and technical notes." },
     allUpdates: { tr: "Tüm güncellemeler", en: "All updates" },
     allPosts: { tr: "Tüm yazılar", en: "All articles" },
@@ -381,8 +449,19 @@ export const uiCopy = {
     },
     reviewDeskCta: { tr: "İnceleme Masasını Aç", en: "Open Review Desk" },
   },
+  contact: {
+    kicker: { tr: "İletişim", en: "Contact" },
+    title: {
+      tr: "AI mühendisliği, robotik yazılım veya araştırma işbirliği için ulaşabilirsin.",
+      en: "Open to AI engineering, robotics software, and research collaborations.",
+    },
+    desc: {
+      tr: "Staj, proje ortaklığı veya teknik bir soru için doğrudan e-posta atabilir ya da CV'mi inceleyebilirsin.",
+      en: "Reach out directly by email for internships, technical collaborations, or preview my CV.",
+    },
+  },
   footer: {
-    updated: { tr: "Son güncelleme: 28.11.2026", en: "Last updated: 28.11.2026" },
+    updated: { tr: "Son güncelleme: 29.11.2026", en: "Last updated: 29.11.2026" },
     location: { tr: "Cem Yıldız · Eskişehir, TR", en: "Cem Yıldız · Eskişehir, TR" },
     copyEmail: { tr: "E-postayı kopyala", en: "Copy email" },
     copied: { tr: "Kopyalandı", en: "Copied" },

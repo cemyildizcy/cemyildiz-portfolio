@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/updates`, priority: 0.8 },
     { url: `${base}/ai-inceleme-masasi`, priority: 0.7 },
     { url: `${base}/os`, priority: 0.9 },
+    { url: `${base}/rover`, priority: 0.9 },
     ...allProjects.map((p) => ({
       url: `${base}/work/${p.slug}`,
       priority: p.archived ? 0.6 : 0.8,

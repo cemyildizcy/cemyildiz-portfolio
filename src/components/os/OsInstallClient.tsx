@@ -142,7 +142,7 @@ export function OsInstallClient() {
   }
 
   return (
-    <main className="min-h-screen telemetry-grid-bg pb-24 pt-28 sm:pt-32">
+    <main className="min-h-screen telemetry-grid-bg pb-24 pt-10 sm:pt-14">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         {/* Hero */}
         <section className="border-b border-[var(--border-hairline)] pb-12">

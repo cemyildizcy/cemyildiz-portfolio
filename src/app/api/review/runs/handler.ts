@@ -48,6 +48,10 @@ function isAllowedOrigin(origin: string | null): boolean {
     if (vercelProjectUrl && normalized === `https://${vercelProjectUrl.toLowerCase()}`) {
       return true;
     }
+    const vercelPreviewUrl = process.env.VERCEL_URL;
+    if (vercelPreviewUrl && normalized === `https://${vercelPreviewUrl.toLowerCase()}`) {
+      return true;
+    }
     return false;
   } catch {
     return false;
