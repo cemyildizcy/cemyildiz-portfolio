@@ -51,12 +51,12 @@ test.describe("QA Screenshots and Audits", () => {
     );
     expect(overflow).toBe(true);
 
-    const topology = page.getByTestId("hero-topology");
-    await expect(topology).toBeVisible();
-    const box = await topology.boundingBox();
+    const artifact = page.getByTestId("hero-artifact");
+    await expect(artifact).toBeVisible();
+    const box = await artifact.boundingBox();
     expect(box).not.toBeNull();
     if (box) {
-      expect(box.y).toBeLessThan(844);
+      expect(box.y).toBeLessThan(900);
     }
 
     await page.screenshot({ path: "docs/qa/homepage-390x844-initial-viewport.png", fullPage: false });

@@ -40,7 +40,7 @@ export function CvModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-xs sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-modal-title"
@@ -49,11 +49,11 @@ export function CvModal() {
         if (e.target === e.currentTarget) closeCv();
       }}
     >
-      <div className="flex h-[88vh] w-full max-w-[920px] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
+      <div className="flex h-[88vh] w-full max-w-[920px] flex-col overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <FileText className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
-            <h2 id="cv-modal-title" className="font-display truncate text-base text-[var(--ink-primary)]">
+            <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+            <h2 id="cv-modal-title" className="truncate text-sm font-medium text-[var(--ink-primary)]">
               {locale === "tr" ? "Cem Yıldız — Özgeçmiş (CV)" : "Cem Yıldız — Curriculum Vitae"}
             </h2>
           </div>
@@ -63,7 +63,7 @@ export function CvModal() {
               href="/documents/Cem_Yildiz_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 text-xs font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent-primary)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--border-strong)]"
             >
               <span>{locale === "tr" ? "Yeni sekme" : "New tab"}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function CvModal() {
             <a
               href="/documents/Cem_Yildiz_CV.pdf"
               download
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-[var(--accent-primary)] px-3.5 text-xs font-medium text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{locale === "tr" ? "PDF İndir" : "Download PDF"}</span>
@@ -83,7 +83,7 @@ export function CvModal() {
               type="button"
               onClick={closeCv}
               aria-label={locale === "tr" ? "CV önizlemeyi kapat" : "Close CV preview"}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

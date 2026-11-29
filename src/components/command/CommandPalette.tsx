@@ -365,7 +365,7 @@ function CommandPaletteDialog() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[12vh]"
       role="dialog"
       aria-modal="true"
       aria-label={locale === "tr" ? "Komut Paleti" : "Command Palette"}
@@ -375,7 +375,7 @@ function CommandPaletteDialog() {
       onKeyDown={handleKeyDown}
     >
       <div
-        className="w-full max-w-[640px] overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-2xl"
+        className="w-full max-w-[620px] overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
         data-testid="command-palette"
       >
         <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-2.5">

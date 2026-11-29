@@ -3,35 +3,35 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0a0a0b;
+  --bg-canvas: #0b0b0c;
   --bg-surface: #121214;
-  --bg-elevated: #18181b;
+  --bg-elevated: #161618;
   --border-hairline: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.2);
-  --ink-primary: #f4f4f0;
-  --ink-muted: #9a9890;
+  --ink-primary: #eeeeec;
+  --ink-muted: #93928b;
   --accent-primary: #e86a33;
-  --accent-ink: #0a0a0b;
-  --accent-soft: rgba(232, 106, 51, 0.14);
+  --accent-ink: #0b0b0c;
+  --accent-soft: rgba(232, 106, 51, 0.12);
   --status-live: #22c55e;
-  --selection-bg: rgba(232, 106, 51, 0.28);
+  --selection-bg: rgba(232, 106, 51, 0.24);
   --grid-line: rgba(255, 255, 255, 0.03);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #f6f5f1;
-  --bg-surface: #eceae3;
+  --bg-canvas: #faf9f5;
+  --bg-surface: #f1efe9;
   --bg-elevated: #ffffff;
-  --border-hairline: #ddd9ce;
-  --border-strong: #b9b3a3;
+  --border-hairline: #e2dfd6;
+  --border-strong: #bdb7a8;
   --ink-primary: #141413;
-  --ink-muted: #4F4D47;
-  --accent-primary: #A4351D;
+  --ink-muted: #57554e;
+  --accent-primary: #a4351d;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(164, 53, 29, 0.1);
+  --accent-soft: rgba(164, 53, 29, 0.09);
   --status-live: #166534;
-  --selection-bg: rgba(164, 53, 29, 0.2);
+  --selection-bg: rgba(164, 53, 29, 0.18);
   --grid-line: rgba(20, 20, 19, 0.04);
 }
 
@@ -51,7 +51,7 @@ body {
   min-height: 100svh;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-sans-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   line-height: 1.65;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -69,44 +69,18 @@ body {
 
 .font-serif-display,
 .font-display {
-  font-family: var(--font-display), var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 .font-mono-tech {
-  font-family: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Subtle top specular depth for elevated surfaces */
-.card-surface {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-[data-theme="light"] .card-surface {
-  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
-}
-
-/* Subtle warm radial focus behind hero */
-.hero-ambient {
-  background-image: radial-gradient(
-    ellipse 55% 45% at 78% 18%,
-    rgba(232, 106, 51, 0.08),
-    transparent 70%
-  );
-}
-
-[data-theme="light"] .hero-ambient {
-  background-image: radial-gradient(
-    ellipse 55% 45% at 78% 18%,
-    rgba(164, 53, 29, 0.05),
-    transparent 70%
-  );
 }
 
 /* Skip link */
@@ -120,10 +94,10 @@ body {
   color: var(--accent-ink);
   min-height: 44px;
   padding: 0.65rem 1rem;
-  border-radius: 6px;
-  font-family: var(--font-sans-body), sans-serif;
+  border-radius: 2px;
+  font-family: var(--font-geist-sans), sans-serif;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   text-decoration: none;
@@ -154,17 +128,17 @@ body {
 
 .article-body h2 {
   margin: 2.5rem 0 0.85rem;
-  font-family: var(--font-display), var(--font-sans-body), sans-serif;
-  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-  font-weight: 600;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
 }
 
 .article-body h3 {
   margin: 1.75rem 0 0.65rem;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 600;
   color: var(--ink-primary);
 }
@@ -206,7 +180,7 @@ body {
 }
 
 .article-body code {
-  font-family: var(--font-mono-code), monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-size: 0.875em;
 }
 
@@ -276,7 +250,7 @@ body {
 
 .article-body th {
   background: var(--bg-surface);
-  font-family: var(--font-mono-code), monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;

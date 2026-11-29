@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { uiCopy } from "@/data/site-copy";
 import { useApp } from "@/components/providers/AppProviders";
 
@@ -21,45 +21,33 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/#projects", label: uiCopy.header.nav.projects[locale], external: false },
-    { href: "/os", label: "CemYildizOS", external: false },
-    { href: "/rover", label: "Rover", external: true },
     { href: "/#lab", label: uiCopy.header.nav.lab[locale], external: false },
+    { href: "/os", label: "OS", external: false },
+    { href: "/rover", label: "Rover", external: true },
     { href: "/updates", label: uiCopy.header.nav.updates[locale], external: false },
     { href: "/blog", label: uiCopy.header.nav.blog[locale], external: false },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <Link
-            href="/"
-            className="font-display inline-flex min-h-[44px] items-center text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
-          >
-            Cem Yıldız
-          </Link>
-          <span
-            className="hidden items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)] lg:inline-flex"
-            aria-label={uiCopy.header.status[locale]}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[var(--status-live)]"
-              aria-hidden="true"
-            />
-            <span>{uiCopy.header.status[locale]}</span>
-          </span>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+      <div className="mx-auto flex h-13 max-w-[1040px] items-center justify-between gap-2 px-4 sm:px-6">
+        <Link
+          href="/"
+          className="inline-flex min-h-[44px] items-center text-[15px] font-medium tracking-[-0.02em] text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+        >
+          Cem Yıldız
+        </Link>
 
         <nav
           aria-label={locale === "tr" ? "Ana gezinme" : "Main navigation"}
-          className="hidden items-center gap-0.5 md:flex"
+          className="hidden items-center gap-1 md:flex"
         >
           {navLinks.map((item) =>
             item.external ? (
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-[13.5px] font-medium text-[var(--ink-muted)] no-underline transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] items-center px-2.5 text-[13.5px] text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
               >
                 {item.label}
               </a>
@@ -67,7 +55,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-[13.5px] font-medium text-[var(--ink-muted)] no-underline transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] items-center px-2.5 text-[13.5px] text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
               >
                 {item.label}
               </Link>
@@ -75,19 +63,19 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-0.5">
           <button
             type="button"
             onClick={toggleLocale}
             aria-label={locale === "tr" ? "Switch language to English" : "Dili Türkçeye çevir"}
             data-testid="lang-toggle"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 font-mono-tech text-xs font-semibold tracking-wide text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-mono-tech text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
           >
-            <span className={locale === "tr" ? "text-[var(--accent-primary)]" : "text-[var(--ink-muted)]"}>
+            <span className={locale === "tr" ? "font-medium text-[var(--ink-primary)]" : ""}>
               TR
             </span>
-            <span className="mx-1 text-[var(--ink-muted)]">/</span>
-            <span className={locale === "en" ? "text-[var(--accent-primary)]" : "text-[var(--ink-muted)]"}>
+            <span className="mx-0.5 opacity-40">/</span>
+            <span className={locale === "en" ? "font-medium text-[var(--ink-primary)]" : ""}>
               EN
             </span>
           </button>
@@ -105,7 +93,7 @@ export function Navbar() {
                   : "Switch to dark theme"
             }
             data-testid="theme-toggle"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
           >
             {theme === "dark" ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -119,10 +107,9 @@ export function Navbar() {
             onClick={openPalette}
             aria-label={uiCopy.header.cmdButton[locale]}
             data-testid="cmd-palette-trigger"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 font-mono-tech text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-mono-tech text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
           >
-            <Search className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-            <span className="hidden sm:inline">⌘K</span>
+            ⌘K
           </button>
 
           <button
@@ -130,7 +117,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={uiCopy.header.menuToggle[locale]}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--ink-primary)] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -142,10 +129,10 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 md:hidden">
           <nav
             aria-label={locale === "tr" ? "Mobil gezinme" : "Mobile navigation"}
-            className="grid grid-cols-2 gap-2"
+            className="flex flex-col divide-y divide-[var(--border-hairline)]"
           >
             {navLinks.map((item) =>
               item.external ? (
@@ -153,7 +140,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 text-sm font-medium text-[var(--ink-primary)] no-underline"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-primary)] no-underline"
                 >
                   {item.label}
                 </a>
@@ -162,7 +149,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 text-sm font-medium text-[var(--ink-primary)] no-underline"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-primary)] no-underline"
                 >
                   {item.label}
                 </Link>
