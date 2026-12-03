@@ -14,6 +14,7 @@ describe("Craft & Lab mathematical solvers", () => {
     const over = simulatePidResponse(PID_PRESETS.overdamped);
 
     expect(critical.points.length).toBeGreaterThan(50);
+    expect(critical.overshootPct).toBeLessThanOrEqual(0.1);
     expect(critical.steadyStateError).toBeLessThan(0.05);
     expect(under.overshootPct).toBeGreaterThan(critical.overshootPct);
     expect(over.overshootPct).toBeLessThanOrEqual(1.0);

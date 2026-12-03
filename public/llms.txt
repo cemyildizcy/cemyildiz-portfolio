@@ -1,6 +1,6 @@
 # Cem Yıldız — cemyildiz.net
 
-> Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, expected graduation 2028) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building AI agent harnesses, robotics/control simulations, applied machine learning pipelines, and offline-first products.
+> Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, 2025–2028; pre-transfer Mathematics at NHBVÜ, 2024–2025) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building AI agent harnesses, robotics/control simulations, applied machine learning pipelines, and offline-first products.
 
 - Location: Eskişehir, Turkey (39.77°N)
 - Email: cemyildizcy@hotmail.com
@@ -13,15 +13,15 @@
 
 1. **Earendil Rover — Autonomous Navigation & Control Station** (`/work/earendil-rover`)
    - Domain: Robotics & Simulation (IEEE ESTÜ Earendil Rover Team)
-   - Architecture: 4-profile GUI (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP), single-owner safety arbiter, kinematic/control bridge.
-   - Verified Results: `200.0/200.0` score in ARC'26 mission simulation, `0` collisions, `95/95` pytest suite passing.
-   - Known Limitation: Physical field hardware validation on the rover chassis remains open.
+   - Architecture: 4-profile GUI (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP), single-owner safety arbiter, kinematic/control bridge, and M8N GPS/compass ROS 2 hardware bridge.
+   - Verified Results: `200.0/200.0` score in ARC'26 mission simulation, `0` collisions, `95/95` pytest suite passing; ESP32 M8N GPS/compass firmware & ROS 2 telemetry bridge verified on bench.
+   - Known Limitation: Outdoor physical field hardware validation, open-sky GPS fix, and compass calibration remain open.
 
 2. **GündemAI — Android & News Platform** (`/work/gundem-ai`)
-   - Domain: Product / Mobile Engineering
-   - Stack: Kotlin, Jetpack Compose, Room, WorkManager, Media3, Firebase.
-   - Verified Results: Live on Google Play (`com.gundemai.app`) and web (`https://gundemai.web.app`); `562` tests across `76` suites, `0` `lintDebug` errors.
-   - Known Limitation: Store availability varies by region/device; summarized news items always link back to original publishers.
+   - Domain: Product / Mobile / Backend Engineering
+   - Stack: Kotlin, Jetpack Compose, Room, WorkManager, Media3, Node 24, Fastify, PostgreSQL (self-hosted VPS migration).
+   - Verified Results: Initial release live on Google Play (`com.gundemai.app`) and web (`https://gundemai.web.app`); active v2 rebuild maintains `562+` tests across `76` suites, `0` `lintDebug` errors, and live Fastify + PostgreSQL VPS endpoints (`/readyz`, `/v2/news`).
+   - Known Limitation: The v2 Android UI redesign and Fastify/PostgreSQL VPS migration are in active rebuild/verification and have not yet shipped as the final Play Store update; store availability varies by region/device.
 
 3. **Apex Agent — Cognitive Memory & Agent Harness** (`/work/apex-agent`)
    - Domain: AI & Agent Systems
@@ -32,10 +32,10 @@
    - Domain: Simulation & Deep Learning
    - Data & Stack: Real USGS + EarthScope `IU.ANTO` (Ankara) 3-axis seismograms, MATLAB R2026a / Simulink (`53` blocks), dual Deep Learning Toolbox pipelines (LSTM sequence classifier + $M_w$ regression), 3-tier `Uyari_Kodu (0/1/2)`.
 
-5. **VERBA — Offline-First Language Exam App** (`/work/verba`)
+5. **VERBA v4.0.0 — Offline-First ESOGÜ Erasmus+ Exam App** (`/work/verba`)
    - Domain: Product / Applied Cognitive Systems
-   - Stack: Expo / React Native, local SQLite, FSRS v4.5 spaced repetition, AST syntax x-ray.
-   - Grounding: Built on analysis of 4,619 ÖSYM questions, 96 instructional videos, and 44 forum threads; 60 canonical tactics and 360 structured cards.
+   - Stack: Expo / React Native, offline local storage, FSRS v4.5 spaced repetition, Empirical Bayes score projection, Android signed Release APK (`v4.0.0`).
+   - Grounding: Built specifically for the 80-question Cloze + Reading weighted ESOGÜ Erasmus+ English Exam format (2018–2024): 375 official ESOGÜ questions, 51-day study plan, 8 units × 4 nodes interactive path, and 4 behavioral science activation mechanics (2-min warmup, 10-min streak rescue, single-step progressive disclosure, Empirical Bayes projection). Verified via `tsc --noEmit` (0 errors) and 8-group smoke tests (100% PASS).
 
 6. **Bike Demand — Temporal ML** (`/work/bike-demand-temporal-ml`)
    - Domain: Applied ML
@@ -52,6 +52,7 @@
 ## Archive & Secondary Routes
 
 - Archive Case Studies: `/work/wc2026-ai-simulator`, `/work/sleepinfo`
+- Second Brain Architecture (Beyin v3): `/os` (`/os.md`)
+- Rover Showcase: `/rover`
 - Work Journal: `/updates`
 - Technical Writing: `/blog` (ML evaluation metrics, overfitting, cross-validation strategy, probability calibration, data leakage)
-- AI Review Desk (Experimental SSE claim-verification bench): `/ai-inceleme-masasi`

@@ -77,13 +77,6 @@ export function Footer() {
             CemYildizOS
           </Link>
 
-          <Link
-            href="/ai-inceleme-masasi"
-            className="inline-flex min-h-[44px] items-center text-xs text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
-          >
-            {uiCopy.footer.reviewDesk[locale]}
-          </Link>
-
           <a
             href="/llms.txt"
             target="_blank"

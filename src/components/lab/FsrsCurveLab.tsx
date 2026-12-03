@@ -40,7 +40,7 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
 
   return (
     <article
-      className="flex flex-col justify-between rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5"
+      className="flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5"
       data-testid="lab-fsrs"
     >
       <div>
@@ -53,7 +53,7 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
           </span>
         </div>
 
-        <h3 className="mt-2 font-serif-display text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
+        <h3 className="mt-2 font-display text-2xl text-[var(--ink-primary)]">
           {uiCopy.lab.fsrs.title[locale]}
         </h3>
         <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
@@ -68,7 +68,7 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
               type="button"
               onClick={() => setStability(days)}
               aria-pressed={stability === days}
-              className={`min-h-[44px] rounded-[4px] border px-2.5 font-mono-tech text-[11px] transition-colors ${
+              className={`min-h-[44px] rounded-[2px] border px-2.5 font-mono-tech text-[11px] transition-colors ${
                 stability === days
                   ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold text-[var(--ink-primary)]"
                   : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
@@ -80,7 +80,7 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
         </div>
 
         {/* SVG Chart */}
-        <div className="mt-4 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+        <div className="mt-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="h-auto w-full"
@@ -198,9 +198,9 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
         </div>
 
         {/* Sliders */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label className="block space-y-1.5">
-            <span className="flex items-center justify-between font-mono-tech text-xs">
+        <div className="mt-4 grid items-stretch gap-4 sm:grid-cols-2">
+          <label className="flex h-full flex-col justify-between gap-2">
+            <span className="flex items-center justify-between gap-2 whitespace-nowrap font-mono-tech text-xs">
               <span className="text-[var(--ink-muted)]">{uiCopy.lab.fsrs.stabilityLabel[locale]}</span>
               <span className="font-semibold text-[var(--ink-primary)]">{stability}d</span>
             </span>
@@ -215,8 +215,8 @@ export function FsrsCurveLab({ locale }: { locale: Locale }) {
             />
           </label>
 
-          <label className="block space-y-1.5">
-            <span className="flex items-center justify-between font-mono-tech text-xs">
+          <label className="flex h-full flex-col justify-between gap-2">
+            <span className="flex items-center justify-between gap-2 whitespace-nowrap font-mono-tech text-xs">
               <span className="text-[var(--ink-muted)]">{uiCopy.lab.fsrs.targetLabel[locale]}</span>
               <span className="font-semibold text-[var(--ink-primary)]">
                 {Math.round(targetRecall * 100)}%

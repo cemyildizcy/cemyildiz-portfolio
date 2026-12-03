@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { allProjects, pickText } from "@/data/projects";
 import { useApp } from "@/components/providers/AppProviders";
+import { trapFocusOnTab } from "@/lib/utils";
 
 interface CommandItem {
   id: string;
@@ -43,6 +44,7 @@ function CommandPaletteDialog() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -89,7 +91,7 @@ function CommandPaletteDialog() {
           ? "Arşiv Vaka"
           : "Archive Case"
         : pickText(project.status, locale),
-      keywords: `${project.slug} ${project.shortTitle} ${project.stack.join(" ")} ${project.category}`,
+      keywords: `${project.slug} ${project.shortTitle} ${project.shortTitleLocalized?.tr ?? ""} ${project.shortTitleLocalized?.en ?? ""} ${project.stack.join(" ")} ${project.category}`,
       icon: <FolderGit2 className="h-4 w-4 shrink-0" />,
       run: () => {
         if (project.archived) {
@@ -194,18 +196,6 @@ function CommandPaletteDialog() {
         icon: <FileText className="h-4 w-4 shrink-0" />,
         run: () => {
           router.push("/blog");
-          closePalette();
-        },
-      },
-      {
-        id: "page-review-desk",
-        group: "pages",
-        label: locale === "tr" ? "AI İnceleme Masası (SSE)" : "AI Review Desk (SSE)",
-        hint: "/ai-inceleme-masasi",
-        keywords: "review desk sse inceleme masasi",
-        icon: <Terminal className="h-4 w-4 shrink-0" />,
-        run: () => {
-          router.push("/ai-inceleme-masasi");
           closePalette();
         },
       },
@@ -340,6 +330,10 @@ function CommandPaletteDialog() {
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Tab") {
+      trapFocusOnTab(dialogRef.current, event);
+      return;
+    }
     if (event.key === "Escape") {
       event.preventDefault();
       closePalette();
@@ -375,6 +369,7 @@ function CommandPaletteDialog() {
       onKeyDown={handleKeyDown}
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-[620px] overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
         data-testid="command-palette"
       >
@@ -400,7 +395,7 @@ function CommandPaletteDialog() {
             type="button"
             onClick={closePalette}
             aria-label={locale === "tr" ? "Komut paletini kapat" : "Close command palette"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[var(--border-hairline)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -435,7 +430,7 @@ function CommandPaletteDialog() {
                         aria-selected={isActive}
                         onMouseEnter={() => setActiveIndex(globalIndex)}
                         onClick={() => item.run()}
-                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[2px] px-3 py-2 text-left text-sm transition-colors ${
                           isActive
                             ? "bg-[var(--accent-soft)] text-[var(--ink-primary)]"
                             : "text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"

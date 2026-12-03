@@ -16,6 +16,7 @@ export type ProjectDiagramType = "earendil" | "apex" | "eews" | "verba";
 export type ProjectMetric = {
   label: LocalizedText;
   value: string;
+  valueLocalized?: LocalizedText;
 };
 
 export type ProjectTradeoff = {
@@ -32,6 +33,7 @@ export type Project = {
   year: string;
   title: LocalizedText;
   shortTitle: string;
+  shortTitleLocalized?: LocalizedText;
   subtitle: LocalizedText;
   short: LocalizedText;
   status: LocalizedText;
@@ -92,8 +94,8 @@ export const primaryProjects: Project[] = [
       en: "How do we switch cleanly between kinematic simulation, Gazebo, ROS 2, and hardware links without dual-writer command conflicts on the rover actuators?",
     },
     architectureSummary: {
-      tr: "Sistem; üst katmanda 4 profilli operatör GUI'si (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP), ortada tek sahipli bir safety arbiter (hız sınırı, watchdog zaman aşımı, acil durdurma önceliği) ve altta adaptör katmanı üzerinden çalışan sürücü/simülatör arayüzlerinden oluşur.",
-      en: "A four-profile operator console (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP) routes all motion intents through a single-owner safety arbiter enforcing velocity clamps, heartbeat watchdogs, and e-stop preemption before reaching transport adapters.",
+      tr: "Sistem; üst katmanda 4 profilli operatör GUI'si (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP), ortada tek sahipli bir safety arbiter (hız sınırı, watchdog zaman aşımı, acil durdurma önceliği) ve altta adaptör katmanı üzerinden çalışan ROS 2 donanım köprüsü (M8N GPS/pusula & ESP32 seri telemetri) ile simülatör arayüzlerinden oluşur.",
+      en: "A four-profile operator console (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP) routes all motion intents through a single-owner safety arbiter enforcing velocity clamps, heartbeat watchdogs, and e-stop preemption above the ROS 2 hardware bridge (M8N GPS/compass & ESP32 serial telemetry) and simulator adapters.",
     },
     diagramType: "earendil",
     tradeoffs: [
@@ -122,12 +124,12 @@ export const primaryProjects: Project[] = [
       tr: [
         "ARC'26 görev simülasyonunda 200.0/200.0 puan ve 0 çarpışma elde edildi.",
         "4 bağlantı profili (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP) tek kontrol sözleşmesi altında birleştirildi.",
-        "95/95 pytest test paketi safety arbiter, durum makinesi ve protokol sınırlarını doğruluyor.",
+        "95/95 pytest test paketi safety arbiter, durum makinesi ve protokol sınırlarını doğruluyor; M8N GPS/pusula ESP32 firmware'i ve ROS 2 köprüsü canlı telemetride sahte ölçüm üretmeyecek şekilde doğrulandı.",
       ],
       en: [
         "Achieved 200.0/200.0 mission score with 0 collisions in the ARC'26 simulation benchmark.",
         "Unified 4 runtime profiles (SIM, Gazebo Harmonic, ROS 2 Jazzy, ESP32 TCP) behind one transport contract.",
-        "95/95 pytest tests pass across safety arbiter invariants, state transitions, and packet framing.",
+        "95/95 pytest tests pass across safety arbiter invariants, state transitions, and packet framing; M8N GPS/compass ESP32 firmware and ROS 2 bridge verified to suppress stale/invalid measurements.",
       ],
     },
     contribution: {
@@ -145,8 +147,8 @@ export const primaryProjects: Project[] = [
       en: "Used AI tools to explore architecture alternatives and structure test cases; safety arbiter invariants and simulation acceptance checks were verified directly.",
     },
     limits: {
-      tr: "200.0/200.0 skoru ve 95/95 test sonucu simülasyon ve masaüstü donanım-in-the-loop doğrulamasıdır; fiziksel arazi koşullarında saha donanım testi henüz açıktır.",
-      en: "The 200.0/200.0 score and 95/95 tests reflect simulation and benchtop verification; physical outdoor field validation on the full rover hardware remains open.",
+      tr: "200.0/200.0 skoru ve 95/95 test sonucu simülasyon ve masaüstü donanım-in-the-loop doğrulamasıdır; açık hava GPS fix'i, pusula kalibrasyonu ve fiziksel arazi koşullarında saha donanım testi henüz açıktır.",
+      en: "The 200.0/200.0 score and 95/95 tests reflect simulation and benchtop verification; open-sky GPS fix, compass calibration, and physical outdoor field validation on the full rover hardware remain open.",
     },
     metrics: [
       { label: { tr: "ARC'26 Sim", en: "ARC'26 Sim" }, value: "200.0/200" },
@@ -170,92 +172,101 @@ export const primaryProjects: Project[] = [
     featured: true,
     year: "2026",
     shortTitle: "GündemAI",
+    shortTitleLocalized: { tr: "GündemAI", en: "GündemAI" },
     title: {
       tr: "GündemAI — Android & Haber Platformu",
       en: "GündemAI — Android & News Platform",
     },
     subtitle: {
-      tr: "Google Play Production · Kotlin, Jetpack Compose, Room & Firebase",
-      en: "Google Play Production · Kotlin, Jetpack Compose, Room & Firebase",
+      tr: "Google Play Production & v2 Yeniden İnşa · Kotlin, Compose, Room & Fastify/PostgreSQL VPS",
+      en: "Google Play Production & v2 Rebuild · Kotlin, Compose, Room & Fastify/PostgreSQL VPS",
     },
     short: {
-      tr: "Günün öne çıkan haberlerini kaynak bağlantılarını kaybetmeden, ses/metin ve çevrimdışı önbellek desteğiyle sakin bir Android deneyiminde sunan canlı haber platformu.",
-      en: "Production Android & web news platform delivering daily briefings with preserved publisher citations, Room offline caching, Media3 playback, and WorkManager sync.",
+      tr: "Google Play'de yayındaki Android uygulamasının ardından; kendi VPS'imde Node 24 + Fastify + PostgreSQL API'ye geçişle ve sade editoryal arayüzle yeniden inşa edilen haber platformu.",
+      en: "News platform live on Google Play and currently undergoing a full v2 rebuild—migrating from legacy Firebase/edge infrastructure to a self-hosted Node 24 + Fastify + PostgreSQL VPS API.",
     },
     status: {
-      tr: "Google Play & Web'de Yayında",
-      en: "Live on Google Play & Web",
+      tr: "Google Play Yayında · v2 VPS Yeniden İnşa Sürecinde",
+      en: "Live on Google Play · v2 VPS Rebuild Active",
     },
     role: {
-      tr: "Ürün & Mobil Mühendisi",
-      en: "Product & Mobile Engineer",
+      tr: "Ürün, Mobil & Backend Mühendisi",
+      en: "Product, Mobile & Backend Engineer",
     },
     premise: {
-      tr: "Yoğun ve tekrar eden haber akışı, özgün kaynak bağlantıları ve bağlam kaybedilmeden daha sakin, çevrimdışı dayanıklı bir mobil ürüne nasıl dönüştürülür?",
-      en: "How can noisy daily news feeds be distilled into a calm, offline-resilient mobile briefing while preserving original publisher provenance?",
+      tr: "Yoğun haber akışını özgün kaynak bağlantısını ve çevrimdışı erişimi koruyarak sunarken, dış bulut bağımlılıklarından kendi VPS sunucumdaki denetlenebilir bir API hattına nasıl taşırız?",
+      en: "How can daily news briefings preserve publisher provenance and offline reliability while migrating from third-party serverless dependencies to an auditable self-hosted VPS API?",
     },
     architectureSummary: {
-      tr: "Jetpack Compose arayüzü; yerel tek doğruluk kaynağı olarak Room veritabanını okur. WorkManager arka plan eşitlemesi, Media3 ses/medya oynatımı ve Firebase içerik akışıyla koordineli çalışır.",
-      en: "Jetpack Compose UI observes a Room single-source-of-truth cache synchronized by WorkManager workers, paired with Media3 audio playback and Firebase backend feeds.",
+      tr: "Android istemcisi Jetpack Compose + Room offline-first önbellek, WorkManager arka plan eşitlemesi ve Media3 oynatıcıyla çalışır. Sunucu katmanı eski Firebase/Cloudflare yapısından kendi VPS'im üzerinde çalışan Node 24 + Fastify + PostgreSQL API'ye (`/readyz`, `/v2/news`) taşınmaktadır.",
+      en: "The Android client pairs Jetpack Compose with a Room offline-first cache, WorkManager sync, and Media3 playback. The backend is migrating from legacy Firebase/Cloudflare infrastructure to a self-hosted VPS running Node 24 + Fastify + PostgreSQL (`/readyz`, `/v2/news`).",
     },
     tradeoffs: [
       {
         decision: {
-          tr: "Room tabanlı offline-first yerel önbellek",
-          en: "Room-backed offline-first local cache",
+          tr: "Yönetilen bulut yerine Node 24 + Fastify + PostgreSQL VPS API",
+          en: "Self-hosted Node 24 + Fastify + PostgreSQL VPS over managed cloud",
         },
         rationale: {
-          tr: "Ağ bağlantısı dalgalandığında arayüzün boş kalması yerine son senkronize edilmiş gündem akışını anında açıp arka planda WorkManager ile güncellemeyi tercih ettim.",
-          en: "Reading directly from Room avoids blank loading states on flaky mobile networks while WorkManager reconciles updates in the background.",
+          tr: "Veri işleme, ingest karantina kurtarma ve API yanıt sözleşmeleri üzerinde tam kontrol sağlamak için sunucu hattı kendi VPS'ime taşındı.",
+          en: "Moving ingestion, quarantine recovery, and API contracts onto a self-hosted VPS gives deterministic control without vendor lock-in.",
         },
       },
       {
         decision: {
-          tr: "Özet yanında zorunlu özgün kaynak linki",
-          en: "Mandatory source attribution beside summaries",
+          tr: "Room tabanlı offline-first önbellek ve zorunlu kaynak atfı",
+          en: "Room-backed offline cache + mandatory source attribution",
         },
         rationale: {
-          tr: "Özetleme katmanının bağlam kaybını telafi etmek için her konu başlığında doğrudan birincil haber kaynağına geçiş bırakıldı.",
-          en: "To counterbalance summarization compression, every topic keeps direct links to original reporting.",
+          tr: "Ağ kesintilerinde son eşzamanlı akış korunur; özetlenen her başlıkta doğrudan birincil haber kaynağına bağlantı bırakılır.",
+          en: "Reading directly from Room prevents blank states on flaky connections, and every topic keeps direct links to original reporting.",
         },
       },
     ],
     evidence: {
       tr: [
-        "Google Play production kanalında (com.gundemai.app) ve gundemai.web.app üzerinde yayında.",
-        "76 test paketinde 562 test geçiyor; lintDebug 0 hata ile tamamlanıyor.",
-        "Kotlin, Jetpack Compose, Room, WorkManager, Media3 ve Firebase ile uçtan uca kuruldu.",
+        "İlk sürüm Google Play production kanalında (com.gundemai.app) ve gundemai.web.app üzerinde yayında.",
+        "Yeniden inşa dalında 76 test paketinde 562+ birim/entegrasyon testi, 0 lintDebug hatası ve Room/WorkManager cihaz doğrulamaları yürütüldü.",
+        "Kendi VPS'imde Node 24 + Fastify + PostgreSQL API (`/readyz`, `/v2/news`) canlıya alınarak eski Firebase akışından geçiş başlatıldı.",
       ],
       en: [
-        "Published on Google Play production (com.gundemai.app) and web (gundemai.web.app).",
-        "562 passing tests across 76 test suites with 0 lintDebug errors.",
-        "Built end-to-end with Kotlin, Jetpack Compose, Room, WorkManager, Media3, and Firebase.",
+        "Initial production release live on Google Play (com.gundemai.app) and web (gundemai.web.app).",
+        "Ongoing v2 rebuild maintains 562+ tests across 76 suites, 0 lintDebug errors, and device-verified Room/WorkManager instrumentation.",
+        "Self-hosted Node 24 + Fastify + PostgreSQL VPS API (`/readyz`, `/v2/news`) is online, replacing the legacy Firebase pipeline.",
       ],
     },
     contribution: {
       tr: [
-        "Ürün problemini, bilgi mimarisini, Jetpack Compose arayüzünü ve Room/WorkManager veri katmanını tasarlayıp geliştirdim.",
-        "562 testlik doğrulama kapsamını ve Google Play yayın sürecini yönettim.",
+        "Jetpack Compose editoryal arayüzünü, Room/WorkManager çevrimdışı veri katmanını ve Media3 oynatım akışını geliştirdim.",
+        "Node 24 + Fastify + PostgreSQL VPS API geçişini, ingest hattını ve Android cihaz doğrulamalarını yönetiyorum.",
       ],
       en: [
-        "Designed and built the information architecture, Jetpack Compose UI, and Room/WorkManager data pipeline.",
-        "Maintained the 562-test verification suite and managed Google Play production releases.",
+        "Engineered the Jetpack Compose editorial UI, Room/WorkManager offline data layer, and Media3 playback flow.",
+        "Leading the Node 24 + Fastify + PostgreSQL VPS API migration, ingestion pipeline, and Android instrumentation verification.",
       ],
     },
     aiRole: {
-      tr: "Araştırma, seçenek üretme, uygulama ve hata inceleme döngülerinde yapay zekâ desteği kullandım; mimari kararlar ve yayın onayı bana aittir.",
-      en: "Used AI assistance during research, option generation, implementation, and review loops; product architecture and release sign-off remain mine.",
+      tr: "Araştırma, seçenek üretme, uygulama ve inceleme döngülerinde yapay zekâ desteği kullandım; mimari kararlar ve yayın kapıları bana aittir.",
+      en: "Used AI assistance during research, implementation, and review loops; architecture decisions and release gates remain mine.",
     },
     limits: {
-      tr: "Google Play erişimi ülke ve cihaz uyumluluğuna göre değişebilir. Otomatik haber özetleri nüans kaybedebilir; kritik ayrıntılar için özgün kaynak okunmalıdır.",
-      en: "Play Store availability varies by region and device compatibility. Automated summaries can lose nuance; readers should verify details via the linked source.",
+      tr: "Buradaki ekran görüntüsü Ağustos 2026 tarihli önceki Google Play (v1.1.6) sürümüne aittir. Yeni editoryal v2 Android arayüzü ve Node 24 + Fastify + PostgreSQL VPS geçişi aktif yeniden inşa ve doğrulama aşamasındadır; henüz final Play Store güncellemesi olarak yayımlanmamıştır.",
+      en: "The screenshot shown is from the earlier August 2026 Google Play release (v1.1.6). The redesigned v2 Android UI and Node 24 + Fastify + PostgreSQL VPS backend are actively in rebuild/verification and have not yet shipped as the final Play Store update.",
     },
     metrics: [
-      { label: { tr: "Test / Suite", en: "Tests / Suites" }, value: "562 / 76" },
-      { label: { tr: "lintDebug", en: "lintDebug" }, value: "0 hata" },
-      { label: { tr: "Kanal", en: "Channel" }, value: "Play Prod" },
+      { label: { tr: "Test / Suite", en: "Tests / Suites" }, value: "562+ / 76" },
+      {
+        label: { tr: "lintDebug", en: "lintDebug" },
+        value: "0 hata",
+        valueLocalized: { tr: "0 hata", en: "0 errors" },
+      },
+      {
+        label: { tr: "Backend", en: "Backend" },
+        value: "Fastify + PG",
+        valueLocalized: { tr: "Fastify + PG", en: "Fastify + PG" },
+      },
     ],
-    stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "Media3", "Firebase"],
+    stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "Node 24", "Fastify", "PostgreSQL"],
     links: [
       {
         label: { tr: "Google Play'de görüntüle", en: "View on Google Play" },
@@ -270,8 +281,8 @@ export const primaryProjects: Project[] = [
     image: {
       src: "/images/projects/gundemai/bugunun-gundemi.png",
       alt: {
-        tr: "GündemAI'nin bugünün gündemi akışını gösteren gerçek Google Play ekran görüntüsü",
-        en: "Actual Google Play screenshot of GündemAI daily briefing feed",
+        tr: "GündemAI'nin Ağustos 2026 Google Play üretim sürümüne ait arşiv ekran görüntüsü (v2 yeniden inşa sürüyor)",
+        en: "Archive Google Play screenshot from GündemAI's August 2026 release (v2 rebuild in progress)",
       },
       width: 1080,
       height: 1920,
@@ -377,6 +388,7 @@ export const primaryProjects: Project[] = [
     category: "robotics-sim",
     year: "2026",
     shortTitle: "Deprem EEWS",
+    shortTitleLocalized: { tr: "Deprem EEWS", en: "Earthquake EEWS" },
     title: {
       tr: "Türkiye Deprem Erken Uyarı Sistemi (EEWS)",
       en: "Türkiye Earthquake Early Warning System (EEWS)",
@@ -472,93 +484,102 @@ export const primaryProjects: Project[] = [
     category: "product",
     year: "2026",
     shortTitle: "VERBA",
+    shortTitleLocalized: { tr: "VERBA v4.0.0", en: "VERBA v4.0.0" },
     title: {
-      tr: "VERBA — Offline-First Dil Sınavı Uygulaması",
-      en: "VERBA — Offline-First Language Exam App",
+      tr: "VERBA v4.0.0 — ESOGÜ Erasmus+ Çevrimdışı Hazırlık Uygulaması",
+      en: "VERBA v4.0.0 — Offline-First ESOGÜ Erasmus+ Exam App",
     },
     subtitle: {
-      tr: "Expo / React Native · FSRS v4.5, AST Sözdizimi Röntgeni & 360 Kart",
-      en: "Expo / React Native · FSRS v4.5, AST Syntax X-Ray & 360 Cards",
+      tr: "Expo / React Native · 375 Resmî ESOGÜ Sorusu, 51 Günlük Plan & FSRS v4.5",
+      en: "Expo / React Native · 375 Official ESOGÜ Items, 51-Day Plan & FSRS v4.5",
     },
     short: {
-      tr: "4.619 ÖSYM sorusu, 96 video ve 44 forum analizinden damıtılan; FSRS v4.5 aralıklı tekrar algoritması, AST sözdizimi röntgeni, 60 kanonik taktik ve 360 kart içeren offline-first Expo / React Native uygulaması.",
-      en: "Offline-first Expo / React Native exam prep app distilled from 4,619 ÖSYM questions, 96 videos, and 44 forum threads, featuring FSRS v4.5 scheduling, AST syntax x-ray, 60 canonical tactics, and 360 cards.",
+      tr: "ESOGÜ Erasmus+ İngilizce Sınavı'nın Cloze + Reading ağırlıklı 80 soruluk güncel formatı için geliştirilen; 375 resmî soru, 51 günlük plan, 8 ünite × 4 düğüm patikası ve 4 davranış bilimi aktivasyon mekaniği içeren imzalı Release APK (v4.0.0) Android uygulaması.",
+      en: "Signed Release APK (v4.0.0) offline-first Android app built for ESOGÜ's 80-question Cloze + Reading weighted Erasmus+ English Exam, featuring 375 official ESOGÜ questions, a 51-day plan, an 8×4 interactive path, and 4 behavioral activation mechanics.",
     },
     status: {
-      tr: "İçerik Korpusu & Çekirdek Motor Hazır",
-      en: "Corpus & Scheduling Engine Built",
+      tr: "v4.0.0 İmzalı Release APK Doğrulandı",
+      en: "v4.0.0 Signed Release APK Verified",
     },
     role: {
       tr: "Ürün Araştırması & Mobil Geliştirici",
       en: "Product Research & Mobile Developer",
     },
     premise: {
-      tr: "YDS/YÖKDİL hazırlığında ezber listeleri yerine gerçek sınav örüntülerini, cümle sözdizimini ve kişiselleştirilmiş unutma eğrisini internetsiz çalışan tek bir mobil araçta nasıl birleştiririz?",
-      en: "How can exam preparation replace rote vocabulary lists with corpus-grounded tactics, clause structure visualization, and offline spaced repetition?",
+      tr: "80 soruluk, yanlışın doğruyu götürmediği ESOGÜ Erasmus+ formatında (Cloze + Reading ağırlıklı) başlama üşengeçliğini mekanik olarak kıran, tamamen çevrimdışı çalışan ve ilerlemeyi kanıtlı puan projeksiyonuna bağlayan bir hazırlık sistemi nasıl kurulur?",
+      en: "How can an offline-first mobile app break study-initiation friction for ESOGÜ's 80-question, no-penalty Erasmus+ exam format while grounding progress in empirical Bayesian score projections?",
     },
     architectureSummary: {
-      tr: "Araştırma hattında 4.619 ÖSYM sorusu, 96 eğitim videosu ve 44 forum tartışması analiz edilerek 60 kanonik taktik ve 360 yapılandırılmış kart üretildi. Uygulama tarafında yerel FSRS v4.5 zamanlayıcı ve AST tabanlı cümle sözdizimi röntgeni tamamen çevrimdışı çalışır.",
-      en: "An upstream analysis of 4,619 ÖSYM items, 96 videos, and 44 forum threads distilled 60 canonical tactics and 360 cards. On device, an FSRS v4.5 scheduler and AST syntax x-ray renderer run completely offline.",
+      tr: "Expo / React Native istemcisi yerel SQLite/AsyncStorage üzerinde FSRS v4.5 aralıklı tekrar motorunu, 375 resmî ESOGÜ sorusunu (2018–2024 havuzu), 51 günlük çalışma planını ve 8 ünite × 4 düğümlük (32 düğüm) etkileşimli patikayı tamamen çevrimdışı çalıştırır. Başlama sürtünmesini azaltmak için 4 davranış bilimi aktivasyon mekaniği içerir.",
+      en: "The Expo / React Native app runs completely offline over local storage, pairing an FSRS v4.5 scheduler with 375 official ESOGÜ items (2018–2024 format), a 51-day plan, an 8-unit × 4-node (32-node) interactive path, and 4 behavioral activation mechanics.",
     },
     diagramType: "verba",
     tradeoffs: [
       {
         decision: {
-          tr: "SM-2 yerine FSRS v4.5 aralıklı tekrar modeli",
-          en: "FSRS v4.5 over legacy SM-2 scheduling",
+          tr: "Yapay motivasyon yerine 4 davranış bilimi aktivasyon mekaniği",
+          en: "4 behavioral activation mechanics over motivational clichés",
         },
         rationale: {
-          tr: "Sabit çarpanlı SM-2 yerine bellek kararlılığı ve geri çağırma olasılığına dayalı FSRS v4.5 eğrisiyle gereksiz tekrar yükü azaltıldı.",
-          en: "FSRS v4.5 models memory stability and target recall probability explicitly, reducing redundant reviews compared to fixed-factor SM-2.",
+          tr: "Klişe teşvik metinleri yerine 2 dakikalık tek-tık ısınma, 10 dakikalık seri kurtarma, kademeli 'şimdiki 1 adım' kartı ve Empirical Bayes (Laplace α=10) puan projeksiyonu kuruldu.",
+          en: "Replaced generic motivational copy with a 2-minute 3-item warmup, 10-minute streak rescue, single-step progressive disclosure, and Empirical Bayes (Laplace α=10) score projection.",
         },
       },
       {
         decision: {
-          tr: "Bulut bağımlılığı olmayan offline-first yapı",
-          en: "Zero-cloud offline-first runtime",
+          tr: "ESOGÜ 2018–2024 formatına odaklanan saf offline-first Release APK",
+          en: "ESOGÜ 2018–2024 focused pure offline-first Release APK",
         },
         rationale: {
-          tr: "Öğrencilerin metroda veya bağlantısız ortamda kesintisiz çalışabilmesi için AST röntgeni, taktik indeksleri ve FSRS durumu cihaz içinde tutulur.",
-          en: "Keeping the AST syntax tree data, 60 tactics, and FSRS review state locally on-device guarantees instant zero-latency study anywhere.",
+          tr: "Eski genel sınav kalıntıları temizlenerek 4 şıklı (A–D) 80 soruluk güncel ESOGÜ Cloze + Reading ağırlığına ve FSRS v4.5 tekrar motoruna odaklanıldı.",
+          en: "Stripped legacy multi-exam clutter to focus strictly on ESOGÜ's 4-option, 80-question Cloze + Reading format and local FSRS v4.5 scheduling.",
         },
       },
     ],
     evidence: {
       tr: [
-        "4.619 ÖSYM sorusu, 96 ders videosu ve 44 forum başlığı analiz edilerek içerik omurgası çıkarıldı.",
-        "60 kanonik soru çözme taktiği ve 360 yapılandırılmış çalışma kartı üretildi.",
-        "FSRS v4.5 tekrar motoru ve cümle ögelerini ayrıştıran AST sözdizimi röntgeni Expo / React Native içinde çevrimdışı çalışıyor.",
+        "375 resmî ESOGÜ sorusu (Cloze + Reading ağırlıklı 80 soruluk güncel format), 51 günlük çalışma planı ve 8 ünite × 4 düğüm etkileşimli patika içerir.",
+        "4 davranış bilimi aktivasyon mekaniği (2 dk ısınma, 10 dk seri kurtarma, kademeli tek adım, Empirical Bayes puan projeksiyonu) ve FSRS v4.5 motoru entegre edildi.",
+        "İmzalı Release APK (v4.0.0) üretildi; TypeScript (`tsc --noEmit`: 0 hata) ve 8 grupluk smoke test paketi %100 PASS ile doğrulandı.",
       ],
       en: [
-        "Grounded in empirical analysis of 4,619 ÖSYM questions, 96 instructional videos, and 44 forum discussions.",
-        "Structured into 60 canonical exam tactics and 360 study cards.",
-        "Offline-first Expo / React Native client running FSRS v4.5 scheduling and AST syntax x-ray.",
+        "Contains 375 official ESOGÜ questions (80-question Cloze + Reading weighted format), a 51-day study plan, and an 8-unit × 4-node interactive path.",
+        "Integrates 4 behavioral activation mechanics (2-min warmup, 10-min streak rescue, single-step progressive disclosure, Empirical Bayes score projection) alongside FSRS v4.5.",
+        "Built as a signed Release APK (v4.0.0) verified with `tsc --noEmit` (0 errors) and an 8-group smoke test suite (100% PASS).",
       ],
     },
     contribution: {
       tr: [
-        "4.619 soruluk korpus analizini, 60 kanonik taktik taksonomisini ve Expo / React Native uygulamasını geliştirdim.",
-        "FSRS v4.5 tekrar zamanlayıcısını ve AST sözdizimi görselleştiricisini kurdum.",
+        "ESOGÜ 2018–2024 sınav ROI elemesini, 51 günlük 8×4 düğümlü yol haritasını ve 4 aktivasyon mekaniğini tasarlayıp kodladım.",
+        "FSRS v4.5 motorunu, zamanlı 80/40 soruluk deneme stüdyosunu ve imzalı Release APK (v4.0.0) yayın kapısını tamamladım.",
       ],
       en: [
-        "Conducted the 4,619-question corpus analysis, built the 60-tactic taxonomy, and engineered the Expo / React Native app.",
-        "Implemented the FSRS v4.5 scheduling engine and AST syntax x-ray UI.",
+        "Engineered the ESOGÜ 2018–2024 ROI curation, 51-day 8×4 node roadmap, and 4 behavioral activation mechanics.",
+        "Implemented the FSRS v4.5 engine, timed 80/40-question mock studio, and signed Release APK (v4.0.0) pipeline.",
       ],
     },
     aiRole: {
-      tr: "Korpus sınıflandırma taslakları ve AST şema üretiminde yapay zekâdan yararlandım; taktik doğrulaması ve uygulama mantığı tarafımdan kontrol edildi.",
-      en: "Used AI for corpus clustering drafts and AST schema generation; tactic accuracy and mobile runtime logic were verified manually.",
+      tr: "Soru/ROI analizi düzenleme ve test senaryolarında yapay zekâ desteği kullandım; tüm ESOGÜ format kuralları, puan formülü ve smoke test kapıları tarafımdan doğrulandı.",
+      en: "Used AI support for ROI structuring and test scaffolding; ESOGÜ format constraints, scoring math, and smoke test gates were verified directly.",
     },
     limits: {
-      tr: "Uygulama şu an kapalı ürün geliştirme aşamasındadır; geniş ölçekli öğrenci kohortu üzerinde uzun dönem sınav puanı artışı ölçümü henüz yapılmamıştır.",
-      en: "Currently in pre-release development; longitudinal exam score gains across a broad student cohort have not yet been empirically measured.",
+      tr: "Bireysel ve odaklanmış bir ESOGÜ Erasmus+ hazırlık sürümüdür (v4.0.0); geniş öğrenci kohortu üzerinde uzun dönem resmî sınav puanı artışı henüz ölçülmemiştir.",
+      en: "Focused personal/cohort ESOGÜ Erasmus+ release (v4.0.0); longitudinal official exam score gains across a broad student cohort have not yet been empirically measured.",
     },
     metrics: [
-      { label: { tr: "Korpus", en: "Corpus" }, value: "4.619 soru" },
-      { label: { tr: "Taktik / Kart", en: "Tactics / Cards" }, value: "60 / 360" },
-      { label: { tr: "Algoritma", en: "Scheduler" }, value: "FSRS v4.5" },
+      {
+        label: { tr: "Soru Havuzu", en: "Question Pool" },
+        value: "375 resmî soru",
+        valueLocalized: { tr: "375 resmî soru", en: "375 official questions" },
+      },
+      {
+        label: { tr: "Yol Haritası", en: "Roadmap" },
+        value: "51 gün · 8×4 düğüm",
+        valueLocalized: { tr: "51 gün · 8×4 düğüm", en: "51 days · 8×4 nodes" },
+      },
+      { label: { tr: "Sürüm & Motor", en: "Release & Engine" }, value: "v4.0.0 · FSRS v4.5" },
     ],
-    stack: ["Expo", "React Native", "TypeScript", "FSRS v4.5", "AST Parser", "Offline SQLite"],
+    stack: ["Expo", "React Native", "TypeScript", "FSRS v4.5", "Empirical Bayes", "Android APK"],
     links: [],
     caseHref: "/work/verba",
   },
@@ -641,7 +662,11 @@ export const primaryProjects: Project[] = [
     metrics: [
       { label: { tr: "Test MAE", en: "Test MAE" }, value: "77.79" },
       { label: { tr: "Taban MAE", en: "Baseline MAE" }, value: "103.54" },
-      { label: { tr: "Kayıt", en: "Records" }, value: "17.379" },
+      {
+        label: { tr: "Kayıt", en: "Records" },
+        value: "17.379",
+        valueLocalized: { tr: "17.379", en: "17,379" },
+      },
     ],
     stack: ["Python", "scikit-learn", "Ridge Regression", "Temporal Split", "pandas"],
     links: [
@@ -748,9 +773,17 @@ export const primaryProjects: Project[] = [
       en: "Single-seed, single train/validation split study without confidence intervals. Synthetic pixel corruptions do not generalize directly to real-world retail photography.",
     },
     metrics: [
-      { label: { tr: "MLP Doğruluk", en: "MLP Accuracy" }, value: "%87.03" },
+      {
+        label: { tr: "MLP Doğruluk", en: "MLP Accuracy" },
+        value: "%87.03",
+        valueLocalized: { tr: "%87.03", en: "87.03%" },
+      },
       { label: { tr: "Macro-F1", en: "Macro-F1" }, value: "0.8692" },
-      { label: { tr: "Baseline", en: "Baseline" }, value: "%83.56" },
+      {
+        label: { tr: "Taban Çizgisi", en: "Baseline" },
+        value: "%83.56",
+        valueLocalized: { tr: "%83.56", en: "83.56%" },
+      },
     ],
     stack: ["Python", "NumPy", "Backpropagation", "Macro-F1", "MD5 Verification"],
     links: [
@@ -951,7 +984,11 @@ export const archiveProjects: Project[] = [
       en: "Educational project only. Published metrics were not independently clinically validated; outputs are not medical advice.",
     },
     metrics: [
-      { label: { tr: "Kapsam", en: "Scope" }, value: "Eğitim" },
+      {
+        label: { tr: "Kapsam", en: "Scope" },
+        value: "Eğitim",
+        valueLocalized: { tr: "Eğitim", en: "Education" },
+      },
     ],
     stack: ["Python", "Web", "Data Prep"],
     links: [

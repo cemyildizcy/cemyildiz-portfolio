@@ -20,8 +20,9 @@ class PublicationTests(unittest.TestCase):
         self.queue = self.root / "queue"
         self.queue.mkdir()
         self.target = self.root / "updates.json"
-        self.seed = json.loads((SCRIPT.parent.parent / "content/updates.json").read_text())
-        self.entry = copy.deepcopy(self.seed["entries"][0])
+        full_seed = json.loads((SCRIPT.parent.parent / "content/updates.json").read_text(encoding="utf-8"))
+        self.entry = copy.deepcopy(next(e for e in full_seed["entries"] if e["id"] == "portfolio-yenileme"))
+        self.seed = {"version": full_seed["version"], "entries": [self.entry]}
         self.envelope = {"visibility": "public", "verified": True, "entry": self.entry,
                          "source_ref": "private/project-note.md"}
 

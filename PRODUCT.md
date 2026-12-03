@@ -2,40 +2,35 @@
 
 ## Audience
 
-People considering Cem for internships, collaborations, or technical conversation. They should understand who he is, what he has shipped, and where his current technical foundations stand without operating an interface first.
+Technical recruiters, engineering leads, robotics/AI collaborators, and peers evaluating Cem Yıldız for internships, research, or product engineering. Every project must stand on verifiable artifacts, explicit trade-offs, and honest boundaries.
 
 ## Purpose
 
-A Turkish-first, person-led portfolio built around real products and inspectable experiments. The homepage introduces Cem plainly and presents GündemAI, the Bike Demand temporal benchmark, the Fashion-MNIST NumPy experiment, and WC2026 with evidence, direct links, limitations, and deeper case pages. SleepInfo remains in the repository as an unfeatured prior case page; its published model metrics are explicitly marked as not independently validated.
+A Turkish-first (with full English toggle) **Saha & Atölye Editoryali** portfolio built around real systems, reproducible benchmarks, and field-grounded work.
 
 ## Positioning
 
-Cem is an Eskişehir Osmangazi University Mathematics and Computer Sciences student strengthening statistics and classical machine-learning foundations and studying deep-learning fundamentals through experiments. He uses AI extensively for research, orchestration, production, and critique. The site does not imply handwritten framework mastery or expert status.
+Cem Yıldız is a Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, 2025–2028; pre-transfer Mathematics at NHBVÜ, 2024–2025) and Software Team member at IEEE ESTÜ Earendil Rover Team. Focus areas: AI agent systems & cognitive memory, robotics/control simulation, applied machine learning, and offline-first mobile/backend products. Uses AI coding tools extensively while keeping architecture decisions, verification gates, and limitations explicit.
 
-## Content hierarchy
+## Content Hierarchy
 
-1. Cem's photograph, name, literal positioning, and direct CV/contact paths.
-2. GündemAI as the primary Android product published on Google Play, with a real store screenshot and a direct listing link visible in the opening viewport.
-3. Bike Demand as a temporal machine-learning benchmark, with its held-out MAE comparison and limitations visible.
-4. Fashion-MNIST as a NumPy experiment comparing linear softmax and a 128–64 ReLU MLP, with official test accuracy, one-seed/split scope, synthetic-noise limits, and AI assistance visible.
-5. WC2026 as a tertiary educational statistical simulation, with its output chart and repository link. It uses feature weights, Poisson, and Monte Carlo; it is not trained machine learning.
-6. Selected technical writing, education, contact links, and a minor link to AI İnceleme Masası. SleepInfo stays as an archived case route outside the homepage selection.
-
-## Preserved product surface
-
-The `/work` routes, blog routes, sitemap, CV, profile image, GitHub, LinkedIn, email, GündemAI Play listing, Bike Demand repository/report, Fashion-MNIST repository/frozen report, SleepInfo live product/repository, WC2026 repository, `/ai-inceleme-masasi`, and `POST /api/review/runs` remain available.
-
-## Evidence and asset provenance
-
-- `public/images/projects/gundemai/bugunun-gundemi.png` is copied from GündemAI's real Play Store screenshot set: `store-assets/screenshots/play-store-real-2026-08-16/01-bugunun-gundemi.png`.
-- `public/images/projects/sleepinfo/hero.png` is the illustrative hero asset from the SleepInfo product repository: `frontend/src/assets/hero.png`. It is not described as a screenshot.
-- `public/images/projects/wc2026/champion-probabilities.png` is the existing simulation output chart.
-- `public/images/projects/bike-demand/temporal-test-mae.svg` visualizes the Bike Demand report's final-test MAE values without implying an external validation.
+1. **Opening & Identity:** Literal positioning, direct CV preview/download (`Cem_Yildiz_CV.pdf`), email (`cemyildizcy@hotmail.com`), `/llms.txt`, and `HeroShowcase`.
+2. **Selected Engineering Work (7 Primary Projects + 2 Archive Cases):**
+   - **Earendil Rover:** 4-profile control station (`SIM`, `Gazebo Harmonic`, `ROS 2 Jazzy`, `ESP32 TCP`), single-owner safety arbiter, `200.0/200.0` ARC'26 simulation score, `95/95` pytest, M8N GPS/compass ROS 2 bridge (field hardware open).
+   - **GündemAI:** Google Play production app (`com.gundemai.app`), active v2 editorial rebuild, `562+` tests across `76` suites, `0` `lintDebug` errors, migrating backend to self-hosted Node 24 + Fastify + PostgreSQL VPS API.
+   - **Apex Agent:** 3-tier memory (`M_ep`, `M_sem`, `M_rule ≤ 250 tokens`), PPMI+PPR retrieval, MCDM gate, Bubblewrap + `git worktree` isolation, `259` unit tests.
+   - **Türkiye Earthquake EEWS:** Real USGS + EarthScope `IU.ANTO` 3-axis seismograms, 53-block MATLAB R2026a / Simulink model, dual LSTM + $M_w$ regression, 3-tier `Uyari_Kodu (0/1/2)`.
+   - **VERBA v4.0.0:** Offline-first ESOGÜ Erasmus+ Android app (`375` official ESOGÜ items, `51`-day plan, `8×4` interactive path, `4` behavioral activation mechanics + Empirical Bayes projection, `FSRS v4.5`, signed Release APK `v4.0.0`).
+   - **Bike Demand Temporal ML:** Leakage-free chronological `70/15/15` split on `17,379` UCI records; test MAE `77.79` vs `103.54` seasonal baseline.
+   - **Fashion-MNIST Pure NumPy MLP:** `128–64` ReLU MLP vs linear softmax (`87.03%` / `0.8692` macro-F1 vs `83.56%`) with single-split and synthetic-noise scope stated.
+   - **Archive (`/work/...`):** `wc2026-ai-simulator` (Poisson + Monte Carlo) and `sleepinfo` (educational web app).
+3. **Interactive Lab:** Live discrete Euler PID step-response simulator and FSRS v4.5 forgetting-curve scheduler.
+4. **Experience & Education Timeline:** Chronological newest-first (`2026 — PRESENT`, `2025 — 2028`, `2025 — 2026`, `2024 — 2025`).
+5. **Updates (`/updates`), Technical Writing (`/blog`), CemYildizOS (`/os`, `/os.md`), and Rover Showcase (`/rover`, untouched static bundle).**
 
 ## Constraints
 
-No X-Ray mode, hidden inspection UI, evidence desk, ledger, engineering harness, simulator, agent characters, fake telemetry, terminal treatment, decorative metrics, or stale test counts on the homepage. No unverified claims. No WC2026 live-demo link while it redirects to authentication.
-
-## Quality bar
-
-Semantic landmarks and headings, visible keyboard focus, 44 × 44 pixel interactive targets, reduced-motion support, meaningful product evidence in the initial mobile viewport, no document-level horizontal overflow at 320px/390px/desktop/200% zoom, loaded images, and zero Axe violations.
+- Never touch `public/rover/` or `/rover` static bundle.
+- No fake telemetry, fabricated metrics, GPA claims, or unverified English fluency claims.
+- No `/ai-inceleme-masasi` or experimental review desk routes.
+- Accessible across dark (default) and light themes, 320px–1440px viewports, 200% zoom, and reduced motion with zero Axe violations.

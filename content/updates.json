@@ -2,6 +2,111 @@
   "version": 1,
   "entries": [
     {
+      "id": "marka-kimligi-ve-site-yenileme",
+      "type": "update",
+      "title": "Saha & Atölye Editoryali: Marka Kimliği ve İçerik Temizliği",
+      "summary": "Portföyün içerik envanteri, zaman çizelgesi, VERBA v4.0.0 / GündemAI kayıtları, CV ve SEO metadatası güncel gerçeklerle yeniden hizalandı.",
+      "date": "2026-12-03",
+      "status": "completed",
+      "tags": [
+        "Portföy",
+        "Marka Kimliği",
+        "i18n"
+      ],
+      "problem": "Eski sürümde kalan deneysel inceleme rotaları, güncel olmayan proje açıklamaları ve çift başlık şablonu gibi metadata/çeviri tutarsızlıkları dürüst mühendislik vitrini hedefini zayıflatıyordu.",
+      "outcomes": [
+        "Eğitim ve deneyim zaman çizelgesi (NHBVÜ 2024–2025, ESOGÜ 2025–2028) kronolojik sıraya alındı; e-posta ve iletişim tek standarda indirildi.",
+        "VERBA v4.0.0 (ESOGÜ Erasmus+), GündemAI (Fastify/PostgreSQL VPS geçişi) ve Earendil Rover M8N GPS/ROS 2 kayıtları güncel durumlarıyla yenilendi.",
+        "Deneysel inceleme masası altyapısı kaldırıldı; blog/updates/os SEO başlıkları ve tek sayfalık CV PDF yeniden üretildi."
+      ],
+      "contribution": [
+        "Tüm proje, zaman çizelgesi, çalışma günlüğü, llms.txt ve os.md metinlerini doğrulanmış kaynaklarla güncelledim."
+      ],
+      "aiRole": "İçerik denetimi, çift dilli (TR/EN) tutarlılık kontrolü ve derleme doğrulamalarında yapay zekâ desteği kullandım; tüm olgular birincil notlardan kontrol edildi.",
+      "limitations": "Statik analiz ve derleme kontrolleri tamamlandı; sunucu tarafındaki canlı yayın otomasyonu ayrı doğrulamaya tabidir.",
+      "paragraphs": [
+        "Portföyü yalnızca görsel bir vitrin olarak değil, neyin tamamlandığını ve neyin hâlâ açık kaldığını dürüstçe gösteren bir mühendislik kaydı olarak tutuyorum.",
+        "Bu turda kullanılmayan deneysel rotalar ve ölü paketler kaldırıldı; yalnızca gerçek çıktılar, doğrulanmış metrikler ve açık sınırlar bırakıldı."
+      ],
+      "links": [
+        {
+          "label": "Kaynak kodu",
+          "href": "https://github.com/cemyildizcy/cemyildiz-portfolio"
+        }
+      ]
+    },
+    {
+      "id": "verba-v4-esogu-erasmus",
+      "type": "update",
+      "title": "VERBA v4.0.0 — ESOGÜ Erasmus+ Çevrimdışı Hazırlık Sürümü",
+      "summary": "Eski genel sınav kalıntılarından arındırılan VERBA; 375 resmî ESOGÜ sorusu, 51 günlük plan, 8×4 düğümlü patika ve 4 aktivasyon mekaniğiyle imzalı Release APK (v4.0.0) olarak derlendi.",
+      "date": "2026-11-30",
+      "status": "completed",
+      "tags": [
+        "React Native",
+        "Android",
+        "FSRS v4.5"
+      ],
+      "problem": "80 soruluk, Cloze + Reading ağırlıklı ve yanlışın doğruyu götürmediği ESOGÜ Erasmus+ İngilizce sınavında başlama sürtünmesini azaltan çevrimdışı bir çalışma motoruna ihtiyaç vardı.",
+      "outcomes": [
+        "375 resmî ESOGÜ sorusu (2018–2024 havuzu), 51 günlük plan ve 8 ünite × 4 düğüm etkileşimli patika tek veri sözleşmesinde birleştirildi.",
+        "2 dakikalık tek-tık ısınma, 10 dakikalık seri kurtarma, kademeli tek adım kartı ve Empirical Bayes (Laplace α=10) puan projeksiyonu eklendi.",
+        "TypeScript kontrolü (0 hata), 8 grupluk smoke test paketi (%100 PASS) ve imzalı Release APK (v4.0.0) doğrulandı."
+      ],
+      "contribution": [
+        "ESOGÜ 2018–2024 ROI elemesini, 51 günlük yol haritasını, 4 davranış bilimi aktivasyon mekaniğini ve FSRS v4.5 zamanlayıcı entegrasyonunu geliştirdim."
+      ],
+      "aiRole": "ROI tablosu yapılandırma ve smoke test senaryolarında yapay zekâ desteği aldım; puan formülü, format kuralları ve APK doğrulaması tarafımdan yürütüldü.",
+      "limitations": "Bireysel ve odaklanmış v4.0.0 sürümüdür; geniş öğrenci grubunda uzun dönem resmî sınav puanı artışı ölçümü henüz açık.",
+      "paragraphs": [
+        "Klişe motivasyon cümleleri yerine doğrudan başlama eşiğini düşüren mekaniklere ve kanıta dayalı puan projeksiyonuna odaklandım.",
+        "Tüm deneme stüdyosu (80 soruluk tam ve 40 soruluk yarım denemeler) ve FSRS tekrar durumu tamamen cihaz içinde çevrimdışı çalışıyor."
+      ],
+      "links": [
+        {
+          "label": "VERBA vaka sayfası",
+          "href": "https://cemyildiz.net/work/verba"
+        }
+      ]
+    },
+    {
+      "id": "earendil-rover-m8n-gps-pusula",
+      "type": "update",
+      "title": "Earendil Rover — M8N GPS/Pusula Firmware ve ROS 2 Köprüsü",
+      "summary": "Küçük rover otonom görev hattında GY-521/GY-271 yerine M8N GPS + pusula modülüne geçilerek ESP32 firmware ve ROS 2 donanım köprüsü güncellendi.",
+      "date": "2026-11-28",
+      "status": "completed",
+      "tags": [
+        "ROS 2",
+        "ESP32",
+        "Robotics"
+      ],
+      "problem": "Otonom görev hazırlığında eski sensör kombinasyonunun yerine M8N GPS + pusula modülünü bağlayıp geçersiz veya bayat ölçümlerin ROS topic'lerine sızmasını engellemek gerekiyordu.",
+      "outcomes": [
+        "ESP32 firmware'i GPIO16/17 UART2 ve I2C SDA21/SCL19 pin hedefiyle güncellendi; GGA/RMC doğrulama ve HMC/QMC geçerlilik kontrolleri eklendi.",
+        "ROS 2 köprüsü bayat/tekrar GPS ve pusula örneklerini yayımlamayacak biçimde doğrulandı; canlı telemetri akışında sahte ölçüm üretilmediği teyit edildi."
+      ],
+      "contribution": [
+        "Sensör geçiş kararını, ESP32 pin haritasını ve ROS 2 donanım köprüsü doğrulama adımlarını ekip akışında yönettim."
+      ],
+      "aiRole": "Firmware/ROS 2 köprü diff incelemeleri ve test senaryolarında yapay zekâ desteği kullanıldı; canlı telemetri akışı donanım üzerinde gözlendi.",
+      "limitations": "Masaüstü yükleme ve canlı telemetri doğrulandı; fiziksel açık hava GPS fix'i, pusula kalibrasyonu ve motor/otonom sürüş saha testi henüz açık.",
+      "paragraphs": [
+        "Sensör geçerliliği kanıtlanmadan ROS topic'lerine sahte konum veya yönelim verisi basılmaması için sıkı geçerlilik filtreleri korundu.",
+        "Fiziksel açık hava bağlantıları tamamlandığında kalibrasyon ve otonom sürüş kabulü ayrıca yapılacaktır."
+      ],
+      "links": [
+        {
+          "label": "Earendil Rover vaka sayfası",
+          "href": "https://cemyildiz.net/work/earendil-rover"
+        },
+        {
+          "label": "Rover vitrini",
+          "href": "https://cemyildiz.net/rover"
+        }
+      ]
+    },
+    {
       "id": "portfolio-yenileme",
       "type": "project",
       "title": "Kendini güncel tutan bir portföy",

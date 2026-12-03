@@ -1,3 +1,4 @@
+import type { Locale } from "@/data/projects";
 import projection from "../../content/updates.json";
 
 export type Publication = {
@@ -43,12 +44,24 @@ export function getPublication(id: string) {
     : undefined;
 }
 
-export const statusLabel = (status: string) =>
-  ({
-    "in-progress": "Geliştiriliyor",
-    completed: "Tamamlandı",
-    published: "Yayında",
-  })[status] ?? "Çalışma notu";
+export const statusLabel = (status: string, locale: Locale = "tr") => {
+  if (locale === "en") {
+    return (
+      {
+        "in-progress": "In Progress",
+        completed: "Completed",
+        published: "Published",
+      }[status] ?? "Work Note"
+    );
+  }
+  return (
+    {
+      "in-progress": "Geliştiriliyor",
+      completed: "Tamamlandı",
+      published: "Yayında",
+    }[status] ?? "Çalışma notu"
+  );
+};
 
 export function publicProject(entry: Publication): PublicProject {
   return {

@@ -3,10 +3,12 @@
 import React, { useEffect, useRef } from "react";
 import { ArrowUpRight, Download, FileText, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
+import { trapFocusOnTab } from "@/lib/utils";
 
 export function CvModal() {
   const { cvOpen, closeCv, locale } = useApp();
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -20,6 +22,10 @@ export function CvModal() {
         if (event.key === "Escape") {
           event.preventDefault();
           closeCv();
+          return;
+        }
+        if (event.key === "Tab") {
+          trapFocusOnTab(dialogRef.current, event);
         }
       };
       window.addEventListener("keydown", onKeyDown);
@@ -49,7 +55,10 @@ export function CvModal() {
         if (e.target === e.currentTarget) closeCv();
       }}
     >
-      <div className="flex h-[88vh] w-full max-w-[920px] flex-col overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+      <div
+        ref={dialogRef}
+        className="flex h-[88vh] max-h-[900px] w-full max-w-[920px] flex-col overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
@@ -90,12 +99,47 @@ export function CvModal() {
           </div>
         </div>
 
-        <div className="flex-1 bg-[var(--bg-surface)]">
+        {/* Desktop / tablet inline PDF preview (navpanes=0 avoids left dark gutter) */}
+        <div className="hidden flex-1 overflow-hidden bg-[var(--bg-canvas)] sm:block">
           <iframe
-            src="/documents/Cem_Yildiz_CV.pdf#view=FitH"
+            src="/documents/Cem_Yildiz_CV.pdf#navpanes=0&view=FitH"
             title={locale === "tr" ? "Cem Yıldız CV PDF Önizleme" : "Cem Yıldız CV PDF Preview"}
-            className="h-full w-full border-0"
+            className="block h-full w-full border-0 bg-transparent"
           />
+        </div>
+
+        {/* Mobile fallback for browsers that do not render PDFs inside an iframe */}
+        <div className="flex flex-1 flex-col items-center justify-center gap-5 bg-[var(--bg-surface)] p-6 text-center sm:hidden">
+          <div className="space-y-2">
+            <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--accent-primary)]">
+              Cem_Yildiz_CV.pdf
+            </p>
+            <p className="max-w-[34ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+              {locale === "tr"
+                ? "Mobil tarayıcılar gömülü PDF önizlemeyi her zaman desteklemez. CV'yi doğrudan yeni sekmede açabilir veya cihazına indirebilirsin."
+                : "Mobile browsers often block inline PDF frames. Open the CV directly in a new tab or download it."}
+            </p>
+          </div>
+
+          <div className="flex w-full max-w-xs flex-col gap-2.5">
+            <a
+              href="/documents/Cem_Yildiz_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[var(--accent-primary)] px-4 text-sm font-medium text-[var(--accent-ink)] no-underline transition-opacity hover:opacity-90"
+            >
+              <span>{locale === "tr" ? "PDF'i Yeni Sekmede Aç" : "Open PDF in New Tab"}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/documents/Cem_Yildiz_CV.pdf"
+              download
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent-primary)]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{locale === "tr" ? "PDF İndir" : "Download PDF"}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

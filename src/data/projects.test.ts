@@ -70,9 +70,11 @@ describe("project catalog", () => {
     expect(eews?.evidence.tr.join(" ")).toContain("Uyari_Kodu (0/1/2)");
 
     const verba = getProject("verba");
-    expect(verba?.evidence.tr.join(" ")).toContain("4.619");
-    expect(verba?.evidence.tr.join(" ")).toContain("360");
+    expect(verba?.evidence.tr.join(" ")).toContain("375");
+    expect(verba?.evidence.tr.join(" ")).toContain("51 günlük");
     expect(verba?.evidence.tr.join(" ")).toContain("FSRS v4.5");
+    expect(verba?.evidence.tr.join(" ")).toContain("v4.0.0");
+    expect(JSON.stringify(verba)).not.toMatch(/4\.619|4,619|ÖSYM|YDS|YÖKDİL/);
 
     const bike = getProject("bike-demand-temporal-ml");
     expect(bike?.image?.src).toBe("/images/projects/bike-demand/temporal-test-mae.svg");

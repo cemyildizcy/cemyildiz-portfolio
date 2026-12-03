@@ -18,10 +18,11 @@ import {
 } from "@/data/projects";
 import { timelineEntries, uiCopy } from "@/data/site-copy";
 import type { BlogPost } from "@/lib/blog";
-import type { Publication } from "@/lib/publications";
+import { statusLabel, type Publication } from "@/lib/publications";
 import { useApp } from "@/components/providers/AppProviders";
 import { ProjectDrawer } from "@/components/home/ProjectDrawer";
 import { HeroShowcase } from "@/components/home/HeroShowcase";
+import { ProjectDiagram } from "@/components/diagrams/ProjectDiagrams";
 import { PidSimulatorLab } from "@/components/lab/PidSimulatorLab";
 import { FsrsCurveLab } from "@/components/lab/FsrsCurveLab";
 
@@ -330,106 +331,97 @@ export function HomeClient({
         {/* Tier A: Flagship real-artifact showcases (box-free hairline rows) */}
         {flagshipProjects.length > 0 && (
           <div className="mt-10 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
-            {flagshipProjects.map((project) => {
-              const visualSrc =
-                project.slug === "earendil-rover"
-                  ? "/rover/assets/images/gcs-console.png"
-                  : project.image?.src;
-              const visualAlt =
-                project.slug === "earendil-rover"
-                  ? locale === "tr"
-                    ? "Earendil Rover 4 profilli yer kontrol istasyonu arayüzü"
-                    : "Earendil Rover 4-profile ground control station interface"
-                  : project.image?.alt[locale] ?? project.title[locale];
+            {flagshipProjects.map((project) => (
+              <article
+                key={project.slug}
+                data-testid={`project-card-${project.slug}`}
+                className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:items-center lg:gap-10"
+              >
+                <div className="space-y-4 lg:col-span-6">
+                  <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                    {project.year} · {project.status[locale]}
+                  </p>
 
-              return (
-                <article
-                  key={project.slug}
-                  data-testid={`project-card-${project.slug}`}
-                  className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:items-center lg:gap-10"
-                >
-                  <div className="space-y-4 lg:col-span-6">
-                    <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
-                      {project.year} · {project.status[locale]}
-                    </p>
+                  <h3 className="text-2xl font-medium leading-snug tracking-[-0.025em] text-[var(--ink-primary)]">
+                    {project.title[locale]}
+                  </h3>
 
-                    <h3 className="text-2xl font-medium leading-snug tracking-[-0.025em] text-[var(--ink-primary)]">
-                      {project.title[locale]}
-                    </h3>
+                  <p className="text-[15px] leading-relaxed text-[var(--ink-muted)]">
+                    {project.short[locale]}
+                  </p>
 
-                    <p className="text-[15px] leading-relaxed text-[var(--ink-muted)]">
-                      {project.short[locale]}
-                    </p>
+                  {/* Bare typographic metrics line — no nested stat boxes */}
+                  <p className="font-mono-tech text-xs text-[var(--ink-primary)]">
+                    {project.metrics
+                      .slice(0, 3)
+                      .map((m) => `${m.label[locale]}: ${m.valueLocalized?.[locale] ?? m.value}`)
+                      .join("  ·  ")}
+                  </p>
 
-                    {/* Bare typographic metrics line — no nested stat boxes */}
-                    <p className="font-mono-tech text-xs text-[var(--ink-primary)]">
-                      {project.metrics
-                        .slice(0, 3)
-                        .map((m) => `${m.label[locale]}: ${m.value}`)
-                        .join("  ·  ")}
-                    </p>
+                  <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                    {project.stack.join(" · ")}
+                  </p>
 
-                    <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
-                      {project.stack.join(" · ")}
-                    </p>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenProject(project.slug)}
+                      data-testid={`open-drawer-${project.slug}`}
+                      className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--ink-primary)] underline decoration-[var(--accent-primary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)]"
+                    >
+                      {uiCopy.showcase.openDrawer[locale]}
+                    </button>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenProject(project.slug)}
-                        data-testid={`open-drawer-${project.slug}`}
-                        className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--ink-primary)] underline decoration-[var(--accent-primary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)]"
-                      >
-                        {uiCopy.showcase.openDrawer[locale]}
-                      </button>
+                    <Link
+                      href={project.caseHref}
+                      className="inline-flex min-h-[44px] items-center gap-1 text-sm text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
+                    >
+                      <span>{uiCopy.showcase.fullPage[locale]}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
 
-                      <Link
-                        href={project.caseHref}
-                        className="inline-flex min-h-[44px] items-center gap-1 text-sm text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
-                      >
-                        <span>{uiCopy.showcase.fullPage[locale]}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-
-                      {project.links.map((ext) => {
-                        const isInternal = ext.href.startsWith("/");
-                        return (
-                          <a
-                            key={ext.href}
-                            href={ext.href}
-                            target={isInternal ? undefined : "_blank"}
-                            rel={isInternal ? undefined : "noopener noreferrer"}
-                            className="inline-flex min-h-[44px] items-center gap-1 text-sm text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
-                          >
-                            <span>{ext.label[locale]}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        );
-                      })}
-                    </div>
+                    {project.links.map((ext) => {
+                      const isInternal = ext.href.startsWith("/");
+                      return (
+                        <a
+                          key={ext.href}
+                          href={ext.href}
+                          target={isInternal ? undefined : "_blank"}
+                          rel={isInternal ? undefined : "noopener noreferrer"}
+                          className="inline-flex min-h-[44px] items-center gap-1 text-sm text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
+                        >
+                          <span>{ext.label[locale]}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      );
+                    })}
                   </div>
+                </div>
 
-                  {visualSrc && (
-                    <div className="lg:col-span-6">
-                      <div className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                {(project.diagramType || project.image) && (
+                  <div className="lg:col-span-6">
+                    <div className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+                      {project.diagramType ? (
+                        <ProjectDiagram type={project.diagramType} locale={locale} />
+                      ) : project.image ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
                         <img
-                          src={visualSrc}
-                          alt={visualAlt}
-                          width={project.image?.width ?? 1280}
-                          height={project.image?.height ?? 800}
+                          src={project.image.src}
+                          alt={project.image.alt[locale]}
+                          width={project.image.width}
+                          height={project.image.height}
                           className={
                             project.slug === "gundem-ai"
                               ? "mx-auto max-h-[340px] w-auto object-contain py-3"
                               : "w-full object-cover"
                           }
                         />
-                      </div>
+                      ) : null}
                     </div>
-                  )}
-                </article>
-              );
-            })}
+                  </div>
+                )}
+              </article>
+            ))}
           </div>
         )}
 
@@ -447,10 +439,11 @@ export function HomeClient({
             >
               <div className="md:col-span-3">
                 <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
-                  {project.year} · {project.shortTitle}
+                  {project.year} · {project.shortTitleLocalized?.[locale] ?? project.shortTitle}
                 </p>
                 <p className="mt-1 font-mono-tech text-xs text-[var(--ink-primary)]">
-                  {project.metrics[0]?.label[locale]}: {project.metrics[0]?.value}
+                  {project.metrics[0]?.label[locale]}:{" "}
+                  {project.metrics[0]?.valueLocalized?.[locale] ?? project.metrics[0]?.value}
                 </p>
               </div>
 
@@ -482,6 +475,21 @@ export function HomeClient({
                   <span>{uiCopy.showcase.fullPage[locale]}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
+                {project.links.map((ext) => {
+                  const isInternal = ext.href.startsWith("/");
+                  return (
+                    <a
+                      key={ext.href}
+                      href={ext.href}
+                      target={isInternal ? undefined : "_blank"}
+                      rel={isInternal ? undefined : "noopener noreferrer"}
+                      className="inline-flex min-h-[44px] items-center gap-0.5 text-xs text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
+                    >
+                      <span>{ext.label[locale]}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             </article>
           ))}
@@ -600,9 +608,16 @@ export function HomeClient({
           {/* Technical Writing (7 cols) */}
           <div className="lg:col-span-7">
             <div className="flex items-baseline justify-between border-b border-[var(--border-hairline)] pb-3">
-              <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                {locale === "tr" ? "Teknik Yazılar" : "Technical Writing"}
-              </h3>
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+                  {locale === "tr" ? "Teknik Yazılar" : "Technical Writing"}
+                </h3>
+                {locale === "en" && (
+                  <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                    · Written in Turkish
+                  </span>
+                )}
+              </div>
               <Link
                 href="/blog"
                 className="inline-flex min-h-[44px] items-center gap-1 text-xs text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
@@ -641,9 +656,16 @@ export function HomeClient({
           <div className="space-y-10 lg:col-span-5">
             <div>
               <div className="flex items-baseline justify-between border-b border-[var(--border-hairline)] pb-3">
-                <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                  {locale === "tr" ? "Çalışma Günlüğü" : "Work Journal"}
-                </h3>
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+                    {locale === "tr" ? "Çalışma Günlüğü" : "Work Journal"}
+                  </h3>
+                  {locale === "en" && (
+                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                      · Written in Turkish
+                    </span>
+                  )}
+                </div>
                 <Link
                   href="/updates"
                   className="inline-flex min-h-[44px] items-center gap-1 text-xs text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink-primary)]"
@@ -659,7 +681,7 @@ export function HomeClient({
                     <div className="flex items-center gap-2 font-mono-tech text-xs text-[var(--ink-muted)]">
                       <time dateTime={entry.date}>{entry.date}</time>
                       <span>·</span>
-                      <span>{entry.status}</span>
+                      <span>{statusLabel(entry.status, locale)}</span>
                     </div>
                     <h4 className="mt-1 text-sm font-medium text-[var(--ink-primary)]">
                       <Link
@@ -678,23 +700,10 @@ export function HomeClient({
             </div>
 
             <div className="border-t border-[var(--border-hairline)] pt-5">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+              <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
                 {locale === "tr" ? "Canlı Araçlar" : "Live Instruments"}
-              </p>
+              </h3>
               <div className="mt-3 divide-y divide-[var(--border-hairline)]">
-                <div className="py-3">
-                  <Link
-                    href="/ai-inceleme-masasi"
-                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
-                  >
-                    <span>{uiCopy.journal.reviewDeskTitle[locale]}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                  <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-                    {uiCopy.journal.reviewDeskDesc[locale]}
-                  </p>
-                </div>
-
                 <div className="py-3">
                   <Link
                     href="/os"
@@ -707,6 +716,21 @@ export function HomeClient({
                     {locale === "tr"
                       ? "Markdown tabanlı kişisel hafıza ve ajan kurulum protokolü (/os.md)."
                       : "Markdown-first personal memory and agent bootstrap protocol (/os.md)."}
+                  </p>
+                </div>
+
+                <div className="py-3">
+                  <a
+                    href="/rover"
+                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+                  >
+                    <span>Earendil Rover</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {locale === "tr"
+                      ? "IEEE ESTÜ Earendil Rover otonomi, telemetri ve görev vitrini."
+                      : "IEEE ESTÜ Earendil Rover autonomy, telemetry, and mission showcase."}
                   </p>
                 </div>
               </div>

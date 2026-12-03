@@ -87,6 +87,7 @@ test("Craft & Lab PID simülatörü ve FSRS unutma eğrisi etkileşimli olarak g
   const pidLab = page.getByTestId("lab-pid");
   await pidLab.scrollIntoViewIfNeeded();
   const beforeOvershoot = await page.getByTestId("pid-overshoot").innerText();
+  expect(beforeOvershoot).toBe("0.0%");
   await pidLab.getByRole("button", { name: "Underdamped" }).click();
   const afterOvershoot = await page.getByTestId("pid-overshoot").innerText();
   expect(afterOvershoot).not.toBe(beforeOvershoot);
@@ -149,7 +150,7 @@ test("sitemap tüm proje, güncelleme ve blog rotalarını içerir", async ({ re
   expect(response.ok()).toBeTruthy();
   const body = await response.text();
   for (const slug of allWorkRoutes) expect(body).toContain(`/work/${slug}`);
-  expect(body).toContain("/ai-inceleme-masasi");
+  expect(body).not.toContain("/ai-inceleme-masasi");
 });
 
 test("blog sayfası gerçek yazı sayısını gösterir ve yazılar Axe denetiminden geçer", async ({
@@ -241,24 +242,6 @@ test("ana sayfa azaltılmış hareket tercihinde animasyon ve yumuşak kaydırma
   ).toBe("auto");
 });
 
-test("ai-inceleme-masasi rotası başlık, editoryal açıklama ve canlı SSE akışını sunar", async ({
-  page,
-}) => {
-  await page.goto("/ai-inceleme-masasi");
-  await expect(page).toHaveTitle(/AI İnceleme Masası \| Cem Yıldız/);
-  await expect(page.getByRole("heading", { level: 1, name: "AI İnceleme Masası" })).toBeVisible();
-  await expect(page.getByText("Son kontrol: Cem.")).toBeVisible();
-
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations).toEqual([]);
-
-  const startBtn = page.getByRole("button", { name: /İncelemeyi Başlat/i });
-  await startBtn.click();
-  await expect(page.getByTestId("verdict-badge")).toBeVisible({ timeout: 10000 });
-  await expect(page.getByTestId("verdict-badge")).toContainText("Desteklendi");
-  await expect(page.getByTestId("receipt-card")).toBeVisible();
-});
-
 test("sayfa 200% yakınlaştırmada (zoom reflow) yatay taşma yapmaz", async ({ page, context }) => {
   await page.goto("/");
   const cdp = await context.newCDPSession(page);
@@ -308,3 +291,24 @@ for (const slug of allBlogSlugs) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test("/os sayfası çift dilli çalışır, taşmaz ve Axe denetiminden geçer", async ({ page }) => {
+  await page.goto("/os");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/ikinci beyin/i);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+
+  await page.getByTestId("lang-toggle").click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/second brain/i);
+});
+
+test("kaldırılan /ai-inceleme-masasi bağlantıları ana sayfa ve footer'da yoktur", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/ai-inceleme-masasi"]')).toHaveCount(0);
+});

@@ -241,50 +241,50 @@ export function ProjectDiagram({
       role="img"
       aria-label={
         locale === "tr"
-          ? "VERBA korpus analizi, AST sözdizimi röntgeni ve FSRS v4.5 mimari şeması"
-          : "VERBA corpus analysis, AST syntax x-ray, and FSRS v4.5 architecture diagram"
+          ? "VERBA v4.0.0 ESOGÜ Erasmus+ soru havuzu, 4 aktivasyon mekaniği ve FSRS v4.5 mimari şeması"
+          : "VERBA v4.0.0 ESOGÜ Erasmus+ question pool, 4 activation mechanics, and FSRS v4.5 architecture diagram"
       }
     >
       <rect x="1" y="1" width="558" height="218" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
       <text x="20" y="24" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        CORPUS GROUNDING · AST X-RAY · FSRS v4.5 OFFLINE ENGINE
+        VERBA v4.0.0 · ESOGÜ ERASMUS+ · OFFLINE-FIRST ANDROID
       </text>
 
       <rect x="20" y="42" width="154" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
       <text x="32" y="62" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-        EMPIRICAL CORPUS
+        ESOGÜ 2018–2024 POOL
       </text>
       <text x="32" y="88" fill="var(--ink-primary)" fontSize="12" fontFamily="var(--font-geist-mono), monospace">
-        4,619 ÖSYM items
+        375 official items
       </text>
       <text x="32" y="112" fill="var(--ink-muted)" fontSize="11" fontFamily="var(--font-geist-mono), monospace">
-        96 videos
+        80Q Cloze+Reading
       </text>
       <text x="32" y="134" fill="var(--ink-muted)" fontSize="11" fontFamily="var(--font-geist-mono), monospace">
-        44 forum threads
+        51-day study plan
       </text>
       <text x="32" y="160" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        60 tactics · 360 cards
+        8 units × 4 nodes
       </text>
 
       <line x1="174" y1="110" x2="202" y2="110" stroke="var(--border-strong)" strokeWidth="1.4" />
 
       <rect x="202" y="42" width="164" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--accent-primary)" strokeWidth="1.4" />
       <text x="214" y="62" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-        ON-DEVICE ENGINE
+        ACTIVATION &amp; FSRS
       </text>
-      <text x="214" y="88" fill="var(--ink-primary)" fontSize="12.5" fontWeight="600">
-        AST Syntax X-Ray
+      <text x="214" y="88" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
+        4 Behavioral Mechanics
       </text>
       <text x="214" y="106" fill="var(--ink-muted)" fontSize="10">
-        Clause &amp; dependency span
+        2-min warmup · 10-min rescue
       </text>
       <line x1="214" y1="120" x2="354" y2="120" stroke="var(--border-hairline)" />
-      <text x="214" y="140" fill="var(--ink-primary)" fontSize="12.5" fontWeight="600">
-        FSRS v4.5 Scheduler
+      <text x="214" y="140" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
+        FSRS v4.5 + Bayes
       </text>
       <text x="214" y="158" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        R(t) = (1 + t/(9S))^-1
+        Empirical Bayes projection
       </text>
 
       <line x1="366" y1="110" x2="394" y2="110" stroke="var(--accent-primary)" strokeWidth="1.4" />
@@ -297,13 +297,13 @@ export function ProjectDiagram({
         Offline-First
       </text>
       <text x="406" y="114" fill="var(--ink-muted)" fontSize="10.5">
-        Zero cloud latency
+        80Q / 40Q mock studio
       </text>
       <text x="406" y="134" fill="var(--ink-muted)" fontSize="10.5">
-        Local persistence
+        Zero cloud latency
       </text>
       <text x="406" y="160" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        Status: Pre-release
+        Signed APK v4.0.0
       </text>
     </svg>
   );

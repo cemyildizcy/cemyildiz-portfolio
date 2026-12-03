@@ -39,7 +39,7 @@ export function PidSimulatorLab({ locale }: { locale: Locale }) {
 
   return (
     <article
-      className="flex flex-col justify-between rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5"
+      className="flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5"
       data-testid="lab-pid"
     >
       <div>
@@ -52,7 +52,7 @@ export function PidSimulatorLab({ locale }: { locale: Locale }) {
           </span>
         </div>
 
-        <h3 className="mt-2 font-serif-display text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
+        <h3 className="mt-2 font-display text-2xl text-[var(--ink-primary)]">
           {uiCopy.lab.pid.title[locale]}
         </h3>
         <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
@@ -67,7 +67,7 @@ export function PidSimulatorLab({ locale }: { locale: Locale }) {
               type="button"
               onClick={() => applyPreset(key)}
               aria-pressed={activePreset === key}
-              className={`min-h-[44px] rounded-[4px] border px-2.5 font-mono-tech text-[11px] transition-colors ${
+              className={`min-h-[44px] rounded-[2px] border px-2.5 font-mono-tech text-[11px] transition-colors ${
                 activePreset === key
                   ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold text-[var(--ink-primary)]"
                   : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
@@ -79,7 +79,7 @@ export function PidSimulatorLab({ locale }: { locale: Locale }) {
         </div>
 
         {/* SVG Chart */}
-        <div className="mt-4 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+        <div className="mt-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="h-auto w-full"

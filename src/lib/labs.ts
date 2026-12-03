@@ -18,16 +18,18 @@ export interface PidSimulationResult {
 }
 
 export const PID_PRESETS: Record<"critical" | "underdamped" | "overdamped", PidParams> = {
-  critical: { kp: 3.4, ki: 1.7, kd: 2.5 },
+  critical: { kp: 4.0, ki: 0.0, kd: 2.8 },
   underdamped: { kp: 7.6, ki: 3.4, kd: 0.55 },
-  overdamped: { kp: 0.8, ki: 0.1, kd: 5.5 },
+  overdamped: { kp: 2.5, ki: 0.0, kd: 4.8 },
 };
 
 /**
- * Discrete-time Euler simulation for a 2nd-order plant:
- *   m * y'' + c * y' + k * y = u(t)
- * with m = 1, c = 1.2, k = 1.0 and unit step setpoint r = 1.0.
+ * Discrete-time Euler simulation for a 2nd-order inertial-damper plant:
+ *   m * y'' + c * y' = u(t)
+ * with m = 1.0, c = 1.2 and unit step setpoint r = 1.0.
  * Uses derivative-on-measurement to prevent setpoint step kick.
+ * At Ki = 0: omega_n = sqrt(Kp), zeta = (c + Kd) / (2 * sqrt(Kp)).
+ * Thus Kp = 4.0, Ki = 0, Kd = 2.8 yields exact zeta = 1.0 (0.0% overshoot).
  */
 export function simulatePidResponse(
   params: PidParams,
@@ -36,7 +38,6 @@ export function simulatePidResponse(
 ): PidSimulationResult {
   const m = 1.0;
   const c = 1.2;
-  const k = 1.0;
   const setpoint = 1.0;
   const steps = Math.max(10, Math.round(durationSec / dt));
 
@@ -53,7 +54,7 @@ export function simulatePidResponse(
     integral = Math.max(-20, Math.min(20, integral + error * dt));
 
     const control = params.kp * error + params.ki * integral - params.kd * v;
-    const accel = (control - c * v - k * y) / m;
+    const accel = (control - c * v) / m;
 
     v += accel * dt;
     y += v * dt;

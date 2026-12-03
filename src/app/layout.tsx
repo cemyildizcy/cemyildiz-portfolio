@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SkipLink } from "@/components/layout/SkipLink";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -61,9 +62,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppProviders>
-          <a className="skip" href="#main">
-            İçeriğe geç
-          </a>
+          <SkipLink />
           <Navbar />
           <div id="main">{children}</div>
           <Footer />

@@ -27,7 +27,7 @@ export const topologyNodes: TopologyNode[] = [
       en: "3-tier cognitive memory (M_ep, M_sem, M_rule <= 250 tok), PPMI+PPR graph retrieval, MCDM decision gate, and Bubblewrap/worktree isolation.",
     },
     metrics: { tr: "259 birim test · <=250 tok kural bütçesi", en: "259 unit tests · <=250 tok rule cap" },
-    projects: ["Apex Agent", "AI İnceleme Masası"],
+    projects: ["Apex Agent", "CemYildizOS"],
   },
   {
     id: "rover-sw",
@@ -113,7 +113,7 @@ export const timelineEntries: TimelineEntry[] = [
   },
   {
     id: "esogu-math-cs",
-    period: { tr: "2024 — 2028", en: "2024 — 2028" },
+    period: { tr: "2025 — 2028", en: "2025 — 2028" },
     title: {
       tr: "Matematik ve Bilgisayar Bilimleri (3. Sınıf)",
       en: "Mathematics & Computer Science (3rd Year)",
@@ -150,42 +150,42 @@ export const timelineEntries: TimelineEntry[] = [
       en: "Eskişehir · Open Source & Production Releases",
     },
     summary: {
-      tr: "GündemAI (Google Play yayında), CemYildizOS, Apex Agent, Türkiye Deprem EEWS, VERBA ve sızıntısız ML karşılaştırma deneyleri.",
-      en: "GündemAI (live on Google Play), CemYildizOS, Apex Agent, Türkiye Earthquake EEWS, VERBA, and leakage-free ML benchmark studies.",
+      tr: "GündemAI (Google Play + Fastify/PostgreSQL VPS yeniden inşası), CemYildizOS (Beyin v3), Apex Agent, Türkiye Deprem EEWS, VERBA v4.0.0 ve sızıntısız ML deneyleri.",
+      en: "GündemAI (Google Play + Fastify/PostgreSQL VPS rebuild), CemYildizOS (Beyin v3), Apex Agent, Türkiye Earthquake EEWS, VERBA v4.0.0, and leakage-free ML studies.",
     },
     details: {
       tr: [
-        "GündemAI Android uygulamasını Kotlin, Jetpack Compose, Room, WorkManager, Media3 ve Firebase ile Google Play production kanalına çıkardım (562 test / 76 suite, 0 lintDebug hatası).",
-        "Apex Agent'ta 3 katmanlı bellek + PPMI+PPR + Bubblewrap sandbox'ı 259 birim testiyle kurdum; Bike Demand ve Fashion-MNIST deneylerini açık sınırlarıyla yayımladım.",
+        "GündemAI Android uygulamasını Kotlin, Jetpack Compose, Room, WorkManager ve Media3 ile Google Play production kanalına çıkardım; sunucu tarafını kendi VPS'imde Node 24 + Fastify + PostgreSQL API'ye taşıyarak yeniden inşa ediyorum.",
+        "VERBA v4.0.0 imzalı Android APK'sını (ESOGÜ Erasmus+, 375 resmî soru, 51 günlük plan) ve Apex Agent'ın 3 katmanlı bellek + PPMI+PPR + Bubblewrap sandbox mimarisini (259 birim testi) tamamladım.",
       ],
       en: [
-        "Shipped GündemAI to Google Play production using Kotlin, Jetpack Compose, Room, WorkManager, Media3, and Firebase (562 tests / 76 suites, 0 lintDebug errors).",
-        "Built Apex Agent's 3-tier memory + PPMI+PPR + Bubblewrap sandbox (259 unit tests) and published reproducible ML studies with explicit limitations.",
+        "Shipped GündemAI to Google Play production using Kotlin, Jetpack Compose, Room, WorkManager, and Media3; currently rebuilding the UI and migrating the backend to a self-hosted Node 24 + Fastify + PostgreSQL VPS API.",
+        "Released VERBA v4.0.0 signed Android APK (ESOGÜ Erasmus+, 375 official questions, 51-day plan) and built Apex Agent's 3-tier memory + PPMI+PPR + Bubblewrap sandbox (259 unit tests).",
       ],
     },
-    tags: ["Kotlin", "Python", "React Native", "NumPy", "Bubblewrap"],
+    tags: ["Kotlin", "Fastify", "PostgreSQL", "Python", "React Native", "NumPy"],
   },
   {
     id: "nhbvu-math",
-    period: { tr: "2023 — 2024", en: "2023 — 2024" },
+    period: { tr: "2024 — 2025", en: "2024 — 2025" },
     title: {
-      tr: "Matematik Lisans Başlangıcı",
-      en: "Undergraduate Mathematics Foundation",
+      tr: "Matematik Lisans Başlangıcı (Yatay Geçiş Öncesi)",
+      en: "Undergraduate Mathematics Foundation (Pre-Transfer)",
     },
     org: {
       tr: "Nevşehir Hacı Bektaş Veli Üniversitesi (NHBVÜ)",
       en: "Nevşehir Hacı Bektaş Veli University (NHBVÜ)",
     },
     summary: {
-      tr: "ESOGÜ Matematik ve Bilgisayar Bilimleri'ne geçiş öncesi soyut matematik, analiz ve temel programlama başlangıcı.",
+      tr: "ESOGÜ Matematik ve Bilgisayar Bilimleri'ne yatay geçiş öncesi soyut matematik, analiz ve temel programlama başlangıcı.",
       en: "Foundational calculus, discrete math, and programming coursework prior to transferring to ESOGÜ Mathematics & Computer Science.",
     },
     details: {
       tr: [
-        "Temel analiz ve soyut cebir disiplini kazanarak bilgisayar bilimleriyle birleşen ESOGÜ programına geçiş yaptım.",
+        "Temel analiz ve soyut cebir disiplini kazanarak bilgisayar bilimleriyle birleşen ESOGÜ programına yatay geçiş yaptım.",
       ],
       en: [
-        "Built core mathematical proof habits before transitioning into ESOGÜ's dual Mathematics & Computer Science curriculum.",
+        "Built core mathematical proof habits before transferring into ESOGÜ's dual Mathematics & Computer Science curriculum.",
       ],
     },
     tags: ["Calculus", "Discrete Math", "Proofs"],
@@ -215,7 +215,7 @@ export const competencyMatrix: CompetencyColumn[] = [
       },
       {
         name: { tr: "Karar & Doğrulama", en: "Decision & Evals" },
-        detail: { tr: "MCDM Kapısı, SSE İddia Sınama", en: "MCDM Gate, SSE Claim Verification" },
+        detail: { tr: "MCDM Kapısı, Bağımsız Kabul", en: "MCDM Gate, Independent Review" },
       },
       {
         name: { tr: "Yürütme İzolasyonu", en: "Execution Isolation" },
@@ -276,15 +276,15 @@ export const competencyMatrix: CompetencyColumn[] = [
     items: [
       {
         name: { tr: "Canlı Android Ürünleri", en: "Android Production" },
-        detail: { tr: "Kotlin, Jetpack Compose, Room, Media3", en: "Kotlin, Jetpack Compose, Room, Media3" },
+        detail: { tr: "Kotlin, Compose, Room, Fastify/PG", en: "Kotlin, Compose, Room, Fastify/PG" },
       },
       {
         name: { tr: "Çevrimdışı Mobil", en: "Offline-First Mobile" },
-        detail: { tr: "Expo / React Native, AST X-Ray", en: "Expo / React Native, AST X-Ray" },
+        detail: { tr: "Expo / React Native, FSRS v4.5", en: "Expo / React Native, FSRS v4.5" },
       },
       {
         name: { tr: "Web & TypeScript", en: "Web & TypeScript" },
-        detail: { tr: "Next.js App Router, Tailwind, SSE", en: "Next.js App Router, Tailwind, SSE" },
+        detail: { tr: "Next.js App Router, Tailwind, Fastify", en: "Next.js App Router, Tailwind, Fastify" },
       },
       {
         name: { tr: "Doğrulama Kültürü", en: "Verification Culture" },
@@ -400,8 +400,8 @@ export const uiCopy = {
       tag: "LAB 01 · PID",
       title: { tr: "PID Kontrol Tepkisi Simülatörü", en: "PID Control Response Simulator" },
       desc: {
-        tr: "2. mertebe kütle-yay-sönümleyici / rover hız-yönelim modelinde Kp, Ki, Kd kazançlarının birim basamak tepkisine etkisini anlık hesaplar.",
-        en: "Real-time discrete Euler step-response simulation on a 2nd-order plant (mass-spring-damper / rover heading-velocity loop).",
+        tr: "2. mertebe atalet-sönümleyici / rover hız-yönelim modelinde Kp, Ki, Kd kazançlarının birim basamak tepkisine etkisini anlık hesaplar.",
+        en: "Real-time discrete Euler step-response simulation on a 2nd-order inertial-damper plant (rover heading-velocity loop).",
       },
       presets: {
         critical: { tr: "Critically Damped", en: "Critically Damped" },
@@ -421,8 +421,8 @@ export const uiCopy = {
         tr: "VERBA motorunda kullanılan R(t) = (1 + t/(9S))⁻¹ modeliyle kararlılık (S) ve hedef hatırlama eşiğine (R_target) göre optimum tekrar gününü hesaplar.",
         en: "Computes R(t) = (1 + t/(9S))⁻¹ used in VERBA to determine the optimal next review interval from stability S and target recall R_target.",
       },
-      stabilityLabel: { tr: "Bellek Kararlılığı (S · gün)", en: "Memory Stability (S · days)" },
-      targetLabel: { tr: "Hedef Hatırlama (R_target)", en: "Target Recall (R_target)" },
+      stabilityLabel: { tr: "Kararlılık (S · gün)", en: "Stability (S · days)" },
+      targetLabel: { tr: "Hedef (R_target)", en: "Target (R_target)" },
       optimalDay: { tr: "Optimum Tekrar Günü", en: "Optimal Next Review" },
       daysUnit: { tr: "gün", en: "days" },
     },
@@ -442,12 +442,6 @@ export const uiCopy = {
     title: { tr: "Masanın üstünde ve teknik notlar.", en: "Active journal and technical notes." },
     allUpdates: { tr: "Tüm güncellemeler", en: "All updates" },
     allPosts: { tr: "Tüm yazılar", en: "All articles" },
-    reviewDeskTitle: { tr: "AI İnceleme Masası", en: "AI Review Desk" },
-    reviewDeskDesc: {
-      tr: "Sınırlandırılmış iddiaları Araştırmacı, Kuşkucu ve Doğrulayıcı rolleriyle kaynaklara karşı sınayan canlı SSE inceleme tezgâhı.",
-      en: "Experimental live SSE verification bench testing bounded claims against primary citations across Researcher, Skeptic, and Verifier roles.",
-    },
-    reviewDeskCta: { tr: "İnceleme Masasını Aç", en: "Open Review Desk" },
   },
   contact: {
     kicker: { tr: "İletişim", en: "Contact" },
@@ -461,12 +455,11 @@ export const uiCopy = {
     },
   },
   footer: {
-    updated: { tr: "Son güncelleme: 29.11.2026", en: "Last updated: 29.11.2026" },
+    updated: { tr: "Son güncelleme: 03.12.2026", en: "Last updated: 03.12.2026" },
     location: { tr: "Cem Yıldız · Eskişehir, TR", en: "Cem Yıldız · Eskişehir, TR" },
     copyEmail: { tr: "E-postayı kopyala", en: "Copy email" },
     copied: { tr: "Kopyalandı", en: "Copied" },
     cv: { tr: "CV (PDF)", en: "CV (PDF)" },
-    reviewDesk: { tr: "AI İnceleme Masası", en: "AI Review Desk" },
   },
 };
 
