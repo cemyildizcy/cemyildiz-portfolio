@@ -106,9 +106,8 @@ function CommandPaletteDialog() {
     const techEntries: { label: string; filter: string; keywords: string }[] = [
       { label: "ROS 2 Jazzy & Gazebo Harmonic", filter: "robotics-sim", keywords: "ros2 gazebo rover robotics simulation" },
       { label: "MATLAB R2026a & Simulink", filter: "robotics-sim", keywords: "matlab simulink eews lstm signal" },
-      { label: "Python, PPMI+PPR & Bubblewrap", filter: "ai-agents", keywords: "apex agent memory ppr mcdm python sandbox" },
       { label: "Kotlin & Jetpack Compose", filter: "product", keywords: "kotlin android compose room workmanager gundemai" },
-      { label: "Expo / React Native & FSRS v4.5", filter: "product", keywords: "verba expo react native fsrs ast" },
+      { label: "Node 24, Fastify & PostgreSQL", filter: "product", keywords: "node fastify postgresql vps api backend gundemai" },
       { label: "NumPy & scikit-learn Temporal ML", filter: "applied-ml", keywords: "numpy mlp bike demand ridge fashion-mnist" },
     ];
 

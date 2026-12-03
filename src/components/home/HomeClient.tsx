@@ -30,7 +30,6 @@ type FilterValue = "all" | ProjectCategory;
 
 const VALID_FILTERS: FilterValue[] = [
   "all",
-  "ai-agents",
   "robotics-sim",
   "applied-ml",
   "product",

@@ -11,6 +11,8 @@ test("public work journal links a dated update and a real project page", async (
   ).toBeVisible();
   await page.getByRole("link", { name: "Tüm güncellemeler", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yaparken öğrendiklerim.");
+  await expect(page.locator("main")).not.toContainText("VERBA");
+  await expect(page.locator("main")).not.toContainText("Apex Agent");
   await page.getByRole("link", { name: "Kendini güncel tutan bir portföy", exact: true }).click();
   await expect(page.locator("main")).toContainText("Geliştiriliyor");
   await expect(page.locator("main")).toContainText("henüz tamamlanmadı");

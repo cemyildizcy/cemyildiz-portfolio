@@ -6,12 +6,11 @@ export type LocalizedText = {
 };
 
 export type ProjectCategory =
-  | "ai-agents"
   | "robotics-sim"
   | "applied-ml"
   | "product";
 
-export type ProjectDiagramType = "earendil" | "apex" | "eews" | "verba";
+export type ProjectDiagramType = "earendil" | "eews" | "bike-demand" | "fashion-mnist";
 
 export type ProjectMetric = {
   label: LocalizedText;
@@ -289,101 +288,6 @@ export const primaryProjects: Project[] = [
     },
   },
   {
-    slug: "apex-agent",
-    category: "ai-agents",
-    year: "2026",
-    shortTitle: "Apex Agent",
-    title: {
-      tr: "Apex Agent — Bilişsel Bellek & Ajan Harness'ı",
-      en: "Apex Agent — Cognitive Memory & Agent Harness",
-    },
-    subtitle: {
-      tr: "3 Katmanlı Bellek, PPMI+PPR Graf Erişimi & İzole Sandbox Yürütme",
-      en: "3-Tier Memory, PPMI+PPR Graph Retrieval & Sandboxed Execution",
-    },
-    short: {
-      tr: "Epizodik, anlamsal ve <=250 token kural belleğini PPMI+PPR graf erişimi ve MCDM karar kapısıyla birleştiren; Bubblewrap sandbox ve git worktree izolasyonlu ajan altyapısı.",
-      en: "Agent harness combining 3-tier memory (episodic, semantic, and <=250-token rules), PPMI+PPR retrieval, an MCDM decision gate, and Bubblewrap + git worktree isolation.",
-    },
-    status: {
-      tr: "259 Birim Testi Doğrulandı",
-      en: "259 Unit Tests Verified",
-    },
-    role: {
-      tr: "Sistem Mimarı & Geliştirici",
-      en: "Systems Architect & Developer",
-    },
-    premise: {
-      tr: "Uzun süreli ajan oturumlarında bağlam penceresini şişirmeden geçmiş deneyimleri nasıl geri çağırır ve dosya sistemine zarar vermeden araç çalıştırmayı nasıl sınırlarız?",
-      en: "How can an agent retrieve relevant long-horizon memory within strict token budgets while executing code inside deterministic filesystem and git boundaries?",
-    },
-    architectureSummary: {
-      tr: "Bellek katmanı epizodik (M_ep), anlamsal (M_sem) ve sıkı bütçeli kural (M_rule ≤ 250 token) depolarına ayrılır. Erişim motoru PPMI ortak-geçiş grafı üzerinde Personalized PageRank (PPR) koşar; MCDM kapısı eylem maliyet/riskini puanlar ve yürütme Bubblewrap sandbox + git worktree içinde gerçekleşir.",
-      en: "Memory splits into episodic (M_ep), semantic (M_sem), and compact rule (M_rule ≤ 250 tokens) stores. Retrieval runs Personalized PageRank over a PPMI co-occurrence graph, an MCDM gate scores action risk, and execution runs inside Bubblewrap + git worktree sandboxes.",
-    },
-    diagramType: "apex",
-    tradeoffs: [
-      {
-        decision: {
-          tr: "Saf vektör RAG yerine PPMI + Personalized PageRank",
-          en: "PPMI + Personalized PageRank alongside dense lookup",
-        },
-        rationale: {
-          tr: "Yalnız anlamsal benzerlik çok adımlı nedensel bağları kaçırabildiği için kavramlar arası ilişki grafında PPR yayılımı ile daha kararlı bağlam çekimi sağlandı.",
-          en: "Dense similarity alone misses multi-hop structural dependencies; propagating scores over a PPMI graph surfaces linked rules and episodes deterministically.",
-        },
-      },
-      {
-        decision: {
-          tr: "250 token kural bütçesi ve Bubblewrap + git worktree",
-          en: "250-token rule cap + Bubblewrap/worktree isolation",
-        },
-        rationale: {
-          tr: "Kural belleğinin zamanla prompt'u boğmasını engellemek için sert token sınırı konuldu; her kod müdahalesi izole worktree içinde doğrulandı.",
-          en: "Hard-capping rule memory prevents prompt bloat over long runs, while Bubblewrap and git worktree keep workspace mutations reversible.",
-        },
-      },
-    ],
-    evidence: {
-      tr: [
-        "3 katmanlı bellek mimarisi: M_ep (epizodik), M_sem (anlamsal) ve M_rule (<= 250 token sınırı).",
-        "PPMI + Personalized PageRank (PPR) graf erişimi ve çok kriterli MCDM karar kapısı uygulandı.",
-        "Bubblewrap sandbox + git worktree izolasyonu üzerinde 259 birim testi geçiyor.",
-      ],
-      en: [
-        "3-tier memory architecture: M_ep (episodic), M_sem (semantic), and M_rule (≤ 250 token cap).",
-        "Implemented PPMI + Personalized PageRank (PPR) retrieval and multi-criteria MCDM decision gating.",
-        "259 unit tests passing across memory tiers, retrieval math, and Bubblewrap/git worktree isolation.",
-      ],
-    },
-    contribution: {
-      tr: [
-        "Bellek şemalarını, PPMI+PPR erişim hattını, MCDM karar kapısını ve sandbox sarmalayıcısını tasarlayıp kodladım.",
-        "259 birim testinden oluşan çekirdek doğrulama paketini oluşturdum.",
-      ],
-      en: [
-        "Designed and implemented the memory tiers, PPMI+PPR retriever, MCDM decision gate, and sandbox wrapper.",
-        "Built the 259-test unit verification suite.",
-      ],
-    },
-    aiRole: {
-      tr: "Modül prototipleme ve test kenar durumlarını genişletmede yapay zekâdan yararlandım; graf matematiği, token bütçesi ve izolasyon sınırları tarafımdan doğrulandı.",
-      en: "Used AI assistance for module prototyping and edge-case test generation; graph math, token budgets, and sandbox boundaries were verified directly.",
-    },
-    limits: {
-      tr: "259 test çekirdek birim ve entegrasyon davranışını kapsar; uzun dönem açık uçlu kıyaslama (benchmark) ölçümleri farklı temel modellere göre değişebilir.",
-      en: "The 259 tests verify core unit and isolation contracts; end-to-end long-horizon benchmark scores depend on the underlying foundation model used.",
-    },
-    metrics: [
-      { label: { tr: "Birim Test", en: "Unit Tests" }, value: "259" },
-      { label: { tr: "Kural Bütçesi", en: "Rule Cap" }, value: "≤250 tok" },
-      { label: { tr: "Bellek", en: "Memory" }, value: "3-Tier" },
-    ],
-    stack: ["Python", "PPMI + PPR", "MCDM", "Bubblewrap", "git worktree", "pytest"],
-    links: [],
-    caseHref: "/work/apex-agent",
-  },
-  {
     slug: "deprem-eews",
     category: "robotics-sim",
     year: "2026",
@@ -478,110 +382,6 @@ export const primaryProjects: Project[] = [
     stack: ["MATLAB R2026a", "Simulink", "Deep Learning Toolbox", "LSTM", "USGS / EarthScope"],
     links: [],
     caseHref: "/work/deprem-eews",
-  },
-  {
-    slug: "verba",
-    category: "product",
-    year: "2026",
-    shortTitle: "VERBA",
-    shortTitleLocalized: { tr: "VERBA v4.0.0", en: "VERBA v4.0.0" },
-    title: {
-      tr: "VERBA v4.0.0 — ESOGÜ Erasmus+ Çevrimdışı Hazırlık Uygulaması",
-      en: "VERBA v4.0.0 — Offline-First ESOGÜ Erasmus+ Exam App",
-    },
-    subtitle: {
-      tr: "Expo / React Native · 375 Resmî ESOGÜ Sorusu, 51 Günlük Plan & FSRS v4.5",
-      en: "Expo / React Native · 375 Official ESOGÜ Items, 51-Day Plan & FSRS v4.5",
-    },
-    short: {
-      tr: "ESOGÜ Erasmus+ İngilizce Sınavı'nın Cloze + Reading ağırlıklı 80 soruluk güncel formatı için geliştirilen; 375 resmî soru, 51 günlük plan, 8 ünite × 4 düğüm patikası ve 4 davranış bilimi aktivasyon mekaniği içeren imzalı Release APK (v4.0.0) Android uygulaması.",
-      en: "Signed Release APK (v4.0.0) offline-first Android app built for ESOGÜ's 80-question Cloze + Reading weighted Erasmus+ English Exam, featuring 375 official ESOGÜ questions, a 51-day plan, an 8×4 interactive path, and 4 behavioral activation mechanics.",
-    },
-    status: {
-      tr: "v4.0.0 İmzalı Release APK Doğrulandı",
-      en: "v4.0.0 Signed Release APK Verified",
-    },
-    role: {
-      tr: "Ürün Araştırması & Mobil Geliştirici",
-      en: "Product Research & Mobile Developer",
-    },
-    premise: {
-      tr: "80 soruluk, yanlışın doğruyu götürmediği ESOGÜ Erasmus+ formatında (Cloze + Reading ağırlıklı) başlama üşengeçliğini mekanik olarak kıran, tamamen çevrimdışı çalışan ve ilerlemeyi kanıtlı puan projeksiyonuna bağlayan bir hazırlık sistemi nasıl kurulur?",
-      en: "How can an offline-first mobile app break study-initiation friction for ESOGÜ's 80-question, no-penalty Erasmus+ exam format while grounding progress in empirical Bayesian score projections?",
-    },
-    architectureSummary: {
-      tr: "Expo / React Native istemcisi yerel SQLite/AsyncStorage üzerinde FSRS v4.5 aralıklı tekrar motorunu, 375 resmî ESOGÜ sorusunu (2018–2024 havuzu), 51 günlük çalışma planını ve 8 ünite × 4 düğümlük (32 düğüm) etkileşimli patikayı tamamen çevrimdışı çalıştırır. Başlama sürtünmesini azaltmak için 4 davranış bilimi aktivasyon mekaniği içerir.",
-      en: "The Expo / React Native app runs completely offline over local storage, pairing an FSRS v4.5 scheduler with 375 official ESOGÜ items (2018–2024 format), a 51-day plan, an 8-unit × 4-node (32-node) interactive path, and 4 behavioral activation mechanics.",
-    },
-    diagramType: "verba",
-    tradeoffs: [
-      {
-        decision: {
-          tr: "Yapay motivasyon yerine 4 davranış bilimi aktivasyon mekaniği",
-          en: "4 behavioral activation mechanics over motivational clichés",
-        },
-        rationale: {
-          tr: "Klişe teşvik metinleri yerine 2 dakikalık tek-tık ısınma, 10 dakikalık seri kurtarma, kademeli 'şimdiki 1 adım' kartı ve Empirical Bayes (Laplace α=10) puan projeksiyonu kuruldu.",
-          en: "Replaced generic motivational copy with a 2-minute 3-item warmup, 10-minute streak rescue, single-step progressive disclosure, and Empirical Bayes (Laplace α=10) score projection.",
-        },
-      },
-      {
-        decision: {
-          tr: "ESOGÜ 2018–2024 formatına odaklanan saf offline-first Release APK",
-          en: "ESOGÜ 2018–2024 focused pure offline-first Release APK",
-        },
-        rationale: {
-          tr: "Eski genel sınav kalıntıları temizlenerek 4 şıklı (A–D) 80 soruluk güncel ESOGÜ Cloze + Reading ağırlığına ve FSRS v4.5 tekrar motoruna odaklanıldı.",
-          en: "Stripped legacy multi-exam clutter to focus strictly on ESOGÜ's 4-option, 80-question Cloze + Reading format and local FSRS v4.5 scheduling.",
-        },
-      },
-    ],
-    evidence: {
-      tr: [
-        "375 resmî ESOGÜ sorusu (Cloze + Reading ağırlıklı 80 soruluk güncel format), 51 günlük çalışma planı ve 8 ünite × 4 düğüm etkileşimli patika içerir.",
-        "4 davranış bilimi aktivasyon mekaniği (2 dk ısınma, 10 dk seri kurtarma, kademeli tek adım, Empirical Bayes puan projeksiyonu) ve FSRS v4.5 motoru entegre edildi.",
-        "İmzalı Release APK (v4.0.0) üretildi; TypeScript (`tsc --noEmit`: 0 hata) ve 8 grupluk smoke test paketi %100 PASS ile doğrulandı.",
-      ],
-      en: [
-        "Contains 375 official ESOGÜ questions (80-question Cloze + Reading weighted format), a 51-day study plan, and an 8-unit × 4-node interactive path.",
-        "Integrates 4 behavioral activation mechanics (2-min warmup, 10-min streak rescue, single-step progressive disclosure, Empirical Bayes score projection) alongside FSRS v4.5.",
-        "Built as a signed Release APK (v4.0.0) verified with `tsc --noEmit` (0 errors) and an 8-group smoke test suite (100% PASS).",
-      ],
-    },
-    contribution: {
-      tr: [
-        "ESOGÜ 2018–2024 sınav ROI elemesini, 51 günlük 8×4 düğümlü yol haritasını ve 4 aktivasyon mekaniğini tasarlayıp kodladım.",
-        "FSRS v4.5 motorunu, zamanlı 80/40 soruluk deneme stüdyosunu ve imzalı Release APK (v4.0.0) yayın kapısını tamamladım.",
-      ],
-      en: [
-        "Engineered the ESOGÜ 2018–2024 ROI curation, 51-day 8×4 node roadmap, and 4 behavioral activation mechanics.",
-        "Implemented the FSRS v4.5 engine, timed 80/40-question mock studio, and signed Release APK (v4.0.0) pipeline.",
-      ],
-    },
-    aiRole: {
-      tr: "Soru/ROI analizi düzenleme ve test senaryolarında yapay zekâ desteği kullandım; tüm ESOGÜ format kuralları, puan formülü ve smoke test kapıları tarafımdan doğrulandı.",
-      en: "Used AI support for ROI structuring and test scaffolding; ESOGÜ format constraints, scoring math, and smoke test gates were verified directly.",
-    },
-    limits: {
-      tr: "Bireysel ve odaklanmış bir ESOGÜ Erasmus+ hazırlık sürümüdür (v4.0.0); geniş öğrenci kohortu üzerinde uzun dönem resmî sınav puanı artışı henüz ölçülmemiştir.",
-      en: "Focused personal/cohort ESOGÜ Erasmus+ release (v4.0.0); longitudinal official exam score gains across a broad student cohort have not yet been empirically measured.",
-    },
-    metrics: [
-      {
-        label: { tr: "Soru Havuzu", en: "Question Pool" },
-        value: "375 resmî soru",
-        valueLocalized: { tr: "375 resmî soru", en: "375 official questions" },
-      },
-      {
-        label: { tr: "Yol Haritası", en: "Roadmap" },
-        value: "51 gün · 8×4 düğüm",
-        valueLocalized: { tr: "51 gün · 8×4 düğüm", en: "51 days · 8×4 nodes" },
-      },
-      { label: { tr: "Sürüm & Motor", en: "Release & Engine" }, value: "v4.0.0 · FSRS v4.5" },
-    ],
-    stack: ["Expo", "React Native", "TypeScript", "FSRS v4.5", "Empirical Bayes", "Android APK"],
-    links: [],
-    caseHref: "/work/verba",
   },
   {
     slug: "bike-demand-temporal-ml",

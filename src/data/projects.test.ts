@@ -2,14 +2,12 @@ import { describe, expect, it } from "vitest";
 import { allProjects, archiveProjects, getProject, primaryProjects, projects } from "./projects";
 
 describe("project catalog", () => {
-  it("contains the 7 verified primary projects and 2 archive cases", () => {
+  it("contains the 5 verified primary projects and 2 archive cases", () => {
     expect(projects).toBe(primaryProjects);
     expect(primaryProjects.map((p) => p.slug)).toEqual([
       "earendil-rover",
       "gundem-ai",
-      "apex-agent",
       "deprem-eews",
-      "verba",
       "bike-demand-temporal-ml",
       "fashion-mnist-numpy-capacity",
     ]);
@@ -17,7 +15,7 @@ describe("project catalog", () => {
       "wc2026-ai-simulator",
       "sleepinfo",
     ]);
-    expect(allProjects).toHaveLength(9);
+    expect(allProjects).toHaveLength(7);
   });
 
   it("resolves canonical slugs and short aliases", () => {
@@ -45,7 +43,7 @@ describe("project catalog", () => {
     }
   });
 
-  it("records verified metrics for Earendil Rover, GündemAI, Apex Agent, Deprem EEWS, VERBA, Bike Demand, and Fashion-MNIST", () => {
+  it("records verified metrics for Earendil Rover, GündemAI, Deprem EEWS, Bike Demand, and Fashion-MNIST", () => {
     const rover = getProject("earendil-rover");
     expect(rover?.featured).toBe(true);
     expect(rover?.evidence.tr.join(" ")).toContain("200.0/200.0");
@@ -60,21 +58,10 @@ describe("project catalog", () => {
       "https://gundemai.web.app",
     ]);
 
-    const apex = getProject("apex-agent");
-    expect(apex?.evidence.tr.join(" ")).toContain("259");
-    expect(apex?.evidence.tr.join(" ")).toContain("<= 250");
-
     const eews = getProject("deprem-eews");
     expect(eews?.evidence.tr.join(" ")).toContain("IU.ANTO");
     expect(eews?.evidence.tr.join(" ")).toContain("53 blok");
     expect(eews?.evidence.tr.join(" ")).toContain("Uyari_Kodu (0/1/2)");
-
-    const verba = getProject("verba");
-    expect(verba?.evidence.tr.join(" ")).toContain("375");
-    expect(verba?.evidence.tr.join(" ")).toContain("51 günlük");
-    expect(verba?.evidence.tr.join(" ")).toContain("FSRS v4.5");
-    expect(verba?.evidence.tr.join(" ")).toContain("v4.0.0");
-    expect(JSON.stringify(verba)).not.toMatch(/4\.619|4,619|ÖSYM|YDS|YÖKDİL/);
 
     const bike = getProject("bike-demand-temporal-ml");
     expect(bike?.image?.src).toBe("/images/projects/bike-demand/temporal-test-mae.svg");
@@ -93,5 +80,6 @@ describe("project catalog", () => {
     expect(serialized).not.toMatch(/orchestration|Nolan|Marcus|Liam|Felix|Ethan/i);
     expect(serialized).not.toMatch(/\/home\/|\/root\/|109\.236\.|(?<!\d)2[.,]60(?!\d)|fluent english/i);
     expect(serialized).not.toContain("wc2026-ai-simulator.streamlit.app");
+    expect(serialized).not.toMatch(/apex-agent|verba/i);
   });
 });

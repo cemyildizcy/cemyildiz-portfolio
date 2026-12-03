@@ -5,7 +5,7 @@
       "id": "marka-kimligi-ve-site-yenileme",
       "type": "update",
       "title": "Saha & Atölye Editoryali: Marka Kimliği ve İçerik Temizliği",
-      "summary": "Portföyün içerik envanteri, zaman çizelgesi, VERBA v4.0.0 / GündemAI kayıtları, CV ve SEO metadatası güncel gerçeklerle yeniden hizalandı.",
+      "summary": "Portföyün içerik envanteri, zaman çizelgesi, GündemAI / Earendil Rover kayıtları, CV ve SEO metadatası güncel gerçeklerle yeniden hizalandı.",
       "date": "2026-12-03",
       "status": "completed",
       "tags": [
@@ -16,7 +16,7 @@
       "problem": "Eski sürümde kalan deneysel inceleme rotaları, güncel olmayan proje açıklamaları ve çift başlık şablonu gibi metadata/çeviri tutarsızlıkları dürüst mühendislik vitrini hedefini zayıflatıyordu.",
       "outcomes": [
         "Eğitim ve deneyim zaman çizelgesi (NHBVÜ 2024–2025, ESOGÜ 2025–2028) kronolojik sıraya alındı; e-posta ve iletişim tek standarda indirildi.",
-        "VERBA v4.0.0 (ESOGÜ Erasmus+), GündemAI (Fastify/PostgreSQL VPS geçişi) ve Earendil Rover M8N GPS/ROS 2 kayıtları güncel durumlarıyla yenilendi.",
+        "GündemAI (Fastify/PostgreSQL VPS geçişi) ve Earendil Rover M8N GPS/ROS 2 kayıtları güncel durumlarıyla yenilendi.",
         "Deneysel inceleme masası altyapısı kaldırıldı; blog/updates/os SEO başlıkları ve tek sayfalık CV PDF yeniden üretildi."
       ],
       "contribution": [
@@ -32,40 +32,6 @@
         {
           "label": "Kaynak kodu",
           "href": "https://github.com/cemyildizcy/cemyildiz-portfolio"
-        }
-      ]
-    },
-    {
-      "id": "verba-v4-esogu-erasmus",
-      "type": "update",
-      "title": "VERBA v4.0.0 — ESOGÜ Erasmus+ Çevrimdışı Hazırlık Sürümü",
-      "summary": "Eski genel sınav kalıntılarından arındırılan VERBA; 375 resmî ESOGÜ sorusu, 51 günlük plan, 8×4 düğümlü patika ve 4 aktivasyon mekaniğiyle imzalı Release APK (v4.0.0) olarak derlendi.",
-      "date": "2026-11-30",
-      "status": "completed",
-      "tags": [
-        "React Native",
-        "Android",
-        "FSRS v4.5"
-      ],
-      "problem": "80 soruluk, Cloze + Reading ağırlıklı ve yanlışın doğruyu götürmediği ESOGÜ Erasmus+ İngilizce sınavında başlama sürtünmesini azaltan çevrimdışı bir çalışma motoruna ihtiyaç vardı.",
-      "outcomes": [
-        "375 resmî ESOGÜ sorusu (2018–2024 havuzu), 51 günlük plan ve 8 ünite × 4 düğüm etkileşimli patika tek veri sözleşmesinde birleştirildi.",
-        "2 dakikalık tek-tık ısınma, 10 dakikalık seri kurtarma, kademeli tek adım kartı ve Empirical Bayes (Laplace α=10) puan projeksiyonu eklendi.",
-        "TypeScript kontrolü (0 hata), 8 grupluk smoke test paketi (%100 PASS) ve imzalı Release APK (v4.0.0) doğrulandı."
-      ],
-      "contribution": [
-        "ESOGÜ 2018–2024 ROI elemesini, 51 günlük yol haritasını, 4 davranış bilimi aktivasyon mekaniğini ve FSRS v4.5 zamanlayıcı entegrasyonunu geliştirdim."
-      ],
-      "aiRole": "ROI tablosu yapılandırma ve smoke test senaryolarında yapay zekâ desteği aldım; puan formülü, format kuralları ve APK doğrulaması tarafımdan yürütüldü.",
-      "limitations": "Bireysel ve odaklanmış v4.0.0 sürümüdür; geniş öğrenci grubunda uzun dönem resmî sınav puanı artışı ölçümü henüz açık.",
-      "paragraphs": [
-        "Klişe motivasyon cümleleri yerine doğrudan başlama eşiğini düşüren mekaniklere ve kanıta dayalı puan projeksiyonuna odaklandım.",
-        "Tüm deneme stüdyosu (80 soruluk tam ve 40 soruluk yarım denemeler) ve FSRS tekrar durumu tamamen cihaz içinde çevrimdışı çalışıyor."
-      ],
-      "links": [
-        {
-          "label": "VERBA vaka sayfası",
-          "href": "https://cemyildiz.net/work/verba"
         }
       ]
     },

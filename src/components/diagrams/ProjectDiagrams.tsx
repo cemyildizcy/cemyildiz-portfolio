@@ -87,78 +87,6 @@ export function ProjectDiagram({
     );
   }
 
-  if (type === "apex") {
-    return (
-      <svg
-        viewBox="0 0 560 220"
-        className="h-auto w-full"
-        role="img"
-        aria-label={
-          locale === "tr"
-            ? "Apex Agent 3 katmanlı bellek, PPMI+PPR ve Bubblewrap izolasyon şeması"
-            : "Apex Agent 3-tier memory, PPMI+PPR and Bubblewrap isolation diagram"
-        }
-      >
-        <rect x="1" y="1" width="558" height="218" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-        <text x="20" y="24" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-          3-TIER MEMORY · PPMI+PPR · MCDM · SANDBOX
-        </text>
-
-        {[
-          { code: "M_ep", sub: "Episodic Trace" },
-          { code: "M_sem", sub: "Semantic Graph" },
-          { code: "M_rule", sub: "<= 250 tokens" },
-        ].map((tier, idx) => {
-          const y = 40 + idx * 54;
-          return (
-            <g key={tier.code}>
-              <rect x="20" y={y} width="128" height="42" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
-              <text x="32" y={y + 19} fill="var(--accent-primary)" fontSize="12" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-                {tier.code}
-              </text>
-              <text x="32" y={y + 34} fill="var(--ink-muted)" fontSize="10">
-                {tier.sub}
-              </text>
-              <line x1="148" y1={y + 21} x2="196" y2="112" stroke="var(--border-strong)" strokeWidth="1.2" />
-            </g>
-          );
-        })}
-
-        <rect x="196" y="64" width="154" height="96" rx="4" fill="var(--bg-elevated)" stroke="var(--accent-primary)" strokeWidth="1.4" />
-        <text x="210" y="84" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-          RETRIEVAL &amp; GATE
-        </text>
-        <text x="210" y="106" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
-          PPMI + PPR Graph
-        </text>
-        <text x="210" y="126" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-          MCDM Decision Gate
-        </text>
-        <text x="210" y="144" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-          259 unit tests pass
-        </text>
-
-        <line x1="350" y1="112" x2="388" y2="112" stroke="var(--accent-primary)" strokeWidth="1.5" />
-        <polygon points="388,108 396,112 388,116" fill="var(--accent-primary)" />
-
-        <rect x="396" y="54" width="144" height="116" rx="4" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
-        <text x="408" y="76" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace">
-          ISOLATED RUNTIME
-        </text>
-        <text x="408" y="100" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
-          Bubblewrap
-        </text>
-        <text x="408" y="118" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-          + git worktree
-        </text>
-        <rect x="408" y="132" width="120" height="24" rx="3" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-        <text x="418" y="148" fill="var(--ink-primary)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-          Reversible Diff
-        </text>
-      </svg>
-    );
-  }
-
   if (type === "eews") {
     return (
       <svg
@@ -233,7 +161,70 @@ export function ProjectDiagram({
     );
   }
 
-  // verba
+  if (type === "bike-demand") {
+    return (
+      <svg
+        viewBox="0 0 560 220"
+        className="h-auto w-full"
+        role="img"
+        aria-label={
+          locale === "tr"
+            ? "Bike Demand kronolojik 70/15/15 ayrım ve test MAE karşılaştırma şeması"
+            : "Bike Demand chronological 70/15/15 split and test MAE comparison diagram"
+        }
+      >
+        <rect x="1" y="1" width="558" height="218" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+        <text x="20" y="24" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+          UCI BIKE SHARING · 17,379 RECORDS · CHRONOLOGICAL 70 / 15 / 15
+        </text>
+
+        <rect x="20" y="42" width="174" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
+        <text x="32" y="62" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
+          TEMPORAL PROTOCOL
+        </text>
+        <rect x="32" y="76" width="150" height="22" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+        <text x="40" y="91" fill="var(--ink-primary)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+          Train 70% · Fit Only
+        </text>
+        <rect x="32" y="106" width="150" height="22" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+        <text x="40" y="121" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+          Val 15% · Select Alpha
+        </text>
+        <rect x="32" y="136" width="150" height="22" rx="2" fill="var(--bg-surface)" stroke="var(--accent-primary)" strokeWidth="1" />
+        <text x="40" y="151" fill="var(--ink-primary)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+          Test 15% · 2,607 rows
+        </text>
+
+        <line x1="194" y1="110" x2="222" y2="110" stroke="var(--accent-primary)" strokeWidth="1.5" />
+        <polygon points="222,106 230,110 222,114" fill="var(--accent-primary)" />
+
+        <rect x="230" y="42" width="310" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
+        <text x="244" y="62" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace">
+          HOLDOUT TEST MAE (LOWER IS BETTER)
+        </text>
+
+        <text x="244" y="90" fill="var(--ink-muted)" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">
+          Seasonal Baseline
+        </text>
+        <rect x="244" y="98" width="218" height="18" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+        <rect x="244" y="98" width="196" height="18" rx="2" fill="var(--border-strong)" />
+        <text x="470" y="111" fill="var(--ink-primary)" fontSize="11" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
+          103.54
+        </text>
+
+        <text x="244" y="136" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">
+          Calendar + Weather Ridge
+        </text>
+        <rect x="244" y="144" width="218" height="18" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+        <rect x="244" y="144" width="147" height="18" rx="2" fill="var(--accent-primary)" />
+        <text x="470" y="157" fill="var(--status-live)" fontSize="11" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
+          77.79
+        </text>
+      </svg>
+    );
+  }
+
+  // fashion-mnist
   return (
     <svg
       viewBox="0 0 560 220"
@@ -241,69 +232,56 @@ export function ProjectDiagram({
       role="img"
       aria-label={
         locale === "tr"
-          ? "VERBA v4.0.0 ESOGÜ Erasmus+ soru havuzu, 4 aktivasyon mekaniği ve FSRS v4.5 mimari şeması"
-          : "VERBA v4.0.0 ESOGÜ Erasmus+ question pool, 4 activation mechanics, and FSRS v4.5 architecture diagram"
+          ? "Fashion-MNIST saf NumPy 128-64 ReLU MLP ve lineer softmax doğruluk karşılaştırması"
+          : "Fashion-MNIST pure NumPy 128-64 ReLU MLP vs linear softmax accuracy diagram"
       }
     >
       <rect x="1" y="1" width="558" height="218" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
       <text x="20" y="24" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        VERBA v4.0.0 · ESOGÜ ERASMUS+ · OFFLINE-FIRST ANDROID
+        FASHION-MNIST · PURE NUMPY · 10,000 OFFICIAL TEST SPLIT
       </text>
 
-      <rect x="20" y="42" width="154" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
+      <rect x="20" y="42" width="186" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
       <text x="32" y="62" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-        ESOGÜ 2018–2024 POOL
+        ZERO-FRAMEWORK GRAPH
       </text>
-      <text x="32" y="88" fill="var(--ink-primary)" fontSize="12" fontFamily="var(--font-geist-mono), monospace">
-        375 official items
+      <text x="32" y="88" fill="var(--ink-primary)" fontSize="12" fontFamily="var(--font-geist-mono), monospace" fontWeight="600">
+        784 → 128 → 64 → 10
       </text>
-      <text x="32" y="112" fill="var(--ink-muted)" fontSize="11" fontFamily="var(--font-geist-mono), monospace">
-        80Q Cloze+Reading
+      <text x="32" y="110" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+        ReLU + Log-Sum-Exp
       </text>
-      <text x="32" y="134" fill="var(--ink-muted)" fontSize="11" fontFamily="var(--font-geist-mono), monospace">
-        51-day study plan
+      <text x="32" y="128" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+        Hand-derived backprop
       </text>
-      <text x="32" y="160" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        8 units × 4 nodes
-      </text>
-
-      <line x1="174" y1="110" x2="202" y2="110" stroke="var(--border-strong)" strokeWidth="1.4" />
-
-      <rect x="202" y="42" width="164" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--accent-primary)" strokeWidth="1.4" />
-      <text x="214" y="62" fill="var(--accent-primary)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
-        ACTIVATION &amp; FSRS
-      </text>
-      <text x="214" y="88" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
-        4 Behavioral Mechanics
-      </text>
-      <text x="214" y="106" fill="var(--ink-muted)" fontSize="10">
-        2-min warmup · 10-min rescue
-      </text>
-      <line x1="214" y1="120" x2="354" y2="120" stroke="var(--border-hairline)" />
-      <text x="214" y="140" fill="var(--ink-primary)" fontSize="12" fontWeight="600">
-        FSRS v4.5 + Bayes
-      </text>
-      <text x="214" y="158" fill="var(--ink-muted)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        Empirical Bayes projection
+      <text x="32" y="156" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
+        Macro-F1: 0.8692
       </text>
 
-      <line x1="366" y1="110" x2="394" y2="110" stroke="var(--accent-primary)" strokeWidth="1.4" />
+      <line x1="206" y1="110" x2="232" y2="110" stroke="var(--accent-primary)" strokeWidth="1.5" />
+      <polygon points="232,106 240,110 232,114" fill="var(--accent-primary)" />
 
-      <rect x="394" y="42" width="146" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
-      <text x="406" y="62" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace">
-        EXPO / REACT NATIVE
+      <rect x="240" y="42" width="300" height="136" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
+      <text x="254" y="62" fill="var(--ink-muted)" fontSize="9.5" fontFamily="var(--font-geist-mono), monospace">
+        CLEAN TEST ACCURACY (SINGLE SPLIT)
       </text>
-      <text x="406" y="92" fill="var(--ink-primary)" fontSize="13" fontWeight="600">
-        Offline-First
+
+      <text x="254" y="90" fill="var(--ink-muted)" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">
+        Linear Softmax
       </text>
-      <text x="406" y="114" fill="var(--ink-muted)" fontSize="10.5">
-        80Q / 40Q mock studio
+      <rect x="254" y="98" width="214" height="18" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+      <rect x="254" y="98" width="179" height="18" rx="2" fill="var(--border-strong)" />
+      <text x="476" y="111" fill="var(--ink-primary)" fontSize="11" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
+        83.56%
       </text>
-      <text x="406" y="134" fill="var(--ink-muted)" fontSize="10.5">
-        Zero cloud latency
+
+      <text x="254" y="136" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-geist-mono), monospace">
+        128–64 ReLU MLP
       </text>
-      <text x="406" y="160" fill="var(--status-live)" fontSize="10" fontFamily="var(--font-geist-mono), monospace">
-        Signed APK v4.0.0
+      <rect x="254" y="144" width="214" height="18" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+      <rect x="254" y="144" width="186" height="18" rx="2" fill="var(--accent-primary)" />
+      <text x="476" y="157" fill="var(--status-live)" fontSize="11" fontFamily="var(--font-geist-mono), monospace" fontWeight="700">
+        87.03%
       </text>
     </svg>
   );

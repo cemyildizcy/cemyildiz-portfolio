@@ -53,28 +53,6 @@ const SLIDES: ShowcaseSlide[] = [
     },
   },
   {
-    id: "verba",
-    tag: { tr: "MOBİL · OFFLINE-FIRST APK", en: "MOBILE · OFFLINE-FIRST APK" },
-    href: "/work/verba",
-    title: { tr: "VERBA v4.0.0", en: "VERBA v4.0.0" },
-    caption: {
-      tr: "375 resmî ESOGÜ sorusu, 51 günlük plan ve FSRS v4.5 motoru",
-      en: "375 official ESOGÜ items, 51-day plan, and FSRS v4.5 scheduler",
-    },
-    diagramType: "verba",
-  },
-  {
-    id: "apex-agent",
-    tag: { tr: "AI HARNESS · BELLEK & İZOLASYON", en: "AI HARNESS · MEMORY & SANDBOX" },
-    href: "/work/apex-agent",
-    title: { tr: "Apex Agent", en: "Apex Agent" },
-    caption: {
-      tr: "3 katmanlı bellek, PPMI+PPR graf erişimi & Bubblewrap (259 test)",
-      en: "3-tier memory, PPMI+PPR graph retrieval & Bubblewrap (259 tests)",
-    },
-    diagramType: "apex",
-  },
-  {
     id: "deprem-eews",
     tag: { tr: "SİNYAL & SİMÜLASYON · MATLAB", en: "DSP & SIMULATION · MATLAB" },
     href: "/work/deprem-eews",
@@ -84,6 +62,28 @@ const SLIDES: ShowcaseSlide[] = [
       en: "IU.ANTO 3-axis seismograms, 53-block Simulink & dual LSTM+Mw",
     },
     diagramType: "eews",
+  },
+  {
+    id: "bike-demand-temporal-ml",
+    tag: { tr: "UYGULAMALI ML · ZAMANSAL REGRESYON", en: "APPLIED ML · TEMPORAL REGRESSION" },
+    href: "/work/bike-demand-temporal-ml",
+    title: { tr: "Bike Demand — Temporal ML", en: "Bike Demand — Temporal ML" },
+    caption: {
+      tr: "17.379 UCI kaydı, kronolojik %70/%15/%15 ayrım & MAE 77.79",
+      en: "17,379 UCI records, chronological 70/15/15 split & MAE 77.79",
+    },
+    diagramType: "bike-demand",
+  },
+  {
+    id: "fashion-mnist-numpy-capacity",
+    tag: { tr: "DERİN ÖĞRENME · SAF NUMPY", en: "DEEP LEARNING · PURE NUMPY" },
+    href: "/work/fashion-mnist-numpy-capacity",
+    title: { tr: "Fashion-MNIST — Pure NumPy MLP", en: "Fashion-MNIST — Pure NumPy MLP" },
+    caption: {
+      tr: "Framework olmadan 128–64 ReLU MLP, %87.03 doğruluk & 0.8692 macro-F1",
+      en: "Zero-framework 128–64 ReLU MLP, 87.03% accuracy & 0.8692 macro-F1",
+    },
+    diagramType: "fashion-mnist",
   },
 ];
 

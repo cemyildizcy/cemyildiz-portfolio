@@ -1,6 +1,6 @@
 # Cem Yıldız — cemyildiz.net
 
-> Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, 2025–2028; pre-transfer Mathematics at NHBVÜ, 2024–2025) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building AI agent harnesses, robotics/control simulations, applied machine learning pipelines, and offline-first products.
+> Mathematics & Computer Science undergraduate at Eskişehir Osmangazi University (ESOGÜ, 2025–2028; pre-transfer Mathematics at NHBVÜ, 2024–2025) and Software Team member at IEEE ESTÜ Earendil Rover Team. Building robotics/control simulations, applied machine learning pipelines, self-hosted backend/mobile products, and local continuity tooling.
 
 - Location: Eskişehir, Turkey (39.77°N)
 - Email: cemyildizcy@hotmail.com
@@ -23,27 +23,17 @@
    - Verified Results: Initial release live on Google Play (`com.gundemai.app`) and web (`https://gundemai.web.app`); active v2 rebuild maintains `562+` tests across `76` suites, `0` `lintDebug` errors, and live Fastify + PostgreSQL VPS endpoints (`/readyz`, `/v2/news`).
    - Known Limitation: The v2 Android UI redesign and Fastify/PostgreSQL VPS migration are in active rebuild/verification and have not yet shipped as the final Play Store update; store availability varies by region/device.
 
-3. **Apex Agent — Cognitive Memory & Agent Harness** (`/work/apex-agent`)
-   - Domain: AI & Agent Systems
-   - Architecture: 3-layer memory ($M_{ep}$, $M_{sem}$, $M_{rule} \le 250$ tokens), PPMI + Personalized PageRank (PPR) retrieval, MCDM decision gate, Bubblewrap sandbox & `git worktree` isolation.
-   - Verified Results: `259` unit tests passing.
-
-4. **Türkiye Earthquake Early Warning System (EEWS)** (`/work/deprem-eews`)
+3. **Türkiye Earthquake Early Warning System (EEWS)** (`/work/deprem-eews`)
    - Domain: Simulation & Deep Learning
    - Data & Stack: Real USGS + EarthScope `IU.ANTO` (Ankara) 3-axis seismograms, MATLAB R2026a / Simulink (`53` blocks), dual Deep Learning Toolbox pipelines (LSTM sequence classifier + $M_w$ regression), 3-tier `Uyari_Kodu (0/1/2)`.
 
-5. **VERBA v4.0.0 — Offline-First ESOGÜ Erasmus+ Exam App** (`/work/verba`)
-   - Domain: Product / Applied Cognitive Systems
-   - Stack: Expo / React Native, offline local storage, FSRS v4.5 spaced repetition, Empirical Bayes score projection, Android signed Release APK (`v4.0.0`).
-   - Grounding: Built specifically for the 80-question Cloze + Reading weighted ESOGÜ Erasmus+ English Exam format (2018–2024): 375 official ESOGÜ questions, 51-day study plan, 8 units × 4 nodes interactive path, and 4 behavioral science activation mechanics (2-min warmup, 10-min streak rescue, single-step progressive disclosure, Empirical Bayes projection). Verified via `tsc --noEmit` (0 errors) and 8-group smoke tests (100% PASS).
-
-6. **Bike Demand — Temporal ML** (`/work/bike-demand-temporal-ml`)
+4. **Bike Demand — Temporal ML** (`/work/bike-demand-temporal-ml`)
    - Domain: Applied ML
    - Protocol: Chronological `70%/15%/15%` split on 17,379 hourly UCI records (`10.24432/C5W894`), preprocessing fit strictly on training fold.
    - Verified Results: Final test MAE `77.79` bikes/hr (calendar + observed weather Ridge) vs `103.54` seasonal baseline.
    - Repository: https://github.com/cemyildizcy/bike-demand-temporal-ml
 
-7. **Fashion-MNIST — Pure NumPy MLP** (`/work/fashion-mnist-numpy-capacity`)
+5. **Fashion-MNIST — Pure NumPy MLP** (`/work/fashion-mnist-numpy-capacity`)
    - Domain: Applied ML
    - Architecture: Two-hidden-layer `128-64` ReLU MLP vs linear softmax baseline implemented in pure NumPy.
    - Verified Results: `87.03%` accuracy (`macro-F1 0.8692`) vs `83.56%` on the official 10,000-sample test split (single seed/split; synthetic Gaussian & salt-and-pepper noise benchmarks also reported).

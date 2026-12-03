@@ -4,16 +4,14 @@ import AxeBuilder from "@axe-core/playwright";
 const allWorkRoutes = [
   "earendil-rover",
   "gundem-ai",
-  "apex-agent",
   "deprem-eews",
-  "verba",
   "bike-demand-temporal-ml",
   "fashion-mnist-numpy-capacity",
   "wc2026-ai-simulator",
   "sleepinfo",
 ];
 
-test("ana sayfa Cem'i dürüst konumlandırma, Telemetry-Grade başlık ve 7 doğrulanmış projeyle sunar", async ({
+test("ana sayfa Cem'i dürüst konumlandırma, Telemetry-Grade başlık ve 5 doğrulanmış projeyle sunar", async ({
   page,
 }) => {
   await page.goto("/");
@@ -26,18 +24,20 @@ test("ana sayfa Cem'i dürüst konumlandırma, Telemetry-Grade başlık ve 7 do�
   for (const slug of [
     "earendil-rover",
     "gundem-ai",
-    "apex-agent",
     "deprem-eews",
-    "verba",
     "bike-demand-temporal-ml",
     "fashion-mnist-numpy-capacity",
   ]) {
     await expect(page.getByTestId(`project-card-${slug}`)).toBeVisible();
   }
 
+  await expect(page.getByTestId("project-card-verba")).toHaveCount(0);
+  await expect(page.getByTestId("project-card-apex-agent")).toHaveCount(0);
+  await expect(page.locator('[data-filter="ai-agents"]')).toHaveCount(0);
+
   // Privacy & honesty red lines
   const bodyText = await page.locator("body").innerText();
-  expect(bodyText).not.toMatch(/2\.60|fluent english|advanced english|Nolan|Marcus|Liam|Felix|Ethan/i);
+  expect(bodyText).not.toMatch(/2\.60|fluent english|advanced english|Nolan|Marcus|Liam|Felix|Ethan|VERBA|Apex Agent/i);
 });
 
 test("tema (Light/Dark) ve dil (TR/EN) geçişi anlık çalışır ve kalıcıdır", async ({ page }) => {
@@ -62,12 +62,12 @@ test("tema (Light/Dark) ve dil (TR/EN) geçişi anlık çalışır ve kalıcıd�
 });
 
 test("URL senkronlu kategori filtreleri ve slayt-over vaka çekmecesi çalışır", async ({ page }) => {
-  await page.goto("/?filter=ai-agents");
-  await expect(page.getByTestId("project-card-apex-agent")).toBeVisible();
+  await page.goto("/?filter=robotics-sim");
+  await expect(page.getByTestId("project-card-earendil-rover")).toBeVisible();
   await expect(page.getByTestId("project-card-gundem-ai")).toHaveCount(0);
 
   await page.locator('[data-filter="all"]').click();
-  await expect(page.getByTestId("project-card-earendil-rover")).toBeVisible();
+  await expect(page.getByTestId("project-card-gundem-ai")).toBeVisible();
 
   await page.getByTestId("open-drawer-earendil-rover").click();
   const drawer = page.getByTestId("project-drawer");
@@ -107,11 +107,11 @@ test("Global ⌘K Komut Paleti klavye ve arama ile çalışır", async ({ page }
   await expect(palette).toBeVisible();
 
   const search = palette.getByRole("textbox");
-  await search.fill("Apex");
-  await expect(palette.getByRole("option", { name: /Apex Agent/i })).toBeVisible();
+  await search.fill("GündemAI");
+  await expect(palette.getByRole("option", { name: /GündemAI/i })).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("project-drawer")).toBeVisible();
-  await expect(page.getByTestId("project-drawer")).toContainText("Apex Agent");
+  await expect(page.getByTestId("project-drawer")).toContainText("GündemAI");
 });
 
 test("/llms.txt yayında ve mahremiyet sınırlarına uygundur", async ({ request }) => {
@@ -120,7 +120,7 @@ test("/llms.txt yayında ve mahremiyet sınırlarına uygundur", async ({ reques
   const text = await res.text();
   expect(text).toContain("Cem Yıldız");
   expect(text).toContain("Earendil Rover");
-  expect(text).not.toMatch(/\/home\/|109\.236\.|2\.60|api_key/i);
+  expect(text).not.toMatch(/\/home\/|109\.236\.|2\.60|api_key|verba|apex-agent/i);
 });
 
 for (const slug of allWorkRoutes) {
@@ -151,6 +151,8 @@ test("sitemap tüm proje, güncelleme ve blog rotalarını içerir", async ({ re
   const body = await response.text();
   for (const slug of allWorkRoutes) expect(body).toContain(`/work/${slug}`);
   expect(body).not.toContain("/ai-inceleme-masasi");
+  expect(body).not.toContain("/work/verba");
+  expect(body).not.toContain("/work/apex-agent");
 });
 
 test("blog sayfası gerçek yazı sayısını gösterir ve yazılar Axe denetiminden geçer", async ({

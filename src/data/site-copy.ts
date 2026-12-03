@@ -1,6 +1,6 @@
 import type { Locale, ProjectCategory } from "./projects";
 
-export type TopologyNodeId = "ai-agents" | "rover-sw" | "simulation" | "applied-ml";
+export type TopologyNodeId = "product-systems" | "rover-sw" | "simulation" | "applied-ml";
 
 export interface TopologyNode {
   id: TopologyNodeId;
@@ -16,18 +16,18 @@ export interface TopologyNode {
 
 export const topologyNodes: TopologyNode[] = [
   {
-    id: "ai-agents",
-    label: { tr: "AI Ajanlar", en: "AI Agents" },
+    id: "product-systems",
+    label: { tr: "Ürün & Sistemler", en: "Product & Systems" },
     code: "SYS-01",
-    filter: "ai-agents",
+    filter: "product",
     x: 84,
     y: 66,
     summary: {
-      tr: "3 katmanlı bilişsel bellek (M_ep, M_sem, M_rule <= 250 tok), PPMI+PPR graf erişimi, MCDM karar kapısı ve Bubblewrap/worktree izolasyonu.",
-      en: "3-tier cognitive memory (M_ep, M_sem, M_rule <= 250 tok), PPMI+PPR graph retrieval, MCDM decision gate, and Bubblewrap/worktree isolation.",
+      tr: "Google Play üretimindeki GündemAI (Kotlin, Compose, Room), kendi VPS'imde Node 24 + Fastify + PostgreSQL API geçişi ve CemYildizOS (Beyin v3).",
+      en: "GündemAI on Google Play (Kotlin, Compose, Room), self-hosted Node 24 + Fastify + PostgreSQL VPS migration, and CemYildizOS (Beyin v3).",
     },
-    metrics: { tr: "259 birim test · <=250 tok kural bütçesi", en: "259 unit tests · <=250 tok rule cap" },
-    projects: ["Apex Agent", "CemYildizOS"],
+    metrics: { tr: "562+ test / 76 paket · 0 lintDebug", en: "562+ tests / 76 suites · 0 lintDebug" },
+    projects: ["GündemAI", "CemYildizOS"],
   },
   {
     id: "rover-sw",
@@ -65,11 +65,11 @@ export const topologyNodes: TopologyNode[] = [
     x: 276,
     y: 186,
     summary: {
-      tr: "Sızıntısız kronolojik değerlendirme, saf NumPy ileri/geri yayılım deneyleri, FSRS v4.5 hafıza modelleme ve canlı Android/React Native ürünleri.",
-      en: "Leakage-free temporal evaluation, pure NumPy MLP experiments, FSRS v4.5 memory scheduling, and production mobile applications.",
+      tr: "Sızıntısız kronolojik değerlendirme, saf NumPy ileri/geri yayılım deneyleri, zaman serisi regresyonu ve doğrulama odaklı ML akışları.",
+      en: "Leakage-free temporal evaluation, pure NumPy MLP experiments, time-series regression, and verifiable ML pipelines.",
     },
     metrics: { tr: "MAE 77.79 vs 103.54 · %87.03 vs %83.56", en: "MAE 77.79 vs 103.54 · 87.03% vs 83.56%" },
-    projects: ["Bike Demand ML", "Fashion-MNIST NumPy", "GündemAI", "VERBA"],
+    projects: ["Bike Demand ML", "Fashion-MNIST NumPy", "GündemAI"],
   },
 ];
 
@@ -142,28 +142,28 @@ export const timelineEntries: TimelineEntry[] = [
     id: "independent-engineering",
     period: { tr: "2025 — 2026", en: "2025 — 2026" },
     title: {
-      tr: "Bağımsız AI/ML, Ajan Harness & Ürün Mühendisliği",
-      en: "Independent AI/ML, Agent Harness & Product Engineering",
+      tr: "Bağımsız AI/ML, Sistem & Ürün Mühendisliği",
+      en: "Independent AI/ML, Systems & Product Engineering",
     },
     org: {
       tr: "Eskişehir · Açık Kaynak & Canlı Ürünler",
       en: "Eskişehir · Open Source & Production Releases",
     },
     summary: {
-      tr: "GündemAI (Google Play + Fastify/PostgreSQL VPS yeniden inşası), CemYildizOS (Beyin v3), Apex Agent, Türkiye Deprem EEWS, VERBA v4.0.0 ve sızıntısız ML deneyleri.",
-      en: "GündemAI (Google Play + Fastify/PostgreSQL VPS rebuild), CemYildizOS (Beyin v3), Apex Agent, Türkiye Earthquake EEWS, VERBA v4.0.0, and leakage-free ML studies.",
+      tr: "GündemAI (Google Play + Fastify/PostgreSQL VPS yeniden inşası), CemYildizOS (Beyin v3), Türkiye Deprem EEWS ve sızıntısız ML deneyleri.",
+      en: "GündemAI (Google Play + Fastify/PostgreSQL VPS rebuild), CemYildizOS (Beyin v3), Türkiye Earthquake EEWS, and leakage-free ML studies.",
     },
     details: {
       tr: [
         "GündemAI Android uygulamasını Kotlin, Jetpack Compose, Room, WorkManager ve Media3 ile Google Play production kanalına çıkardım; sunucu tarafını kendi VPS'imde Node 24 + Fastify + PostgreSQL API'ye taşıyarak yeniden inşa ediyorum.",
-        "VERBA v4.0.0 imzalı Android APK'sını (ESOGÜ Erasmus+, 375 resmî soru, 51 günlük plan) ve Apex Agent'ın 3 katmanlı bellek + PPMI+PPR + Bubblewrap sandbox mimarisini (259 birim testi) tamamladım.",
+        "CemYildizOS (Beyin v3) kaynak bağlantılı Markdown süreklilik protokolünü, Türkiye Deprem EEWS 53 bloklu Simulink modelini ve sızıntısız ML deneylerini (Bike Demand MAE 77.79, saf NumPy MLP %87.03) yayımladım.",
       ],
       en: [
         "Shipped GündemAI to Google Play production using Kotlin, Jetpack Compose, Room, WorkManager, and Media3; currently rebuilding the UI and migrating the backend to a self-hosted Node 24 + Fastify + PostgreSQL VPS API.",
-        "Released VERBA v4.0.0 signed Android APK (ESOGÜ Erasmus+, 375 official questions, 51-day plan) and built Apex Agent's 3-tier memory + PPMI+PPR + Bubblewrap sandbox (259 unit tests).",
+        "Published the CemYildizOS (Beyin v3) source-backed Markdown continuity protocol, the 53-block Türkiye Earthquake EEWS Simulink pipeline, and leakage-free ML benchmarks (Bike Demand MAE 77.79, pure NumPy MLP 87.03%).",
       ],
     },
-    tags: ["Kotlin", "Fastify", "PostgreSQL", "Python", "React Native", "NumPy"],
+    tags: ["Kotlin", "Fastify", "PostgreSQL", "Python", "MATLAB / Simulink", "NumPy"],
   },
   {
     id: "nhbvu-math",
@@ -201,25 +201,25 @@ export interface CompetencyColumn {
 
 export const competencyMatrix: CompetencyColumn[] = [
   {
-    id: "ai-agents",
+    id: "ai-systems",
     code: "01",
-    title: { tr: "AI & Ajan Sistemleri", en: "AI & Agent Systems" },
+    title: { tr: "AI & Sistem Tasarımı", en: "AI & Systems Design" },
     items: [
       {
-        name: { tr: "Bilişsel Bellek Mimarisi", en: "Cognitive Memory" },
-        detail: { tr: "M_ep / M_sem / M_rule ≤250 tok", en: "M_ep / M_sem / M_rule ≤250 tok" },
+        name: { tr: "Süreklilik Mimarisi", en: "Continuity Architecture" },
+        detail: { tr: "CemYildizOS (Beyin v3) · Markdown", en: "CemYildizOS (Beyin v3) · Markdown" },
       },
       {
-        name: { tr: "Graf Tabanlı Erişim", en: "Graph Retrieval" },
-        detail: { tr: "PPMI + Personalized PageRank", en: "PPMI + Personalized PageRank" },
+        name: { tr: "Sekans & Regresyon", en: "Sequence & Regression" },
+        detail: { tr: "LSTM + Mw, Ridge, NumPy MLP", en: "LSTM + Mw, Ridge, NumPy MLP" },
       },
       {
-        name: { tr: "Karar & Doğrulama", en: "Decision & Evals" },
-        detail: { tr: "MCDM Kapısı, Bağımsız Kabul", en: "MCDM Gate, Independent Review" },
+        name: { tr: "Sızıntısız Değerlendirme", en: "Leakage-Free Evals" },
+        detail: { tr: "Kronolojik ayrım, tek-sefer test", en: "Chronological split, single-shot test" },
       },
       {
-        name: { tr: "Yürütme İzolasyonu", en: "Execution Isolation" },
-        detail: { tr: "Bubblewrap Sandbox, git worktree", en: "Bubblewrap Sandbox, git worktree" },
+        name: { tr: "Yürütme & Kapılar", en: "Verification Gates" },
+        detail: { tr: "TypeScript, pytest, Vitest, Playwright", en: "TypeScript, pytest, Vitest, Playwright" },
       },
     ],
   },
@@ -279,8 +279,8 @@ export const competencyMatrix: CompetencyColumn[] = [
         detail: { tr: "Kotlin, Compose, Room, Fastify/PG", en: "Kotlin, Compose, Room, Fastify/PG" },
       },
       {
-        name: { tr: "Çevrimdışı Mobil", en: "Offline-First Mobile" },
-        detail: { tr: "Expo / React Native, FSRS v4.5", en: "Expo / React Native, FSRS v4.5" },
+        name: { tr: "Yerel İlkeli Veri", en: "Offline-First Data" },
+        detail: { tr: "Room, WorkManager, PostgreSQL", en: "Room, WorkManager, PostgreSQL" },
       },
       {
         name: { tr: "Web & TypeScript", en: "Web & TypeScript" },
@@ -301,7 +301,7 @@ export const currentFocusItems = [
   },
   {
     label: { tr: "AI & Sistem", en: "AI & Systems" },
-    value: { tr: "CemYildizOS v3 · Apex Agent bellek & eval", en: "CemYildizOS v3 · Apex Agent memory & evals" },
+    value: { tr: "CemYildizOS v3 · GündemAI VPS v2", en: "CemYildizOS v3 · GündemAI VPS v2" },
   },
   {
     label: { tr: "Akademik", en: "Academic" },
@@ -368,7 +368,6 @@ export const uiCopy = {
     },
     filters: {
       all: { tr: "Tümü", en: "All" },
-      "ai-agents": { tr: "AI & Ajanlar", en: "AI & Agents" },
       "robotics-sim": { tr: "Robotik & Simülasyon", en: "Robotics & Sim" },
       "applied-ml": { tr: "Uygulamalı ML", en: "Applied ML" },
       product: { tr: "Ürün", en: "Product" },
@@ -418,8 +417,8 @@ export const uiCopy = {
       tag: "LAB 02 · FSRS v4.5",
       title: { tr: "FSRS Bellek Unutma Eğrisi & Tekrar Zamanlayıcı", en: "FSRS Memory Forgetting Curve & Scheduler" },
       desc: {
-        tr: "VERBA motorunda kullanılan R(t) = (1 + t/(9S))⁻¹ modeliyle kararlılık (S) ve hedef hatırlama eşiğine (R_target) göre optimum tekrar gününü hesaplar.",
-        en: "Computes R(t) = (1 + t/(9S))⁻¹ used in VERBA to determine the optimal next review interval from stability S and target recall R_target.",
+        tr: "FSRS v4.5 aralıklı tekrar modelindeki R(t) = (1 + t/(9S))⁻¹ formülüyle kararlılık (S) ve hedef hatırlama eşiğine (R_target) göre optimum tekrar gününü hesaplar.",
+        en: "Computes the FSRS v4.5 forgetting curve R(t) = (1 + t/(9S))⁻¹ to determine the optimal next review interval from stability S and target recall R_target.",
       },
       stabilityLabel: { tr: "Kararlılık (S · gün)", en: "Stability (S · days)" },
       targetLabel: { tr: "Hedef (R_target)", en: "Target (R_target)" },
