@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/private/',
+      disallow: ['/private/', '/ilactakip', '/ilactakip/', '/api/ilactakip/'],
     },
     sitemap: 'https://cemyildiz.net/sitemap.xml',
   }
