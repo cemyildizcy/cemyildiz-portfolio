@@ -17,7 +17,19 @@ export type QuestionSourceTag =
   | "esogu_2020"
   | "esogu_2018"
   | "hakkari_erasmus"
-  | "adapted_tr_exam";
+  | "adapted_tr_exam"
+  | "topic_ladder";
+
+export type QuestionDifficulty = 1 | 2 | 3 | 4;
+
+export interface ErasmusTopicGroup {
+  slug: string;
+  labelTr: string;
+  totalCount: number;
+  officialCount: number;
+  difficultyCounts: Record<QuestionDifficulty, number>;
+  questions: ErasmusQuestion[];
+}
 
 export interface ErasmusQuestion {
   id: string;
@@ -33,6 +45,10 @@ export interface ErasmusQuestion {
   tactic_hint_tr: string;
   explanation_tr: string;
   subtopic?: string;
+  topic: string;
+  topicLabelTr: string;
+  difficulty: QuestionDifficulty;
+  isOfficialPast: boolean;
 }
 
 export type DayMode = "normal" | "finals" | "mock";
@@ -89,6 +105,8 @@ export interface ErasmusDayPlan {
   phase: 1 | 2 | 3 | 4 | 5 | 6;
   phaseTitle: string;
   title: string;
+  topicFocusTr: string;
+  topicSlugs: string[];
   mode: DayMode;
   isFinalMaintenance: boolean;
   finalExamNote?: string;

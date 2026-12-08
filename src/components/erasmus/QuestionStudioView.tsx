@@ -18,7 +18,9 @@ import type {
   ErasmusSection,
   MockExamPreset,
   MockExamPresetId,
+  QuestionDifficulty,
 } from "@/data/erasmus/types";
+import { getQuestionsByTopicSorted, getTopicGroups } from "@/data/erasmus";
 import {
   type ChoiceKey,
   computeEsoguExamScore,
@@ -28,7 +30,12 @@ import {
   type MistakeEntry,
   type MockExamRecord,
 } from "@/lib/erasmus/engine";
-import { QuestionCard, type QuestionCardItem } from "@/components/erasmus/QuestionCard";
+import {
+  DIFFICULTY_BADGE_STYLES,
+  DifficultyLadderStrip,
+  QuestionCard,
+  type QuestionCardItem,
+} from "@/components/erasmus/QuestionCard";
 import { CheckStampSvg } from "@/components/erasmus/CheckStampSvg";
 
 export type StudioSubMode = "topic" | "mock" | "autopsy";
@@ -72,6 +79,10 @@ function toCardItem(q: ErasmusQuestion): QuestionCardItem {
     section: q.section,
     sectionLabel: q.sectionLabelTr,
     sourceLabel: q.source,
+    topic: q.topic,
+    topicLabelTr: q.topicLabelTr,
+    difficulty: q.difficulty,
+    isOfficialPast: q.isOfficialPast,
     passage: q.passage,
     stem: q.stem,
     options: q.options,
@@ -104,6 +115,10 @@ export function QuestionStudioView({
   const [subMode, setSubMode] = useState<StudioSubMode>(() =>
     initialMockPreset ? "mock" : "topic",
   );
+  const [topicDrillKind, setTopicDrillKind] = useState<"ladder" | "section">(() =>
+    initialSectionDrill ? "section" : "ladder",
+  );
+  const [topicFilter, setTopicFilter] = useState("");
 
   // Active drill / autopsy runner state
   const [drillSession, setDrillSession] = useState<{
@@ -113,6 +128,8 @@ export function QuestionStudioView({
     index: number;
     answers: Record<string, ChoiceKey>;
     finished: boolean;
+    isLadder?: boolean;
+    ladderHeading?: string;
   } | null>(() => {
     if (!initialSectionDrill) return null;
     const pool = questions.filter((q) => q.section === initialSectionDrill).slice(0, 5);
@@ -162,6 +179,37 @@ export function QuestionStudioView({
     }
     return counts;
   }, [questions]);
+
+  const topicGroups = useMemo(() => getTopicGroups(questions), [questions]);
+
+  const filteredTopicGroups = useMemo(() => {
+    const q = topicFilter.trim().toLocaleLowerCase("tr");
+    if (!q) return topicGroups;
+    return topicGroups.filter(
+      (g) =>
+        g.labelTr.toLocaleLowerCase("tr").includes(q) ||
+        g.slug.toLowerCase().includes(q),
+    );
+  }, [topicFilter, topicGroups]);
+
+  const startTopicLadder = (topicSlug: string, officialOnly = false) => {
+    const sorted = getQuestionsByTopicSorted(topicSlug, questions);
+    const items = officialOnly ? sorted.filter((q) => q.isOfficialPast) : sorted;
+    if (items.length === 0) return;
+    const label = items[0]?.topicLabelTr ?? topicSlug;
+    setMockSession(null);
+    setSubMode("topic");
+    setDrillSession({
+      kind: "studio",
+      title: `${label} · ${officialOnly ? "Yalnız Çıkmış" : "Kolay → Zor"} (${items.length} Soru)`,
+      items,
+      index: 0,
+      answers: {},
+      finished: false,
+      isLadder: true,
+      ladderHeading: `${label} · ${items.length} soru · Kolay'dan Zirve'ye (Seviye 1 → 4)`,
+    });
+  };
 
   const startSectionDrill = (section: ErasmusSection, count: number) => {
     const pool = questions.filter((q) => q.section === section);
@@ -617,6 +665,21 @@ export function QuestionStudioView({
           </span>
         </div>
 
+        {drillSession.isLadder && drillSession.items.length > 0 && (
+          <DifficultyLadderStrip
+            questions={drillSession.items}
+            currentIndex={drillSession.index}
+            answers={drillSession.answers}
+            heading={
+              drillSession.ladderHeading ??
+              `${drillSession.title} · Kolay'dan Zirve'ye`
+            }
+            onSelectIndex={(idx) =>
+              setDrillSession((prev) => (prev ? { ...prev, index: idx } : prev))
+            }
+          />
+        )}
+
         {q && (
           <QuestionCard
             question={toCardItem(q)}
@@ -661,7 +724,7 @@ export function QuestionStudioView({
       {/* Alt Sekme Seçici */}
       <div className="grid grid-cols-3 gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5">
         {[
-          { id: "topic" as const, label: "Konu Drill (9 Bölüm)", icon: Layers },
+          { id: "topic" as const, label: "Konu & Bölüm Drill", icon: Layers },
           { id: "mock" as const, label: "Süreli Deneme", icon: Target },
           {
             id: "autopsy" as const,
@@ -691,51 +754,192 @@ export function QuestionStudioView({
         })}
       </div>
 
-      {/* 1) KONU DRILL */}
+      {/* 1) KONUYA GÖRE ÇIKMIŞLAR (KOLAY -> ZOR) & SINAV BÖLÜMLERİ */}
       {subMode === "topic" && (
-        <div className="grid gap-2.5 sm:grid-cols-2">
-          {SECTION_ORDER.map((sec) => {
-            const available = sectionCounts[sec.id] ?? 0;
-            return (
-              <div
-                key={sec.id}
-                className="flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-sm font-medium text-[var(--ink-primary)]">
-                      {sec.label}
-                    </h3>
-                    <div className="mt-0.5 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                      ESOGÜ ağırlık: {sec.weight}
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+            <button
+              type="button"
+              onClick={() => setTopicDrillKind("ladder")}
+              data-testid="studio-topic-ladder-btn"
+              className="min-h-[38px] rounded-[2px] border px-2.5 font-mono-tech text-xs font-medium transition-colors"
+              style={{
+                borderColor:
+                  topicDrillKind === "ladder" ? "var(--erasmus-accent)" : "transparent",
+                backgroundColor:
+                  topicDrillKind === "ladder" ? "var(--bg-elevated)" : "transparent",
+                color:
+                  topicDrillKind === "ladder"
+                    ? "var(--ink-primary)"
+                    : "var(--ink-muted)",
+              }}
+            >
+              Konuya Göre Çıkmışlar (Kolay → Zor)
+            </button>
+            <button
+              type="button"
+              onClick={() => setTopicDrillKind("section")}
+              data-testid="studio-section-drill-btn"
+              className="min-h-[38px] rounded-[2px] border px-2.5 font-mono-tech text-xs font-medium transition-colors"
+              style={{
+                borderColor:
+                  topicDrillKind === "section" ? "var(--erasmus-accent)" : "transparent",
+                backgroundColor:
+                  topicDrillKind === "section" ? "var(--bg-elevated)" : "transparent",
+                color:
+                  topicDrillKind === "section"
+                    ? "var(--ink-primary)"
+                    : "var(--ink-muted)",
+              }}
+            >
+              Sınav Bölümleri (9 Bölüm)
+            </button>
+          </div>
+
+          {topicDrillKind === "ladder" ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+                <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                  <strong className="text-[var(--ink-primary)]">
+                    {topicGroups.length} Konu
+                  </strong>{" "}
+                  · Seçtiğin konudaki tüm çıkmış ve kademeli sorular{" "}
+                  <strong className="text-[var(--ink-primary)]">
+                    Seviye 1 → Seviye 4
+                  </strong>{" "}
+                  sırasıyla gelir.
+                </div>
+                <input
+                  type="search"
+                  value={topicFilter}
+                  onChange={(e) => setTopicFilter(e.target.value)}
+                  placeholder="Konu ara (Simple Present, Bağlaç, Passive...)"
+                  aria-label="Konu ara"
+                  data-testid="topic-search-input"
+                  className="min-h-[34px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 font-mono-tech text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] sm:w-64"
+                />
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {filteredTopicGroups.map((group) => {
+                  const practiceCount = group.totalCount - group.officialCount;
+                  return (
+                    <div
+                      key={group.slug}
+                      data-testid={`topic-card-${group.slug}`}
+                      className="flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display text-sm font-medium text-[var(--ink-primary)]">
+                            {group.labelTr}
+                          </h3>
+                          <span className="shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[11px] tabular-nums text-[var(--ink-primary)]">
+                            {group.totalCount} soru
+                          </span>
+                        </div>
+
+                        <div className="mt-1 font-mono-tech text-[11px] text-[var(--ink-muted)] tabular-nums">
+                          {group.officialCount} çıkmış
+                          {practiceCount > 0 ? ` · ${practiceCount} kademeli pratik` : ""}
+                        </div>
+
+                        {/* Seviye 1 -> 4 Dağılım Şeridi */}
+                        <div className="mt-2.5 flex flex-wrap gap-1 font-mono-tech text-[10px] tabular-nums">
+                          {([1, 2, 3, 4] as QuestionDifficulty[]).map((lvl) => {
+                            const count = group.difficultyCounts[lvl] ?? 0;
+                            const st = DIFFICULTY_BADGE_STYLES[lvl];
+                            return (
+                              <span
+                                key={lvl}
+                                className="rounded-[2px] border px-1.5 py-0.5"
+                                style={{
+                                  borderColor:
+                                    count > 0 ? st.colorVar : "var(--border-hairline)",
+                                  backgroundColor:
+                                    count > 0 ? st.softVar : "var(--bg-surface)",
+                                  color: count > 0 ? st.colorVar : "var(--ink-muted)",
+                                  opacity: count > 0 ? 1 : 0.45,
+                                }}
+                              >
+                                S{lvl}: {count}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => startTopicLadder(group.slug, false)}
+                          data-testid={`start-topic-${group.slug}`}
+                          className="erasmus-btn-primary flex-1 min-h-[36px] px-2.5 font-mono-tech text-xs font-medium"
+                        >
+                          Kolay → Zor ({group.totalCount})
+                        </button>
+                        {group.officialCount > 0 &&
+                          group.officialCount < group.totalCount && (
+                            <button
+                              type="button"
+                              onClick={() => startTopicLadder(group.slug, true)}
+                              className="erasmus-btn-secondary min-h-[36px] px-2.5 font-mono-tech text-xs"
+                            >
+                              Çıkmış ({group.officialCount})
+                            </button>
+                          )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {SECTION_ORDER.map((sec) => {
+                const available = sectionCounts[sec.id] ?? 0;
+                return (
+                  <div
+                    key={sec.id}
+                    className="flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-display text-sm font-medium text-[var(--ink-primary)]">
+                          {sec.label}
+                        </h3>
+                        <div className="mt-0.5 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                          ESOGÜ ağırlık: {sec.weight}
+                        </div>
+                      </div>
+                      <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[11px] tabular-nums text-[var(--ink-muted)]">
+                        {available} soru
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        type="button"
+                        disabled={available === 0}
+                        onClick={() => startSectionDrill(sec.id, 5)}
+                        className="erasmus-btn-secondary flex-1 min-h-[36px] font-mono-tech text-xs disabled:opacity-40"
+                      >
+                        5 Soru
+                      </button>
+                      <button
+                        type="button"
+                        disabled={available === 0}
+                        onClick={() => startSectionDrill(sec.id, 10)}
+                        className="erasmus-btn-primary flex-1 min-h-[36px] font-mono-tech text-xs disabled:opacity-40"
+                      >
+                        10 Soru
+                      </button>
                     </div>
                   </div>
-                  <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[11px] tabular-nums text-[var(--ink-muted)]">
-                    {available} soru
-                  </span>
-                </div>
-
-                <div className="mt-3 flex gap-2">
-                  <button
-                    type="button"
-                    disabled={available === 0}
-                    onClick={() => startSectionDrill(sec.id, 5)}
-                    className="erasmus-btn-secondary flex-1 min-h-[36px] font-mono-tech text-xs disabled:opacity-40"
-                  >
-                    5 Soru
-                  </button>
-                  <button
-                    type="button"
-                    disabled={available === 0}
-                    onClick={() => startSectionDrill(sec.id, 10)}
-                    className="erasmus-btn-primary flex-1 min-h-[36px] font-mono-tech text-xs disabled:opacity-40"
-                  >
-                    10 Soru
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

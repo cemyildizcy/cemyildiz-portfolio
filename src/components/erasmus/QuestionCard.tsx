@@ -3,12 +3,180 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Check, Lightbulb, X } from "lucide-react";
 import type { ChoiceKey } from "@/lib/erasmus/engine";
+import type { QuestionDifficulty } from "@/data/erasmus/types";
+
+export const DIFFICULTY_BADGE_STYLES: Record<
+  QuestionDifficulty,
+  {
+    level: QuestionDifficulty;
+    label: string;
+    shortLabel: string;
+    colorVar: string;
+    softVar: string;
+  }
+> = {
+  1: {
+    level: 1,
+    label: "Seviye 1 · Kolay",
+    shortLabel: "1 · Kolay",
+    colorVar: "var(--erasmus-lvl1)",
+    softVar: "var(--erasmus-lvl1-soft)",
+  },
+  2: {
+    level: 2,
+    label: "Seviye 2 · Orta",
+    shortLabel: "2 · Orta",
+    colorVar: "var(--erasmus-lvl2)",
+    softVar: "var(--erasmus-lvl2-soft)",
+  },
+  3: {
+    level: 3,
+    label: "Seviye 3 · Zor",
+    shortLabel: "3 · Zor",
+    colorVar: "var(--erasmus-lvl3)",
+    softVar: "var(--erasmus-lvl3-soft)",
+  },
+  4: {
+    level: 4,
+    label: "Seviye 4 · Sınav Zirvesi",
+    shortLabel: "4 · Zirve",
+    colorVar: "var(--erasmus-lvl4)",
+    softVar: "var(--erasmus-lvl4-soft)",
+  },
+};
+
+export interface LadderQuestionItem {
+  id: string;
+  difficulty: QuestionDifficulty;
+  answer: ChoiceKey;
+  topicLabelTr?: string;
+  isOfficialPast?: boolean;
+}
+
+interface DifficultyLadderStripProps {
+  questions: LadderQuestionItem[];
+  currentIndex: number;
+  answers: Record<string, ChoiceKey>;
+  heading: string;
+  onSelectIndex?: (idx: number) => void;
+}
+
+export function DifficultyLadderStrip({
+  questions,
+  currentIndex,
+  answers,
+  heading,
+  onSelectIndex,
+}: DifficultyLadderStripProps) {
+  if (questions.length === 0) return null;
+
+  return (
+    <div
+      data-testid="difficulty-ladder-strip"
+      className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3"
+    >
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono-tech text-[11px] font-medium text-[var(--ink-primary)]">
+          {heading}
+        </span>
+        <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] text-[var(--ink-muted)]">
+          {([1, 2, 3, 4] as QuestionDifficulty[]).map((lvl) => {
+            const st = DIFFICULTY_BADGE_STYLES[lvl];
+            return (
+              <span key={lvl} className="inline-flex items-center gap-1">
+                <span
+                  className="inline-block h-2 w-2 rounded-[1px]"
+                  style={{ backgroundColor: st.colorVar }}
+                />
+                <span>{st.shortLabel}</span>
+              </span>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {questions.map((q, idx) => {
+          const st = DIFFICULTY_BADGE_STYLES[q.difficulty] ?? DIFFICULTY_BADGE_STYLES[2];
+          const chosen = answers[q.id];
+          const isAnswered = Boolean(chosen);
+          const isCorrect = isAnswered && chosen === q.answer;
+          const isCurrent = idx === currentIndex;
+
+          const borderColor = isCurrent
+            ? st.colorVar
+            : isAnswered
+              ? isCorrect
+                ? "var(--status-live)"
+                : "var(--erasmus-danger)"
+              : st.colorVar;
+
+          const backgroundColor = isAnswered
+            ? isCorrect
+              ? "var(--erasmus-live-soft)"
+              : "var(--erasmus-danger-soft)"
+            : isCurrent
+              ? st.softVar
+              : "var(--bg-surface)";
+
+          return (
+            <button
+              key={q.id}
+              type="button"
+              onClick={() => onSelectIndex?.(idx)}
+              data-testid={`ladder-slot-${idx}`}
+              title={`Soru ${idx + 1} · ${st.label}${q.isOfficialPast ? " · Çıkmış" : " · Kademeli Pratik"}`}
+              className="flex min-w-[44px] flex-1 basis-[44px] items-center justify-between gap-1 rounded-[2px] border px-2 py-1.5 font-mono-tech text-[11px] tabular-nums transition-colors"
+              style={{
+                borderColor,
+                borderWidth: isCurrent ? "2px" : "1px",
+                backgroundColor,
+              }}
+            >
+              <span
+                className="font-semibold"
+                style={{
+                  color: isAnswered
+                    ? isCorrect
+                      ? "var(--status-live)"
+                      : "var(--erasmus-danger)"
+                    : st.colorVar,
+                }}
+              >
+                S{q.difficulty}
+              </span>
+              {isAnswered ? (
+                isCorrect ? (
+                  <Check
+                    className="h-3 w-3 shrink-0 text-[var(--status-live)]"
+                    aria-label="Doğru"
+                  />
+                ) : (
+                  <X
+                    className="h-3 w-3 shrink-0 text-[var(--erasmus-danger)]"
+                    aria-label="Yanlış"
+                  />
+                )
+              ) : (
+                <span className="text-[10px] text-[var(--ink-muted)]">#{idx + 1}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export interface QuestionCardItem {
   id: string;
   section: string;
   sectionLabel: string;
   sourceLabel: string;
+  topic?: string;
+  topicLabelTr: string;
+  difficulty: QuestionDifficulty;
+  isOfficialPast: boolean;
   passage?: string | null;
   stem: string;
   options: Record<ChoiceKey, string>;
@@ -94,17 +262,46 @@ export function QuestionCard({
       key={question.id}
       className="erasmus-step-enter rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5"
     >
-      {/* Üst meta şeridi */}
+      {/* Üst meta şeridi: 3 keskin rozet (Zorluk Merdiveni + Konu + Kaynak) */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
-        <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px]">
           {indexLabel && (
-            <span className="rounded-[2px] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[var(--ink-primary)]">
+            <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 uppercase tracking-wider text-[var(--ink-primary)]">
               {indexLabel}
             </span>
           )}
-          <span className="text-[var(--erasmus-accent)]">{question.sectionLabel}</span>
-          <span>·</span>
-          <span>{question.sourceLabel}</span>
+          {(() => {
+            const diffStyle =
+              DIFFICULTY_BADGE_STYLES[question.difficulty] ??
+              DIFFICULTY_BADGE_STYLES[2];
+            return (
+              <span
+                data-testid="question-difficulty-badge"
+                className="rounded-[2px] border px-2 py-0.5 font-semibold tracking-tight"
+                style={{
+                  borderColor: diffStyle.colorVar,
+                  backgroundColor: diffStyle.softVar,
+                  color: diffStyle.colorVar,
+                }}
+              >
+                {diffStyle.label}
+              </span>
+            );
+          })()}
+          <span
+            data-testid="question-topic-badge"
+            className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium text-[var(--ink-primary)]"
+          >
+            {question.topicLabelTr || question.sectionLabel}
+          </span>
+          <span
+            data-testid="question-source-badge"
+            className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--ink-muted)]"
+          >
+            {question.isOfficialPast
+              ? `Çıkmış · ${question.sourceLabel}`
+              : "Kademeli Pratik"}
+          </span>
         </div>
 
         {typeof masteryStreak === "number" && (

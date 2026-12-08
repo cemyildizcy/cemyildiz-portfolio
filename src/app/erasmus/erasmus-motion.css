@@ -15,6 +15,14 @@
   --erasmus-warn-soft: rgba(234, 179, 8, 0.13);
   --erasmus-live-soft: rgba(34, 197, 94, 0.12);
   --erasmus-lip-neutral: rgba(255, 255, 255, 0.16);
+  --erasmus-lvl1: #10b981;
+  --erasmus-lvl1-soft: rgba(16, 185, 129, 0.13);
+  --erasmus-lvl2: #38bdf8;
+  --erasmus-lvl2-soft: rgba(56, 189, 248, 0.13);
+  --erasmus-lvl3: #f59e0b;
+  --erasmus-lvl3-soft: rgba(245, 158, 11, 0.13);
+  --erasmus-lvl4: #ea580c;
+  --erasmus-lvl4-soft: rgba(234, 88, 12, 0.14);
 }
 
 [data-theme="light"] {
@@ -27,6 +35,14 @@
   --erasmus-warn-soft: rgba(161, 98, 7, 0.11);
   --erasmus-live-soft: rgba(22, 101, 52, 0.09);
   --erasmus-lip-neutral: #c8c2b4;
+  --erasmus-lvl1: #047857;
+  --erasmus-lvl1-soft: rgba(4, 120, 87, 0.1);
+  --erasmus-lvl2: #0369a1;
+  --erasmus-lvl2-soft: rgba(3, 105, 161, 0.1);
+  --erasmus-lvl3: #b45309;
+  --erasmus-lvl3-soft: rgba(180, 83, 9, 0.1);
+  --erasmus-lvl4: #c2410c;
+  --erasmus-lvl4-soft: rgba(194, 65, 12, 0.1);
 }
 
 /* Fiziksel alt dudak (tactile keycap feel) */

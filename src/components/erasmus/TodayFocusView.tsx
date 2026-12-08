@@ -27,7 +27,11 @@ import type {
   StepKey,
   StudyMode,
 } from "@/lib/erasmus/engine";
-import { QuestionCard, type QuestionCardItem } from "@/components/erasmus/QuestionCard";
+import {
+  DifficultyLadderStrip,
+  QuestionCard,
+  type QuestionCardItem,
+} from "@/components/erasmus/QuestionCard";
 import { CheckStampSvg } from "@/components/erasmus/CheckStampSvg";
 
 interface TodayFocusViewProps {
@@ -55,6 +59,10 @@ function toCardItem(q: ErasmusQuestion): QuestionCardItem {
     section: q.section,
     sectionLabel: q.sectionLabelTr,
     sourceLabel: q.source,
+    topic: q.topic,
+    topicLabelTr: q.topicLabelTr,
+    difficulty: q.difficulty,
+    isOfficialPast: q.isOfficialPast,
     passage: q.passage,
     stem: q.stem,
     options: q.options,
@@ -212,6 +220,20 @@ export function TodayFocusView({
             <h1 className="font-display mt-1 text-lg font-medium text-[var(--ink-primary)] sm:text-xl">
               {dayPlan.title}
             </h1>
+
+            {dayPlan.topicFocusTr && (
+              <div
+                data-testid="day-topic-focus"
+                className="mt-1.5 flex flex-wrap items-center gap-1.5 font-mono-tech text-xs"
+              >
+                <span className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  Odak Konu
+                </span>
+                <span className="font-medium text-[var(--ink-primary)]">
+                  {dayPlan.topicFocusTr}
+                </span>
+              </div>
+            )}
           </div>
 
           <button
@@ -671,6 +693,20 @@ export function TodayFocusView({
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
+                  )}
+
+                  {drillQuestions.length > 0 && (
+                    <DifficultyLadderStrip
+                      questions={drillQuestions}
+                      currentIndex={drillIdx}
+                      answers={drillAnswers}
+                      heading={
+                        rescueMode
+                          ? `Bugünün videosundaki konudan ${drillQuestions.length} kurtarma sorusu · Kolay'dan Zirve'ye`
+                          : `Bugünün videosundaki konudan ${drillQuestions.length} soru · Kolay'dan Zirve'ye`
+                      }
+                      onSelectIndex={(idx) => setDrillIdx(idx)}
+                    />
                   )}
 
                   {currentDrillQ ? (

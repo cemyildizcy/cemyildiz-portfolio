@@ -18,6 +18,8 @@ import {
   ERASMUS_QUESTIONS,
   ERASMUS_RESOURCES,
   ERASMUS_TACTICS,
+  getQuestionsByTopicSorted,
+  getTopicGroups,
 } from "@/data/erasmus";
 
 describe("ESOGÜ Erasmus+ Scoring & Placement Math", () => {
@@ -159,5 +161,59 @@ describe("ESOGÜ Production Data Integrity (4-Choice Only, 42 Days)", () => {
     expect(buildMockExam("esogu_2024", ERASMUS_QUESTIONS)).toHaveLength(80);
     expect(buildMockExam("half_40", ERASMUS_QUESTIONS)).toHaveLength(40);
     expect(buildMockExam("core_53", ERASMUS_QUESTIONS)).toHaveLength(53);
+  });
+
+  it("sorts every topic group and topic query strictly from easy (1) to exam peak (4)", () => {
+    const groups = getTopicGroups(ERASMUS_QUESTIONS);
+    expect(groups.length).toBeGreaterThanOrEqual(20);
+
+    for (const q of ERASMUS_QUESTIONS) {
+      expect(q.topic.trim().length).toBeGreaterThan(0);
+      expect(q.topicLabelTr.trim().length).toBeGreaterThan(0);
+      expect([1, 2, 3, 4]).toContain(q.difficulty);
+      expect(typeof q.isOfficialPast).toBe("boolean");
+    }
+
+    for (const group of groups) {
+      expect(group.questions.length).toBe(group.totalCount);
+      const sorted = getQuestionsByTopicSorted(group.slug, ERASMUS_QUESTIONS);
+      expect(sorted.map((q) => q.id)).toEqual(group.questions.map((q) => q.id));
+
+      for (let i = 1; i < sorted.length; i += 1) {
+        expect(sorted[i].difficulty).toBeGreaterThanOrEqual(sorted[i - 1].difficulty);
+      }
+
+      const sumByDiff =
+        group.difficultyCounts[1] +
+        group.difficultyCounts[2] +
+        group.difficultyCounts[3] +
+        group.difficultyCounts[4];
+      expect(sumByDiff).toBe(group.totalCount);
+    }
+  });
+
+  it("ensures all 42 curriculum days have topicFocusTr and strictly ascending difficulty ladders", () => {
+    const byId = new Map(ERASMUS_QUESTIONS.map((q) => [q.id, q]));
+
+    for (const day of ERASMUS_CURRICULUM) {
+      expect(day.topicFocusTr.trim().length).toBeGreaterThan(0);
+      expect(day.topicSlugs.length).toBeGreaterThan(0);
+
+      for (const list of [
+        day.warmupQuestionIds,
+        day.drillQuestionIds,
+        day.rescuePackage.questionIds,
+      ]) {
+        expect(list.length).toBeGreaterThan(0);
+        for (let i = 0; i < list.length; i += 1) {
+          const curr = byId.get(list[i]);
+          expect(curr).toBeDefined();
+          if (i > 0) {
+            const prev = byId.get(list[i - 1])!;
+            expect(curr!.difficulty).toBeGreaterThanOrEqual(prev.difficulty);
+          }
+        }
+      }
+    }
   });
 });

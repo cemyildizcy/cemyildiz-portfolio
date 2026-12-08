@@ -8,10 +8,12 @@ import type {
   ErasmusProgressState,
   ErasmusQuestion,
   ErasmusSection,
+  ErasmusTopicGroup,
   EstimatedExamScoreResult,
   MockExamPreset,
   MockExamPresetId,
   PlacementScoreResult,
+  QuestionDifficulty,
   ResourceItem,
   TacticCard,
   TacticsAndResourcesData,
@@ -166,6 +168,16 @@ export const MOCK_EXAM_PRESETS: MockExamPreset[] = [
   },
 ];
 
+export const DIFFICULTY_META: Record<
+  QuestionDifficulty,
+  { level: QuestionDifficulty; labelTr: string; shortTr: string }
+> = {
+  1: { level: 1, labelTr: "Seviye 1 · Kolay (Isınma)", shortTr: "Kolay" },
+  2: { level: 2, labelTr: "Seviye 2 · Orta (Temel Sınav)", shortTr: "Orta" },
+  3: { level: 3, labelTr: "Seviye 3 · Zor (ESOGÜ Standart)", shortTr: "Zor" },
+  4: { level: 4, labelTr: "Seviye 4 · Sınav Zirvesi", shortTr: "Zirve" },
+};
+
 const QUESTION_MAP = new Map<string, ErasmusQuestion>(
   ERASMUS_QUESTIONS.map((q) => [q.id, q]),
 );
@@ -176,6 +188,76 @@ export function getQuestionById(id: string): ErasmusQuestion | undefined {
 
 export function getQuestionsBySection(section: ErasmusSection): ErasmusQuestion[] {
   return ERASMUS_QUESTIONS.filter((q) => q.section === section);
+}
+
+export function compareQuestionsByLadder(
+  a: ErasmusQuestion,
+  b: ErasmusQuestion,
+): number {
+  if (a.difficulty !== b.difficulty) {
+    return a.difficulty - b.difficulty;
+  }
+  if (a.isOfficialPast !== b.isOfficialPast) {
+    return a.isOfficialPast ? 1 : -1;
+  }
+  const ya = a.year ?? 0;
+  const yb = b.year ?? 0;
+  if (ya !== yb) {
+    return ya - yb;
+  }
+  return a.id.localeCompare(b.id);
+}
+
+export function getQuestionsByTopicSorted(
+  topicSlug: string,
+  questions: ErasmusQuestion[] = ERASMUS_QUESTIONS,
+): ErasmusQuestion[] {
+  return questions
+    .filter((q) => q.topic === topicSlug)
+    .slice()
+    .sort(compareQuestionsByLadder);
+}
+
+export function getTopicGroups(
+  questions: ErasmusQuestion[] = ERASMUS_QUESTIONS,
+): ErasmusTopicGroup[] {
+  const bySlug = new Map<string, ErasmusQuestion[]>();
+  for (const q of questions) {
+    const list = bySlug.get(q.topic) ?? [];
+    list.push(q);
+    bySlug.set(q.topic, list);
+  }
+
+  const groups: ErasmusTopicGroup[] = [];
+  for (const [slug, list] of bySlug.entries()) {
+    const sorted = list.slice().sort(compareQuestionsByLadder);
+    const difficultyCounts: Record<QuestionDifficulty, number> = {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+    };
+    let officialCount = 0;
+    for (const q of sorted) {
+      difficultyCounts[q.difficulty] += 1;
+      if (q.isOfficialPast) officialCount += 1;
+    }
+    groups.push({
+      slug,
+      labelTr: sorted[0]?.topicLabelTr ?? slug,
+      totalCount: sorted.length,
+      officialCount,
+      difficultyCounts,
+      questions: sorted,
+    });
+  }
+
+  return groups.sort(
+    (a, b) =>
+      b.officialCount - a.officialCount ||
+      b.totalCount - a.totalCount ||
+      a.labelTr.localeCompare(b.labelTr, "tr"),
+  );
 }
 
 export function getDayPlan(day: number): ErasmusDayPlan | undefined {
