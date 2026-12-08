@@ -43,18 +43,50 @@ async function redis(cfg: RedisConfig, command: Array<string | number>): Promise
   return data.result ?? null;
 }
 
-async function getJson<T>(cfg: RedisConfig, key: string, fallback: T): Promise<T> {
-  const raw = await redis(cfg, ["GET", key]);
-  if (typeof raw !== "string") return fallback;
-  try {
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
+/**
+ * Storage abstraction. The request handler below is shared by every backend
+ * (Redis, Private Vercel Blob) so the API contract and security rules cannot drift.
+ * Keys passed to a store are the KEY_* constants; session ids are sha256 hex digests.
+ */
+export interface Store {
+  backend: string;
+  getJson<T>(key: string, fallback: T): Promise<T>;
+  setJson(key: string, value: unknown): Promise<void>;
+  /** Write only if absent. Returns false when the key already exists. */
+  setJsonIfAbsent(key: string, value: unknown): Promise<boolean>;
+  createSession(hash: string): Promise<void>;
+  hasSession(hash: string): Promise<boolean>;
+  deleteSession(hash: string): Promise<void>;
 }
 
-async function setJson(cfg: RedisConfig, key: string, value: unknown): Promise<void> {
-  await redis(cfg, ["SET", key, JSON.stringify(value)]);
+export function redisStore(cfg: RedisConfig): Store {
+  return {
+    backend: "redis",
+    async getJson<T>(key: string, fallback: T): Promise<T> {
+      const raw = await redis(cfg, ["GET", key]);
+      if (typeof raw !== "string") return fallback;
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return fallback;
+      }
+    },
+    async setJson(key, value) {
+      await redis(cfg, ["SET", key, JSON.stringify(value)]);
+    },
+    async setJsonIfAbsent(key, value) {
+      return (await redis(cfg, ["SET", key, JSON.stringify(value), "NX"])) !== null;
+    },
+    async createSession(hash) {
+      await redis(cfg, ["SET", KEY_SESS_PREFIX + hash, "1", "EX", SESSION_TTL_SECONDS]);
+    },
+    async hasSession(hash) {
+      return (await redis(cfg, ["GET", KEY_SESS_PREFIX + hash])) !== null;
+    },
+    async deleteSession(hash) {
+      await redis(cfg, ["DEL", KEY_SESS_PREFIX + hash]);
+    },
+  };
 }
 
 // ---------- types ----------
@@ -253,7 +285,11 @@ export function istanbulDate(now = new Date()): string {
 }
 
 // ---------- handler ----------
-export async function handleRedisRequest(cfg: RedisConfig, req: BackendRequest): Promise<BackendResult> {
+export function handleRedisRequest(cfg: RedisConfig, req: BackendRequest): Promise<BackendResult> {
+  return handleStoreRequest(redisStore(cfg), req);
+}
+
+export async function handleStoreRequest(cfg: Store, req: BackendRequest): Promise<BackendResult> {
   try {
     return await route(cfg, req);
   } catch (err) {
@@ -266,15 +302,15 @@ export async function handleRedisRequest(cfg: RedisConfig, req: BackendRequest):
   }
 }
 
-async function createSession(cfg: RedisConfig): Promise<string> {
+async function createSession(cfg: Store): Promise<string> {
   const token = randomBytes(32).toString("hex");
-  await redis(cfg, ["SET", KEY_SESS_PREFIX + sha256(token), "1", "EX", SESSION_TTL_SECONDS]);
+  await cfg.createSession(sha256(token));
   return token;
 }
 
-async function isAuthed(cfg: RedisConfig, token?: string): Promise<boolean> {
+async function isAuthed(cfg: Store, token?: string): Promise<boolean> {
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return false;
-  return (await redis(cfg, ["GET", KEY_SESS_PREFIX + sha256(token)])) !== null;
+  return cfg.hasSession(sha256(token));
 }
 
 function lockedError(until: number): HttpError {
@@ -282,16 +318,16 @@ function lockedError(until: number): HttpError {
   return new HttpError(429, { error: "locked", retryAfterSec, lockedUntil: until });
 }
 
-async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResult> {
+async function route(cfg: Store, req: BackendRequest): Promise<BackendResult> {
   const method = req.method.toUpperCase();
   const path = req.path.join("/");
   const ok = (body: unknown, status = 200): BackendResult => ({ status, body });
 
   if (method === "GET" && path === "health") {
-    return ok({ ok: true, service: "ilactakip", backend: "redis" });
+    return ok({ ok: true, service: "ilactakip", backend: cfg.backend });
   }
 
-  const auth = await getJson<AuthRecord | null>(cfg, KEY_AUTH, null);
+  const auth = await cfg.getJson<AuthRecord | null>(KEY_AUTH, null);
 
   if (method === "GET" && path === "auth/status") {
     const authenticated = auth ? await isAuthed(cfg, req.sessionToken) : false;
@@ -304,8 +340,8 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
     if (typeof body.pin !== "string" || !PIN_RE.test(body.pin)) throw bad("PIN must be exactly 4 digits");
     if (auth) throw new HttpError(409, { error: "already_initialized" });
     // NX-style guard against concurrent setup
-    const created = await redis(cfg, ["SET", KEY_AUTH, JSON.stringify(newAuthRecord(body.pin)), "NX"]);
-    if (created === null) throw new HttpError(409, { error: "already_initialized" });
+    const created = await cfg.setJsonIfAbsent(KEY_AUTH, newAuthRecord(body.pin));
+    if (!created) throw new HttpError(409, { error: "already_initialized" });
     const token = await createSession(cfg);
     return { status: 200, body: { ok: true }, cookie: { action: "set", token } };
   }
@@ -322,18 +358,18 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
         next.failedAttempts = 0;
         next.lockedUntil = Date.now() + LOCK_MS;
       }
-      await setJson(cfg, KEY_AUTH, next);
+      await cfg.setJson(KEY_AUTH, next);
       if (next.lockedUntil) throw lockedError(next.lockedUntil);
       throw new HttpError(401, { error: "invalid_pin", attemptsRemaining: MAX_FAILED - failed });
     }
-    await setJson(cfg, KEY_AUTH, { ...auth, failedAttempts: 0, lockedUntil: null });
+    await cfg.setJson(KEY_AUTH, { ...auth, failedAttempts: 0, lockedUntil: null });
     const token = await createSession(cfg);
     return { status: 200, body: { ok: true }, cookie: { action: "set", token } };
   }
 
   if (method === "POST" && path === "auth/logout") {
     if (req.sessionToken && /^[a-f0-9]{64}$/.test(req.sessionToken)) {
-      await redis(cfg, ["DEL", KEY_SESS_PREFIX + sha256(req.sessionToken)]);
+      await cfg.deleteSession(sha256(req.sessionToken));
     }
     return { status: 200, body: { ok: true }, cookie: { action: "clear" } };
   }
@@ -355,11 +391,11 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
         next.failedAttempts = 0;
         next.lockedUntil = Date.now() + LOCK_MS;
       }
-      await setJson(cfg, KEY_AUTH, next);
+      await cfg.setJson(KEY_AUTH, next);
       if (next.lockedUntil) throw lockedError(next.lockedUntil);
       throw new HttpError(401, { error: "invalid_pin", attemptsRemaining: MAX_FAILED - failed });
     }
-    await setJson(cfg, KEY_AUTH, newAuthRecord(body.newPin)); // current session stays valid
+    await cfg.setJson(KEY_AUTH, newAuthRecord(body.newPin)); // current session stays valid
     return ok({ ok: true });
   }
 
@@ -369,8 +405,8 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
     if (from) validDate(from, "from");
     if (to) validDate(to, "to");
     const [medications, logs] = await Promise.all([
-      getJson<Med[]>(cfg, KEY_MEDS, []),
-      getJson<Log[]>(cfg, KEY_LOGS, []),
+      cfg.getJson<Med[]>(KEY_MEDS, []),
+      cfg.getJson<Log[]>(KEY_LOGS, []),
     ]);
     const filtered = logs.filter((l) => (!from || l.date >= from) && (!to || l.date <= to));
     return ok({ medications, logs: filtered, serverDate: istanbulDate() });
@@ -378,28 +414,28 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
 
   if (method === "POST" && path === "medications") {
     const body = asObject(req.body);
-    const meds = await getJson<Med[]>(cfg, KEY_MEDS, []);
+    const meds = await cfg.getJson<Med[]>(KEY_MEDS, []);
     const med = buildMedication(body, randomUUID(), new Date().toISOString());
     meds.push(med);
-    await setJson(cfg, KEY_MEDS, meds);
+    await cfg.setJson(KEY_MEDS, meds);
     return ok({ medication: med }, 201);
   }
 
   if (req.path[0] === "medications" && req.path.length === 2) {
     const id = validId(req.path[1], "id");
-    const meds = await getJson<Med[]>(cfg, KEY_MEDS, []);
+    const meds = await cfg.getJson<Med[]>(KEY_MEDS, []);
     const idx = meds.findIndex((m) => m.id === id);
     if (idx < 0) throw new HttpError(404, { error: "not_found" });
     if (method === "PATCH") {
       meds[idx] = patchMedication(meds[idx], asObject(req.body), new Date().toISOString());
-      await setJson(cfg, KEY_MEDS, meds);
+      await cfg.setJson(KEY_MEDS, meds);
       return ok({ medication: meds[idx] });
     }
     if (method === "DELETE") {
       meds.splice(idx, 1);
-      const logs = (await getJson<Log[]>(cfg, KEY_LOGS, [])).filter((l) => l.medicationId !== id);
-      await setJson(cfg, KEY_MEDS, meds);
-      await setJson(cfg, KEY_LOGS, logs);
+      const logs = (await cfg.getJson<Log[]>(KEY_LOGS, [])).filter((l) => l.medicationId !== id);
+      await cfg.setJson(KEY_MEDS, meds);
+      await cfg.setJson(KEY_LOGS, logs);
       return ok({ ok: true, deletedId: id });
     }
   }
@@ -412,7 +448,7 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
     const status = validEnum(p.status, ["taken", "skipped", "pending"], "status");
     const note = "note" in p ? validStr(p.note, "note", 300) : null;
 
-    const [meds, logs] = await Promise.all([getJson<Med[]>(cfg, KEY_MEDS, []), getJson<Log[]>(cfg, KEY_LOGS, [])]);
+    const [meds, logs] = await Promise.all([cfg.getJson<Med[]>(KEY_MEDS, []), cfg.getJson<Log[]>(KEY_LOGS, [])]);
     const med = meds.find((m) => m.id === medicationId);
     if (!med) throw new HttpError(404, { error: "not_found" });
     const idx = logs.findIndex((l) => l.medicationId === medicationId && l.date === date && l.timeSlot === timeSlot);
@@ -443,15 +479,15 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
       };
       logs.push(log);
     }
-    await setJson(cfg, KEY_MEDS, meds);
-    await setJson(cfg, KEY_LOGS, logs);
+    await cfg.setJson(KEY_MEDS, meds);
+    await cfg.setJson(KEY_LOGS, logs);
     return ok({ log, medication: med });
   }
 
   if (method === "GET" && path === "export") {
     const [medications, logs] = await Promise.all([
-      getJson<Med[]>(cfg, KEY_MEDS, []),
-      getJson<Log[]>(cfg, KEY_LOGS, []),
+      cfg.getJson<Med[]>(KEY_MEDS, []),
+      cfg.getJson<Log[]>(KEY_LOGS, []),
     ]);
     return ok({ version: 1, exportedAt: new Date().toISOString(), medications, logs });
   }
@@ -492,8 +528,8 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
       meds = importedMeds;
       logs = importedLogs;
     } else {
-      meds = await getJson<Med[]>(cfg, KEY_MEDS, []);
-      logs = await getJson<Log[]>(cfg, KEY_LOGS, []);
+      meds = await cfg.getJson<Med[]>(KEY_MEDS, []);
+      logs = await cfg.getJson<Log[]>(KEY_LOGS, []);
       for (const m of importedMeds) {
         const i = meds.findIndex((x) => x.id === m.id);
         if (i >= 0) meds[i] = m;
@@ -509,8 +545,8 @@ async function route(cfg: RedisConfig, req: BackendRequest): Promise<BackendResu
     }
     const medIds = new Set(meds.map((m) => m.id));
     logs = logs.filter((l) => medIds.has(l.medicationId));
-    await setJson(cfg, KEY_MEDS, meds);
-    await setJson(cfg, KEY_LOGS, logs);
+    await cfg.setJson(KEY_MEDS, meds);
+    await cfg.setJson(KEY_LOGS, logs);
     return ok({ ok: true, mode, importedMedications: importedMeds.length, importedLogs: importedLogs.length });
   }
 

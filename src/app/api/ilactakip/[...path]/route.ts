@@ -9,7 +9,13 @@ import {
   validateProxyPath,
 } from "@/lib/ilactakip/proxy";
 
-import { getRedisConfig, handleRedisRequest } from "@/lib/ilactakip/redis-backend";
+import { handleBlobRequest, hasBlobConfig } from "@/lib/ilactakip/blob-backend";
+import {
+  getRedisConfig,
+  handleRedisRequest,
+  type BackendRequest,
+  type BackendResult,
+} from "@/lib/ilactakip/redis-backend";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,10 +30,10 @@ function cookieOptions(maxAge: number) {
   };
 }
 
-async function handleRedis(
+async function handleBuiltin(
   request: NextRequest,
   path: string[],
-  cfg: NonNullable<ReturnType<typeof getRedisConfig>>,
+  run: (req: BackendRequest) => Promise<BackendResult>,
 ): Promise<NextResponse> {
   const method = request.method.toUpperCase();
   let body: unknown = undefined;
@@ -44,7 +50,7 @@ async function handleRedis(
       }
     }
   }
-  const result = await handleRedisRequest(cfg, {
+  const result = await run({
     method,
     path,
     query: request.nextUrl.searchParams,
@@ -84,7 +90,10 @@ async function handleProxy(request: NextRequest, context: RouteContext): Promise
 
   const redisCfg = getRedisConfig();
   if (redisCfg) {
-    return handleRedis(request, path, redisCfg);
+    return handleBuiltin(request, path, (req) => handleRedisRequest(redisCfg, req));
+  }
+  if (hasBlobConfig()) {
+    return handleBuiltin(request, path, handleBlobRequest);
   }
 
   const baseUrl = process.env.ILACTAKIP_API_URL?.trim();
