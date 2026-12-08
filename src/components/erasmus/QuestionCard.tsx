@@ -1,0 +1,300 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { ArrowRight, Check, Lightbulb, X } from "lucide-react";
+import type { ChoiceKey } from "@/lib/erasmus/engine";
+
+export interface QuestionCardItem {
+  id: string;
+  section: string;
+  sectionLabel: string;
+  sourceLabel: string;
+  passage?: string | null;
+  stem: string;
+  options: Record<ChoiceKey, string>;
+  answer: ChoiceKey;
+  tacticHintTr: string;
+  explanationTr: string;
+}
+
+interface QuestionCardProps {
+  question: QuestionCardItem;
+  indexLabel?: string;
+  selectedChoice: ChoiceKey | null;
+  hideFeedback?: boolean;
+  masteryStreak?: number; // If defined, renders 2-box [● ○] autopsy tracker
+  onSelect: (choice: ChoiceKey, usedHint: boolean) => void;
+  onNext?: () => void;
+  nextLabel?: string;
+}
+
+const CHOICES: ChoiceKey[] = ["A", "B", "C", "D"];
+const KEY_TO_CHOICE: Record<string, ChoiceKey> = {
+  "1": "A",
+  "2": "B",
+  "3": "C",
+  "4": "D",
+  a: "A",
+  b: "B",
+  c: "C",
+  d: "D",
+};
+
+export function QuestionCard({
+  question,
+  indexLabel,
+  selectedChoice,
+  hideFeedback = false,
+  masteryStreak,
+  onSelect,
+  onNext,
+  nextLabel = "Sonraki Soru",
+}: QuestionCardProps) {
+  const [hintOpenForId, setHintOpenForId] = useState<string | null>(null);
+  const hintOpen = hintOpenForId === question.id;
+
+  const isAnswered = selectedChoice !== null;
+  const isLocked = isAnswered && !hideFeedback;
+  const isCorrect = isAnswered && selectedChoice === question.answer;
+
+  // Keyboard shortcuts: 1-4 / A-D to answer, Enter / ArrowRight for next
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const lower = e.key.toLowerCase();
+      const mapped = KEY_TO_CHOICE[lower];
+      if (mapped && !isLocked) {
+        e.preventDefault();
+        if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+          try {
+            navigator.vibrate(8);
+          } catch {
+            // Ignore
+          }
+        }
+        onSelect(mapped, hintOpen);
+        return;
+      }
+
+      if ((e.key === "Enter" || e.key === "ArrowRight") && isAnswered && onNext) {
+        e.preventDefault();
+        onNext();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [hintOpen, isAnswered, isLocked, onNext, onSelect]);
+
+  return (
+    <article
+      key={question.id}
+      className="erasmus-step-enter rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5"
+    >
+      {/* Üst meta şeridi */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+        <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+          {indexLabel && (
+            <span className="rounded-[2px] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[var(--ink-primary)]">
+              {indexLabel}
+            </span>
+          )}
+          <span className="text-[var(--erasmus-accent)]">{question.sectionLabel}</span>
+          <span>·</span>
+          <span>{question.sourceLabel}</span>
+        </div>
+
+        {typeof masteryStreak === "number" && (
+          <div
+            className="flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)]"
+            title="Otopsi Defteri: 2 kez üst üste doğru yapıldığında kapanır"
+          >
+            <span>Otopsi</span>
+            <span className="inline-flex items-center gap-1">
+              {[0, 1].map((slot) => (
+                <span
+                  key={slot}
+                  className="inline-block h-2.5 w-2.5 rounded-[1px] border"
+                  style={{
+                    borderColor:
+                      slot < masteryStreak
+                        ? "var(--status-live)"
+                        : "var(--border-strong)",
+                    backgroundColor:
+                      slot < masteryStreak ? "var(--status-live)" : "transparent",
+                  }}
+                />
+              ))}
+            </span>
+            <span className="tabular-nums">{masteryStreak}/2</span>
+          </div>
+        )}
+      </div>
+
+      {/* Pasaj / Paragraf (varsa) */}
+      {question.passage && (
+        <div className="mb-4 max-h-60 overflow-y-auto rounded-[2px] border-l-2 border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-3 text-sm leading-relaxed text-[var(--ink-primary)]">
+          {question.passage}
+        </div>
+      )}
+
+      {/* Soru kökü */}
+      <p className="mb-4 text-[15px] font-medium leading-relaxed text-[var(--ink-primary)]">
+        {question.stem}
+      </p>
+
+      {/* 4 şık (A-D) */}
+      <div className="grid gap-2" role="radiogroup" aria-label="Soru şıkları">
+        {CHOICES.map((key, idx) => {
+          const isSelected = selectedChoice === key;
+          const isAnswer = question.answer === key;
+
+          let stateClass = "";
+          if (!hideFeedback && isAnswered) {
+            if (isAnswer) {
+              stateClass = "erasmus-choice-correct";
+            } else if (isSelected && !isAnswer) {
+              stateClass = "erasmus-choice-wrong";
+            }
+          } else if (hideFeedback && isSelected) {
+            stateClass = "border-[var(--erasmus-accent)] bg-[var(--erasmus-accent-soft)]";
+          }
+
+          return (
+            <button
+              key={key}
+              type="button"
+              disabled={isLocked}
+              onClick={() => {
+                if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+                  try {
+                    navigator.vibrate(8);
+                  } catch {
+                    // Ignore
+                  }
+                }
+                onSelect(key, hintOpen);
+              }}
+              data-testid={`choice-${key}`}
+              className={`erasmus-choice flex min-h-[48px] w-full items-start gap-3 px-3.5 py-2.5 text-left disabled:cursor-default ${stateClass}`}
+            >
+              <span
+                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border font-mono-tech text-xs font-semibold"
+                style={{
+                  borderColor:
+                    !hideFeedback && isAnswered && isAnswer
+                      ? "var(--status-live)"
+                      : !hideFeedback && isAnswered && isSelected && !isAnswer
+                        ? "var(--erasmus-danger)"
+                        : hideFeedback && isSelected
+                          ? "var(--erasmus-accent)"
+                          : "var(--border-strong)",
+                  backgroundColor:
+                    !hideFeedback && isAnswered && isAnswer
+                      ? "var(--status-live)"
+                      : !hideFeedback && isAnswered && isSelected && !isAnswer
+                        ? "var(--erasmus-danger)"
+                        : hideFeedback && isSelected
+                          ? "var(--erasmus-accent)"
+                          : "var(--bg-surface)",
+                  color:
+                    (!hideFeedback && isAnswered && (isAnswer || isSelected)) ||
+                    (hideFeedback && isSelected)
+                      ? "#ffffff"
+                      : "var(--ink-primary)",
+                }}
+              >
+                {!hideFeedback && isAnswered && isAnswer ? (
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : !hideFeedback && isAnswered && isSelected && !isAnswer ? (
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  key
+                )}
+              </span>
+
+              <span className="flex-1 text-sm leading-snug text-[var(--ink-primary)]">
+                {question.options[key]}
+              </span>
+
+              <span className="hidden self-center font-mono-tech text-[10px] text-[var(--ink-muted)] sm:inline">
+                {idx + 1}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tek tık Türkçe Taktik İpucu (cevap öncesi veya sınav dışı) */}
+      {!hideFeedback && !isAnswered && question.tacticHintTr && (
+        <div className="mt-3">
+          {!hintOpen ? (
+            <button
+              type="button"
+              onClick={() => setHintOpenForId(question.id)}
+              data-testid="show-hint-btn"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono-tech text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            >
+              <Lightbulb className="h-3.5 w-3.5 text-[var(--erasmus-warn)]" aria-hidden="true" />
+              <span>Türkçe Taktik İpucu</span>
+            </button>
+          ) : (
+            <div
+              data-testid="tactic-hint-box"
+              className="erasmus-autopsy-enter rounded-[2px] border-l-2 border-[var(--erasmus-warn)] bg-[var(--erasmus-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]"
+            >
+              <span className="font-mono-tech font-semibold uppercase text-[var(--erasmus-warn)]">
+                İpucu:{" "}
+              </span>
+              {question.tacticHintTr}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Anlık Çözüm Otopsisi */}
+      {!hideFeedback && isAnswered && (
+        <div
+          data-testid="autopsy-panel"
+          className="erasmus-autopsy-enter mt-4 rounded-[2px] border-l-2 bg-[var(--bg-surface)] p-3.5"
+          style={{
+            borderLeftColor: isCorrect ? "var(--status-live)" : "var(--erasmus-danger)",
+          }}
+        >
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span
+              className="font-mono-tech text-xs font-semibold uppercase tracking-wide"
+              style={{
+                color: isCorrect ? "var(--status-live)" : "var(--erasmus-danger)",
+              }}
+            >
+              {isCorrect
+                ? `Doğru (${question.answer}) · +1.25p`
+                : `Yanlış · Doğru cevap ${question.answer} (Otopsi Defterine Eklendi)`}
+            </span>
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--ink-primary)]">
+            {question.explanationTr}
+          </p>
+
+          {onNext && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={onNext}
+                data-testid="next-question-btn"
+                className="erasmus-btn-primary inline-flex min-h-[40px] items-center gap-1.5 px-4 font-mono-tech text-xs font-medium"
+              >
+                <span>{nextLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}

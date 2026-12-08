@@ -8,7 +8,8 @@ import { SkipLink } from "@/components/layout/SkipLink";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStandaloneApp = pathname?.startsWith("/ilactakip") ?? false;
+  const isStandaloneApp =
+    (pathname?.startsWith("/ilactakip") || pathname?.startsWith("/erasmus")) ?? false;
 
   if (isStandaloneApp) {
     return (

@@ -1,0 +1,2752 @@
+[
+  {
+    "day": 1,
+    "date": "2026-12-08",
+    "dateLabel": "8 Ara Sal",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Zaman Haritası & Sınav Tanı",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 65,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q01",
+      "hakkari_erasmus_q02",
+      "hakkari_erasmus_q03"
+    ],
+    "videos": [
+      {
+        "title": "099 Tensler-Genel Özet — Haluk Tatar",
+        "url": "https://www.youtube.com/watch?v=x4p0xyfdaQM",
+        "durationMin": 16
+      },
+      {
+        "title": "Nasıl Kelime Çalışıyorum? / FSRS — FikirHastası",
+        "url": "https://www.youtube.com/watch?v=7XEA3m2arC8",
+        "durationMin": 6
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü1–15 (HIZLI GEÇ)",
+        "roiTag": "HIZLI GEÇ",
+        "action": "Sadece 15 dk tanı taraması (tek tek yazma yok, bilmediğin 1–2 kutuyu işaretle)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 1–5 (sf. 1–4, HIZLI GEÇ)",
+        "roiTag": "HIZLI GEÇ",
+        "action": "Yalnız refers to zamirleri ve True/False."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "ESOGÜ 0 Boş Kuralı",
+    "dailyTacticSummary": "Yanlış doğruyu götürmez; 4 şıkta kör tahmin bile +%25 net getirir. 1 şık eleyince %33, 2 şık eleyince %50 isabet yakalarsın — sınavda tek boş bırakmak yasak.",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q04",
+      "hakkari_erasmus_q05",
+      "hakkari_erasmus_q06",
+      "hakkari_erasmus_q07",
+      "hakkari_erasmus_q08",
+      "hakkari_erasmus_q09",
+      "hakkari_erasmus_q10",
+      "hakkari_erasmus_q11"
+    ],
+    "drillLabel": "8 soru Temel Gramer & Kelime (A2 ısınma havuzu) + 10 yeni çekirdek kelime kartı.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "099 Tensler videosunun ilk 6 dk'sı",
+        "5 hızlı 4-şıklı temel gramer."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q12",
+        "hakkari_erasmus_q13",
+        "hakkari_erasmus_q14",
+        "hakkari_erasmus_q15",
+        "hakkari_erasmus_q16"
+      ]
+    }
+  },
+  {
+    "day": 2,
+    "date": "2026-12-09",
+    "dateLabel": "9 Ara Çar",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Sahiplik, Var/Yok & Temel Şimdiki Zaman",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 65,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q17",
+      "hakkari_erasmus_q18",
+      "hakkari_erasmus_q19"
+    ],
+    "videos": [
+      {
+        "title": "Present Continuous Tense #23 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=JcbnUPB6lg8",
+        "durationMin": 12
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü16–21 (HIZLI GEÇ)",
+        "roiTag": "TUT",
+        "action": "Yalnızca 15 karma TR→EN cümle; Ü22 (Imperatives) ATLA! + Ü23 (TUT) tam çözüm."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 6–10 (sf. 5–9, HIZLI GEÇ)",
+        "roiTag": "HIZLI GEÇ",
+        "action": "Longleat House, Old England, Tomiko (yalnız T/F + zamir)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Özne–Nesne Zamiri Kilidi",
+    "dailyTacticSummary": "Cloze boşluğundan hemen sonra fiil varsa özne (they/it), fiil veya edat (for/with/to) sonrasındaysa nesne (them/it), önünde isim varsa iyelik (their/its) gelir.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q01",
+      "esogu_2024_02_02_q02",
+      "esogu_2024_02_02_q03",
+      "esogu_2024_02_02_q04",
+      "esogu_2024_02_02_q05",
+      "esogu_2024_02_02_q06",
+      "esogu_2024_02_02_q07",
+      "esogu_2024_02_02_q08"
+    ],
+    "drillLabel": "10 soru Cloze Test (Determiner & Pronoun odaklı, 2 pasaj).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "RAW1 Metin 6 (sf. 5)",
+        "5 hızlı Cloze sorusu."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q20",
+        "hakkari_erasmus_q21",
+        "hakkari_erasmus_q22",
+        "hakkari_erasmus_q23",
+        "hakkari_erasmus_q24"
+      ]
+    }
+  },
+  {
+    "day": 3,
+    "date": "2026-12-10",
+    "dateLabel": "10 Ara Per",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Geniş Zaman & Zaman Edatları (In/On/At)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 70,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q25",
+      "hakkari_erasmus_q26",
+      "hakkari_erasmus_q27"
+    ],
+    "videos": [
+      {
+        "title": "Simple Present Tense #25 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=QUVscCzjlEg",
+        "durationMin": 12
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü24–25 (TUT)",
+        "roiTag": "TUT",
+        "action": "Zaman edatları (In/On/At) ve Simple Present + İkili Revizyon."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 11–15 (sf. 10–14, HIZLI GEÇ)",
+        "roiTag": "HIZLI GEÇ",
+        "action": "Garston Family, Young Love (ana fiilleri çiz)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Bilimsel Gerçek = Simple Present",
+    "dailyTacticSummary": "ESOGÜ Cloze pasajında tarih (in 1998, ago) yoksa ve genel/bilimsel bir olgu anlatılıyorsa (Water boils..., Studies show...) ilk aday her zaman V1 / V-s'dir.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q09",
+      "esogu_2024_02_02_q10",
+      "esogu_2024_02_02_q11",
+      "esogu_2024_02_02_q12",
+      "esogu_2024_02_02_q13",
+      "esogu_2024_02_02_q14",
+      "esogu_2024_02_02_q15",
+      "esogu_2024_02_02_q16"
+    ],
+    "drillLabel": "10 soru Cloze Test (Geniş zaman & Zaman edatları, 2 pasaj).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "ÇÖ1 Ü24 In/On/At tablosu (3 dk)",
+        "5 hızlı Cloze sorusu."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q28",
+        "hakkari_erasmus_q29",
+        "hakkari_erasmus_q30",
+        "hakkari_erasmus_q31",
+        "hakkari_erasmus_q32"
+      ]
+    }
+  },
+  {
+    "day": 4,
+    "date": "2026-12-11",
+    "dateLabel": "11 Ara Cum",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Durum Fiilleri (Stative Verbs) & Temel Edatlar",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 70,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q17",
+      "esogu_2024_02_02_q18",
+      "esogu_2024_02_02_q19"
+    ],
+    "videos": [
+      {
+        "title": "İngilizce Durum Fiilleri #26 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=wJrcsZsKN70",
+        "durationMin": 10
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü26–28 (TUT)",
+        "roiTag": "TUT",
+        "action": "Stative Verbs, Temel Edatlar, Was/Were."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 16–20 (sf. 16–21, TUT)",
+        "roiTag": "TUT",
+        "action": "Özne + yüklem çizerek oku; metin başı maks 3 kelime not et."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "-ing Yasaklı Fiil Elemesi",
+    "dailyTacticSummary": "know, believe, belong, consist of, contain, seem, own gibi durum fiillerini şıklarda is knowing / was belonging şeklinde görürsen anında ele — %100 tuzak şıktır.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q20",
+      "esogu_2024_02_02_q45",
+      "esogu_2024_02_02_q21",
+      "esogu_2024_02_02_q46",
+      "esogu_2024_02_02_q22",
+      "esogu_2024_02_02_q47",
+      "esogu_2024_02_02_q23",
+      "esogu_2024_02_02_q48"
+    ],
+    "drillLabel": "10 soru Cloze Test (Stative & Edat) + 4 soru Situation (Durum).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "durum fiili listesine 2 dk bakış",
+        "5 hızlı Cloze."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q24",
+        "esogu_2020_09_q071",
+        "esogu_2024_02_02_q25",
+        "esogu_2020_09_q072",
+        "esogu_2024_02_02_q26"
+      ]
+    }
+  },
+  {
+    "day": 5,
+    "date": "2026-12-12",
+    "dateLabel": "12 Ara Cmt",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Simple Past & Biyografi Metinleri",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q27",
+      "esogu_2024_02_02_q28",
+      "esogu_2024_02_02_q29"
+    ],
+    "videos": [
+      {
+        "title": "Simple Past Tense #29 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=iej7kmyqMQM",
+        "durationMin": 14
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü29 (TUT)",
+        "roiTag": "TUT",
+        "action": "Simple Past (düzenli/düzensiz fiiller, aktif çeviri)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 21–25 (sf. 22–28, TUT)",
+        "roiTag": "TUT",
+        "action": "Mahatma Gandhi, William Shakespeare (geçmiş zaman fiil zinciri + refers to)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Net Geçmiş Kilidi",
+    "dailyTacticSummary": "Cümlede in 1947, last century, ago, during World War II gibi bitmiş geçmiş zaman zarfı varsa have/has V3 şıkkını anında ele; doğru cevap V2 (veya pasifse was/were V3) olur.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q30",
+      "esogu_2024_02_02_q68",
+      "esogu_2024_02_02_q31",
+      "esogu_2024_02_02_q69",
+      "esogu_2024_02_02_q32",
+      "esogu_2024_02_02_q70",
+      "esogu_2024_02_02_q33",
+      "esogu_2024_02_02_q71"
+    ],
+    "drillLabel": "10 soru Cloze Test (Past Tense) + 5 soru Reading (refers to + True/False).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "RAW1 Metin 24 (Mahatma Gandhi) hızlı okuma",
+        "5 Cloze."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q34",
+        "esogu_2024_02_02_q72",
+        "esogu_2024_02_02_q35",
+        "esogu_2024_02_02_q73",
+        "esogu_2024_02_02_q36"
+      ]
+    }
+  },
+  {
+    "day": 6,
+    "date": "2026-12-13",
+    "dateLabel": "13 Ara Paz",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Cümle Kurma Mühendisliği (S+V+O+Y+Z)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q60",
+      "esogu_2024_02_02_q61",
+      "hakkari_erasmus_q34"
+    ],
+    "videos": [
+      {
+        "title": "İngilizcede Cümle Kurma Teknikleri #30 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=NH4IjbtBk_A",
+        "durationMin": 17
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü30 (TUT) + Ü23–30 birikmiş Genel Revizyon (s",
+        "roiTag": "TUT",
+        "action": "Ü30 (TUT) + Ü23–30 birikmiş Genel Revizyon (seçili 20 cümle)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 26–29 (sf. 29–32, TUT)",
+        "roiTag": "TUT",
+        "action": "Hitchcock, Charlie Chaplin, Buzz Survey."
+      }
+    ],
+    "dailyTacticId": "tactic_translation",
+    "dailyTacticTitle": "Çeviri Sorusu 15 Saniye Kuralı (AST)",
+    "dailyTacticSummary": "EN→TR veya TR→EN çeviri sorularında tüm cümleyi okuma: önce Ana Yüklemi, sonra Özneyi eşle — 4 şıktan 2–3'ü 15 saniyede düşer.",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q35",
+      "esogu_2024_02_02_q62",
+      "esogu_2024_02_02_q37",
+      "hakkari_erasmus_q36",
+      "esogu_2024_02_02_q63",
+      "esogu_2024_02_02_q38",
+      "adapted_tr_en2tr_01",
+      "hakkari_erasmus_q31"
+    ],
+    "drillLabel": "10 soru Cloze Test + 4 soru Translation (2 EN→TR + 2 TR→EN).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "4 Translation sorusu (AST yöntemiyle)",
+        "3 Cloze."
+      ],
+      "questionIds": [
+        "adapted_tr_en2tr_02",
+        "hakkari_erasmus_q32",
+        "esogu_2024_02_02_q39",
+        "adapted_tr_en2tr_03",
+        "hakkari_erasmus_q33"
+      ]
+    }
+  },
+  {
+    "day": 7,
+    "date": "2026-12-14",
+    "dateLabel": "14 Ara Pzt",
+    "phase": 1,
+    "phaseTitle": "Çekirdek Cümle Mimarisi & İlk Okuma Ritimleri",
+    "title": "Future, Quantifiers & Faz 1 Checkpoint",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q40",
+      "esogu_2020_09_q001",
+      "esogu_2020_09_q002"
+    ],
+    "videos": [
+      {
+        "title": "Will - Be going to Farkı #33 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=_tgeqvunQOc",
+        "durationMin": 16
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü31–32 (HIZLI GEÇ, 10 dk) + Ü33–34 (TUT) (Wil",
+        "roiTag": "TUT",
+        "action": "Ü31–32 (HIZLI GEÇ, 10 dk) + Ü33–34 (TUT) (Will vs Going to & Quantifiers: much/many/few/little)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 30–34 (sf. 33–37, TUT)",
+        "roiTag": "TUT",
+        "action": "D.H. Lawrence, Funniest Film."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Quantifier Sayılabilirlik Testi",
+    "dailyTacticSummary": "Boşluktan sonraki isim çoğul (-s) ise much / a little / less anında elenir; tekil/sayılamaz ise many / a few / several anında elenir.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q003",
+      "esogu_2024_02_02_q74",
+      "esogu_2020_09_q004",
+      "esogu_2024_02_02_q75",
+      "esogu_2020_09_q005",
+      "esogu_2024_02_02_q76",
+      "esogu_2020_09_q006",
+      "esogu_2024_02_02_q77"
+    ],
+    "drillLabel": "20 Soruluk Faz 1 Tarama Testi (10 Cloze + 5 Reading + 5 Grammar, süre 25 dk, hedef ≥12/20) + yanlış otopsisi.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 hızlı Cloze/Quantifier sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q007",
+        "esogu_2024_02_02_q78",
+        "esogu_2020_09_q008",
+        "esogu_2024_02_02_q79",
+        "esogu_2020_09_q009"
+      ]
+    }
+  },
+  {
+    "day": 8,
+    "date": "2026-12-15",
+    "dateLabel": "15 Ara Sal",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Zorunluluk & Tavsiye Modalları",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q073",
+      "esogu_2020_09_q074",
+      "esogu_2020_09_q075"
+    ],
+    "videos": [
+      {
+        "title": "Must, Should, Have to #36 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=pGb-ujyyuQE",
+        "durationMin": 17
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü35 (Shall/Let's) ATLA! · Ü36–38 (TUT)",
+        "roiTag": "TUT",
+        "action": "Must/Should/Have to + May/Might/Can/Could."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 35–39 (sf. 38–42, TUT)",
+        "roiTag": "TUT",
+        "action": "Elvis Presley, Transportation in Turkey."
+      }
+    ],
+    "dailyTacticId": "tactic_situation",
+    "dailyTacticTitle": "Mustn't ≠ Don't have to",
+    "dailyTacticSummary": "ESOGÜ Situation ve Closest Meaning sorularının klasik tuzağı: mustn't = yasak, don't have to / needn't = gerek yok. Bu ayrım tek başına 1–2 net kurtarır.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q010",
+      "esogu_2018_01_15_q46",
+      "esogu_2020_09_q011",
+      "esogu_2018_01_15_q47",
+      "esogu_2020_09_q012",
+      "esogu_2018_01_15_q48",
+      "esogu_2020_09_q013",
+      "esogu_2018_01_15_q49"
+    ],
+    "drillLabel": "10 soru Cloze Test (Modals) + 4 soru Situation.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "4 Situation",
+        "3 Modal Cloze."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q014",
+        "esogu_2018_01_15_q50",
+        "esogu_2020_09_q015",
+        "esogu_2024_02_02_q45",
+        "esogu_2020_09_q016"
+      ]
+    }
+  },
+  {
+    "day": 9,
+    "date": "2026-12-16",
+    "dateLabel": "16 Ara Çar",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Zaman Bağlaçları (When/While/As) & Situation",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q53",
+      "esogu_2024_02_02_q54",
+      "esogu_2024_02_02_q55"
+    ],
+    "videos": [
+      {
+        "title": "When, While, As, Just as #44 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=Jkpsrhs41U8",
+        "durationMin": 12
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü39–43 (HIZLI GEÇ, 12 dk) (Had better, Be abl",
+        "roiTag": "TUT",
+        "action": "Ü39–43 (HIZLI GEÇ, 12 dk) (Had better, Be able to, Past Cont.) + Ü44 (TUT) (When/While/As). Ü45 (Özne/Nesne Soruları) ATLA!"
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 40–44 (sf. 43–49, TUT)",
+        "roiTag": "TUT",
+        "action": "Home Sweet Home, Education at Home."
+      }
+    ],
+    "dailyTacticId": "tactic_dialogue",
+    "dailyTacticTitle": "Zaman Bağlacı + Will Yasağı",
+    "dailyTacticSummary": "when, while, before, after, until, as soon as bağlı olduğu yan cümlede (boşluk bağlacın hemen yanındaysa) will / would ASLA gelmez — bu kural 4 şıktan 1–2'sini göz açıp kapayıncaya kadar eler.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q017",
+      "esogu_2024_02_02_q56",
+      "esogu_2020_09_q018",
+      "esogu_2020_09_q065",
+      "esogu_2020_09_q019",
+      "esogu_2020_09_q066",
+      "esogu_2020_09_q020",
+      "esogu_2020_09_q067"
+    ],
+    "drillLabel": "10 soru Cloze Test (Zaman uyumu) + 4 soru Dialogue Completion.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "4 Dialogue",
+        "3 Cloze."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q021",
+        "esogu_2020_09_q068",
+        "esogu_2020_09_q022",
+        "esogu_2020_09_q069",
+        "esogu_2020_09_q023"
+      ]
+    }
+  },
+  {
+    "day": 10,
+    "date": "2026-12-17",
+    "dateLabel": "17 Ara Per",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Temel Bağlaçlar & Karşılaştırma (Comparatives)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q41",
+      "esogu_2024_02_02_q42",
+      "esogu_2024_02_02_q43"
+    ],
+    "videos": [
+      {
+        "title": "İngilizcede Bağlaçlar #46 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=EknsXbJKUbc",
+        "durationMin": 14
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü46–50 (TUT)",
+        "roiTag": "TUT",
+        "action": "Temel Bağlaçlar + Comparatives / Superlatives / as..as."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 45–49 (sf. 50–55, TUT)",
+        "roiTag": "TUT",
+        "action": "John Lennon, Guide to Good Eating."
+      }
+    ],
+    "dailyTacticId": "tactic_closest",
+    "dailyTacticTitle": "Comparative/Superlative Çapası",
+    "dailyTacticSummary": "Boşluğun sağında than varsa -er / more ara; boşluğun solunda the ve sağında of all / in the world / ever varsa -est / most ara. as ___ as arasında sıfat/zarf yalın kalır.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q024",
+      "esogu_2024_02_02_q44",
+      "esogu_2020_09_q025",
+      "esogu_2020_09_q046",
+      "esogu_2020_09_q026",
+      "esogu_2020_09_q047",
+      "esogu_2020_09_q027",
+      "esogu_2020_09_q048"
+    ],
+    "drillLabel": "10 soru Cloze Test (Comparative & Temel Bağlaç) + 4 soru Closest Meaning.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "PDF-REMZI ilk 15 bağlaç (3 dk)",
+        "4 Cloze."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q028",
+        "esogu_2020_09_q049",
+        "esogu_2020_09_q029",
+        "esogu_2020_09_q050",
+        "esogu_2020_09_q030"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "task": "Tablet PDF: PDF-REMZI  — İlk 15 temel bağlacı ekranda tara."
+    }
+  },
+  {
+    "day": 11,
+    "date": "2026-12-18",
+    "dateLabel": "18 Ara Cum",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Present Perfect & For / Since Çekirdeği",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q031",
+      "esogu_2020_09_q032",
+      "esogu_2020_09_q033"
+    ],
+    "videos": [
+      {
+        "title": "Yakın Geçmiş Zaman #51 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=J_isGwapXf4",
+        "durationMin": 19
+      },
+      {
+        "title": "For ve Since #52 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=JJYptFzyxRs",
+        "durationMin": 15,
+        "watchNote": "15 dk, 1.5x = 10 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü51–53 (TUT)",
+        "roiTag": "TUT",
+        "action": "Present Perfect, For & Since, Present Perfect Continuous."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 50–54 (sf. 56–63, TUT)",
+        "roiTag": "TUT",
+        "action": "Letter from George, Nottingham & Bangor."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Since + V2 Altın Kuralı",
+    "dailyTacticSummary": "since (\"-den beri\") bağlı cümlede Simple Past (V2), ana cümlede Present Perfect (have/has V3) ister. (Dikkat: since cümle başındaysa ve anlamı \"çünkü\" ise bu kural çalışmaz!)",
+    "drillQuestionIds": [
+      "esogu_2020_09_q034",
+      "esogu_2020_09_q035",
+      "esogu_2020_09_q036",
+      "esogu_2020_09_q037",
+      "esogu_2020_09_q038",
+      "esogu_2020_09_q039",
+      "esogu_2020_09_q040",
+      "esogu_2020_09_q041"
+    ],
+    "drillLabel": "10 soru Cloze Test (Present Perfect) + WEB-TE-B1 (https://test-english.com/use-of-english/b1/ — 1 adet 4-şıklı B1 Cloze testi).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 Present Perfect / For-Since Cloze sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q042",
+        "esogu_2020_09_q043",
+        "esogu_2020_09_q044",
+        "esogu_2020_09_q045",
+        "esogu_2018_01_15_q01"
+      ]
+    },
+    "pdfTask": {
+      "code": "WEB-TE-B1",
+      "title": "Test-English B1 Use of English",
+      "url": "https://test-english.com/use-of-english/b1/",
+      "task": "4. Uygulama İçi 4-Şıklı Drill: 10 soru Cloze Test (Present Perfect) + WEB-TE-B1 ."
+    }
+  },
+  {
+    "day": 12,
+    "date": "2026-12-19",
+    "dateLabel": "19 Ara Cmt",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Past Perfect & Ölü Tense Elemesi",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q02",
+      "esogu_2018_01_15_q03",
+      "esogu_2018_01_15_q04"
+    ],
+    "videos": [
+      {
+        "title": "Past Perfect Tense #54 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=VOKDenFCcVs",
+        "durationMin": 14
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü54–55 (TUT)",
+        "roiTag": "TUT",
+        "action": "Past Perfect tam çözüm. Ü56–60 (Future Cont./Perfect/in the Past) KESİN ATLA!"
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 55–60 (sf. 64–72, TUT)",
+        "roiTag": "TUT",
+        "action": "Walt Disney, Plane Crash in Peru, Inverness."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Ölü Şık Kara Listesi (%93–100 Yanlış)",
+    "dailyTacticSummary": "Tense sorusunda had been Ving, will be V3, will have been Ving, was/were Ving (while olmadan) şıklarını ilk turda ele. Past Perfect (had V3) için cümlede mutlaka başka bir geçmiş eylem (V2) veya by + geçmiş tarih gerekir.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q05",
+      "esogu_2024_02_02_q80",
+      "esogu_2018_01_15_q06",
+      "esogu_2020_09_q082",
+      "esogu_2018_01_15_q07",
+      "esogu_2020_09_q083",
+      "esogu_2018_01_15_q08",
+      "esogu_2020_09_q084"
+    ],
+    "drillLabel": "15 soru Karma Tense Cloze (ESOGÜ havuzu) + 5 soru Reading.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Ölü Şık Kara Listesi tekrar (2 dk)",
+        "5 Tense Cloze."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q09",
+        "esogu_2020_09_q085",
+        "esogu_2018_01_15_q10",
+        "esogu_2020_09_q086",
+        "esogu_2018_01_15_q11"
+      ]
+    }
+  },
+  {
+    "day": 13,
+    "date": "2026-12-20",
+    "dateLabel": "20 Ara Paz",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "Tenses 25 Soru Taktik Laboratuvarı",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 85,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q12",
+      "esogu_2018_01_15_q13",
+      "esogu_2018_01_15_q14"
+    ],
+    "videos": [
+      {
+        "title": "Hakkı Hoca: Tenses 25 Soru Taktik",
+        "url": "https://www.youtube.com/watch?v=-Yvej4IUvEg",
+        "durationMin": 44,
+        "watchNote": "44 dk → 1.5x hızda ilk 28 dk izle"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 61–66 (sf. 73–82, TUT)",
+        "roiTag": "TUT",
+        "action": "Lacrosse, Kipling, Dreams, Oranges."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Zaman Uyumu (Present ↔ Present, Past ↔ Past)",
+    "dailyTacticSummary": "Bir cümlenin yarısı Past (V2/was/had) ise diğer yarısında Present (V1/is/has/will) şıklarını (genel bilimsel gerçek hariç) anında ele.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q15",
+      "esogu_2018_01_15_q16",
+      "esogu_2018_01_15_q17",
+      "esogu_2018_01_15_q18",
+      "esogu_2018_01_15_q19",
+      "esogu_2018_01_15_q20",
+      "esogu_2018_01_15_q21",
+      "esogu_2018_01_15_q22"
+    ],
+    "drillLabel": "15 soru ESOGÜ Tense Cloze + Yanlış Otopsisi Defteri temizliği.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Yanlış Otopsisi Defterinden 7 soru çöz."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q23",
+        "esogu_2018_01_15_q24",
+        "esogu_2018_01_15_q25",
+        "esogu_2018_01_15_q26",
+        "esogu_2018_01_15_q27"
+      ]
+    },
+    "pdfTask": {
+      "code": "WEB-TE-B1",
+      "title": "Test-English B1 Use of English",
+      "url": "https://test-english.com/use-of-english/b1/",
+      "task": "Tablet Online: WEB-TE-B1 ."
+    }
+  },
+  {
+    "day": 14,
+    "date": "2026-12-21",
+    "dateLabel": "21 Ara Pzt",
+    "phase": 2,
+    "phaseTitle": "Modals, Perfect Zamanlar & Yarım Deneme #1",
+    "title": "60 dk)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 90,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q01",
+      "hakkari_erasmus_q02",
+      "hakkari_erasmus_q03"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 67–70 (sf. 84–89, TUT)",
+        "roiTag": "TUT",
+        "action": "Postage Stamp, Volcanoes (deneme öncesi 10 dk sıcak okuma)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "60 Dakika Yarım Deneme Pacing",
+    "dailyTacticSummary": "20 Cloze (25 dk) → 13 Hızlı Net (15 dk) → 7 Reading (15 dk) → Son 5 dk 0 Boş kontrolü. Bir soruya 90 sn'den fazla takılma, işaretle geç!",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q04",
+      "esogu_2020_09_q087",
+      "esogu_2024_02_02_q46",
+      "hakkari_erasmus_q05",
+      "esogu_2020_09_q088"
+    ],
+    "drillLabel": "40 Soru · 60 Dakika Zamanlı ESOGÜ Yarım Denemesi + 20 dk Hata Otopsisi. Hedef: ≥18–22/40 (~45–55p bandı).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "(Yarım denemeyi ertesi güne alma; en azından 10 soruluk zamanlı Cloze bloğu yap) 3 ısınma",
+        "10 soruluk 12 dk Cloze testi."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q06",
+        "esogu_2020_09_q089",
+        "esogu_2024_02_02_q47",
+        "hakkari_erasmus_q07",
+        "esogu_2020_09_q090"
+      ]
+    },
+    "mockPresetId": "half_40"
+  },
+  {
+    "day": 15,
+    "date": "2026-12-22",
+    "dateLabel": "22 Ara Sal",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "Zarf (-ly), Belirteç & Too/Enough",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 75,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q08",
+      "hakkari_erasmus_q09",
+      "hakkari_erasmus_q10"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü61–62, Ü65, Ü70 (TUT)",
+        "roiTag": "TUT",
+        "action": "Adverbs -ly, Indefinite Pronouns, The, Too/Enough. Ü63–64, Ü66–69 (HIZLI GEÇ, 10 dk). Ü71 (Question Tags) ATLA!"
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 71–76 (sf. 91–101, TUT)",
+        "roiTag": "TUT",
+        "action": "Coal, Cars of the Future, Electricity, Cigarette Smoking."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Kelime Türü Röntgeni",
+    "dailyTacticSummary": "Boşluk bir fiili veya sıfatı niteliyorsa zarf (-ly), bir ismin önündeyse sıfat gelir. be / become / seem / remain fiillerinden sonra zarf değil sıfat gelir (remain silent, silently değil!).",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q11",
+      "hakkari_erasmus_q12",
+      "hakkari_erasmus_q13",
+      "hakkari_erasmus_q14",
+      "hakkari_erasmus_q15",
+      "hakkari_erasmus_q16",
+      "hakkari_erasmus_q17",
+      "hakkari_erasmus_q18"
+    ],
+    "drillLabel": "12 soru Cloze Test (Kelime türü / Zarf / Belirteç).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "ÇÖ1 Ü61 (-ly) 3 dk",
+        "5 Cloze."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q19",
+        "hakkari_erasmus_q20",
+        "hakkari_erasmus_q21",
+        "hakkari_erasmus_q22",
+        "hakkari_erasmus_q23"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-PET",
+      "title": "EngExam PET (B1) Practice Tests PDF",
+      "url": "https://engexam.info/b1-preliminary-pet-practice-tests/",
+      "task": "Tablet PDF: PDF-PET ."
+    }
+  },
+  {
+    "day": 16,
+    "date": "2026-12-23",
+    "dateLabel": "23 Ara Çar",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "Gerunds & Infinitives + ERASMUS BAŞVURUSU!",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q051",
+      "esogu_2018_01_15_q28",
+      "esogu_2018_01_15_q29"
+    ],
+    "videos": [
+      {
+        "title": "Gerunds & Infinitives #72 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=fY9zGe94hK4",
+        "durationMin": 24,
+        "watchNote": "24 dk → 1.5x = 16 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü72 (TUT)",
+        "roiTag": "TUT",
+        "action": "Gerunds & Infinitives tam çözüm; Ü73–75 (HIZLI GEÇ, 10 dk) (Would rather, Used to)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 77–82 (sf. 102–113, TUT)",
+        "roiTag": "TUT",
+        "action": "Microscopic Organisms, Mars, Geothermal Energy, Bali."
+      }
+    ],
+    "dailyTacticId": "tactic_closest",
+    "dailyTacticTitle": "Edat + V-ing & Sıfat + to V1 Kilidi",
+    "dailyTacticSummary": "Boşluğun hemen solunda edat (in, on, of, for, by, without, despite, look forward to) varsa %99 V-ing gelir. Boşluğun solunda sıfat (easy, difficult, essential, likely) varsa %99 to V1 gelir.",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q24",
+      "esogu_2018_01_15_q30",
+      "hakkari_erasmus_q25",
+      "esogu_2018_01_15_q31",
+      "hakkari_erasmus_q26",
+      "esogu_2018_01_15_q32",
+      "hakkari_erasmus_q27",
+      "esogu_2024_02_02_q41"
+    ],
+    "drillLabel": "10 soru Cloze Test (Gerund/Infinitive) + 4 soru Closest Meaning.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 V-ing / to V1 Cloze sorusu (",
+        "başvuru hatırlatıcısı)."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q28",
+        "esogu_2024_02_02_q42",
+        "hakkari_erasmus_q29",
+        "esogu_2024_02_02_q43",
+        "hakkari_erasmus_q30"
+      ]
+    },
+    "adminAlert": "ESOGÜ Erasmus+ Başvuru Penceresi BUGÜN AÇILDI (23 Ara – 7 Oca 23:59)! Bugün 10 dk ayırıp iro.ogu.edu.tr üzerinden başvurunu başlat."
+  },
+  {
+    "day": 17,
+    "date": "2026-12-24",
+    "dateLabel": "24 Ara Per",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "If Clauses Type 1 & Type 2",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q44",
+      "esogu_2020_09_q046",
+      "esogu_2020_09_q047"
+    ],
+    "videos": [
+      {
+        "title": "If Clause Type 1 #76 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=m1gcaMUrSFg",
+        "durationMin": 13
+      },
+      {
+        "title": "If Clause Type 2 #77 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=KM7y9u9tFE8",
+        "durationMin": 14
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü76–77 (TUT)",
+        "roiTag": "TUT",
+        "action": "If Type 1 & Type 2 tam çözüm."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 83–88 (sf. 115–125, TUT)",
+        "roiTag": "TUT",
+        "action": "Life in Space, Olympic Marathon, Tech Revolution, Tornadoes."
+      }
+    ],
+    "dailyTacticId": "tactic_closest",
+    "dailyTacticTitle": "If Simetri Tablosu",
+    "dailyTacticSummary": "If + V1 → will/can/may V1 (Type 1) · If + V2/were → would/could V1 (Type 2). If yan cümlesinde will / would ASLA bulunmaz! Unless = If ... not (olumluya bağlanır, zıtlık verir).",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q01",
+      "esogu_2020_09_q048",
+      "esogu_2024_02_02_q02",
+      "esogu_2020_09_q049",
+      "esogu_2024_02_02_q03",
+      "esogu_2020_09_q050",
+      "esogu_2024_02_02_q04",
+      "esogu_2020_09_q051"
+    ],
+    "drillLabel": "10 soru Cloze Test (Conditionals) + 4 soru Closest Meaning.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "If Type 1–2 şeması (2 dk)",
+        "5 Conditional Cloze."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q05",
+        "esogu_2018_01_15_q28",
+        "esogu_2024_02_02_q06",
+        "esogu_2018_01_15_q29",
+        "esogu_2024_02_02_q07"
+      ]
+    }
+  },
+  {
+    "day": 18,
+    "date": "2026-12-25",
+    "dateLabel": "25 Ara Cum",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "If Type 3, Wish & Past Modals",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 85,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q48",
+      "esogu_2020_09_q071",
+      "esogu_2020_09_q072"
+    ],
+    "videos": [
+      {
+        "title": "If Type 3 & Mixed #78 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=wI9YF9Wslo8",
+        "durationMin": 16
+      },
+      {
+        "title": "Past Modals #80 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=ZdIyBlyicQI",
+        "durationMin": 17
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü78–80 (TUT)",
+        "roiTag": "TUT",
+        "action": "If Type 3, Wish, Past Modals."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 89–94 (sf. 127–135, TUT)",
+        "roiTag": "TUT",
+        "action": "Industrial Medicine, Learning About Computers, Skyscrapers (B1 Giriş!)."
+      }
+    ],
+    "dailyTacticId": "tactic_situation",
+    "dailyTacticTitle": "Past Modal 4'lü Kodu (Restatement Altını)",
+    "dailyTacticSummary": "should have V3 = yapmalıydı (yapmadı, pişmanlık) · must have V3 = kesin yapmıştır (güçlü geçmiş tahmin) · can't have V3 = yapmış olamaz · could have V3 = yapabilirdi (yapmadı).",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q08",
+      "esogu_2020_09_q073",
+      "esogu_2018_01_15_q30",
+      "esogu_2024_02_02_q09",
+      "esogu_2020_09_q074",
+      "esogu_2018_01_15_q31",
+      "esogu_2024_02_02_q10",
+      "esogu_2020_09_q075"
+    ],
+    "drillLabel": "10 soru Cloze Test + 4 soru Situation + 4 soru Closest Meaning.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Past Modal 4'lü kodu (2 dk)",
+        "5 Past Modal sorusu."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q11",
+        "esogu_2018_01_15_q46",
+        "esogu_2018_01_15_q32",
+        "esogu_2024_02_02_q12",
+        "esogu_2018_01_15_q47"
+      ]
+    }
+  },
+  {
+    "day": 19,
+    "date": "2026-12-26",
+    "dateLabel": "26 Ara Cmt",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "Passive Voice (Edilgen Çatı — be + V3)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 85,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q13",
+      "esogu_2024_02_02_q14",
+      "esogu_2024_02_02_q15"
+    ],
+    "videos": [
+      {
+        "title": "Passive Voice #81 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=U415FsKeE2g",
+        "durationMin": 18
+      },
+      {
+        "title": "Edilgenlik #82 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=lK3CgfdyZh8",
+        "durationMin": 18,
+        "watchNote": "18 dk → 1.5x = 12 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü81–82 (TUT)",
+        "roiTag": "TUT",
+        "action": "Passive Voice & Edilgenlik tam çözüm."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 95–100 (sf. 136–144, TUT)",
+        "roiTag": "TUT",
+        "action": "Acid Rain (1)-(2), The Kon-Tiki Voyage 1947."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Boşluğun Sağına Bak (Nesne Testi)",
+    "dailyTacticSummary": "Geçişli bir fiilden hemen sonra nesne (isim) varsa cümle Active, boşluktan hemen sonra edat (by, in, to, with, for) / nokta / bağlaç varsa %90 Passive (be + V3) olur. (İstisna: occur, happen, exist, consist, emerge asla passive olmaz!)",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q16",
+      "esogu_2024_02_02_q17",
+      "esogu_2024_02_02_q18",
+      "esogu_2024_02_02_q19",
+      "esogu_2024_02_02_q20",
+      "esogu_2024_02_02_q21",
+      "esogu_2024_02_02_q22",
+      "esogu_2024_02_02_q23"
+    ],
+    "drillLabel": "15 soru Active/Passive Cloze + WEB-TE-B1P (https://test-english.com/use-of-english/b1-b2/ — 1 Cloze testi).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Nesne Testi ile 7 hızlı Active/Passive Cloze."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q24",
+        "esogu_2024_02_02_q25",
+        "esogu_2024_02_02_q26",
+        "esogu_2024_02_02_q27",
+        "esogu_2024_02_02_q28"
+      ]
+    },
+    "pdfTask": {
+      "code": "WEB-TE-B1",
+      "title": "Test-English B1 Use of English",
+      "url": "https://test-english.com/use-of-english/b1/",
+      "task": "4. Uygulama İçi 4-Şıklı Drill: 15 soru Active/Passive Cloze + WEB-TE-B1P ."
+    }
+  },
+  {
+    "day": 20,
+    "date": "2026-12-27",
+    "dateLabel": "27 Ara Paz",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "Relative Clauses (Who/Which/Whose) & Kısaltma (V-ing/V3)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 90,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q29",
+      "esogu_2024_02_02_q30",
+      "esogu_2024_02_02_q31"
+    ],
+    "videos": [
+      {
+        "title": "Relative Pronouns #83 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=RP-g0OoowcU",
+        "durationMin": 23,
+        "watchNote": "23 dk → 1.5x = 15 dk"
+      },
+      {
+        "title": "10 Kuralla Relative Clause & Kısaltma",
+        "url": "https://www.youtube.com/watch?v=R26w2d6ftwA",
+        "durationMin": 35,
+        "watchNote": "35 dk → 1.5x ilk 22 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü83–84 (TUT)",
+        "roiTag": "TUT",
+        "action": "Relative Pronouns & Adjective Clauses."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 101–108 (sf. 146–162, TUT)",
+        "roiTag": "TUT",
+        "action": "U.S. Cities, Arts or Science, Losing Fertile Land, Money."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Relative 3 Altın Kilit",
+    "dailyTacticSummary": "(1) Virgül (,) ve edat (in/on/of) sonrasına that ASLA gelmez! (2) whose + artikelsiz isim (whose car, whose the car değil). (3) Kısaltmada boşluk sonrası nesne varsa V-ing, yoksa V3; being V3 / having been V3 neredeyse her zaman elenir.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q32",
+      "esogu_2024_02_02_q33",
+      "esogu_2024_02_02_q34",
+      "esogu_2024_02_02_q35",
+      "esogu_2024_02_02_q36",
+      "esogu_2024_02_02_q37",
+      "esogu_2024_02_02_q38",
+      "esogu_2024_02_02_q39"
+    ],
+    "drillLabel": "15 soru Relative Clause & Reduction Cloze (ESOGÜ havuzu).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Virgül/that ve V-ing/V3 testiyle 7 RC sorusu."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q40",
+        "esogu_2020_09_q001",
+        "esogu_2020_09_q002",
+        "esogu_2020_09_q003",
+        "esogu_2020_09_q004"
+      ]
+    }
+  },
+  {
+    "day": 21,
+    "date": "2026-12-28",
+    "dateLabel": "28 Ara Pzt",
+    "phase": 3,
+    "phaseTitle": "Gerund/Inf, Conditionals, Passive, Relative & Tam Deneme #1",
+    "title": "ESOGÜ 2018)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 145,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q005",
+      "esogu_2020_09_q006",
+      "esogu_2020_09_q007"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 109–114 (sf. 164–172, opsiyonel hafif tarama)",
+        "roiTag": "SEÇİLİ",
+        "action": "Sadece deneme sonrası enerji kalırsa 2 metin (Cashless Society, Solar Energy)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "120 Dakika Resmi ESOGÜ Triage Provası",
+    "dailyTacticSummary": "0–20 dk Hızlı Net (Situation+Dialogue+Translation+Closest+ParaComp) → 20–65 dk Cloze 40 soru → 65–75 dk SentComp+Irrelevant → 75–110 dk Reading 13 soru → 110–120 dk 0 Boş Kilidi.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q008",
+      "esogu_2020_09_q091",
+      "esogu_2020_09_q070",
+      "esogu_2020_09_q009",
+      "esogu_2020_09_q092"
+    ],
+    "drillLabel": "ESOGÜ 2018 Resmi 80 Soru (120 dk Zamanlı) + 25 dk Hata Otopsisi. Hedef: ≥38–44/80 (47.5–55p — 46 BARAJI AŞILDI!).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "(Tam deneme iptal edilmez; ama çok yorgunsan 40 soruluk 1. yarıyı bugün 60 dk'da, 2. yarıyı yarın çöz) 3 ısınma",
+        "10 Cloze."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q010",
+        "esogu_2020_09_q093",
+        "esogu_2018_01_15_q41",
+        "esogu_2020_09_q011",
+        "esogu_2020_09_q094"
+      ]
+    },
+    "mockPresetId": "esogu_2018"
+  },
+  {
+    "day": 22,
+    "date": "2026-12-29",
+    "dateLabel": "29 Ara Sal",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "Prepositions & So/Such/Other",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q012",
+      "esogu_2020_09_q013",
+      "esogu_2020_09_q014"
+    ],
+    "videos": [
+      {
+        "title": "7 Soruda Preposition Teknikleri — Akın Dil",
+        "url": "https://www.youtube.com/watch?v=M4fAPguM1Xg",
+        "durationMin": 42,
+        "watchNote": "42 dk → 1.5x ilk 24 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü86–87, Ü90 (TUT) (So/Such that, All/Most+of,",
+        "roiTag": "TUT",
+        "action": "Ü86–87, Ü90 (TUT) (So/Such that, All/Most+of, Other/Another); Ü85, Ü88–89 (HIZLI GEÇ, 10 dk) (Causative, Reported Speech)."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 115–120 (sf. 173–182, TUT)",
+        "roiTag": "TUT",
+        "action": "Desalination, Renewable Resources, Work at Home."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Preposition Collocation Refleksi",
+    "dailyTacticSummary": "throughout + zaman/yer (\"boyunca\"), by + %/rakam (\"oranında artmak/azalmak\"), in + artış/azalış + of (an increase in), depend on / result in / lead to / consist of / suffer from.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q015",
+      "esogu_2020_09_q016",
+      "esogu_2020_09_q017",
+      "esogu_2020_09_q018",
+      "esogu_2020_09_q019",
+      "esogu_2020_09_q020",
+      "esogu_2020_09_q021",
+      "esogu_2020_09_q022"
+    ],
+    "drillLabel": "15 soru Preposition & Determiner Cloze + PDF-AWL Sublist 1 hızlı tarama (https://www.wgtn.ac.nz/lals/resources/academicwordlist/sublist-families).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 Preposition Cloze."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q023",
+        "esogu_2020_09_q024",
+        "esogu_2020_09_q025",
+        "esogu_2020_09_q026",
+        "esogu_2020_09_q027"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-AWL",
+      "title": "AWL Academic Word List (Sublist 1–4)",
+      "url": "https://www.wgtn.ac.nz/lals/resources/academicwordlist/sublist-families",
+      "task": "4. Uygulama İçi 4-Şıklı Drill: 15 soru Preposition & Determiner Cloze + PDF-AWL Sublist 1 hızlı tarama ."
+    }
+  },
+  {
+    "day": 23,
+    "date": "2026-12-30",
+    "dateLabel": "30 Ara Çar",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "ALTIN ROI: Zıtlık Bağlaçları (Although/Despite/However/Whereas)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 85,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q49",
+      "esogu_2024_02_02_q50",
+      "esogu_2024_02_02_q51"
+    ],
+    "videos": [
+      {
+        "title": "Although, Despite, However #91 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=gIsliufMNhY",
+        "durationMin": 19
+      },
+      {
+        "title": "While, Whereas, Otherwise #92 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=BLQ5zoEGZ8Y",
+        "durationMin": 16
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü91–92 (TUT",
+        "roiTag": "ALTIN ROI",
+        "action": "ALTIN ROI) — Tam yazarak çöz!"
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 121–126 (sf. 184–195, TUT)",
+        "roiTag": "TUT",
+        "action": "Industrial Pollution, Food, Rural Migration."
+      }
+    ],
+    "dailyTacticId": "tactic_sentence",
+    "dailyTacticTitle": "+SVO vs +NP (Bağlaç Şampiyonu)",
+    "dailyTacticSummary": "ESOGÜ bağlaç sorularının %38.4'ü zıtlıktır. Boşluktan sonra tam cümle (S+V) varsa although / even though / while / whereas; yalnız isim öbeği (NP / V-ing) varsa despite / in spite of; noktalı virgül/nokta+virgül (; ___,) varsa however / nevertheless gelir.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q028",
+      "esogu_2024_02_02_q52",
+      "esogu_2020_09_q029",
+      "esogu_2020_09_q052",
+      "esogu_2020_09_q030",
+      "esogu_2020_09_q053",
+      "esogu_2020_09_q031",
+      "esogu_2020_09_q054"
+    ],
+    "drillLabel": "15 soru Zıtlık Bağlacı Cloze & Sentence Completion.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "PDF-REMZI Zıtlık tablosu (2 dk)",
+        "5 zıtlık sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q032",
+        "esogu_2020_09_q055",
+        "esogu_2020_09_q033",
+        "esogu_2020_09_q056",
+        "esogu_2020_09_q034"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "task": "Acil Kurtarma (10 dk): 3 ısınma + PDF-REMZI Zıtlık tablosu (2 dk) + 5 zıtlık sorusu."
+    }
+  },
+  {
+    "day": 24,
+    "date": "2026-12-31",
+    "dateLabel": "31 Ara Per",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "ALTIN ROI: İkili, Sebep-Sonuç & Amaç/Koşul Bağlaçları",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 85,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q035",
+      "esogu_2020_09_q036",
+      "esogu_2020_09_q037"
+    ],
+    "videos": [
+      {
+        "title": "Ece Hoca: İngilizce Bağlaç Soru Çözümü",
+        "url": "https://www.youtube.com/watch?v=K7WAhLwfg0Q",
+        "durationMin": 38,
+        "watchNote": "38 dk → 1.5x = 25 dk"
+      },
+      {
+        "title": "Özer Kiraz #93",
+        "url": "https://www.youtube.com/watch?v=O_iG1BiaUyE",
+        "durationMin": 15
+      },
+      {
+        "title": "Özer Kiraz #94",
+        "url": "https://www.youtube.com/watch?v=m7PBx7lZtZ0",
+        "durationMin": 15
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü93–98 (TUT",
+        "roiTag": "ALTIN ROI",
+        "action": "ALTIN ROI) — Both..and, Not only..but also, Because/Due to, Therefore, In case, So that, Even if."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 127–132 (sf. 197–206, TUT)",
+        "roiTag": "TUT",
+        "action": "What Happened to the Dinosaurs?, Pet-Lovers, Business Goes Green."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Zehirli Çeldirici Elemesi",
+    "dailyTacticSummary": "in case (%2 isabet), as long as (%3), only if (%5.6), as if (~%0) şıklarda çok sık çeldirici olarak durur — güçlü anlam kanıtı yoksa önce however / even though / despite / because of / thanks to / not only..but also adaylarını test et.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q038",
+      "esogu_2020_09_q057",
+      "esogu_2020_09_q039",
+      "esogu_2018_01_15_q33",
+      "esogu_2020_09_q040",
+      "esogu_2018_01_15_q34",
+      "esogu_2020_09_q041",
+      "esogu_2018_01_15_q35"
+    ],
+    "drillLabel": "15 soru Karma Bağlaç Cloze + PDF-FCE (https://engexam.info/fce-reading-and-use-of-english-practice-tests/ — 1 adet FCE Part 1 Cloze).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 Bağlaç Cloze sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q042",
+        "esogu_2018_01_15_q36",
+        "esogu_2020_09_q043",
+        "adapted_tr_sc_01",
+        "esogu_2020_09_q044"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-FCE",
+      "title": "EngExam FCE (B2) Use of English PDF",
+      "url": "https://engexam.info/fce-reading-and-use-of-english-practice-tests/",
+      "task": "4. Uygulama İçi 4-Şıklı Drill: 15 soru Karma Bağlaç Cloze + PDF-FCE ."
+    }
+  },
+  {
+    "day": 25,
+    "date": "2027-01-01",
+    "dateLabel": "1 Oca Cum",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "Noun Clauses (that/what/whether) & Çeviri Taktikleri",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "adapted_tr_en2tr_04",
+      "adapted_tr_en2tr_05",
+      "adapted_tr_en2tr_06"
+    ],
+    "videos": [
+      {
+        "title": "Noun Clause #99 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=JPn19ZDOgRw",
+        "durationMin": 14
+      },
+      {
+        "title": "Çeviri Taktikleri — English Mood",
+        "url": "https://www.youtube.com/watch?v=yC9n0nfWER4",
+        "durationMin": 32,
+        "watchNote": "32 dk → 1.5x ilk 20 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü99 (TUT)",
+        "roiTag": "TUT",
+        "action": "Noun Clauses tam çözüm."
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 133–138 (sf. 208–217, TUT)",
+        "roiTag": "TUT",
+        "action": "Vegetarianism ve B1 son blok metinleri."
+      }
+    ],
+    "dailyTacticId": "tactic_translation",
+    "dailyTacticTitle": "That vs What Simetrisi",
+    "dailyTacticSummary": "Boşluktan sonraki cümle tam (S+V+O) ise that (\"-dığı\"), özne veya nesne eksikse what (\"ne / -dığı şey\") gelir. whether ... or not ikilisi edat sonrasına gelebilir ama if edat sonrasına asla gelmez!",
+    "drillQuestionIds": [
+      "adapted_tr_en2tr_07",
+      "adapted_tr_tr2en_01",
+      "esogu_2020_09_q045",
+      "adapted_tr_en2tr_08",
+      "adapted_tr_tr2en_02",
+      "esogu_2018_01_15_q01",
+      "adapted_tr_en2tr_09",
+      "adapted_tr_tr2en_03"
+    ],
+    "drillLabel": "10 soru Noun Clause Cloze + 6 soru Translation (EN↔TR).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "4 Translation",
+        "3 Noun Clause Cloze."
+      ],
+      "questionIds": [
+        "adapted_tr_en2tr_10",
+        "adapted_tr_tr2en_04",
+        "esogu_2018_01_15_q02",
+        "esogu_2024_02_02_q60",
+        "adapted_tr_tr2en_05"
+      ]
+    }
+  },
+  {
+    "day": 26,
+    "date": "2027-01-02",
+    "dateLabel": "2 Oca Cmt",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "ÇÖ1 BİTİŞ! + Cloze 6 Taktik",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 80,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q03",
+      "esogu_2018_01_15_q04",
+      "esogu_2018_01_15_q05"
+    ],
+    "videos": [
+      {
+        "title": "What to / Wherever #100 — Özer Kiraz",
+        "url": "https://www.youtube.com/watch?v=eQccBqtagic",
+        "durationMin": 16
+      },
+      {
+        "title": "Cloze Test 6 Taktik — Hakanhoca King",
+        "url": "https://www.youtube.com/watch?v=YwZioWmQ-aA",
+        "durationMin": 9
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "ceviriyle_ogren_1",
+        "bookTitle": "Çeviriyle Öğren 1",
+        "range": "Ü100 (TUT",
+        "roiTag": "TUT",
+        "action": "FİNAL ÜNİTESİ) — KİTAP TAMAMLANDI!"
+      },
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 139–144 (sf. 219–230, TUT",
+        "roiTag": "TUT",
+        "action": "ALTIN BAND GİRİŞ) — The Ozone Layer, Consumer Society, Phobias."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Cloze 30 Saniye Pasaj Tarama",
+    "dailyTacticSummary": "5 boşluklu bir Cloze pasajında asla 1. boşluktan kör dalma. Önce 30 saniyede pasajın zamanını (Past mı Present mı?) ve tonunu (+/-) belirle, sonra 5 boşluğu art arda çöz.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q06",
+      "esogu_2018_01_15_q07",
+      "esogu_2018_01_15_q08",
+      "esogu_2018_01_15_q09",
+      "esogu_2018_01_15_q10",
+      "esogu_2018_01_15_q11",
+      "esogu_2018_01_15_q12",
+      "esogu_2018_01_15_q13"
+    ],
+    "drillLabel": "15 soru (3 tam pasaj) ESOGÜ Cloze Test + WEB-TE-B2 (https://test-english.com/use-of-english/b2/ — 1 Cloze).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Cloze Test 6 Taktik (9 dk video) veya 5 Cloze sorusu."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q14",
+        "esogu_2018_01_15_q15",
+        "esogu_2018_01_15_q16",
+        "esogu_2018_01_15_q17",
+        "esogu_2018_01_15_q18"
+      ]
+    },
+    "pdfTask": {
+      "code": "WEB-TE-B2",
+      "title": "Test-English B2 Use of English",
+      "url": "https://test-english.com/use-of-english/b2/",
+      "task": "4. Uygulama İçi 4-Şıklı Drill: 15 soru (3 tam pasaj) ESOGÜ Cloze Test + WEB-TE-B2 ."
+    }
+  },
+  {
+    "day": 27,
+    "date": "2027-01-03",
+    "dateLabel": "3 Oca Paz",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "ESOGÜ 2020)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 150,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q19",
+      "esogu_2018_01_15_q20",
+      "esogu_2018_01_15_q21"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 145–148 (sf. 232–238, opsiyonel 2 metin)",
+        "roiTag": "SEÇİLİ",
+        "action": "White Lies, Food Additives."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Deneme Sonrası 4 Etiketli Otopsi",
+    "dailyTacticSummary": "Her yanlışı 1 etikete yaz: E1 (Kelime bilmedim), E2 (Gramer/Bağlaç kuralı kaçırdım), E3 (Dikkat/Zaman), E4 (Taktik tuzağı). Finallerde yalnız E2 ve E4 boşluklarını kapatacağız.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q22",
+      "esogu_2020_09_q095",
+      "esogu_2018_01_15_q23",
+      "esogu_2020_09_q096",
+      "esogu_2018_01_15_q24"
+    ],
+    "drillLabel": "ESOGÜ 2020 Resmi 80 Soru (120 dk Zamanlı) + 30 dk Otopsi. Hedef: ≥44–48/80 (55–60p — GÜVENLİ BAND!).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Yanlış Otopsisi Defterinden 7 soru (tam denemeyi 40",
+        "40 bölebilirsin)."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q25",
+        "esogu_2020_09_q097",
+        "esogu_2018_01_15_q26",
+        "esogu_2020_09_q098",
+        "esogu_2018_01_15_q27"
+      ]
+    },
+    "mockPresetId": "esogu_2020"
+  },
+  {
+    "day": 28,
+    "date": "2027-01-04",
+    "dateLabel": "4 Oca Pzt",
+    "phase": 4,
+    "phaseTitle": "Akademik Bağlaçlar (Altın ROI), Noun Clauses & Tam Deneme #2",
+    "title": "Final: Sembolik Hesaplama (14:00)",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q099",
+      "esogu_2020_09_q100",
+      "esogu_2020_09_q101"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 149 (sf. 240, 1 metin",
+        "roiTag": "TUT",
+        "action": "8 dk) — Body Language (yalnız T/F + refers to)."
+      }
+    ],
+    "dailyTacticId": "tactic_reading",
+    "dailyTacticTitle": "Reading refers to Garanti Puan",
+    "dailyTacticSummary": "\"What does it/they/this refer to?\" sorularında cevap %95 bir önceki cümlenin öznesi veya nesnesidir; tekil/çoğul uyumuyla 2 şık anında elenir.",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q01",
+      "esogu_2020_09_q102",
+      "hakkari_erasmus_q02",
+      "esogu_2020_09_q103",
+      "hakkari_erasmus_q03",
+      "esogu_2020_09_q104"
+    ],
+    "drillLabel": "10 soru ESOGÜ Cloze Test (2 tam pasaj, 12 dk) + 5 dakikalık Yanlış Defteri.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 hızlı Cloze",
+        "2 dk PDF-REMZI göz atma."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q04",
+        "esogu_2020_09_q105",
+        "hakkari_erasmus_q05",
+        "esogu_2018_01_15_q61",
+        "hakkari_erasmus_q06"
+      ]
+    },
+    "finalExamNote": "Final: Sembolik Hesaplama (14:00)",
+    "pdfTask": {
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "task": "Acil Kurtarma (10 dk): 3 ısınma + 5 hızlı Cloze + 2 dk PDF-REMZI göz atma."
+    }
+  },
+  {
+    "day": 29,
+    "date": "2027-01-05",
+    "dateLabel": "5 Oca Sal",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "TBB I Final Hazırlık Günü",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "hakkari_erasmus_q07",
+      "hakkari_erasmus_q08",
+      "hakkari_erasmus_q09"
+    ],
+    "videos": [
+      {
+        "title": "Ece Hoca Cloze Test",
+        "url": "https://www.youtube.com/watch?v=bO3GfswLQi0",
+        "durationMin": 33,
+        "watchNote": "33 dk → 1.5x yalnız ilk 12 dk izle"
+      }
+    ],
+    "bookTasks": [],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Cloze Reduction İstisnası",
+    "dailyTacticSummary": "regard / consider / view fiilleri nesnesiz kalınca pasif (considered) olur; make / let aktifte yalın V1, pasifte to V1 ister.",
+    "drillQuestionIds": [
+      "hakkari_erasmus_q10",
+      "hakkari_erasmus_q11",
+      "hakkari_erasmus_q12",
+      "hakkari_erasmus_q13",
+      "hakkari_erasmus_q14",
+      "hakkari_erasmus_q15"
+    ],
+    "drillLabel": "5 soru ESOGÜ Cloze (1 tam pasaj, 5 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "WEB-FLOJ 8 soruluk tek Cloze testi."
+      ],
+      "questionIds": [
+        "hakkari_erasmus_q16",
+        "hakkari_erasmus_q17",
+        "hakkari_erasmus_q18",
+        "hakkari_erasmus_q19",
+        "hakkari_erasmus_q20"
+      ]
+    },
+    "finalExamNote": "TBB I Final Hazırlık Günü",
+    "pdfTask": {
+      "code": "WEB-FLOJ",
+      "title": "Flo-Joe FCE Part 1 Cloze",
+      "url": "https://www.flo-joe.co.uk/fce/students/tests/tsrd1.htm",
+      "task": "Tablet Online: WEB-FLOJ ."
+    }
+  },
+  {
+    "day": 30,
+    "date": "2027-01-06",
+    "dateLabel": "6 Oca Çar",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "Final: TBB I (10:00)",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "adapted_tr_sc_02",
+      "adapted_tr_sc_03",
+      "adapted_tr_sc_04"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 153 (sf. 247, 1 metin",
+        "roiTag": "TUT",
+        "action": "8 dk) — Computers (yalnız T/F + refers to)."
+      }
+    ],
+    "dailyTacticId": "tactic_sentence",
+    "dailyTacticTitle": "Cümle Tamamlama 3'lü Filtre",
+    "dailyTacticSummary": "(1) Zaman uyumu (Past↔Past, Present↔Present), (2) Referans zamir eşleşmesi (şıktaki they/this/such kökteki isme oturmalı), (3) Bağlaç yönü (although varsa +/- zıtlık şart).",
+    "drillQuestionIds": [
+      "adapted_tr_sc_05",
+      "hakkari_erasmus_q21",
+      "adapted_tr_sc_06",
+      "hakkari_erasmus_q22",
+      "adapted_tr_sc_07",
+      "hakkari_erasmus_q23"
+    ],
+    "drillLabel": "8 soru Sentence Completion + 5 soru Cloze (15 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Sentence Completion."
+      ],
+      "questionIds": [
+        "adapted_tr_sc_08",
+        "hakkari_erasmus_q24",
+        "adapted_tr_sc_09",
+        "hakkari_erasmus_q25",
+        "adapted_tr_sc_10"
+      ]
+    },
+    "finalExamNote": "Final: TBB I (10:00)"
+  },
+  {
+    "day": 31,
+    "date": "2027-01-07",
+    "dateLabel": "7 Oca Per",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "Final: Modern Cebir (12:00) + BAŞVURU SON GÜN!",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q57",
+      "esogu_2024_02_02_q58",
+      "esogu_2024_02_02_q59"
+    ],
+    "videos": [],
+    "bookTasks": [],
+    "dailyTacticId": "tactic_paragraph",
+    "dailyTacticTitle": "Paragraf Tamamlama Sağ-Komşu Kuralı",
+    "dailyTacticSummary": "Boşluktan sonraki ilk cümlede However, This problem, For example, Consequently gibi bir geçiş varsa cevap %80 boşluğun sağındaki bu köprüyle kilitlenir.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q076",
+      "hakkari_erasmus_q26",
+      "esogu_2020_09_q077",
+      "hakkari_erasmus_q27",
+      "esogu_2020_09_q078",
+      "hakkari_erasmus_q28"
+    ],
+    "drillLabel": "6 soru Paragraph Completion + 5 soru Cloze (15 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Cloze",
+        "Başvuru portal teyidi."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q079",
+        "hakkari_erasmus_q29",
+        "esogu_2020_09_q080",
+        "hakkari_erasmus_q30",
+        "esogu_2020_09_q081"
+      ]
+    },
+    "finalExamNote": "Final: Modern Cebir (12:00) + BAŞVURU SON GÜN!",
+    "adminAlert": "ESOGÜ Erasmus+ Başvuru Son Günü (23:59)! Başvurunun onaylı olduğunu OBS / İRO portalından kesin teyit et.",
+    "pdfTask": {
+      "code": "WEB-EXENG",
+      "title": "Exam English FCE Part 1",
+      "url": "https://www.examenglish.com/FCE/fce_use_of_english_part1.htm",
+      "task": "Tablet Online: WEB-EXENG ."
+    }
+  },
+  {
+    "day": 32,
+    "date": "2027-01-08",
+    "dateLabel": "8 Oca Cum",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "ÇİFTE FİNAL: Mat. Yazım (14:00) + Analiz III (16:00)",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 20,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q42",
+      "esogu_2018_01_15_q43",
+      "esogu_2018_01_15_q44"
+    ],
+    "videos": [],
+    "bookTasks": [],
+    "dailyTacticId": "tactic_dialogue",
+    "dailyTacticTitle": "Diyalogda Alt Satır Kilidi",
+    "dailyTacticSummary": "Diyalog tamamlamada boşluğun üstünden çok hemen altındaki cevabın açılış sinyaline (Not really..., Actually, I prefer..., That's why...) bak; soru/cevap asimetrisi 2 şıkkı anında eler.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q45",
+      "esogu_2018_01_15_q48",
+      "esogu_2018_01_15_q56",
+      "esogu_2018_01_15_q49",
+      "esogu_2018_01_15_q57",
+      "esogu_2018_01_15_q50"
+    ],
+    "drillLabel": "8 soru Dialogue + 4 soru Situation (15 dk hafif nakit kasa).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Dialogue sorusu (seri %100 korunur)."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q58",
+        "esogu_2024_02_02_q45",
+        "esogu_2018_01_15_q59",
+        "esogu_2024_02_02_q46",
+        "esogu_2018_01_15_q60"
+      ]
+    },
+    "finalExamNote": "ÇİFTE FİNAL: Mat. Yazım (14:00) + Analiz III (16:00)"
+  },
+  {
+    "day": 33,
+    "date": "2027-01-09",
+    "dateLabel": "9 Oca Cmt",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "DifGeo Final Kampı 1",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 30,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q64",
+      "esogu_2024_02_02_q65",
+      "esogu_2024_02_02_q66"
+    ],
+    "videos": [
+      {
+        "title": "Ece Hoca Irrelevant Sentence",
+        "url": "https://www.youtube.com/watch?v=gRkaX6YrXZ8",
+        "durationMin": 38,
+        "watchNote": "38 dk → 1.5x yalnız ilk 14 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 157 (sf. 255, 1 metin",
+        "roiTag": "TUT",
+        "action": "6 dk) — Altın Band hızlı okuma."
+      }
+    ],
+    "dailyTacticId": "tactic_irrelevant",
+    "dailyTacticTitle": "Irrelevant Sentence Skip-Bridge Testi",
+    "dailyTacticSummary": "Şüphelendiğin cümleyi (ör. III) kapatıp II'den doğrudan IV'e oku; anlam ve zamir köprüsü kusursuz akıyorsa III kesinlikle atılacak cümledir! (\"4 Past 1 Present\" efsanesine kanma.)",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q67",
+      "esogu_2020_09_q058",
+      "esogu_2020_09_q059",
+      "esogu_2020_09_q060",
+      "esogu_2020_09_q061",
+      "esogu_2020_09_q062"
+    ],
+    "drillLabel": "6 soru Irrelevant Sentence (8 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Irrelevant Sentence sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q063",
+        "esogu_2020_09_q064",
+        "esogu_2018_01_15_q51",
+        "esogu_2018_01_15_q52",
+        "esogu_2018_01_15_q53"
+      ]
+    },
+    "finalExamNote": "DifGeo Final Kampı 1"
+  },
+  {
+    "day": 34,
+    "date": "2027-01-10",
+    "dateLabel": "10 Oca Paz",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "DifGeo Final Kampı 2",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 30,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q37",
+      "esogu_2018_01_15_q38",
+      "esogu_2018_01_15_q39"
+    ],
+    "videos": [
+      {
+        "title": "Paragraf Tamamlama — English Mood",
+        "url": "https://www.youtube.com/watch?v=x3HjXCc-L0s",
+        "durationMin": 34,
+        "watchNote": "34 dk → 1.5x yalnız ilk 14 dk"
+      }
+    ],
+    "bookTasks": [],
+    "dailyTacticId": "tactic_paragraph",
+    "dailyTacticTitle": "Paragrafta Kapsam Kayması (Scope Shift)",
+    "dailyTacticSummary": "Metin \"X'in ekonomik etkileri\"nden bahsederken şık \"X'in tarihçesi\"ne veya aşırı genellemeye (always, never, all, only) sıçrıyorsa anında ele.",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q40",
+      "esogu_2024_02_02_q01",
+      "adapted_tr_pc_01",
+      "esogu_2024_02_02_q02",
+      "adapted_tr_pc_02",
+      "esogu_2024_02_02_q03"
+    ],
+    "drillLabel": "5 soru Cloze + 3 soru Paragraph Completion (8 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Cloze",
+        "2 Paragraph Completion."
+      ],
+      "questionIds": [
+        "adapted_tr_pc_03",
+        "esogu_2024_02_02_q04",
+        "adapted_tr_pc_04",
+        "esogu_2024_02_02_q05",
+        "adapted_tr_pc_05"
+      ]
+    },
+    "finalExamNote": "DifGeo Final Kampı 2",
+    "pdfTask": {
+      "code": "WEB-TE-B2",
+      "title": "Test-English B2 Use of English",
+      "url": "https://test-english.com/use-of-english/b2/",
+      "task": "Tablet Online: WEB-TE-B2 ."
+    }
+  },
+  {
+    "day": 35,
+    "date": "2027-01-11",
+    "dateLabel": "11 Oca Pzt",
+    "phase": 5,
+    "phaseTitle": "ESOGÜ Güz Finalleri Bakım Modu (20–30 dk)",
+    "title": "DifGeo Final Kampı 3",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q41",
+      "esogu_2024_02_02_q42",
+      "esogu_2024_02_02_q43"
+    ],
+    "videos": [
+      {
+        "title": "Ayşegül Hoca Restatement Taktikleri",
+        "url": "https://www.youtube.com/watch?v=AE_RWpb2690",
+        "durationMin": 51,
+        "watchNote": "51 dk → 1.5x yalnız ilk 12 dk: Miktar & Modal Çapaları"
+      }
+    ],
+    "bookTasks": [],
+    "dailyTacticId": "tactic_closest",
+    "dailyTacticTitle": "Restatement 3 Çapa",
+    "dailyTacticSummary": "Önce miktar/derece (only, almost, few, too..to), sonra modal (must, should have, might), sonra bağlaç yönü (despite ↔ although) eşle. Kökteki few (\"az/neredeyse yok\") şıkta a few (\"birkaç\") olmuşsa elenir!",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q44",
+      "esogu_2020_09_q046",
+      "esogu_2020_09_q047",
+      "esogu_2020_09_q048",
+      "esogu_2020_09_q049",
+      "esogu_2020_09_q050"
+    ],
+    "drillLabel": "6 soru Closest Meaning (7 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Closest Meaning sorusu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q051",
+        "esogu_2018_01_15_q28",
+        "esogu_2018_01_15_q29",
+        "esogu_2018_01_15_q30",
+        "esogu_2018_01_15_q31"
+      ]
+    },
+    "finalExamNote": "DifGeo Final Kampı 3",
+    "pdfTask": {
+      "code": "PDF-AWL",
+      "title": "AWL Academic Word List (Sublist 1–4)",
+      "url": "https://www.wgtn.ac.nz/lals/resources/academicwordlist/sublist-families",
+      "task": "Tablet PDF: PDF-AWL Sublist 2–3 hızlı göz gezdirme ."
+    }
+  },
+  {
+    "day": 36,
+    "date": "2027-01-12",
+    "dateLabel": "12 Oca Sal",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "Final: Diferansiyel Geometri (12:00)",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 25,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q62",
+      "esogu_2018_01_15_q63",
+      "esogu_2018_01_15_q64"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 164 (sf. 266, 1 metin",
+        "roiTag": "TUT",
+        "action": "8 dk) — Inflation (160+ Altın Eşik!)."
+      }
+    ],
+    "dailyTacticId": "tactic_reading",
+    "dailyTacticTitle": "Reading Hedging (Yumuşatma) Kuralı",
+    "dailyTacticSummary": "Çıkarım (It can be inferred...) sorularında always, never, completely, impossible, the only gibi keskin şıklar %85 yanlıştır; may, tend to, likely, some, partly gibi yumuşak ifadeler yüksek olasılıkla doğrudur.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q06",
+      "esogu_2018_01_15_q65",
+      "esogu_2024_02_02_q07",
+      "esogu_2018_01_15_q66",
+      "esogu_2024_02_02_q08",
+      "esogu_2018_01_15_q67"
+    ],
+    "drillLabel": "10 soru ESOGÜ Cloze (2 tam pasaj) + 3 soru Reading (15 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "5 Cloze",
+        "2 Reading."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q09",
+        "esogu_2018_01_15_q68",
+        "esogu_2024_02_02_q10",
+        "esogu_2018_01_15_q69",
+        "esogu_2024_02_02_q11"
+      ]
+    },
+    "finalExamNote": "Final: Diferansiyel Geometri (12:00)"
+  },
+  {
+    "day": 37,
+    "date": "2027-01-13",
+    "dateLabel": "13 Oca Çar",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "Simülasyon Sunuş Provası",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 30,
+    "warmupQuestionIds": [
+      "esogu_2018_01_15_q70",
+      "esogu_2018_01_15_q71",
+      "esogu_2018_01_15_q72"
+    ],
+    "videos": [
+      {
+        "title": "Paragraf Konum Haritası — Akın Dil",
+        "url": "https://www.youtube.com/watch?v=KwMSrsuvndY",
+        "durationMin": 11
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 175 (sf. 293, 1 metin",
+        "roiTag": "TUT",
+        "action": "8 dk) — Free Trade."
+      }
+    ],
+    "dailyTacticId": "tactic_reading",
+    "dailyTacticTitle": "Paragraf Konum Haritası",
+    "dailyTacticSummary": "6–7 soruluk ESOGÜ Reading pasajında sorular metin sırasını izler: ilk sorular ilk yarıda, orta sorular ortada, Main Idea / Best Title en sona bırakılır (diğer soruları çözerken zaten ana fikri öğrenmiş olursun).",
+    "drillQuestionIds": [
+      "esogu_2018_01_15_q73",
+      "esogu_2018_01_15_q74",
+      "esogu_2018_01_15_q75",
+      "esogu_2018_01_15_q76",
+      "esogu_2018_01_15_q77",
+      "esogu_2018_01_15_q78"
+    ],
+    "drillLabel": "6 soru Reading Comprehension (1 tam ESOGÜ pasajı, 9 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Paragraf Konum Haritası (11 dk video 1.5x = 7 dk)."
+      ],
+      "questionIds": [
+        "esogu_2018_01_15_q79",
+        "esogu_2018_01_15_q80",
+        "hakkari_erasmus_q39",
+        "hakkari_erasmus_q40",
+        "esogu_2024_02_02_q68"
+      ]
+    },
+    "finalExamNote": "Simülasyon Sunuş Provası"
+  },
+  {
+    "day": 38,
+    "date": "2027-01-14",
+    "dateLabel": "14 Oca Per",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "Final: Simülasyon Sunuş (14:00) — FİNALLER BİTTİ!",
+    "mode": "finals",
+    "isFinalMaintenance": true,
+    "estimatedMinutes": 30,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q12",
+      "esogu_2024_02_02_q13",
+      "esogu_2024_02_02_q14"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 186 (sf. 317, 1 metin",
+        "roiTag": "TUT",
+        "action": "8 dk) — Automation + WEB-TE-RD (https://test-english.com/reading/b1-b2/ — 1 kısa pasaj)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Phrasal Verb Nesne Eşlemesi",
+    "dailyTacticSummary": "Phrasal verb'ü tek başına ezberleme, sağındaki nesneyle tanı: account for + %/sebep · carry out + araştırma/deney · bring about + değişim/sonuç · rule out + olasılık · put off + toplantı/karar.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q15",
+      "esogu_2024_02_02_q16",
+      "esogu_2024_02_02_q17",
+      "esogu_2024_02_02_q18",
+      "esogu_2024_02_02_q19",
+      "esogu_2024_02_02_q20"
+    ],
+    "drillLabel": "10 soru ESOGÜ Cloze + Yanlış Otopsisi Defteri'nden 5 kırmızı soru (15 dk).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "7 Yanlış Otopsisi sorusu."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q21",
+        "esogu_2024_02_02_q22",
+        "esogu_2024_02_02_q23",
+        "esogu_2024_02_02_q24",
+        "esogu_2024_02_02_q25"
+      ]
+    },
+    "finalExamNote": "Final: Simülasyon Sunuş (14:00) — FİNALLER BİTTİ!",
+    "pdfTask": {
+      "code": "WEB-TE-RD",
+      "title": "Test-English B1+ Reading",
+      "url": "https://test-english.com/reading/b1-b2/",
+      "task": "Reader at Work 1: Metin 186 (sf. 317, 1 metin — 8 dk) — Automation + WEB-TE-RD ."
+    }
+  },
+  {
+    "day": 39,
+    "date": "2027-01-15",
+    "dateLabel": "15 Oca Cum",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "ESOGÜ 2024 RESMİ)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 155,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q26",
+      "esogu_2024_02_02_q27",
+      "esogu_2024_02_02_q28"
+    ],
+    "videos": [
+      {
+        "title": "Phrasal Verb Taktikleri — Mehmet Erdoğan",
+        "url": "https://www.youtube.com/watch?v=pkGtmES5K8Q",
+        "durationMin": 25,
+        "watchNote": "25 dk → 1.5x = 16 dk, deneme sonrası"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 193 (sf. 328, 1 zirve metin)",
+        "roiTag": "SEÇİLİ",
+        "action": "Law of Conservation of Matter."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Soru Geri Dönüşüm & Gerçek Sınav Disiplini",
+    "dailyTacticSummary": "ESOGÜ soru köklerini geri dönüştürür (ör. 2017 Q59 = 2024 Q58). 2024 resmi kitapçığındaki her yanlış soru altın değerindedir — 2 kez üst üste doğru yapana kadar Yanlış Defteri'nden çıkarma!",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q29",
+      "esogu_2024_02_02_q69",
+      "esogu_2024_02_02_q30",
+      "esogu_2024_02_02_q70",
+      "esogu_2024_02_02_q31"
+    ],
+    "drillLabel": "ESOGÜ 2024 Resmi 80 Soru (09:30–11:30, 120 dk Zamanlı) + 35 dk Derin Otopsi. Hedef: ≥48–54/80 (60–67.5p).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "(Resmi 2024 denemesini atlama; çok zorlanırsan 40 Cloze'u bugün, kalan 40'ı yarın sabah çöz) 3 ısınma",
+        "10 ESOGÜ 2024 Cloze."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q32",
+        "esogu_2024_02_02_q71",
+        "esogu_2024_02_02_q33",
+        "esogu_2024_02_02_q72",
+        "esogu_2024_02_02_q34"
+      ]
+    },
+    "mockPresetId": "esogu_2024"
+  },
+  {
+    "day": 40,
+    "date": "2027-01-16",
+    "dateLabel": "16 Oca Cmt",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "Karma 2018–2024)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 150,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q73",
+      "esogu_2024_02_02_q74",
+      "esogu_2024_02_02_q75"
+    ],
+    "videos": [
+      {
+        "title": "Paragraf Çözüm Taktikleri — Mehmet Erdoğan",
+        "url": "https://www.youtube.com/watch?v=RAFZxnzXWb4",
+        "durationMin": 39,
+        "watchNote": "39 dk → 1.5x yalnız soru kökü & 4 çeldirici bölümü = 15 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 198 & 202 (sf. 340–349, 2 zirve metin)",
+        "roiTag": "SEÇİLİ",
+        "action": "Nuclear Power."
+      }
+    ],
+    "dailyTacticId": "tactic_reading",
+    "dailyTacticTitle": "110. Dakika Bitiş Hedefi",
+    "dailyTacticSummary": "Tam denemede hedef tüm 80 soruyu 110. dakikada bitirip son 10 dakikayı yalnızca bayrakladığın ikilemde kalınan sorulara ve optik/0-boş kontrolüne ayırmak.",
+    "drillQuestionIds": [
+      "esogu_2024_02_02_q35",
+      "esogu_2024_02_02_q76",
+      "hakkari_erasmus_q37",
+      "esogu_2024_02_02_q36",
+      "esogu_2024_02_02_q77"
+    ],
+    "drillLabel": "Karma 80 Soru Tam Deneme (120 dk Zamanlı) + 30 dk Yanlış Defteri Sıfırlama. Hedef: ≥52–58/80 (65–72.5p).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "Yanlış Otopsisi Defterinden 10 soru temizle."
+      ],
+      "questionIds": [
+        "esogu_2024_02_02_q37",
+        "esogu_2024_02_02_q78",
+        "hakkari_erasmus_q38",
+        "esogu_2024_02_02_q38",
+        "esogu_2024_02_02_q79"
+      ]
+    },
+    "mockPresetId": "karma_80"
+  },
+  {
+    "day": 41,
+    "date": "2027-01-17",
+    "dateLabel": "17 Oca Paz",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "%66.25 Ağırlık Merkezi Provası (40 Cloze + 13 Reading)",
+    "mode": "mock",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 90,
+    "warmupQuestionIds": [
+      "esogu_2024_02_02_q39",
+      "esogu_2024_02_02_q40",
+      "esogu_2020_09_q001"
+    ],
+    "videos": [
+      {
+        "title": "Ece Hoca Diyalog Soru Çözümü",
+        "url": "https://www.youtube.com/watch?v=9Uthx7KMV30",
+        "durationMin": 33,
+        "watchNote": "33 dk → 1.5x yalnız ilk 12 dk"
+      }
+    ],
+    "bookTasks": [
+      {
+        "book": "reader_at_work_1",
+        "bookTitle": "Reader at Work 1",
+        "range": "Metin 204 (sf. 356",
+        "roiTag": "TUT",
+        "action": "KİTAP ZİRVESİ!) — The Mind and the Body."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "%66.25 Motoru Kilidi",
+    "dailyTacticSummary": "Sınavın üçte ikisi Cloze (40s) + Reading (13s) = 53 soru (66.25 puan). Bu 53 soruda ≥35 doğru yaparsan kalan 27 hızlı net sorusundan alacağın 17–20 doğruyla 65–70+ puan matematiksel olarak kilitlenir.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q002",
+      "esogu_2024_02_02_q80",
+      "esogu_2020_09_q003",
+      "esogu_2020_09_q082",
+      "esogu_2020_09_q004"
+    ],
+    "drillLabel": "53 Soru (40 Cloze + 13 Reading, 75 dk Zamanlı) + Yanlış Otopsisi Defterini 0'a indir. Hedef: Cloze ≥26/40, Reading ≥9/13.",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "3 ısınma",
+        "10 hızlı Cloze",
+        "Yanlış Defterinden 5 soru."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q005",
+        "esogu_2020_09_q083",
+        "esogu_2020_09_q006",
+        "esogu_2020_09_q084",
+        "esogu_2020_09_q007"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "task": "Tablet PDF: PDF-REMZI tek sayfa bağlaç tablosu final turu (5 dk)."
+    },
+    "mockPresetId": "core_53"
+  },
+  {
+    "day": 42,
+    "date": "2027-01-18",
+    "dateLabel": "18 Oca Pzt",
+    "phase": 6,
+    "phaseTitle": "Finaller Kapanış & 4 Günlük Zirve Sınav Provası",
+    "title": "Sınav Arefesi (Yarın 09:30 Sınav!)",
+    "mode": "normal",
+    "isFinalMaintenance": false,
+    "estimatedMinutes": 45,
+    "warmupQuestionIds": [
+      "esogu_2020_09_q008",
+      "esogu_2020_09_q009",
+      "esogu_2020_09_q010"
+    ],
+    "videos": [],
+    "bookTasks": [
+      {
+        "book": "summary",
+        "bookTitle": "Tek Sayfa Özet & Lojistik",
+        "range": "Final Tekrar",
+        "roiTag": "SEÇİLİ",
+        "action": "PDF-REMZI (+SVO/+NP bağlaçlar) + Ölü Şık Kara Listesi + Past Modal 4'lü Kodu (15 dk hafif göz gezdirme)."
+      }
+    ],
+    "dailyTacticId": "tactic_cloze",
+    "dailyTacticTitle": "Yarın Sabahki 5 Adımlı Sınav Algoritması",
+    "dailyTacticSummary": "1. 0–20 dk: Hızlı Net (Situation 4 + Dialogue 4 + Translation 4 + Closest 4 + ParaComp 3 = 19 soru) 2. 20–65 dk: Cloze Test (Q1–40, 8×5 = 40 soru) — pasaj başı ~5.5 dk 3. 65–75 dk: Sentence Completion 4 + Irrelevant 4 = 8 soru 4. 75–110 dk: Reading Comprehension (Q68–80, 2 pasaj = 13 soru) — önce refers to ve kelime, en son Main Idea 5. 110–120 dk: SIFIR BOŞ KONTROLÜ! Kanıtsız şık değiştirme yok; boş kalan her soruda en az 1 şık eleyip işaretle.",
+    "drillQuestionIds": [
+      "esogu_2020_09_q011",
+      "esogu_2024_02_02_q53",
+      "esogu_2024_02_02_q47",
+      "esogu_2024_02_02_q61",
+      "esogu_2020_09_q012",
+      "esogu_2024_02_02_q54",
+      "esogu_2024_02_02_q48",
+      "hakkari_erasmus_q34"
+    ],
+    "drillLabel": "15 soru hafif karışık (5 Cloze + 4 Dialogue + 4 Situation + 2 Translation, 18 dk, strese girmeden).",
+    "rescuePackage": {
+      "durationMin": 10,
+      "steps": [
+        "5 hafif ısınma sorusu",
+        "yarınki 5 adımlı Triage sırasını 2 kez sesli oku",
+        "erken uyu."
+      ],
+      "questionIds": [
+        "esogu_2020_09_q013",
+        "esogu_2024_02_02_q55",
+        "esogu_2020_09_q071",
+        "hakkari_erasmus_q35",
+        "esogu_2020_09_q014"
+      ]
+    },
+    "pdfTask": {
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "task": "Tek Sayfa Özet: PDF-REMZI (+SVO/+NP bağlaçlar) + Ölü Şık Kara Listesi + Past Modal 4'lü Kodu (15 dk hafif göz gezdirme)."
+    }
+  }
+]

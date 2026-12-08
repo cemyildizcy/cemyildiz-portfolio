@@ -1,0 +1,377 @@
+{
+  "tactics": [
+    {
+      "id": "tactic_cloze",
+      "section": "cloze_test",
+      "title": "Cloze Test (Boşluk Doldurma)",
+      "questionCount2024": 40,
+      "pointsWeight": 50,
+      "priorityLabel": "#1 Ana Motor (%50)",
+      "oneLiner": "İlk 30 saniyede pasajın zaman eksenini kilitle; boşluğu ±1 cümle penceresiyle ve yapı testiyle çöz.",
+      "algorithmSteps": [
+        "İlk cümleyi okuyup baskın zaman eksenini (Past mı Present mı) kilitle; asla tek kelimeye bakıp atlama.",
+        "Bağlaçta sağa bak: S+V varsa although/because, isim öbeği (NP/V-ing) varsa despite/because of seç.",
+        "Tense/Kısaltmada ölü zehirleri (will be V3, had been Ving, having been V3) ele; sağda nesne varsa aktif, edat varsa pasif kontrol et."
+      ],
+      "signals": ["+SVO vs +NP", "for/over the last", ", + that YASAK", "when/if + will YASAK"],
+      "traps": [
+        "in case (%2) ve as if (%0) açık önlem/benzetme yoksa neredeyse hep dolgudur.",
+        "occur, happen, exist, consist of, result from gibi fiiller geçişsizdir, pasif olmaz."
+      ],
+      "bustedMyth": "Geçmiş tarih görünce have/has V3'ü otomatik ele (%52 patlar) ve superlative yoksa to V1'i ele (%79 patlar) efsaneleri yanlıştır."
+    },
+    {
+      "id": "tactic_reading",
+      "section": "reading_comprehension",
+      "title": "Okuma Parçası (Reading)",
+      "questionCount2024": 13,
+      "pointsWeight": 16.25,
+      "priorityLabel": "#2 İkinci Motor (%16.25)",
+      "oneLiner": "Önce soruları sıraya diz: refers to + kelime → açık detay → çıkarım → en son ana fikir.",
+      "algorithmSteps": [
+        "İlk 2 dakikada 'refers to' ve kelime sorularını (4/13) ilgili paragrafın ±1 cümlesiyle hızlıca topla.",
+        "Açık detay sorularında metinden birebir kelime kopyalayan değil, eşanlamlı paraphrase yapan şıkkı ara.",
+        "Olumlu çıkarım sorularında may/might/likely/some gibi ihtiyatlı (hedging) şıkları önceliklendir; en son ana fikir/başlık çöz."
+      ],
+      "signals": ["refers to", "According to paragraph X", "may / likely / some", "paraphrase > kopya"],
+      "traps": [
+        "Yanlış şıklar metinden daha fazla birebir kelime kopyalayıp özne-nesneyi veya bağlacı ters çevirir.",
+        "Metinde geçmeyen 'than' karşılaştırması ve kanıtsız only/always/all/impossible ifadeleri tuzaktır."
+      ],
+      "bustedMyth": "En uzun şık doğrudur (%21–29) ve only/all görünce metne bakmadan kör eleme (%12.5 doğru çıkar) kuralları güvenilmezdir."
+    },
+    {
+      "id": "tactic_situation",
+      "section": "situation",
+      "title": "Durum (Situation)",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Hızlı Net (%5)",
+      "oneLiner": "Konuşmacının rolünü, konuşma eylemini (uyarı/ret/teselli) ve gizli nezaket koşulunu etiketle.",
+      "algorithmSteps": [
+        "Kökün son cümlesinden kim kime hangi amaçla konuşuyor (kibar ret, tavsiye, uyarı, teselli) etiketle.",
+        "'without hurting', 'politely', 'gently' gibi gizli ton kısıtlarını işaretle.",
+        "Empatik kalıpları (I'm sorry..., Why don't you..., Could you...) öne al; kaba emirleri ve konu dışı övgüleri ele."
+      ],
+      "signals": ["politely / gently", "without hurting", "Why don't you...", "I'm afraid..."],
+      "traps": [
+        "Senaryo açıkça sert/öfkeli uyarı istiyorsa aşırı kibar şık çeldirici olur.",
+        "Durumdaki kişi yerine karşı tarafın ağzından konuşan rol-kayması şıklarına dikkat et."
+      ],
+      "bustedMyth": "En uzun veya en resmi duran cümle her zaman doğru değildir; önemli olan kökteki konuşma eylemi ve tondur."
+    },
+    {
+      "id": "tactic_dialogue",
+      "section": "dialogue_completion",
+      "title": "Diyalog Tamamlama",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Hızlı Net (%5)",
+      "oneLiner": "Boşluğun hemen altındaki cevabın açılış sinyaline ve şıkkın SON cümlesine kilitlen.",
+      "algorithmSteps": [
+        "Boşluğun hemen altındaki turu oku: Yes/No/Not really/Actually varsa boşluk Yes/No sorusu veya önerme ister.",
+        "Şıkkın ilk kelimesi WH-sorusu olsa bile SON cümlesini oku; asıl soru çoğu kez son cümlede gizlidir.",
+        "Alt turdaki 'so, that, neither do I, then why' zamirlerinin birebir öncülünü şıkta eşleştir."
+      ],
+      "signals": ["Not really / Actually", "SON cümle kilidi", "so / that / neither", "konu kayması ele"],
+      "traps": [
+        "Önceki turu papağan gibi tekrar edip diyaloğu ilerletmeyen şıklar çeldiricidir.",
+        "İlk cümlesine bakıp WH-sorusu diye elenen şıkların son cümlesi doğru Yes/No sorusu çıkabilir."
+      ],
+      "bustedMyth": "Alt turda 'Yes/No' varsa WH-kelimesiyle başlayan her şık elenir efsanesi yanlıştır — her zaman son cümleye bak."
+    },
+    {
+      "id": "tactic_translation",
+      "section": "translation_en_to_tr",
+      "title": "Çeviri (EN→TR & TR→EN)",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Hızlı Net (%5)",
+      "oneLiner": "Önce ana yüklemi (zaman+çatı+modal), sonra ana özne bloğunu eşle; 4 şıktan 2–3'ü 15 saniyede düşer.",
+      "algorithmSteps": [
+        "Yan cümleleri geçip ana yargının zaman, aktif/pasif çatı, olumsuzluk ve modal profilini eşleştir.",
+        "Kökte 'and/but/yet/so/however' varsa şıkta da 2 bağımsız yargı ara; birini yan cümleye düşüreni ele.",
+        "Kalan 2 şıkta özne sınırını (-an/-en) ve miktar/modal kelimelerini (only, almost, most, may, must) karşılaştır."
+      ],
+      "signals": ["Ana Yüklem (AST)", "Aktif ↔ Pasif", "only / most / few", "2 Ana Yargı"],
+      "traps": [
+        "Yanlış şıkların %72.5'i özne bloğunu kaydırır veya aktif-pasif çatıyı ters çevirir.",
+        "Devrik koşul (Should/Were/Had) Türkçede 'eğer / -sa' koşulu verir; soru değildir."
+      ],
+      "bustedMyth": "En uzun çeviri şıkkı doğrudur efsanesi çeviride yalnızca %9.84 isabetle tam tersi bir tuzaktır."
+    },
+    {
+      "id": "tactic_sentence",
+      "section": "sentence_completion",
+      "title": "Cümle Tamamlama",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Yüksek ROI (%5)",
+      "oneLiner": "Bağlaç yönü (özellikle zıtlık %56), tekil/çoğul zamir öncülü ve zaman uyumu 3'lü filtresini uygula.",
+      "algorithmSteps": [
+        "Kökteki bağlacın mantık yönünü kilitle; bağlaç yoksa zıtlık (eski/yeni, az/çok, bazı/diğer) ve sebep-sonuç eksenini tara.",
+        "Boşluk sondaysa şıktaki it/they/this/their zamirlerinin kökte tekil-çoğul öncülü olduğundan emin ol.",
+        "Past↔Past ve Present↔Present zaman uyumunu kontrol et (zıtlık + today/now varsa Past→Present geçebilir)."
+      ],
+      "signals": ["6 Zıtlık Ekseni", "Zamir Öncülü", "Past↔Past / Present↔Present", "Koşulda have V3 ele"],
+      "traps": [
+        "Kökte 'Although' varken şıkta 'but / however / therefore' bulunan çift-bağlaçlı şıklar %100 yanlıştır.",
+        "Kök sondaysa (______, S+V) boşluk başındaki zamir kuralını tersten zorlama."
+      ],
+      "bustedMyth": "Bağlaçsızsa önce Relative Clause, sonra FANBOYS işaretle sallama sırası %68.4 oranında patlar."
+    },
+    {
+      "id": "tactic_irrelevant",
+      "section": "irrelevant_sentence",
+      "title": "Anlam Bütünlüğünü Bozan Cümle",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Yüksek ROI (%5)",
+      "oneLiner": "II. cümle kalkanıyla (I)'i ele, şüphelendiğin cümleyi parmakla kapatıp Skip-Bridge testi yap.",
+      "algorithmSteps": [
+        "II. cümle öncülsüz zamir/bağlaçla (This, These, Such, However) I'e bağlanıyorsa (I) = A şıkkını %100 ele.",
+        "Konu kapsamından sapan veya bağımsız genel özneyle başlayan cümleyi aday seç.",
+        "Aday cümleyi kapatıp S(i-1) → S(i+1) oku: köprü kusursuz akıyorsa aradaki cümle fazlalıktır."
+      ],
+      "signals": ["S2 Kalkanı", "Skip-Bridge: S(i-1)→S(i+1)", "Kapsam Kayması", "Orphan Subject"],
+      "traps": [
+        "Bozan cümlelerin %6.9'u başında sahte bir 'However/Also' köprüsü taşıyabilir.",
+        "Aynı konunun kelimelerini tekrar edip alt-konuyu (ör. ekonomi → tarihçe) kaydıran cümle klasik tuzaktır."
+      ],
+      "bustedMyth": "4 Past + 1 Present varsa farklı tense'i at (%83 patlar) ve In fact/Actually akışı bozar (%75 patlar) kuralları çökmüştür."
+    },
+    {
+      "id": "tactic_closest",
+      "section": "closest_meaning",
+      "title": "Yakın Anlam (Closest Meaning)",
+      "questionCount2024": 4,
+      "pointsWeight": 5,
+      "priorityLabel": "Orta ROI (%5)",
+      "oneLiner": "Modal sınıfı (olasılık≠zorunluluk), miktar kapsamı ve karşılaştırma/sebep yönünü birebir eşle.",
+      "algorithmSteps": [
+        "Modal türünü kilitle: can/may/might (olasılık) asla must/have to (zorunluluk) şıkkına kaymaz.",
+        "Passive↔Active, Concession (despite↔although) ve miktar/derece (few≠a few, only, almost, more..than) dönüşümünü kontrol et.",
+        "Kökü birebir kopyalayıp tek bir modalı veya sebep-sonuç okunu ters çeviren kopyacı şıkkı ayıkla."
+      ],
+      "signals": ["Modal Sınıfı (%100)", "few ≠ a few", "Passive ↔ Active", "Since A,B ≠ Since B,A"],
+      "traps": [
+        "Kökten en çok kelime kopyalayan şıkların %77.3'ü tek bir kritik yönü veya miktarı bozan tuzaktır.",
+        "'mustn't' (yasak) ile 'don't have to' (gerek yok) eşanlamlı gibi sunulur — tamamen farklıdır."
+      ],
+      "bustedMyth": "En az ortak kelimeli şık her zaman doğrudur kuralını körü körüne uygulama; mutlaka modal ve kapsamı doğrula."
+    },
+    {
+      "id": "tactic_paragraph",
+      "section": "paragraph_completion",
+      "title": "Paragraf Tamamlama",
+      "questionCount2024": 3,
+      "pointsWeight": 3.75,
+      "priorityLabel": "Orta ROI (%3.75)",
+      "oneLiner": "İlk cümleden ana fikri al, sonra boşluğun HEMEN SAĞINDAKİ cümlenin zamir/bağlaç köprüsünü kilitle.",
+      "algorithmSteps": [
+        "İlk cümleden paragrafın ana konusunu ve kapsam sınırını belirle.",
+        "Boşluğun hemen sağındaki cümlede This/These/Such/They, For example veya However/Instead sinyallerini yakala.",
+        "Sağ cümledeki zamirin öncülünü veren ve sol-sağ tense uyumunu koruyan şıkkı seç."
+      ],
+      "signals": ["Sağ Komşu (S_right)", "This/These/Such öncülü", "However / Instead", "Tense Uyumu"],
+      "traps": [
+        "Paragrafın ana konusundan genel bir bilgi verip sağ cümleyle köprü kurmayan şıklar çeldiricidir.",
+        "Sol ve sağ cümle aynı zamandayken açık zaman zarfı olmadan tense değiştiren şıkkı ele."
+      ],
+      "bustedMyth": "Paragrafı okumadan sadece boşluktan önceki son 2-3 kelimenin tekil/çoğul ekini eşle kuralı %50 oranında patlar."
+    }
+  ],
+  "bookRoi": [
+    {
+      "id": "co1_atla",
+      "book": "ceviriyle_ogren_1",
+      "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
+      "decision": "ATLA",
+      "unitsOrTexts": "Ü22, Ü35, Ü45, Ü56–60, Ü71",
+      "topics": "Imperatives, Shall/Let's, Özne/Nesne Soruları, Future Cont./Perfect/in the Past, Question Tags",
+      "examImpact": "~0 puan (5 saat net tasarruf)",
+      "rule": "Kesinlikle çözme! Ü56–60 zamanlarını sadece 'şıkta görürsen ölü zehir olarak ele' kuralıyla bil."
+    },
+    {
+      "id": "co1_hizli",
+      "book": "ceviriyle_ogren_1",
+      "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
+      "decision": "HIZLI GEÇ",
+      "unitsOrTexts": "Ü1–15, Ü16–21, Ü31–32, Ü39–43, Ü63–64, Ü66–69, Ü73–75, Ü85, Ü88–89",
+      "topics": "To Be, Pronouns, Have got, Going to/Will temel, Had better, Past Cont., Make/Do, Would rather, Causative, Reported Speech",
+      "examImpact": "~6–8 puan (zemin)",
+      "rule": "Tek tek 40 cümle yazma yok; 10–15 dk göz gezdirme + yalnızca 8–10 kritik cümle."
+    },
+    {
+      "id": "co1_tut_core",
+      "book": "ceviriyle_ogren_1",
+      "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
+      "decision": "TUT",
+      "unitsOrTexts": "Ü23–30, Ü33–34, Ü36–38, Ü44, Ü46–55, Ü61–62, Ü65, Ü70, Ü72, Ü76–84, Ü86–87, Ü90",
+      "topics": "Present/Past/Perfect Tenses, Stative, In/On/At, Quantifiers, Modals, When/While, Comparatives, Adverbs -ly, Gerund/Inf, Conditionals 1–3, Past Modals, Passive, Relative Clauses",
+      "examImpact": "~35–42 puan (Ana Omurga)",
+      "rule": "Doğrulanmış video ile 1:1 senkron + seçili EN→TR & TR→EN aktif çözüm. Gün 26'da biter."
+    },
+    {
+      "id": "co1_tut_gold",
+      "book": "ceviriyle_ogren_1",
+      "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
+      "decision": "TUT",
+      "unitsOrTexts": "Ü91–98, Ü99–100 (ALTIN ROI)",
+      "topics": "Zıtlık (Although/Despite/However/Whereas), İkili Bağlaç (Not only..but also), Sebep-Sonuç (Because of/Due to/Therefore), Amaç/Koşul, Noun Clauses",
+      "examImpact": "~16–19 puan (En Yüksek Getiri)",
+      "rule": "Tam yazarak + (+SVO / +NP) şık eleme kuralıyla çöz; sınav puanını en hızlı zıplatan blok."
+    },
+    {
+      "id": "raw1_m1_15",
+      "book": "reader_at_work_1",
+      "bookTitle": "Reader at Work 1 (ODTÜ)",
+      "decision": "HIZLI GEÇ",
+      "unitsOrTexts": "Metin 1–15 (sf. 1–14)",
+      "topics": "A1/A2 kısa okuma motoru açılışı",
+      "examImpact": "Isınma & okuma hızı",
+      "rule": "Gün 1–3, günde 5 kısa metin. Klasik açık uçlu soruları YAZMA; yalnız True/False + refers to."
+    },
+    {
+      "id": "raw1_m16_70",
+      "book": "reader_at_work_1",
+      "bookTitle": "Reader at Work 1 (ODTÜ)",
+      "decision": "TUT",
+      "unitsOrTexts": "Metin 16–70 (sf. 15–89)",
+      "topics": "A2 → B1 geçiş, biyografi ve temel akademik paragraflar",
+      "examImpact": "Temel Reading & Cloze bağlamı",
+      "rule": "Gün 4–14, günde 4–5 metin; ana özne+yüklem çiz, metin başı maks 3–4 akademik kelime not et."
+    },
+    {
+      "id": "raw1_m71_140",
+      "book": "reader_at_work_1",
+      "bookTitle": "Reader at Work 1 (ODTÜ)",
+      "decision": "TUT",
+      "unitsOrTexts": "Metin 71–140 (sf. 91–221 · B1 Çekirdek)",
+      "topics": "ESOGÜ 46–55 baraj bandının birebir ikizi",
+      "examImpact": "Baraj aşımı & B1 çekirdek",
+      "rule": "Gün 15–26, günde 5–6 seçili metin; yalnız T/F, pronoun reference ve ana fikir taraması."
+    },
+    {
+      "id": "raw1_m141_190",
+      "book": "reader_at_work_1",
+      "bookTitle": "Reader at Work 1 (ODTÜ)",
+      "decision": "TUT",
+      "unitsOrTexts": "Metin 141–190 (sf. 224–322 · Altın Band)",
+      "topics": "ESOGÜ 2024 Cloze & Reading gerçek zorluğu",
+      "examImpact": "60–70+ puan hedef bandı",
+      "rule": "Gün 27–40; final günlerinde günde yalnız 1 seçili metin (8 dk) ile refleksi sıcak tut."
+    },
+    {
+      "id": "raw1_m191_204",
+      "book": "reader_at_work_1",
+      "bookTitle": "Reader at Work 1 (ODTÜ)",
+      "decision": "TUT",
+      "unitsOrTexts": "Metin 191–204 (sf. 324–356 · Seçili Zirve)",
+      "topics": "Seçili 4 zirve metin (M193, M198, M202, M204)",
+      "examImpact": "Son 4 gün zirve provası",
+      "rule": "Tümünü değil yalnızca seçili 4 zirve metni Gün 39–41 arasında çöz."
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_esogu_2024_pdf",
+      "code": "ESOGU-2024",
+      "title": "ESOGÜ 02.02.2024 Resmi Sınav Kitapçığı (PDF)",
+      "category": "official_esogu",
+      "url": "https://iro.ogu.edu.tr/Storage/Uluslararasi/Uploads/ERASMUS-BOOKLET-A_2.2.2024-EXAM.pdf",
+      "phaseUsage": "Faz 6 (Gün 39)",
+      "description": "80 soruluk, 4 şıklı (A–D) en güncel resmi ESOGÜ Erasmus+ kitapçığı."
+    },
+    {
+      "id": "res_esogu_archive",
+      "code": "ESOGU-IRO",
+      "title": "ESOGÜ İRO Geçmiş Yabancı Dil Sınav Soruları",
+      "category": "official_esogu",
+      "url": "https://iro.ogu.edu.tr/Icerik/Detay/17/degisim-programlari-esogu-yabanci-dil-sinav-sorulari",
+      "phaseUsage": "Tüm Fazlar",
+      "description": "ESOGÜ Uluslararası İlişkiler Birimi resmi sınav arşivi ve başvuru duyuruları."
+    },
+    {
+      "id": "res_remzi_pdf",
+      "code": "PDF-REMZI",
+      "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
+      "category": "tablet_pdf",
+      "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
+      "phaseUsage": "Faz 2–6",
+      "description": "Tablette tek sayfa açılabilen +SVO / +NP bağlaç özet tablosu."
+    },
+    {
+      "id": "res_te_b1",
+      "code": "WEB-TE-B1",
+      "title": "Test-English B1 Use of English (4-Şık Cloze)",
+      "category": "online_cloze_reading",
+      "url": "https://test-english.com/use-of-english/b1/",
+      "phaseUsage": "Faz 2",
+      "description": "Anında kontrol ve açıklamalı, reklamsız tablet dostu 4-şıklı B1 Cloze testleri."
+    },
+    {
+      "id": "res_te_b1p",
+      "code": "WEB-TE-B1P",
+      "title": "Test-English B1+ Use of English (4-Şık Cloze)",
+      "category": "online_cloze_reading",
+      "url": "https://test-english.com/use-of-english/b1-b2/",
+      "phaseUsage": "Faz 3–4",
+      "description": "ESOGÜ 46p baraj üstü seviyesinde 4-şıklı çoktan seçmeli Cloze havuzu."
+    },
+    {
+      "id": "res_te_b2",
+      "code": "WEB-TE-B2",
+      "title": "Test-English B2 Use of English (4-Şık Cloze)",
+      "category": "online_cloze_reading",
+      "url": "https://test-english.com/use-of-english/b2/",
+      "phaseUsage": "Faz 5–6",
+      "description": "ESOGÜ 2024 gerçek Cloze zorluğunda B2 4-şıklı Cloze alıştırmaları."
+    },
+    {
+      "id": "res_te_rd",
+      "code": "WEB-TE-RD",
+      "title": "Test-English B1+ Reading Comprehension",
+      "category": "online_cloze_reading",
+      "url": "https://test-english.com/reading/b1-b2/",
+      "phaseUsage": "Faz 4–6",
+      "description": "Tablet ekranında hızlı çözülebilen açıklamalı 4-şıklı okuma parçaları."
+    },
+    {
+      "id": "res_engexam_pet",
+      "code": "PDF-PET",
+      "title": "EngExam PET (B1) Practice Tests PDF",
+      "category": "tablet_pdf",
+      "url": "https://engexam.info/b1-preliminary-pet-practice-tests/",
+      "phaseUsage": "Faz 2–3",
+      "description": "PDF çıktılı ve cevap anahtarlı Cambridge B1 Part 5 (4-şıklı Cloze) testleri."
+    },
+    {
+      "id": "res_engexam_fce",
+      "code": "PDF-FCE",
+      "title": "EngExam FCE (B2) Use of English PDF",
+      "category": "tablet_pdf",
+      "url": "https://engexam.info/fce-reading-and-use-of-english-practice-tests/",
+      "phaseUsage": "Faz 4–6",
+      "description": "Cambridge B2 Part 1 (4-şıklı Multiple-Choice Cloze) ve Part 5 Reading PDF'leri."
+    },
+    {
+      "id": "res_flojoe",
+      "code": "WEB-FLOJ",
+      "title": "Flo-Joe FCE Part 1 Multiple-Choice Cloze",
+      "category": "online_cloze_reading",
+      "url": "https://www.flo-joe.co.uk/fce/students/tests/tsrd1.htm",
+      "phaseUsage": "Faz 5 (Finaller)",
+      "description": "Final haftasında 6 dakikada biten 8 soruluk 4-şıklı hızlı Cloze refleksi."
+    },
+    {
+      "id": "res_examenglish_awl",
+      "code": "WEB-EXENG",
+      "title": "Exam English FCE Part 1 & AWL Akademik Kelime",
+      "category": "vocab_grammar",
+      "url": "https://www.examenglish.com/FCE/fce_use_of_english_part1.htm",
+      "phaseUsage": "Faz 5 (Finaller)",
+      "description": "8 soruluk 4-şıklı hızlı FCE Cloze testi (AWL Sublist 1–4 destekli)."
+    }
+  ]
+}
