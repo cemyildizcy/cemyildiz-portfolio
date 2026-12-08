@@ -9,7 +9,63 @@ import {
   validateProxyPath,
 } from "@/lib/ilactakip/proxy";
 
+import { getRedisConfig, handleRedisRequest } from "@/lib/ilactakip/redis-backend";
+
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+function cookieOptions(maxAge: number) {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/api/ilactakip",
+    maxAge,
+  };
+}
+
+async function handleRedis(
+  request: NextRequest,
+  path: string[],
+  cfg: NonNullable<ReturnType<typeof getRedisConfig>>,
+): Promise<NextResponse> {
+  const method = request.method.toUpperCase();
+  let body: unknown = undefined;
+  if (method !== "GET" && method !== "HEAD" && method !== "DELETE") {
+    const raw = await request.text();
+    if (raw.length > 0) {
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        return NextResponse.json(
+          { error: "validation_error", message: "invalid JSON" },
+          { status: 400, headers: { "Cache-Control": "no-store" } },
+        );
+      }
+    }
+  }
+  const result = await handleRedisRequest(cfg, {
+    method,
+    path,
+    query: request.nextUrl.searchParams,
+    body,
+    sessionToken: request.cookies.get(SESSION_COOKIE_NAME)?.value,
+  });
+  const response = NextResponse.json(result.body, {
+    status: result.status,
+    headers: { "Cache-Control": "no-store", ...(result.headers ?? {}) },
+  });
+  if (result.cookie?.action === "set") {
+    response.cookies.set({
+      name: SESSION_COOKIE_NAME,
+      value: result.cookie.token,
+      ...cookieOptions(SESSION_MAX_AGE_SECONDS),
+    });
+  } else if (result.cookie?.action === "clear") {
+    response.cookies.set({ name: SESSION_COOKIE_NAME, value: "", ...cookieOptions(0) });
+  }
+  return response;
+}
 
 type RouteContext = {
   params: Promise<{ path: string[] }>;
@@ -24,6 +80,11 @@ async function handleProxy(request: NextRequest, context: RouteContext): Promise
       { error: "invalid_path" },
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
+  }
+
+  const redisCfg = getRedisConfig();
+  if (redisCfg) {
+    return handleRedis(request, path, redisCfg);
   }
 
   const baseUrl = process.env.ILACTAKIP_API_URL?.trim();
