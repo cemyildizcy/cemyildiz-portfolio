@@ -1,9 +1,19 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowRight, Check, Lightbulb, X } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Lightbulb,
+  X,
+} from "lucide-react";
 import type { ChoiceKey } from "@/lib/erasmus/engine";
 import type { QuestionDifficulty } from "@/data/erasmus/types";
+import { getTopicGuideForQuestion } from "@/data/erasmus/topic-guides";
 
 export const DIFFICULTY_BADGE_STYLES: Record<
   QuestionDifficulty,
@@ -174,6 +184,8 @@ export interface QuestionCardItem {
   sectionLabel: string;
   sourceLabel: string;
   topic?: string;
+  subtopic?: string;
+  topicGuideId?: string;
   topicLabelTr: string;
   difficulty: QuestionDifficulty;
   isOfficialPast: boolean;
@@ -219,11 +231,23 @@ export function QuestionCard({
   nextLabel = "Sonraki Soru",
 }: QuestionCardProps) {
   const [hintOpenForId, setHintOpenForId] = useState<string | null>(null);
+  const [guideToggleMap, setGuideToggleMap] = useState<Record<string, boolean>>({});
   const hintOpen = hintOpenForId === question.id;
 
   const isAnswered = selectedChoice !== null;
   const isLocked = isAnswered && !hideFeedback;
   const isCorrect = isAnswered && selectedChoice === question.answer;
+
+  const topicGuide = getTopicGuideForQuestion(question);
+  // Yanlış cevapta Mini Konu Özeti otomatik açık; doğru cevapta tek tıkla açılır
+  const isGuideOpen =
+    question.id in guideToggleMap ? guideToggleMap[question.id] : !isCorrect;
+  const toggleTopicGuide = () => {
+    setGuideToggleMap((prev) => ({
+      ...prev,
+      [question.id]: !isGuideOpen,
+    }));
+  };
 
   // Keyboard shortcuts: 1-4 / A-D to answer, Enter / ArrowRight for next
   useEffect(() => {
@@ -483,9 +507,107 @@ export function QuestionCard({
                 : `Yanlış · Doğru cevap ${question.answer} (Otopsi Defterine Eklendi)`}
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-primary)]">
+          <p className="text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
             {question.explanationTr}
           </p>
+
+          {/* Mini Konu Özeti & Kilit Kural — yanlışta otomatik açık, doğruda tek tıkla açılır */}
+          <div className="mt-3.5 border-t border-[var(--border-hairline)] pt-3">
+            {!isGuideOpen ? (
+              <button
+                type="button"
+                onClick={toggleTopicGuide}
+                data-testid="toggle-topic-guide-btn"
+                aria-expanded={false}
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 font-mono-tech text-[11px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--erasmus-accent)] hover:text-[var(--erasmus-accent)]"
+              >
+                <BookOpen
+                  className="h-3.5 w-3.5 text-[var(--erasmus-accent)]"
+                  aria-hidden="true"
+                />
+                <span>Konu Özetini Gör</span>
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+              </button>
+            ) : (
+              <div
+                data-testid="topic-guide-panel"
+                className="erasmus-autopsy-enter rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3 sm:p-3.5"
+              >
+                <div className="mb-2.5 flex items-start justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--erasmus-accent)]">
+                      <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Mini Konu Özeti &amp; Kilit Kural</span>
+                    </div>
+                    <h4 className="mt-0.5 text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
+                      {topicGuide.title}
+                    </h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleTopicGuide}
+                    data-testid="toggle-topic-guide-btn"
+                    aria-expanded={true}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 font-mono-tech text-[10px] text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                  >
+                    <span>Gizle</span>
+                    <ChevronUp className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Altın Kural */}
+                <div
+                  data-testid="topic-guide-core-rule"
+                  className="mb-2.5 rounded-[2px] border-l-2 border-[var(--erasmus-accent)] bg-[var(--erasmus-accent-soft)] px-2.5 py-2 text-xs leading-relaxed text-[var(--ink-primary)]"
+                >
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--erasmus-accent)]">
+                    Altın Kural:{" "}
+                  </span>
+                  <span className="font-medium">{topicGuide.coreRule}</span>
+                </div>
+
+                {/* Anlaşılır Konu Özeti */}
+                <p className="mb-2.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
+                  {topicGuide.summary}
+                </p>
+
+                {/* 2 Kısa Örnek */}
+                <div className="mb-2.5 space-y-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+                  <div className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    Örnekler
+                  </div>
+                  {topicGuide.examples.map((ex, i) => (
+                    <div
+                      key={i}
+                      className="border-l border-[var(--border-strong)] pl-2 text-xs leading-snug"
+                    >
+                      <div className="font-medium text-[var(--ink-primary)]">{ex.en}</div>
+                      <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                        → {ex.tr}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Yaygın Tuzak */}
+                <div
+                  data-testid="topic-guide-common-trap"
+                  className="flex items-start gap-2 rounded-[2px] border-l-2 border-[var(--erasmus-warn)] bg-[var(--erasmus-warn-soft)] px-2.5 py-2 text-xs leading-relaxed text-[var(--ink-primary)]"
+                >
+                  <AlertTriangle
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--erasmus-warn)]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--erasmus-warn)]">
+                      Yaygın Tuzak:{" "}
+                    </span>
+                    <span>{topicGuide.commonTrap}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {onNext && (
             <div className="mt-3 flex justify-end">

@@ -8,10 +8,26 @@
       "pointsWeight": 50,
       "priorityLabel": "#1 Ana Motor (%50)",
       "oneLiner": "İlk 30 saniyede pasajın zaman eksenini kilitle; boşluğu ±1 cümle penceresiyle ve yapı testiyle çöz.",
+      "goldenRule": "Boşluğun hemen sağına bak: S+V varsa bağlaç, isim varsa edat; nesne varsa aktif, edat varsa pasif.",
       "algorithmSteps": [
         "İlk cümleyi okuyup baskın zaman eksenini (Past mı Present mı) kilitle; asla tek kelimeye bakıp atlama.",
         "Bağlaçta sağa bak: S+V varsa although/because, isim öbeği (NP/V-ing) varsa despite/because of seç.",
         "Tense/Kısaltmada ölü zehirleri (will be V3, had been Ving, having been V3) ele; sağda nesne varsa aktif, edat varsa pasif kontrol et."
+      ],
+      "miniExampleEn": "_____ the heavy rain, the team completed the field study on time. -> Despite (isim öbeği: the heavy rain)",
+      "miniExampleTr": "Boşluktan sonra fiil yok, yalnızca isim öbeği ('the heavy rain') var. Although elenir, Despite işaretlenir.",
+      "examTrigger": "Boşluktan sonra özne+yüklem (S+V) görürsen although/because; sadece isim/V-ing görürsen despite/because of işaretle.",
+      "keywords": [
+        "cloze",
+        "boşluk",
+        "bağlaç",
+        "although",
+        "despite",
+        "passive",
+        "pasif",
+        "tense",
+        "kısaltma",
+        "edat"
       ],
       "signals": ["+SVO vs +NP", "for/over the last", ", + that YASAK", "when/if + will YASAK"],
       "traps": [
@@ -28,10 +44,25 @@
       "pointsWeight": 16.25,
       "priorityLabel": "#2 İkinci Motor (%16.25)",
       "oneLiner": "Önce soruları sıraya diz: refers to + kelime → açık detay → çıkarım → en son ana fikir.",
+      "goldenRule": "Birebir kelime kopyalayan şıktan şüphelen; eşanlamlı (paraphrase) ve ihtiyatlı (may/likely) şıkkı ara.",
       "algorithmSteps": [
         "İlk 2 dakikada 'refers to' ve kelime sorularını (4/13) ilgili paragrafın ±1 cümlesiyle hızlıca topla.",
         "Açık detay sorularında metinden birebir kelime kopyalayan değil, eşanlamlı paraphrase yapan şıkkı ara.",
         "Olumlu çıkarım sorularında may/might/likely/some gibi ihtiyatlı (hedging) şıkları önceliklendir; en son ana fikir/başlık çöz."
+      ],
+      "miniExampleEn": "Passage: 'Urban trees can lower street temperatures.' -> Correct option: 'Planting greenery in cities may reduce local heat.'",
+      "miniExampleTr": "Metindeki 'urban trees' -> 'greenery in cities', 'lower temperatures' -> 'reduce heat' olarak eşanlamlıya (paraphrase) çevrilir.",
+      "examTrigger": "'It can be inferred / suggested' kökünde may, might, likely, some gibi yumuşak ifadeli ve paraphrase yapan şıkkı işaretle.",
+      "keywords": [
+        "reading",
+        "okuma",
+        "parça",
+        "refers to",
+        "çıkarım",
+        "infer",
+        "ana fikir",
+        "paraphrase",
+        "kelime"
       ],
       "signals": ["refers to", "According to paragraph X", "may / likely / some", "paraphrase > kopya"],
       "traps": [
@@ -48,10 +79,24 @@
       "pointsWeight": 5,
       "priorityLabel": "Hızlı Net (%5)",
       "oneLiner": "Konuşmacının rolünü, konuşma eylemini (uyarı/ret/teselli) ve gizli nezaket koşulunu etiketle.",
+      "goldenRule": "Son cümledeki ton kilidini yakala: kibar ret mi, sert uyarı mı, empatik teselli mi?",
       "algorithmSteps": [
         "Kökün son cümlesinden kim kime hangi amaçla konuşuyor (kibar ret, tavsiye, uyarı, teselli) etiketle.",
         "'without hurting', 'politely', 'gently' gibi gizli ton kısıtlarını işaretle.",
         "Empatik kalıpları (I'm sorry..., Why don't you..., Could you...) öne al; kaba emirleri ve konu dışı övgüleri ele."
+      ],
+      "miniExampleEn": "Stem: '...you want to refuse politely without hurting her.' -> 'I'd love to come, I'm afraid I have a deadline tonight.'",
+      "miniExampleTr": "Kibar ret koşulu ('without hurting') varsa doğrudan 'I can't' yerine yumuşatıcı ('I'd love to... I'm afraid...') kalıbı seçilir.",
+      "examTrigger": "Kökte 'politely / gently / without offending' görürsen 'I'm afraid / Would you mind / I'd love to, but...' kalıbını işaretle.",
+      "keywords": [
+        "situation",
+        "durum",
+        "politely",
+        "nezaket",
+        "ret",
+        "uyarı",
+        "tavsiye",
+        "teselli"
       ],
       "signals": ["politely / gently", "without hurting", "Why don't you...", "I'm afraid..."],
       "traps": [
@@ -68,10 +113,23 @@
       "pointsWeight": 5,
       "priorityLabel": "Hızlı Net (%5)",
       "oneLiner": "Boşluğun hemen altındaki cevabın açılış sinyaline ve şıkkın SON cümlesine kilitlen.",
+      "goldenRule": "Alt turdaki cevabın ilk kelimesine bak (Yes/No/Actually) ve her şıkkın SON cümlesini oku.",
       "algorithmSteps": [
         "Boşluğun hemen altındaki turu oku: Yes/No/Not really/Actually varsa boşluk Yes/No sorusu veya önerme ister.",
         "Şıkkın ilk kelimesi WH-sorusu olsa bile SON cümlesini oku; asıl soru çoğu kez son cümlede gizlidir.",
         "Alt turdaki 'so, that, neither do I, then why' zamirlerinin birebir öncülünü şıkta eşleştir."
+      ],
+      "miniExampleEn": "B: 'Not really. I just moved here last week.' -> A: 'What a nice neighborhood! Do you know many people here?'",
+      "miniExampleTr": "A şıkkı 'What...' ile başlasa da SON cümlesi Yes/No sorusudur ('Do you know...?') ve 'Not really' cevabına tam oturur.",
+      "examTrigger": "Alt satırda 'Not really / Actually / Neither do I' görürsen, şıkkın son cümlesinde buna doğrudan karşılık veren soruyu/olumsuzluğu işaretle.",
+      "keywords": [
+        "dialogue",
+        "diyalog",
+        "konuşma",
+        "not really",
+        "actually",
+        "yes/no",
+        "son cümle"
       ],
       "signals": ["Not really / Actually", "SON cümle kilidi", "so / that / neither", "konu kayması ele"],
       "traps": [
@@ -88,10 +146,24 @@
       "pointsWeight": 5,
       "priorityLabel": "Hızlı Net (%5)",
       "oneLiner": "Önce ana yüklemi (zaman+çatı+modal), sonra ana özne bloğunu eşle; 4 şıktan 2–3'ü 15 saniyede düşer.",
+      "goldenRule": "Cümleyi baştan çevirme: önce ana yüklemin zamanını ve aktif/pasif çatısını eşleştir.",
       "algorithmSteps": [
         "Yan cümleleri geçip ana yargının zaman, aktif/pasif çatı, olumsuzluk ve modal profilini eşleştir.",
         "Kökte 'and/but/yet/so/however' varsa şıkta da 2 bağımsız yargı ara; birini yan cümleye düşüreni ele.",
         "Kalan 2 şıkta özne sınırını (-an/-en) ve miktar/modal kelimelerini (only, almost, most, may, must) karşılaştır."
+      ],
+      "miniExampleEn": "'The report was published yesterday.' -> 'Rapor dün yayımlandı.' (Pasif yüklem: was published = yayımlandı)",
+      "miniExampleTr": "Aktif ('yayımladı') veya farklı zaman ('yayımlanmıştır / yayımlanıyor') şıkları ilk 5 saniyede elenir.",
+      "examTrigger": "Önce ana yüklemi (pasif mi, modal mı, geçmiş mi) kilitle; ardından 'only / most / almost' gibi tek kelimelik miktarı eşle.",
+      "keywords": [
+        "çeviri",
+        "translation",
+        "yüklem",
+        "özne",
+        "passive",
+        "aktif",
+        "pasif",
+        "devrik"
       ],
       "signals": ["Ana Yüklem (AST)", "Aktif ↔ Pasif", "only / most / few", "2 Ana Yargı"],
       "traps": [
@@ -108,10 +180,23 @@
       "pointsWeight": 5,
       "priorityLabel": "Yüksek ROI (%5)",
       "oneLiner": "Bağlaç yönü (özellikle zıtlık %56), tekil/çoğul zamir öncülü ve zaman uyumu 3'lü filtresini uygula.",
+      "goldenRule": "3'lü filtre: Bağlaç yönü (zıtlık/sebep) + Zamir tekil/çoğul uyumu + Past↔Past zaman uyumu.",
       "algorithmSteps": [
         "Kökteki bağlacın mantık yönünü kilitle; bağlaç yoksa zıtlık (eski/yeni, az/çok, bazı/diğer) ve sebep-sonuç eksenini tara.",
         "Boşluk sondaysa şıktaki it/they/this/their zamirlerinin kökte tekil-çoğul öncülü olduğundan emin ol.",
         "Past↔Past ve Present↔Present zaman uyumunu kontrol et (zıtlık + today/now varsa Past→Present geçebilir)."
+      ],
+      "miniExampleEn": "Although solar panels were costly in the 1990s, _____. -> they have become much more affordable today.",
+      "miniExampleTr": "'Although' zıtlık ister (pahalı -> uygun fiyatlı), 'they' çoğul 'solar panels'a gider, 'today' Past->Present geçişini açar.",
+      "examTrigger": "Kökte 'Although / Even though' varsa şıkta 'but / however' içeren çift-bağlaçlıları hemen ele; zıt kutup + doğru zamiri işaretle.",
+      "keywords": [
+        "cümle tamamlama",
+        "sentence completion",
+        "bağlaç",
+        "zıtlık",
+        "zamir",
+        "tense",
+        "zaman uyumu"
       ],
       "signals": ["6 Zıtlık Ekseni", "Zamir Öncülü", "Past↔Past / Present↔Present", "Koşulda have V3 ele"],
       "traps": [
@@ -128,10 +213,22 @@
       "pointsWeight": 5,
       "priorityLabel": "Yüksek ROI (%5)",
       "oneLiner": "II. cümle kalkanıyla (I)'i ele, şüphelendiğin cümleyi parmakla kapatıp Skip-Bridge testi yap.",
+      "goldenRule": "Şüphelendiğin cümleyi kapat: önceki ve sonraki cümle (S-1 -> S+1) kusursuz birleşiyorsa aradaki fazlalıktır.",
       "algorithmSteps": [
         "II. cümle öncülsüz zamir/bağlaçla (This, These, Such, However) I'e bağlanıyorsa (I) = A şıkkını %100 ele.",
         "Konu kapsamından sapan veya bağımsız genel özneyle başlayan cümleyi aday seç.",
         "Aday cümleyi kapatıp S(i-1) → S(i+1) oku: köprü kusursuz akıyorsa aradaki cümle fazlalıktır."
+      ],
+      "miniExampleEn": "(II) Sleep improves memory. (III) Coffee was first grown in Ethiopia. (IV) This process happens during deep REM stages.",
+      "miniExampleTr": "(III) kapatılınca (II) 'Sleep improves memory' -> (IV) 'This process...' köprüsü birebir kenetlenir. Cevap III.",
+      "examTrigger": "II. cümle 'This/These/Such' ile başlıyorsa (I)'i ele; aday cümleyi atlayınca önceki-sonraki cümle birbirine yapışıyorsa o cümleyi işaretle.",
+      "keywords": [
+        "anlam bütünlüğü",
+        "bozan cümle",
+        "irrelevant",
+        "akışı bozan",
+        "skip-bridge",
+        "zamir"
       ],
       "signals": ["S2 Kalkanı", "Skip-Bridge: S(i-1)→S(i+1)", "Kapsam Kayması", "Orphan Subject"],
       "traps": [
@@ -148,10 +245,24 @@
       "pointsWeight": 5,
       "priorityLabel": "Orta ROI (%5)",
       "oneLiner": "Modal sınıfı (olasılık≠zorunluluk), miktar kapsamı ve karşılaştırma/sebep yönünü birebir eşle.",
+      "goldenRule": "Modal sınıfı ve miktar asla kaymaz: may/might != must, few != a few, mustn't != don't have to.",
       "algorithmSteps": [
         "Modal türünü kilitle: can/may/might (olasılık) asla must/have to (zorunluluk) şıkkına kaymaz.",
         "Passive↔Active, Concession (despite↔although) ve miktar/derece (few≠a few, only, almost, more..than) dönüşümünü kontrol et.",
         "Kökü birebir kopyalayıp tek bir modalı veya sebep-sonuç okunu ters çeviren kopyacı şıkkı ayıkla."
+      ],
+      "miniExampleEn": "'You don't have to attend the meeting.' -> 'Attending the meeting is not necessary for you.'",
+      "miniExampleTr": "'don't have to' = gerek yok ('not necessary'). 'must not / forbidden' (yasak) şıkkı klasik tuzaktır.",
+      "examTrigger": "Kökteki modalı (olasılık/zorunluluk/yasak) ve 'only/few/more than' miktarını birebir koruyan paraphrase şıkkını işaretle.",
+      "keywords": [
+        "yakın anlam",
+        "closest meaning",
+        "restatement",
+        "modal",
+        "mustn't",
+        "don't have to",
+        "few",
+        "passive"
       ],
       "signals": ["Modal Sınıfı (%100)", "few ≠ a few", "Passive ↔ Active", "Since A,B ≠ Since B,A"],
       "traps": [
@@ -168,10 +279,23 @@
       "pointsWeight": 3.75,
       "priorityLabel": "Orta ROI (%3.75)",
       "oneLiner": "İlk cümleden ana fikri al, sonra boşluğun HEMEN SAĞINDAKİ cümlenin zamir/bağlaç köprüsünü kilitle.",
+      "goldenRule": "Anahtar boşluğun SAĞINDADIR: sağdaki cümlenin 'This / Such / However' köprüsünü besleyen şıkkı seç.",
       "algorithmSteps": [
         "İlk cümleden paragrafın ana konusunu ve kapsam sınırını belirle.",
         "Boşluğun hemen sağındaki cümlede This/These/Such/They, For example veya However/Instead sinyallerini yakala.",
         "Sağ cümledeki zamirin öncülünü veren ve sol-sağ tense uyumunu koruyan şıkkı seç."
+      ],
+      "miniExampleEn": "_____. However, recent studies show that moderate caffeine intake is safe. -> 'For decades, coffee was widely believed to harm the heart.'",
+      "miniExampleTr": "Sağdaki cümle 'However, ... safe' ile zıtlık kuruyor; demek ki boşlukta kahvenin zararlı sanıldığı bir geçmiş iddia olmalı.",
+      "examTrigger": "Boşluktan hemen sonra 'However / Instead' varsa zıt kutup; 'This / These / Such' varsa o zamirin açık adını taşıyan şıkkı işaretle.",
+      "keywords": [
+        "paragraf tamamlama",
+        "paragraph completion",
+        "sağ komşu",
+        "however",
+        "this",
+        "these",
+        "zamir"
       ],
       "signals": ["Sağ Komşu (S_right)", "This/These/Such öncülü", "However / Instead", "Tense Uyumu"],
       "traps": [
@@ -179,6 +303,176 @@
         "Sol ve sağ cümle aynı zamandayken açık zaman zarfı olmadan tense değiştiren şıkkı ele."
       ],
       "bustedMyth": "Paragrafı okumadan sadece boşluktan önceki son 2-3 kelimenin tekil/çoğul ekini eşle kuralı %50 oranında patlar."
+    }
+  ],
+  "grammarShortcuts": [
+    {
+      "id": "gram_conjunctions",
+      "category": "Bağlaçlar",
+      "title": "Zıtlık & Sebep-Sonuç (+SVO vs +NP)",
+      "goldenRule": "Sağda fiil (S+V) varsa bağlaç; sadece isim/V-ing (NP) varsa edat-bağlaç seçilir.",
+      "rules": [
+        "Zıtlık + Cümle (S+V): although, even though, though, whereas, while.",
+        "Zıtlık + İsim (NP/V-ing): despite, in spite of, unlike, contrary to.",
+        "Sebep + Cümle: because, since, as  |  Sebep + İsim: because of, due to, owing to."
+      ],
+      "miniExampleEn": "Due to the sudden storm (NP), flights were delayed. / Because a storm hit (S+V), flights were delayed.",
+      "miniExampleTr": "'the sudden storm' isim öbeğidir -> due to. 'a storm hit' özne+fiildir -> because.",
+      "examTrigger": "Boşluk sonrası 'the + isim' veya 'V-ing' ile bitip virgüle çarpıyorsa despite / because of / due to işaretle; çekimli fiil varsa although / because işaretle.",
+      "keywords": ["bağlaç", "conjunction", "although", "despite", "in spite of", "however", "whereas", "because", "due to", "because of", "svo", "np"]
+    },
+    {
+      "id": "gram_passive",
+      "category": "Çatı (Voice)",
+      "title": "Aktif / Pasif Çatı & Geçişsiz Fiiller",
+      "goldenRule": "Boşluktan hemen sonra nesne varsa AKTİF, edat (in/by/for/to) veya virgül varsa PASİF kontrol et.",
+      "rules": [
+        "Pasif yapı mutlaka 'be + V3' taşır (is made, was built, has been found, can be seen).",
+        "Geçişsiz fiiller (occur, happen, exist, consist of, result from, die, arrive) ASLA pasif olmaz.",
+        "Özne işi yapan değil etkilenen ise (The bridge / The data / The rule) pasif olasılığı %80+ artar."
+      ],
+      "miniExampleEn": "The new policy _____ in 2022. -> was introduced (sağda 'in 2022' edat var, nesne yok -> pasif).",
+      "miniExampleTr": "Politika kendi kendini tanıtmaz ve boşluk sonrası nesne değil 'in 2022' edatı var -> pasif ('was introduced').",
+      "examTrigger": "Boşluk sonrası nesne yoksa ve edat/virgül varsa be+V3 (pasif) işaretle; fiil occur/happen/exist ise pasif şıkları anında ele.",
+      "keywords": ["passive", "pasif", "aktif", "active", "çatı", "voice", "by", "occur", "happen", "exist", "v3"]
+    },
+    {
+      "id": "gram_tense",
+      "category": "Zamanlar (Tense)",
+      "title": "Zaman Uyumu & Ölü Zehir Tense'ler",
+      "goldenRule": "Zaman bağlaçlarından (when/while/until/as soon as) hemen sonra 'will / would' GELMEZ.",
+      "rules": [
+        "Past ana cümle -> Past yan cümle; Present ana cümle -> Present/Future yan cümle.",
+        "'since + geçmiş tarih / V2' veya 'for / over the last + süre' -> Present Perfect (have/has V3).",
+        "Ölü zehirler (will have been V-ing, had been being V3) ESOGÜ 4 şıkta neredeyse hep çeldiricidir."
+      ],
+      "miniExampleEn": "When she _____ (arrive) tomorrow, we will start. -> arrives (When + will YASAK!).",
+      "miniExampleTr": "Gelecek zaman anlamı olsa bile 'when/if/before/until' içine 'will' girmez, Simple Present ('arrives') gelir.",
+      "examTrigger": "When / If / Until / Before / As soon as yanında 'will / would' gördüğün şıkkı 1 saniyede ele.",
+      "keywords": ["tense", "zaman", "past", "present", "perfect", "since", "for", "when", "while", "will", "zaman uyumu"]
+    },
+    {
+      "id": "gram_reduction",
+      "category": "Kısaltmalar",
+      "title": "Sıfat/Zarf Kısaltması (V-ing / V3 / to V1)",
+      "goldenRule": "Kısaltmada sağda nesne varsa V-ing (aktif), edat/by varsa V3 (pasif); amaç/sıra varsa to V1.",
+      "rules": [
+        "Aktif kısaltma: 'Students studying abroad...' (sağda nesne/yer var).",
+        "Pasif kısaltma: 'The method used in this study...' (sağda 'in' edatı var).",
+        "the first / second / only / superlative veya 'amaç (-mek için)' -> to V1 / to be V3."
+      ],
+      "miniExampleEn": "The data _____ from 500 students revealed a clear trend. -> collected (sağda 'from' edatı var -> pasif V3).",
+      "miniExampleTr": "'Veri toplandı' pasif anlamı taşır ve hemen sağında 'from' edatı vardır -> V3 ('collected').",
+      "examTrigger": "İsimden hemen sonra boşluk + edat (by/in/from/with) görürsen V3; boşluk + nesne görürsen V-ing; 'the first/only' görürsen to V1 işaretle.",
+      "keywords": ["kısaltma", "reduction", "participle", "ving", "v3", "to v1", "relative", "pasif", "passive"]
+    },
+    {
+      "id": "gram_modals",
+      "category": "Modals",
+      "title": "Olasılık, Zorunluluk & Geçmiş Modallar",
+      "goldenRule": "mustn't = YASAK, don't have to = GEREK YOK; geçmiş pişmanlık = should have V3.",
+      "rules": [
+        "Olasılık: may / might / could (belki)  |  Güçlü tahmin: must (olmalı) / can't (olamaz).",
+        "Geçmiş çıkarım: must have V3 (yapmış olmalı)  |  Geçmiş eleştiri: should have V3 (yapmalıydı ama yapmadı).",
+        "used to V1 (eskiden yapardı, artık yok) != be used to V-ing (alışkın olmak)."
+      ],
+      "miniExampleEn": "He failed the exam; he _____ harder. -> should have studied (geçmişte yapmadı, pişmanlık/eleştiri).",
+      "miniExampleTr": "Sınavdan kaldığı için geçmişte yapılmamış gereklilik ('should have V3') kullanılır.",
+      "examTrigger": "Cümlede geçmiş pişmanlık/hata varsa 'should have V3'; güçlü geçmiş kanıt varsa 'must have V3' işaretle.",
+      "keywords": ["modal", "modals", "must", "have to", "mustn't", "should have", "might", "could", "used to"]
+    },
+    {
+      "id": "gram_conditionals",
+      "category": "Koşul (If)",
+      "title": "If Clauses (Type 1–3) & Devrik Koşul",
+      "goldenRule": "Type 1: V1 -> will | Type 2: V2 -> would V1 | Type 3: had V3 -> would have V3.",
+      "rules": [
+        "Unless = if ... not (olumlu fiille kullanılır; unless + not yanlıştır).",
+        "Devrik koşul (If düşer): Should you need... (Type 1), Were I you... (Type 2), Had they known... (Type 3).",
+        "If / Unless yan cümlesinde asla 'will / would' bulunmaz (kibar rica hariç)."
+      ],
+      "miniExampleEn": "Had we left earlier, we _____ the train. -> would not have missed (Type 3 devrik: Had + S + V3).",
+      "miniExampleTr": "Başta 'Had we left' = 'If we had left' (Type 3). Ana cümlede mutlaka 'would/could have V3' aranır.",
+      "examTrigger": "Cümle başında 'Had + özne + V3' görürsen ana cümlede 'would/could/might have V3'; 'Were + özne' görürsen 'would V1' işaretle.",
+      "keywords": ["if", "conditional", "koşul", "unless", "would", "had", "were", "should", "devrik", "wish"]
+    },
+    {
+      "id": "gram_relative_quant",
+      "category": "Relative & Miktar",
+      "title": "Relative Clauses (, + that YASAK) & Quantifiers",
+      "goldenRule": "Virgülden sonra ASLA 'that' gelmez; 'few/little' olumsuz (yetersiz), 'a few/a little' olumlu (biraz).",
+      "rules": [
+        "Virgül sonrası: ', which' / ', who' olur; ', that' %100 YASAKTIR.",
+        "Edat + Relative: 'in which / by which / for whom' olur; 'in that / in who' YASAKTIR.",
+        "Sayılamayan: much, little, a great deal of  |  Sayılabilen çoğul: many, few, several, a number of."
+      ],
+      "miniExampleEn": "The research, _____ took three years, was funded by the EU. -> which (virgülden sonra 'that' yasak!).",
+      "miniExampleTr": "Boşluktan önce virgül olduğu için 'that' anında elenir, cansız isim için 'which' işaretlenir.",
+      "examTrigger": "Boşluktan hemen önce virgül (,) veya edat (in/on/by/of) görürsen 'that' şıkkını 1 saniyede ele.",
+      "keywords": ["relative", "which", "that", "who", "where", "whose", "few", "a few", "little", "quantifier", "miktar"]
+    }
+  ],
+  "examRules": [
+    {
+      "id": "rule_anatomy",
+      "code": "YAPI-80",
+      "title": "ESOGÜ Resmi Sınav Anatomisi (80 Soru · 120 dk)",
+      "goldenRule": "40 Cloze (%50) + 13 Reading (%16.25) = Sınavın %66.25'i yalnızca bu iki bölümden gelir.",
+      "details": [
+        "Toplam 80 soru, 4 şıklı (A–D), süre 120 dakika (soru başı ortalama 1.5 dk).",
+        "Her doğru soru 1.25 puandır; yanlış cevap doğruyu GÖTÜRMEZ.",
+        "Bölüm dağılımı (2024): 40 Cloze, 13 Reading, 4 Durum, 4 Diyalog, 4 Çeviri, 4 Cümle Tam., 4 Anlamı Bozan, 4 Yakın Anlam, 3 Paragraf Tam."
+      ],
+      "examTrigger": "Sınavda hiçbir soruyu boş bırakma; son 3 dakikada kalan boşları 2 şık arasında eleyerek mutlaka doldur."
+    },
+    {
+      "id": "rule_scoring",
+      "code": "PUAN-46",
+      "title": "Baraj, CEFR Düzeyleri & Yerleştirme Puanı",
+      "goldenRule": "Baraj 46 puan (37/80 doğru = B1); Yerleştirme = %50 Dil + %50 GNO (100'lük) + 10p AFAD.",
+      "details": [
+        "ESOGÜ Yabancı Dil Barajı: 46 puan (37 doğru × 1.25 = 46.25 -> 46p B1).",
+        "Güvenli hedef bandı: 60–70+ puan (48–56 doğru) -> B2 seviyesi ve güçlü sıralama.",
+        "CEFR skalası: 31–45 A2 · 46–60 B1 · 61–75 B2 · 76–95 C1 · 96–100 C2."
+      ],
+      "examTrigger": "GNO 2.50 (65.00 YÖK) + AFAD (+10p) ile 46 dil puanı 65.5 yerleştirme puanına, 65 dil puanı 75.0 puana çıkar."
+    },
+    {
+      "id": "rule_time",
+      "code": "SÜRE-120",
+      "title": "120 Dakikalık Sınav İçi Tur Stratejisi",
+      "goldenRule": "Önce 27 Hızlı Net ile ısın, sonra 40 Cloze motorunu sür, taze zihinle 13 Reading'i kapat.",
+      "details": [
+        "0–35 dk (35 dk): 27 Hızlı Net (Durum, Diyalog, Çeviri, Akışı Bozan, Cümle/Paragraf/Yakın Anlam).",
+        "35–85 dk (50 dk): 40 Cloze Test (pasaj başına ~6–7 dk, ±1 cümle penceresi).",
+        "85–115 dk (30 dk): 13 Reading (önce refers to & kelime, sonra detay, en son ana fikir).",
+        "115–120 dk (5 dk): Optik kontrol ve boş bırakılan tüm soruları 2 şıktan işaretleme."
+      ],
+      "examTrigger": "Tek bir soruda 90 saniyeden fazla takılırsan yanına yıldız koyup geç; puan dağılımı tüm sorularda eşittir (1.25p)."
+    },
+    {
+      "id": "rule_elimination",
+      "code": "4-ŞIK",
+      "title": "4 Şıkta Hızlı Eleme Disiplini",
+      "goldenRule": "Doğruyu aramak yerine önce yapıca imkânsız 2 şıkkı ele; 2 şıkta %50 → %80+ isabete çık.",
+      "details": [
+        "1. Eleme: Çift bağlaç (Although... but), virgül+that, when/if+will, geçişsiz pasif -> anında çiz.",
+        "2. Eleme: Zaman uyumsuzluğu (Past paragrafta rastgele Present/Future) ve tekil/çoğul zamir uyumsuzluğu.",
+        "3. Seçim: Kalan 2 şıkta anlam yönüne (zıtlık mı, sebep-sonuç mu, modal tonu mu) bakıp kilitle."
+      ],
+      "examTrigger": "Emin olamadığın soruda en az 2 şıkkı kuralla elediysen içgüdüne değil bağlam yönüne göre seç ve bir daha değiştirme."
+    },
+    {
+      "id": "rule_finals",
+      "code": "FİNAL",
+      "title": "Finaller Haftası & 42 Gün Disiplini",
+      "goldenRule": "Finaller haftasında (Gün 28–38) 10 dakikalık Kurtarma Modu yeterlidir; zinciri kırma.",
+      "details": [
+        "Ağır final günlerinde video ve uzun kitap görevi yok; yalnızca 10 dk Kurtarma Modu ile refleksi sıcak tut.",
+        "Fiziksel kitaplarda 'ATLA' işaretli ünitelere kesinlikle zaman harcama (+5 saat net kazanç).",
+        "ESOGÜ 2024 resmi sınavı Gün 39 final provası için %100 dokunulmamış tutulur."
+      ],
+      "examTrigger": "Yorgun olduğun gün sıfır çekmek yerine 10 dk Kurtarma Modunu damgala; ritmi korumak maratonu kazandırır."
     }
   ],
   "bookRoi": [

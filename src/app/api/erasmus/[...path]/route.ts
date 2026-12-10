@@ -10,6 +10,8 @@ const UPSTREAM_TIMEOUT_MS = 10_000;
 const ALLOWED_METHODS_BY_PATH: Record<string, ReadonlySet<string>> = {
   health: new Set(["GET"]),
   "auth/status": new Set(["GET"]),
+  "auth/me": new Set(["GET"]),
+  "auth/register": new Set(["POST"]),
   "auth/setup": new Set(["POST"]),
   "auth/login": new Set(["POST"]),
   "auth/logout": new Set(["POST"]),
@@ -51,7 +53,9 @@ function buildUpstreamUrl(baseUrl: string, validatedPath: string): string {
 function shouldSetSessionCookie(validatedPath: string, method: string): boolean {
   return (
     method === "POST" &&
-    (validatedPath === "auth/setup" || validatedPath === "auth/login")
+    (validatedPath === "auth/register" ||
+      validatedPath === "auth/setup" ||
+      validatedPath === "auth/login")
   );
 }
 

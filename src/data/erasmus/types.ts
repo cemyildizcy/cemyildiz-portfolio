@@ -32,6 +32,20 @@ export interface ErasmusTopicGroup {
   questions: ErasmusQuestion[];
 }
 
+export interface TopicGuideExample {
+  en: string;
+  tr: string;
+}
+
+export interface TopicGuide {
+  id: string;
+  title: string;
+  coreRule: string;
+  summary: string;
+  examples: [TopicGuideExample, TopicGuideExample];
+  commonTrap: string;
+}
+
 export interface ErasmusQuestion {
   id: string;
   section: ErasmusSection;
@@ -48,6 +62,7 @@ export interface ErasmusQuestion {
   subtopic?: string;
   topic: string;
   topicLabelTr: string;
+  topicGuideId?: string;
   difficulty: QuestionDifficulty;
   isOfficialPast: boolean;
 }

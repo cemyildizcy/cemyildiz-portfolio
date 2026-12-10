@@ -40,24 +40,30 @@ import {
 } from "@/lib/erasmus/engine";
 import { ERASMUS_VOCAB_DECK } from "@/lib/erasmus/vocab-deck";
 import {
+  type AuthType,
+  type AuthUser,
   checkAuthStatus,
+  hasSubstantialProgress,
   loadLocalState,
+  loginAccount,
   loginVpsPin,
   logoutVps,
   pullVpsState,
   pushVpsState,
+  registerAccount,
   saveLocalState,
-  setupVpsPin,
 } from "@/lib/erasmus/sync-client";
 import { TopBar } from "@/components/erasmus/TopBar";
 import { PlacementTelemetryStrip } from "@/components/erasmus/PlacementTelemetryStrip";
 import { PinGate } from "@/components/erasmus/PinGate";
+import { OnboardingGuide } from "@/components/erasmus/OnboardingGuide";
 import { TodayFocusView } from "@/components/erasmus/TodayFocusView";
 import { SprintMapView } from "@/components/erasmus/SprintMapView";
 import { QuestionStudioView } from "@/components/erasmus/QuestionStudioView";
 import { TacticsVaultView } from "@/components/erasmus/TacticsVaultView";
 
 type TabId = "today" | "map" | "studio" | "vault";
+const ONBOARDING_SEEN_KEY = "erasmus42_onboarding_seen_v4";
 
 export function ErasmusApp() {
   const [hydrated, setHydrated] = useState(false);
@@ -68,9 +74,18 @@ export function ErasmusApp() {
   const [vpsAvailable, setVpsAvailable] = useState(false);
   const [vpsInitialized, setVpsInitialized] = useState(false);
   const [vpsAuthenticated, setVpsAuthenticated] = useState(false);
+  const [authType, setAuthType] = useState<AuthType>(null);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [vpsLockedUntil, setVpsLockedUntil] = useState<number | null>(null);
   const [showPinGate, setShowPinGate] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
+
+  const storageUsernameRef = useRef<string | null>(null);
+  useEffect(() => {
+    storageUsernameRef.current =
+      authType === "user" && authUser?.username ? authUser.username : null;
+  }, [authType, authUser]);
 
   // Navigation & cross-tab intents
   const [activeTab, setActiveTab] = useState<TabId>("today");
@@ -101,16 +116,23 @@ export function ErasmusApp() {
     [],
   );
 
-  // Initial load: local state + VPS auth probe
+  // Initial load: local state + onboarding check + VPS auth probe
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const local = loadLocalState();
+      const guestLocal = loadLocalState(null);
       if (!cancelled) {
-        setState(local);
-        stateRef.current = local;
-        setSelectedDay(getTodaySprintDay(local.settings.sprintStartDate).currentDay);
+        setState(guestLocal);
+        stateRef.current = guestLocal;
+        setSelectedDay(getTodaySprintDay(guestLocal.settings.sprintStartDate).currentDay);
         setHydrated(true);
+        try {
+          if (!window.localStorage.getItem(ONBOARDING_SEEN_KEY)) {
+            setShowOnboarding(true);
+          }
+        } catch {
+          // ignore storage errors
+        }
       }
 
       const auth = await checkAuthStatus();
@@ -121,24 +143,46 @@ export function ErasmusApp() {
         setVpsInitialized(auth.initialized);
         setVpsLockedUntil(auth.lockedUntil);
         if (auth.authenticated) {
+          const activeUsername =
+            auth.authType === "user" && auth.user?.username ? auth.user.username : null;
+          storageUsernameRef.current = activeUsername;
           setSyncMode("vps");
           setVpsAuthenticated(true);
+          setAuthType(auth.authType);
+          setAuthUser(auth.user);
+
+          // Load isolated local state for this user (or legacy key for PIN)
+          const userLocal = loadLocalState(activeUsername);
           const remote = await pullVpsState();
-          if (!cancelled && remote) {
-            const merged = mergeUserStates(local, remote);
+          if (cancelled) return;
+
+          if (remote) {
+            const merged = mergeUserStates(userLocal, remote);
             setState(merged);
             stateRef.current = merged;
-            saveLocalState(merged);
+            setSelectedDay(getTodaySprintDay(merged.settings.sprintStartDate).currentDay);
+            saveLocalState(merged, activeUsername);
             void pushVpsState(merged);
+          } else {
+            setState(userLocal);
+            stateRef.current = userLocal;
+            setSelectedDay(getTodaySprintDay(userLocal.settings.sprintStartDate).currentDay);
+            if (hasSubstantialProgress(userLocal)) {
+              void pushVpsState(userLocal);
+            }
           }
         } else {
-          // Allow user to unlock VPS or continue immediately in local mode
+          // Allow user to sign in or continue immediately in local mode
           setSyncMode("local");
           setVpsAuthenticated(false);
+          setAuthType(null);
+          setAuthUser(null);
         }
       } else {
         setVpsAvailable(false);
         setSyncMode("local");
+        setAuthType(null);
+        setAuthUser(null);
       }
     })();
 
@@ -147,12 +191,12 @@ export function ErasmusApp() {
     };
   }, []);
 
-  // Persist to localStorage immediately + debounced VPS push when authenticated
+  // Persist to user-isolated localStorage immediately + debounced VPS push when authenticated
   const commitState = useCallback(
     (updater: (prev: ErasmusUserState) => ErasmusUserState) => {
       setState((prev) => {
         const next = updater(prev);
-        saveLocalState(next);
+        saveLocalState(next, storageUsernameRef.current);
 
         if (syncMode === "vps" && vpsAuthenticated) {
           if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
@@ -342,38 +386,126 @@ export function ErasmusApp() {
     [commitState, state],
   );
 
-  const handleVpsSetup = async (pin: string) => {
-    await setupVpsPin(pin);
-    setVpsInitialized(true);
+  const handleCloseOnboarding = useCallback(() => {
+    setShowOnboarding(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_SEEN_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleRegisterAccount = async (params: {
+    username: string;
+    displayName: string;
+    password: string;
+    transferLocal: boolean;
+  }) => {
+    if (pushTimerRef.current) {
+      window.clearTimeout(pushTimerRef.current);
+      pushTimerRef.current = null;
+    }
+    const sourceLocal = params.transferLocal ? stateRef.current : undefined;
+    const user = await registerAccount({
+      username: params.username,
+      displayName: params.displayName,
+      password: params.password,
+      initialState: sourceLocal,
+    });
+
+    storageUsernameRef.current = user.username;
+    setAuthUser(user);
+    setAuthType("user");
     setVpsAuthenticated(true);
     setSyncMode("vps");
     setShowPinGate(false);
-    await pushVpsState(stateRef.current);
+
+    const nextState = sourceLocal ?? createInitialUserState();
+    setState(nextState);
+    stateRef.current = nextState;
+    setSelectedDay(getTodaySprintDay(nextState.settings.sprintStartDate).currentDay);
+    saveLocalState(nextState, user.username);
+    if (!sourceLocal) {
+      await pushVpsState(nextState);
+    }
   };
 
-  const handleVpsLogin = async (pin: string) => {
-    await loginVpsPin(pin);
+  const handleLoginAccount = async (params: { username: string; password: string }) => {
+    if (pushTimerRef.current) {
+      window.clearTimeout(pushTimerRef.current);
+      pushTimerRef.current = null;
+    }
+    const user = await loginAccount(params);
+    storageUsernameRef.current = user.username;
+    setAuthUser(user);
+    setAuthType("user");
     setVpsAuthenticated(true);
     setSyncMode("vps");
     setShowPinGate(false);
+
+    // Strictly load THIS user's isolated localStorage (never another user's)
+    const userLocal = loadLocalState(user.username);
     const remote = await pullVpsState();
-    const local = stateRef.current;
     if (remote) {
-      // Lossless smart merge: local progress is never overwritten by remote
+      const merged = mergeUserStates(userLocal, remote);
+      setState(merged);
+      stateRef.current = merged;
+      setSelectedDay(getTodaySprintDay(merged.settings.sprintStartDate).currentDay);
+      saveLocalState(merged, user.username);
+      await pushVpsState(merged);
+    } else {
+      setState(userLocal);
+      stateRef.current = userLocal;
+      setSelectedDay(getTodaySprintDay(userLocal.settings.sprintStartDate).currentDay);
+      await pushVpsState(userLocal);
+    }
+  };
+
+  const handleLegacyPinLogin = async (pin: string) => {
+    if (pushTimerRef.current) {
+      window.clearTimeout(pushTimerRef.current);
+      pushTimerRef.current = null;
+    }
+    await loginVpsPin(pin);
+    storageUsernameRef.current = null;
+    setAuthUser({ id: 0, username: "pin-legacy", displayName: "PIN Hesabı" });
+    setAuthType("pin");
+    setVpsAuthenticated(true);
+    setSyncMode("vps");
+    setShowPinGate(false);
+
+    const local = loadLocalState(null);
+    const remote = await pullVpsState();
+    if (remote) {
       const merged = mergeUserStates(local, remote);
       setState(merged);
       stateRef.current = merged;
-      saveLocalState(merged);
+      setSelectedDay(getTodaySprintDay(merged.settings.sprintStartDate).currentDay);
+      saveLocalState(merged, null);
       await pushVpsState(merged);
     } else {
       await pushVpsState(local);
     }
   };
 
-  const handleLock = async () => {
+  const handleLogout = async () => {
+    if (pushTimerRef.current) {
+      window.clearTimeout(pushTimerRef.current);
+      pushTimerRef.current = null;
+    }
+    setIsSyncing(false);
     await logoutVps();
+    storageUsernameRef.current = null;
+    setAuthUser(null);
+    setAuthType(null);
     setVpsAuthenticated(false);
     setSyncMode("local");
+
+    // Switch active view state back to guest local storage so previous user's data never leaks
+    const guestLocal = loadLocalState(null);
+    setState(guestLocal);
+    stateRef.current = guestLocal;
+    setSelectedDay(getTodaySprintDay(guestLocal.settings.sprintStartDate).currentDay);
     setShowPinGate(true);
   };
 
@@ -419,21 +551,27 @@ export function ErasmusApp() {
       <TopBar
         syncMode={syncMode}
         authenticated={vpsAuthenticated}
+        authType={authType}
+        user={authUser}
         vpsAvailable={vpsAvailable}
-        vpsInitialized={vpsInitialized}
         isSyncing={isSyncing}
         daysUntilExam={todayMeta.daysUntilExam}
         streakDays={streakDays}
         onSyncBadgeClick={handleSyncBadgeClick}
-        onLockClick={handleLock}
+        onLogoutClick={handleLogout}
+        onOpenGuide={() => setShowOnboarding(true)}
       />
+
+      <OnboardingGuide open={showOnboarding} onClose={handleCloseOnboarding} />
 
       {showPinGate ? (
         <PinGate
           initialized={vpsInitialized}
           initialLockedUntil={vpsLockedUntil}
-          onSetup={handleVpsSetup}
-          onLogin={handleVpsLogin}
+          hasLocalProgress={hasSubstantialProgress(state)}
+          onLoginAccount={handleLoginAccount}
+          onRegisterAccount={handleRegisterAccount}
+          onLegacyPinLogin={handleLegacyPinLogin}
           onContinueLocal={() => setShowPinGate(false)}
         />
       ) : (

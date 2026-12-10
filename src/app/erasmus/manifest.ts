@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "ESOGÜ 19 Ocak 2027 Erasmus+ Yabancı Dil Sınavı 42 günlük taktik, soru ve puan mühendisliği stüdyosu.",
     start_url: "/erasmus",
-    scope: "/erasmus",
+    scope: "/",
     display: "standalone",
     background_color: "#0b0b0c",
     theme_color: "#0b0b0c",

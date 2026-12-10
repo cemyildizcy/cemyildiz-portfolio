@@ -17,16 +17,41 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
-    return [
-      {
-        source: "/rover",
-        destination: "/rover/index.html",
-      },
-      {
-        source: "/rover/",
-        destination: "/rover/index.html",
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "erasmus.cemyildiz.net",
+            },
+          ],
+          destination: "/erasmus",
+        },
+        {
+          source: "/manifest.webmanifest",
+          has: [
+            {
+              type: "host",
+              value: "erasmus.cemyildiz.net",
+            },
+          ],
+          destination: "/erasmus/manifest.webmanifest",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/rover",
+          destination: "/rover/index.html",
+        },
+        {
+          source: "/rover/",
+          destination: "/rover/index.html",
+        },
+      ],
+      fallback: [],
+    };
   },
 };
 
