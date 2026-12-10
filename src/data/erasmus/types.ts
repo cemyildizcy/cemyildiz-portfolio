@@ -16,6 +16,7 @@ export type QuestionSourceTag =
   | "esogu_2024"
   | "esogu_2020"
   | "esogu_2018"
+  | "esogu_2017"
   | "hakkari_erasmus"
   | "adapted_tr_exam"
   | "topic_ladder";
@@ -57,6 +58,7 @@ export type MockExamPresetId =
   | "esogu_2024"
   | "esogu_2018"
   | "esogu_2020"
+  | "esogu_2017"
   | "karma_80"
   | "half_40"
   | "core_53";

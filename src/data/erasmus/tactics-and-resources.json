@@ -187,30 +187,30 @@
       "book": "ceviriyle_ogren_1",
       "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
       "decision": "ATLA",
-      "unitsOrTexts": "Ü22, Ü35, Ü45, Ü56–60, Ü71",
-      "topics": "Imperatives, Shall/Let's, Özne/Nesne Soruları, Future Cont./Perfect/in the Past, Question Tags",
-      "examImpact": "~0 puan (5 saat net tasarruf)",
-      "rule": "Kesinlikle çözme! Ü56–60 zamanlarını sadece 'şıkta görürsen ölü zehir olarak ele' kuralıyla bil."
+      "unitsOrTexts": "Ü3, Ü6–9, Ü13–14, Ü22, Ü35, Ü45, Ü56–60, Ü71",
+      "topics": "Temel tanışma/sayı/saat, Imperatives, Shall/Let's, Özne/Nesne Soruları, Future Cont./Perfect (Ü57 dahil)/in the Past, Question Tags",
+      "examImpact": "~0 puan (5+ saat net tasarruf)",
+      "rule": "Kesinlikle çözme! Ü56–60 zamanlarını (Ü57 Future Perfect dahil) sadece 'şıkta görürsen ölü zehir olarak ele' kuralıyla bil."
     },
     {
       "id": "co1_hizli",
       "book": "ceviriyle_ogren_1",
       "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
       "decision": "HIZLI GEÇ",
-      "unitsOrTexts": "Ü1–15, Ü16–21, Ü31–32, Ü39–43, Ü63–64, Ü66–69, Ü73–75, Ü85, Ü88–89",
-      "topics": "To Be, Pronouns, Have got, Going to/Will temel, Had better, Past Cont., Make/Do, Would rather, Causative, Reported Speech",
-      "examImpact": "~6–8 puan (zemin)",
-      "rule": "Tek tek 40 cümle yazma yok; 10–15 dk göz gezdirme + yalnızca 8–10 kritik cümle."
+      "unitsOrTexts": "Ü16, Ü19, Ü31–32, Ü39–41, Ü63–64, Ü67–69, Ü73–74, Ü88–89",
+      "topics": "Have got, Going to/Will temel, Had better, Be supposed to, Would you mind, Make/Do, Would rather, Reported Speech",
+      "examImpact": "~5–7 puan (zemin)",
+      "rule": "Tek tek 40 cümle yazma yok; 10 dk hızlı göz gezdirme + yalnızca 5–8 kritik cümle."
     },
     {
       "id": "co1_tut_core",
       "book": "ceviriyle_ogren_1",
       "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
       "decision": "TUT",
-      "unitsOrTexts": "Ü23–30, Ü33–34, Ü36–38, Ü44, Ü46–55, Ü61–62, Ü65, Ü70, Ü72, Ü76–84, Ü86–87, Ü90",
-      "topics": "Present/Past/Perfect Tenses, Stative, In/On/At, Quantifiers, Modals, When/While, Comparatives, Adverbs -ly, Gerund/Inf, Conditionals 1–3, Past Modals, Passive, Relative Clauses",
-      "examImpact": "~35–42 puan (Ana Omurga)",
-      "rule": "Doğrulanmış video ile 1:1 senkron + seçili EN→TR & TR→EN aktif çözüm. Gün 26'da biter."
+      "unitsOrTexts": "Ü1–2, Ü4–5, Ü10–12, Ü15, Ü17–18, Ü20–21, Ü23–30, Ü33–34, Ü36–38, Ü42–44, Ü46–55, Ü61–62, Ü65–66, Ü70, Ü72, Ü75–87, Ü90",
+      "topics": "To Be (Ü1), Articles, Pronouns, Present/Past/Perfect Tenses, Stative, In/On/At, Quantifiers, Modals, Past Cont., When/While, Temel Bağlaçlar (Ü46), Comparatives, Adverbs -ly, Gerund/Inf, Conditionals 1–3, Past Modals, Passive, Relative Clauses",
+      "examImpact": "~36–42 puan (Ana Omurga)",
+      "rule": "Doğrulanmış video ile 1:1 senkron + günde en fazla 2–3 ünite seçili EN→TR & TR→EN aktif çözüm. Gün 26'da biter."
     },
     {
       "id": "co1_tut_gold",
@@ -218,59 +218,59 @@
       "bookTitle": "Çeviriyle Öğren 1 (Özer Kiraz)",
       "decision": "TUT",
       "unitsOrTexts": "Ü91–98, Ü99–100 (ALTIN ROI)",
-      "topics": "Zıtlık (Although/Despite/However/Whereas), İkili Bağlaç (Not only..but also), Sebep-Sonuç (Because of/Due to/Therefore), Amaç/Koşul, Noun Clauses",
+      "topics": "Zıtlık (Although/Despite/However/Whereas — 2. Hafta!), İkili Bağlaç (Not only..but also — 2. Hafta!), Sebep-Sonuç (Because of/Due to/Therefore), Amaç/Koşul, Noun Clauses",
       "examImpact": "~16–19 puan (En Yüksek Getiri)",
-      "rule": "Tam yazarak + (+SVO / +NP) şık eleme kuralıyla çöz; sınav puanını en hızlı zıplatan blok."
+      "rule": "Ü91–93'ü 2. haftada (Gün 11–13) erken bitirip okuma ve Cloze'da hemen kullan; Ü94–100'ü Gün 24–26'da tamamla."
     },
     {
       "id": "raw1_m1_15",
       "book": "reader_at_work_1",
       "bookTitle": "Reader at Work 1 (ODTÜ)",
       "decision": "HIZLI GEÇ",
-      "unitsOrTexts": "Metin 1–15 (sf. 1–14)",
+      "unitsOrTexts": "Metin 1–15 (Seçili 9 metin · Gün 1–3)",
       "topics": "A1/A2 kısa okuma motoru açılışı",
       "examImpact": "Isınma & okuma hızı",
-      "rule": "Gün 1–3, günde 5 kısa metin. Klasik açık uçlu soruları YAZMA; yalnız True/False + refers to."
+      "rule": "Gün 1–3, günde yalnızca 3 kısa metin (12–15 dk). Klasik açık uçlu soruları YAZMA; yalnız True/False + refers to."
     },
     {
       "id": "raw1_m16_70",
       "book": "reader_at_work_1",
       "bookTitle": "Reader at Work 1 (ODTÜ)",
       "decision": "TUT",
-      "unitsOrTexts": "Metin 16–70 (sf. 15–89)",
+      "unitsOrTexts": "Metin 16–70 (Seçili yüksek ROI metinler · Gün 4–13)",
       "topics": "A2 → B1 geçiş, biyografi ve temel akademik paragraflar",
       "examImpact": "Temel Reading & Cloze bağlamı",
-      "rule": "Gün 4–14, günde 4–5 metin; ana özne+yüklem çiz, metin başı maks 3–4 akademik kelime not et."
+      "rule": "Gün 4–13, günde 2–3 seçili metin (15 dk); ana özne+yüklem çiz, metin başı maks 3–4 akademik kelime not et."
     },
     {
-      "id": "raw1_m71_140",
+      "id": "raw1_m71_144",
       "book": "reader_at_work_1",
       "bookTitle": "Reader at Work 1 (ODTÜ)",
       "decision": "TUT",
-      "unitsOrTexts": "Metin 71–140 (sf. 91–221 · B1 Çekirdek)",
+      "unitsOrTexts": "Metin 71–144 (Seçili B1 çekirdek metinler · Gün 15–26)",
       "topics": "ESOGÜ 46–55 baraj bandının birebir ikizi",
       "examImpact": "Baraj aşımı & B1 çekirdek",
-      "rule": "Gün 15–26, günde 5–6 seçili metin; yalnız T/F, pronoun reference ve ana fikir taraması."
+      "rule": "Gün 15–26, günde 2–3 seçili metin (15–18 dk); yalnız T/F, pronoun reference ve ana fikir taraması. Deneme günlerinde ekstra metin yok."
     },
     {
-      "id": "raw1_m141_190",
+      "id": "raw1_m145_190",
       "book": "reader_at_work_1",
       "bookTitle": "Reader at Work 1 (ODTÜ)",
       "decision": "TUT",
-      "unitsOrTexts": "Metin 141–190 (sf. 224–322 · Altın Band)",
+      "unitsOrTexts": "Metin 150–181 (Seçili 5 bakım metni · Gün 31–38)",
       "topics": "ESOGÜ 2024 Cloze & Reading gerçek zorluğu",
       "examImpact": "60–70+ puan hedef bandı",
-      "rule": "Gün 27–40; final günlerinde günde yalnız 1 seçili metin (8 dk) ile refleksi sıcak tut."
+      "rule": "Finaller haftasında (Gün 28–38) yalnız videosuz hafif günlerde 1 seçili metin (10–12 dk) ile refleksi sıcak tut."
     },
     {
       "id": "raw1_m191_204",
       "book": "reader_at_work_1",
       "bookTitle": "Reader at Work 1 (ODTÜ)",
       "decision": "TUT",
-      "unitsOrTexts": "Metin 191–204 (sf. 324–356 · Seçili Zirve)",
-      "topics": "Seçili 4 zirve metin (M193, M198, M202, M204)",
-      "examImpact": "Son 4 gün zirve provası",
-      "rule": "Tümünü değil yalnızca seçili 4 zirve metni Gün 39–41 arasında çöz."
+      "unitsOrTexts": "Metin 191–204 (Seçili zirve metin: M193, M204)",
+      "topics": "Seçili zirve B2 akademik metinler",
+      "examImpact": "Son günler zirve refleksi",
+      "rule": "Tam deneme günlerinde (G39–G40) ekstra metin çözme; yalnızca G41 ağırlık merkezi provası sonrası M204 ile zirve kontrolü yap."
     }
   ],
   "resources": [
@@ -293,13 +293,31 @@
       "description": "ESOGÜ Uluslararası İlişkiler Birimi resmi sınav arşivi ve başvuru duyuruları."
     },
     {
+      "id": "res_esogu_2017",
+      "code": "ESOGU-2017",
+      "title": "ESOGÜ 03.03.2017 Resmi Sınav Havuzu (70 Soru)",
+      "category": "official_esogu",
+      "url": "https://iro.ogu.edu.tr/Icerik/Detay/17/degisim-programlari-esogu-yabanci-dil-sinav-sorulari",
+      "phaseUsage": "Faz 2–6 (Günlük Drill)",
+      "description": "29 gerçek Cloze ve 16 Reading dahil 70 resmi 2017 ESOGÜ sorusu — 2024 final denemesini ifşa etmeden günlük pratik için sisteme gömülü."
+    },
+    {
       "id": "res_remzi_pdf",
       "code": "PDF-REMZI",
       "title": "Remzi Hoca 94 Bağlaç Ücretsiz PDF",
       "category": "tablet_pdf",
       "url": "https://www.remzihoca.com/ucretsiz-kaynaklar",
       "phaseUsage": "Faz 2–6",
-      "description": "Tablette tek sayfa açılabilen +SVO / +NP bağlaç özet tablosu."
+      "description": "Tablette tek sayfa açılabilen +SVO / +NP bağlaç özet tablosu (tarayıcıda yeni sekmede açarak indir; bot koruması aktif)."
+    },
+    {
+      "id": "res_pdf_awl",
+      "code": "PDF-AWL",
+      "title": "Academic Word List (AWL Sublist 1–4) + Kelime Kartları",
+      "category": "vocab_grammar",
+      "url": "https://www.eapfoundation.com/vocab/academic/awllists/",
+      "phaseUsage": "Faz 2–6",
+      "description": "Akademik metinlerin %10'unu oluşturan çekirdek AWL kelime listesi; uygulama içi 280 kartlık SRS kelime destesiyle eş zamanlı tekrar için."
     },
     {
       "id": "res_te_b1",
@@ -308,7 +326,7 @@
       "category": "online_cloze_reading",
       "url": "https://test-english.com/use-of-english/b1/",
       "phaseUsage": "Faz 2",
-      "description": "Anında kontrol ve açıklamalı, reklamsız tablet dostu 4-şıklı B1 Cloze testleri."
+      "description": "Anında kontrol ve açıklamalı, tablet dostu 4-şıklı B1 Cloze testleri (tarayıcıda doğrudan açılır; bot koruması nedeniyle yeni sekmede aç)."
     },
     {
       "id": "res_te_b1p",
@@ -317,7 +335,7 @@
       "category": "online_cloze_reading",
       "url": "https://test-english.com/use-of-english/b1-b2/",
       "phaseUsage": "Faz 3–4",
-      "description": "ESOGÜ 46p baraj üstü seviyesinde 4-şıklı çoktan seçmeli Cloze havuzu."
+      "description": "ESOGÜ 46p baraj üstü seviyesinde 4-şıklı çoktan seçmeli Cloze havuzu (tarayıcıda doğrudan açılır)."
     },
     {
       "id": "res_te_b2",
@@ -326,7 +344,7 @@
       "category": "online_cloze_reading",
       "url": "https://test-english.com/use-of-english/b2/",
       "phaseUsage": "Faz 5–6",
-      "description": "ESOGÜ 2024 gerçek Cloze zorluğunda B2 4-şıklı Cloze alıştırmaları."
+      "description": "ESOGÜ 2024 gerçek Cloze zorluğunda B2 4-şıklı Cloze alıştırmaları (tarayıcıda doğrudan açılır)."
     },
     {
       "id": "res_te_rd",
@@ -335,7 +353,7 @@
       "category": "online_cloze_reading",
       "url": "https://test-english.com/reading/b1-b2/",
       "phaseUsage": "Faz 4–6",
-      "description": "Tablet ekranında hızlı çözülebilen açıklamalı 4-şıklı okuma parçaları."
+      "description": "Tablet ekranında hızlı çözülebilen açıklamalı 4-şıklı okuma parçaları (tarayıcıda doğrudan açılır)."
     },
     {
       "id": "res_engexam_pet",

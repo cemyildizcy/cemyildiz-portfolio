@@ -1,28 +1,41 @@
 import { describe, expect, it } from "vitest";
 import {
+  AUTOPSY_LOCK_MS,
   computeEsoguExamScore,
   computePlacementScore,
   computeScoreTelemetry,
+  computeWeakSections,
   createInitialUserState,
+  DEFAULT_SETTINGS,
   getActiveMistakes,
+  getCefrBand,
+  getDailyVocabCards,
+  getDueMistakes,
+  getLocalTodayIso,
+  getLockedMistakes,
   getResolvedMistakes,
   getTodaySprintDay,
   gno4ToYok100,
+  mergeUserStates,
   recordAttemptInState,
+  reviewVocabCardInState,
   updateDayStep,
   validateAndMergeImportedState,
+  type VocabCard,
 } from "@/lib/erasmus/engine";
+import { ERASMUS_VOCAB_DECK } from "@/lib/erasmus/vocab-deck";
 import {
   buildMockExam,
   ERASMUS_CURRICULUM,
   ERASMUS_QUESTIONS,
   ERASMUS_RESOURCES,
   ERASMUS_TACTICS,
+  getCefrBand as getIndexCefrBand,
   getQuestionsByTopicSorted,
   getTopicGroups,
 } from "@/data/erasmus";
 
-describe("ESOGÜ Erasmus+ Scoring & Placement Math", () => {
+describe("ESOGÜ Erasmus+ Scoring, CEFR Threshold & Placement Math", () => {
   it("converts GNO 2.50 to exact 65.00 YÖK and computes AFAD +10 placement scores", () => {
     expect(gno4ToYok100(2.5)).toBe(65);
     expect(gno4ToYok100(4.0)).toBe(100);
@@ -41,68 +54,272 @@ describe("ESOGÜ Erasmus+ Scoring & Placement Math", () => {
     expect(computeEsoguExamScore(52, 80)).toBe(65); // 52 * 1.25 = 65
     expect(computeEsoguExamScore(26, 40)).toBe(65); // half mock projection
   });
+
+  it("keeps CEFR B1 threshold locked at official ESOGÜ 46p and 100% consistent with data index", () => {
+    for (const score of [0, 30, 31, 45, 46, 60, 61, 75, 76, 95, 96, 100]) {
+      expect(getCefrBand(score)).toBe(getIndexCefrBand(score));
+    }
+    expect(getCefrBand(45)).toBe("A2");
+    expect(getCefrBand(46)).toBe("B1");
+    expect(getCefrBand(61)).toBe("B2");
+    expect(getCefrBand(76)).toBe("C1");
+    expect(getCefrBand(96)).toBe("C2");
+  });
+
+  it("defaults sprintStartDate to local today YYYY-MM-DD", () => {
+    const today = getLocalTodayIso();
+    expect(DEFAULT_SETTINGS.sprintStartDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(createInitialUserState().settings.sprintStartDate).toBe(today);
+  });
 });
 
-describe("Mistake Autopsy Notebook (2x Consecutive Correct Rule)", () => {
-  it("keeps wrong question active until 2 consecutive correct answers, resetting on wrong", () => {
+describe("Mistake Autopsy Notebook (Time-Gated 24h SRS Rule)", () => {
+  it("locks 1st correct for 24h, blocks 10-second bypass, and resolves after 24h", () => {
+    const t0 = "2026-12-10T10:00:00.000Z";
+    const t1 = "2026-12-10T10:01:00.000Z";
+    const t1Plus10s = "2026-12-10T10:01:10.000Z";
+    const t2Wrong = "2026-12-10T10:02:00.000Z";
+    const t3FirstOk = "2026-12-10T10:05:00.000Z";
+    const t4After24h = new Date(Date.parse(t3FirstOk) + AUTOPSY_LOCK_MS + 1000).toISOString();
+
     let state = createInitialUserState();
 
-    // 1) Wrong -> enters active queue with streak 0
-    state = recordAttemptInState(state, {
-      questionId: "q_test_1",
-      section: "cloze_test",
-      selected: "A",
-      isCorrect: false,
-      usedHint: false,
-      sourceMode: "drill",
-    });
+    // 1) Wrong -> enters active & due queue with streak 0
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "A",
+        isCorrect: false,
+        usedHint: false,
+        sourceMode: "drill",
+      },
+      t0,
+    );
     expect(getActiveMistakes(state)).toHaveLength(1);
+    expect(getDueMistakes(state, t0)).toHaveLength(1);
     expect(state.mistakes["q_test_1"].masteryStreak).toBe(0);
 
-    // 2) First correct -> streak 1, still active
-    state = recordAttemptInState(state, {
-      questionId: "q_test_1",
-      section: "cloze_test",
-      selected: "B",
-      isCorrect: true,
-      usedHint: false,
-      sourceMode: "autopsy",
-    });
+    // 2) First correct -> streak 1, active, locked for 24h
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "B",
+        isCorrect: true,
+        usedHint: false,
+        sourceMode: "autopsy",
+      },
+      t1,
+    );
+    expect(state.mistakes["q_test_1"].masteryStreak).toBe(1);
+    expect(state.mistakes["q_test_1"].status).toBe("active");
+    expect(getDueMistakes(state, t1Plus10s)).toHaveLength(0);
+    expect(getLockedMistakes(state, t1Plus10s)).toHaveLength(1);
+
+    // 2b) Solving again 10 seconds later MUST NOT bypass the 24h lock!
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "B",
+        isCorrect: true,
+        usedHint: false,
+        sourceMode: "autopsy",
+      },
+      t1Plus10s,
+    );
     expect(state.mistakes["q_test_1"].masteryStreak).toBe(1);
     expect(state.mistakes["q_test_1"].status).toBe("active");
 
-    // 3) Wrong again -> resets streak to 0
-    state = recordAttemptInState(state, {
-      questionId: "q_test_1",
-      section: "cloze_test",
-      selected: "C",
-      isCorrect: false,
-      usedHint: false,
-      sourceMode: "autopsy",
-    });
+    // 3) Wrong again -> resets streak to 0 and becomes immediately due
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "C",
+        isCorrect: false,
+        usedHint: false,
+        sourceMode: "autopsy",
+      },
+      t2Wrong,
+    );
     expect(state.mistakes["q_test_1"].masteryStreak).toBe(0);
     expect(state.mistakes["q_test_1"].wrongCount).toBe(2);
+    expect(getDueMistakes(state, t2Wrong)).toHaveLength(1);
 
-    // 4) Two consecutive correct -> resolved!
-    state = recordAttemptInState(state, {
-      questionId: "q_test_1",
-      section: "cloze_test",
-      selected: "B",
-      isCorrect: true,
-      usedHint: false,
-      sourceMode: "autopsy",
-    });
-    state = recordAttemptInState(state, {
-      questionId: "q_test_1",
-      section: "cloze_test",
-      selected: "B",
-      isCorrect: true,
-      usedHint: false,
-      sourceMode: "autopsy",
-    });
+    // 4) 1st correct, then 2nd correct after >= 24h -> resolved!
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "B",
+        isCorrect: true,
+        usedHint: false,
+        sourceMode: "autopsy",
+      },
+      t3FirstOk,
+    );
+    state = recordAttemptInState(
+      state,
+      {
+        questionId: "q_test_1",
+        section: "cloze_test",
+        selected: "B",
+        isCorrect: true,
+        usedHint: false,
+        sourceMode: "autopsy",
+      },
+      t4After24h,
+    );
     expect(getActiveMistakes(state)).toHaveLength(0);
     expect(getResolvedMistakes(state)).toHaveLength(1);
     expect(state.mistakes["q_test_1"].status).toBe("resolved");
+  });
+
+  it("adds blank mock exam questions (selected: null) into the Mistake Autopsy Notebook", () => {
+    let state = createInitialUserState();
+    state = recordAttemptInState(state, {
+      questionId: "q_blank_1",
+      section: "reading_comprehension",
+      selected: null,
+      isCorrect: false,
+      usedHint: false,
+      sourceMode: "mock_80",
+    });
+    expect(getActiveMistakes(state)).toHaveLength(1);
+    expect(state.mistakes["q_blank_1"].questionId).toBe("q_blank_1");
+  });
+});
+
+describe("Weak Section Radar, Vocab SRS & Lossless Cloud Merge", () => {
+  it("ranks the 3 weakest sections by lowest accuracy percentage", () => {
+    let state = createInitialUserState();
+    const samples: Array<[string, boolean]> = [
+      ["cloze_test", true],
+      ["cloze_test", true],
+      ["reading_comprehension", false],
+      ["reading_comprehension", false],
+      ["situation", true],
+      ["situation", false],
+      ["dialogue_completion", false],
+      ["dialogue_completion", true],
+      ["dialogue_completion", true],
+    ];
+    samples.forEach(([section, isCorrect], idx) => {
+      state = recordAttemptInState(state, {
+        questionId: `q_${idx}`,
+        section,
+        selected: "A",
+        isCorrect,
+        usedHint: false,
+        sourceMode: "studio",
+      });
+    });
+
+    const weak = computeWeakSections(state.attempts, 3);
+    expect(weak).toHaveLength(3);
+    expect(weak[0].section).toBe("reading_comprehension");
+    expect(weak[0].accuracyPct).toBe(0);
+    expect(weak[1].section).toBe("situation");
+    expect(weak[1].accuracyPct).toBe(50);
+    expect(weak[2].section).toBe("dialogue_completion");
+    expect(weak[2].accuracyPct).toBe(67);
+  });
+
+  it("schedules vocab flashcards with 10m / 1d / 3d -> 7d SRS intervals", () => {
+    const t0 = "2026-12-10T10:00:00.000Z";
+    let state = createInitialUserState();
+
+    state = reviewVocabCardInState(state, "v1", "again", t0);
+    expect(state.vocabProgress["v1"].intervalMinutes).toBe(10);
+    expect(state.vocabProgress["v1"].lapses).toBe(1);
+
+    state = reviewVocabCardInState(state, "v1", "hard", t0);
+    expect(state.vocabProgress["v1"].intervalMinutes).toBe(1440);
+
+    state = reviewVocabCardInState(state, "v1", "good", t0);
+    expect(state.vocabProgress["v1"].intervalMinutes).toBe(4320);
+
+    state = reviewVocabCardInState(state, "v1", "good", t0);
+    expect(state.vocabProgress["v1"].intervalMinutes).toBe(10080);
+
+    const miniDeck: VocabCard[] = [
+      {
+        id: "v1",
+        term: "however",
+        tr: "ancak",
+        category: "Bağlaç",
+        level: "A2",
+        day: 1,
+        examTip: "Zıtlık",
+        exampleEn: "However, it rained.",
+        exampleTr: "Ancak yağmur yağdı.",
+      },
+      {
+        id: "v2",
+        term: "although",
+        tr: "rağmen",
+        category: "Bağlaç",
+        level: "A2",
+        day: 1,
+        examTip: "Cümle alır",
+        exampleEn: "Although it rained, we went.",
+        exampleTr: "Yağmura rağmen gittik.",
+      },
+    ];
+    const daily = getDailyVocabCards(miniDeck, state.vocabProgress, 1, 5, t0);
+    expect(daily.map((c) => c.id)).toContain("v2");
+  });
+
+  it("losslessly merges local and remote user states on VPS login", () => {
+    let local = createInitialUserState();
+    local = updateDayStep(local, 1, "warmup", true, "full", "2026-12-10T08:00:00.000Z");
+    local = recordAttemptInState(
+      local,
+      {
+        questionId: "q_local",
+        section: "cloze_test",
+        selected: "A",
+        isCorrect: false,
+        usedHint: false,
+        sourceMode: "drill",
+      },
+      "2026-12-10T08:05:00.000Z",
+    );
+    local = reviewVocabCardInState(local, "v_local", "good", "2026-12-10T08:10:00.000Z");
+
+    let remote = createInitialUserState();
+    remote = updateDayStep(remote, 1, "study", true, "full", "2026-12-10T09:00:00.000Z");
+    remote = updateDayStep(remote, 2, "warmup", true, "full", "2026-12-10T09:05:00.000Z");
+    remote = recordAttemptInState(
+      remote,
+      {
+        questionId: "q_remote",
+        section: "reading_comprehension",
+        selected: "B",
+        isCorrect: false,
+        usedHint: false,
+        sourceMode: "studio",
+      },
+      "2026-12-10T09:10:00.000Z",
+    );
+    remote = reviewVocabCardInState(remote, "v_remote", "hard", "2026-12-10T09:15:00.000Z");
+
+    const merged = mergeUserStates(local, remote);
+    expect(merged.dayProgress[1].steps.warmup).toBe(true);
+    expect(merged.dayProgress[1].steps.study).toBe(true);
+    expect(merged.dayProgress[2].steps.warmup).toBe(true);
+    expect(merged.mistakes["q_local"]).toBeDefined();
+    expect(merged.mistakes["q_remote"]).toBeDefined();
+    expect(merged.vocabProgress["v_local"]).toBeDefined();
+    expect(merged.vocabProgress["v_remote"]).toBeDefined();
+    expect(merged.attempts.length).toBe(2);
   });
 });
 
@@ -159,8 +376,22 @@ describe("ESOGÜ Production Data Integrity (4-Choice Only, 42 Days)", () => {
     }
 
     expect(buildMockExam("esogu_2024", ERASMUS_QUESTIONS)).toHaveLength(80);
+    expect(buildMockExam("esogu_2017", ERASMUS_QUESTIONS)).toHaveLength(70);
     expect(buildMockExam("half_40", ERASMUS_QUESTIONS)).toHaveLength(40);
     expect(buildMockExam("core_53", ERASMUS_QUESTIONS)).toHaveLength(53);
+
+    // Zero esogu_2024 spoilers in days 1-38
+    const byId = new Map(ERASMUS_QUESTIONS.map((q) => [q.id, q]));
+    for (const day of ERASMUS_CURRICULUM.filter((d) => d.day <= 38)) {
+      const allIds = [
+        ...day.warmupQuestionIds,
+        ...day.drillQuestionIds,
+        ...day.rescuePackage.questionIds,
+      ];
+      for (const id of allIds) {
+        expect(byId.get(id)?.source_tag).not.toBe("esogu_2024");
+      }
+    }
   });
 
   it("sorts every topic group and topic query strictly from easy (1) to exam peak (4)", () => {
@@ -214,6 +445,25 @@ describe("ESOGÜ Production Data Integrity (4-Choice Only, 42 Days)", () => {
           }
         }
       }
+    }
+  });
+
+  it("verifies vocab-deck.json has 200+ clean SRS flashcards with required fields", () => {
+    expect(ERASMUS_VOCAB_DECK.length).toBeGreaterThanOrEqual(200);
+    const ids = new Set<string>();
+    for (const card of ERASMUS_VOCAB_DECK) {
+      expect(card.id.trim().length).toBeGreaterThan(0);
+      expect(ids.has(card.id)).toBe(false);
+      ids.add(card.id);
+      expect(card.term.trim().length).toBeGreaterThan(0);
+      expect(card.tr.trim().length).toBeGreaterThan(0);
+      expect(card.category.trim().length).toBeGreaterThan(0);
+      expect(card.level.trim().length).toBeGreaterThan(0);
+      expect(card.day).toBeGreaterThanOrEqual(1);
+      expect(card.day).toBeLessThanOrEqual(42);
+      expect(card.examTip.trim().length).toBeGreaterThan(0);
+      expect(card.exampleEn.trim().length).toBeGreaterThan(0);
+      expect(card.exampleTr.trim().length).toBeGreaterThan(0);
     }
   });
 });

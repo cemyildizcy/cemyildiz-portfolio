@@ -294,6 +294,16 @@ export function QuestionCard({
           >
             {question.topicLabelTr || question.sectionLabel}
           </span>
+          {question.section === "cloze_test" && (
+            <span
+              data-testid="question-cloze-kind-badge"
+              className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--ink-muted)]"
+            >
+              {question.passage
+                ? "Pasajlı Cloze Test"
+                : "Temel Gramer / Kelime Pratiği"}
+            </span>
+          )}
           <span
             data-testid="question-source-badge"
             className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--ink-muted)]"

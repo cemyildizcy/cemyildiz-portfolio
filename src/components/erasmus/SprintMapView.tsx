@@ -45,7 +45,7 @@ export function SprintMapView({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
         <div>
           <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-            42 Günlük Mekanik Sprint Matrisi (8 Ara 2026 → 18 Oca 2027)
+            42 Günlük Mekanik Sprint Matrisi
           </div>
           <div className="font-display mt-0.5 text-lg font-medium text-[var(--ink-primary)] tabular-nums">
             {completedTotal} / 42 Gün Damgalandı
@@ -85,7 +85,7 @@ export function SprintMapView({
               </span>
             </div>
 
-            <div className="grid grid-cols-7 gap-1.5">
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
               {group.items.map((d) => {
                 const prog = dayProgressMap[d.day];
                 const isDone = Boolean(prog?.completedAt);

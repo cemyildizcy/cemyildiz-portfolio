@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, ChevronUp, Shield } from "lucide-react";
-import type { ErasmusSettings, ScoreTelemetry } from "@/lib/erasmus/engine";
+import { Calendar, ChevronDown, ChevronUp, Shield } from "lucide-react";
+import {
+  type ErasmusSettings,
+  getLocalTodayIso,
+  type ScoreTelemetry,
+} from "@/lib/erasmus/engine";
 import { useAnimatedNumber } from "@/components/erasmus/useAnimatedNumber";
 
 interface PlacementTelemetryStripProps {
@@ -181,6 +185,32 @@ export function PlacementTelemetryStrip({
                 <Shield className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AFAD +10 {settings.afadBonus ? "Aktif" : "Kapalı"}</span>
               </button>
+
+              <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[var(--ink-muted)]">
+                <label className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-[var(--erasmus-accent)]" aria-hidden="true" />
+                  <span>Sprint Başlangıç:</span>
+                  <input
+                    type="date"
+                    value={settings.sprintStartDate}
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        onUpdateSettings({ sprintStartDate: e.target.value });
+                      }
+                    }}
+                    data-testid="sprint-start-date-input"
+                    className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1 font-mono-tech text-xs text-[var(--ink-primary)] tabular-nums"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => onUpdateSettings({ sprintStartDate: getLocalTodayIso() })}
+                  data-testid="sprint-start-today-btn"
+                  className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 font-mono-tech text-[11px] text-[var(--ink-primary)] transition-colors hover:border-[var(--erasmus-accent)]"
+                >
+                  Bugünden Başlat
+                </button>
+              </div>
             </div>
 
             <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">

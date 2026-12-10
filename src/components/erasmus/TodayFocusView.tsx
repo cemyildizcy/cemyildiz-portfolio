@@ -4,34 +4,45 @@ import React, { useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
+  BookA,
   BookOpen,
   Check,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   ExternalLink,
   FileText,
   Flame,
   Play,
   ShieldAlert,
   Sparkles,
+  Target,
   Zap,
 } from "lucide-react";
 import type {
   ErasmusDayPlan,
   ErasmusQuestion,
+  ErasmusSection,
   MockExamPresetId,
   TacticCard,
 } from "@/data/erasmus/types";
+import { ERASMUS_SECTION_META } from "@/data/erasmus";
 import type {
   ChoiceKey,
   DayProgressRecord,
   StepKey,
   StudyMode,
+  VocabCard,
+  VocabProgressEntry,
+  VocabRating,
+  WeakSectionStat,
 } from "@/lib/erasmus/engine";
 import {
   DifficultyLadderStrip,
   QuestionCard,
   type QuestionCardItem,
 } from "@/components/erasmus/QuestionCard";
+import { VocabFlashcardsView } from "@/components/erasmus/VocabFlashcardsView";
 import { CheckStampSvg } from "@/components/erasmus/CheckStampSvg";
 
 interface TodayFocusViewProps {
@@ -40,6 +51,9 @@ interface TodayFocusViewProps {
   dayProgress: DayProgressRecord;
   questionsById: Map<string, ErasmusQuestion>;
   tacticsById: Map<string, TacticCard>;
+  vocabDeck: VocabCard[];
+  vocabProgress: Record<string, VocabProgressEntry>;
+  weakSections: WeakSectionStat[];
   isTodayFinalsWindow: boolean;
   onToggleResourceTick: (resourceId: string) => void;
   onCompleteStep: (step: StepKey, mode: StudyMode) => void;
@@ -49,6 +63,8 @@ interface TodayFocusViewProps {
     usedHint: boolean,
     sourceMode: "warmup" | "drill",
   ) => void;
+  onRateVocabCard: (cardId: string, rating: VocabRating) => void;
+  onPracticeWeakSection: (section: ErasmusSection) => void;
   onLaunchMockFromDay: (presetId: MockExamPresetId) => void;
   onSelectDay: (dayNumber: number) => void;
 }
@@ -78,10 +94,15 @@ export function TodayFocusView({
   dayProgress,
   questionsById,
   tacticsById,
+  vocabDeck,
+  vocabProgress,
+  weakSections,
   isTodayFinalsWindow,
   onToggleResourceTick,
   onCompleteStep,
   onRecordAttempt,
+  onRateVocabCard,
+  onPracticeWeakSection,
   onLaunchMockFromDay,
   onSelectDay,
 }: TodayFocusViewProps) {
@@ -90,6 +111,7 @@ export function TodayFocusView({
   );
   const [manualStep, setManualStep] = useState<StepKey | null>(null);
   const [sweepKey, setSweepKey] = useState(0);
+  const [vocabOpen, setVocabOpen] = useState(false);
 
   // Local inline quiz cursors for warmup & drill
   const [warmupIdx, setWarmupIdx] = useState(0);
@@ -293,8 +315,12 @@ export function TodayFocusView({
           )}
         </div>
 
-        {/* 4 Parçalı Geometrik İlerleme Şeridi */}
-        <div className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${stepOrder.length}, minmax(0, 1fr))` }}>
+        {/* 4 Parçalı Geometrik İlerleme Şeridi (Mobilde 2×2, Masaüstünde 4×1) */}
+        <div
+          className={`mt-4 grid gap-1.5 ${
+            stepOrder.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"
+          }`}
+        >
           {stepOrder.map((step) => {
             const done = dayProgress.steps[step.key];
             const isCurrent = activeStep === step.key;
@@ -737,6 +763,104 @@ export function TodayFocusView({
           );
         })}
       </div>
+
+      {/* Günlük Kelime & Bağlaç SRS Kartları (5–8 Kartlık Kısa Adım) */}
+      {vocabDeck.length > 0 && (
+        <section
+          data-testid="today-vocab-card"
+          className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        >
+          <button
+            type="button"
+            onClick={() => setVocabOpen((prev) => !prev)}
+            data-testid="today-vocab-toggle"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <BookA className="h-4 w-4 shrink-0 text-[var(--erasmus-accent)]" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-[var(--ink-primary)]">
+                  Günlük Kelime &amp; Bağlaç Kartları (Gün {dayPlan.day})
+                </div>
+                <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                  {rescueMode ? "5 hızlı kart · ~2 dk" : "8 SRS kartı · EN → TR + Sınav İpucu (~3 dk)"}
+                </div>
+              </div>
+            </div>
+            {vocabOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+            )}
+          </button>
+
+          {vocabOpen && (
+            <div className="border-t border-[var(--border-hairline)] p-4">
+              <VocabFlashcardsView
+                deck={vocabDeck}
+                vocabProgress={vocabProgress}
+                currentDay={dayPlan.day}
+                compact
+                dailyLimit={rescueMode ? 5 : 8}
+                onRateCard={onRateVocabCard}
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Zayıf Konu Radarı (Kompakt Özet) */}
+      {weakSections.length > 0 && (
+        <section
+          data-testid="today-weak-radar"
+          className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
+        >
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <Target className="h-3.5 w-3.5 text-[var(--erasmus-danger)]" aria-hidden="true" />
+              <span>Zayıf Konu Radarı (En Düşük 3 Bölüm)</span>
+            </div>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {weakSections.map((ws) => {
+              const meta =
+                ERASMUS_SECTION_META[ws.section as ErasmusSection];
+              const label = meta?.shortLabelTr ?? ws.section;
+              return (
+                <div
+                  key={ws.section}
+                  className="flex items-center justify-between gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-medium text-[var(--ink-primary)]">
+                      {label}
+                    </div>
+                    <div className="font-mono-tech text-[11px] tabular-nums text-[var(--ink-muted)]">
+                      <strong
+                        className={
+                          ws.accuracyPct < 50
+                            ? "text-[var(--erasmus-danger)]"
+                            : "text-[var(--erasmus-warn)]"
+                        }
+                      >
+                        %{ws.accuracyPct}
+                      </strong>{" "}
+                      ({ws.correct}/{ws.total})
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onPracticeWeakSection(ws.section as ErasmusSection)}
+                    className="erasmus-btn-secondary shrink-0 px-2.5 py-1 font-mono-tech text-[11px]"
+                  >
+                    Çalış
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

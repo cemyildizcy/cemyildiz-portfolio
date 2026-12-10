@@ -80,7 +80,7 @@ export function TacticsVaultView({
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[var(--erasmus-accent)]" aria-hidden="true" />
             <h2 className="font-display text-base font-medium text-[var(--ink-primary)]">
-              9 ESOGÜ Bölümü · 15 Saniyelik Hap Taktikler
+              {tactics.length} ESOGÜ Bölümü · 15 Saniyelik Hap Taktikler
             </h2>
           </div>
           <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">

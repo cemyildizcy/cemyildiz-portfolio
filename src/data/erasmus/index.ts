@@ -1,6 +1,7 @@
 import questionsRaw from "./questions.json";
 import curriculumRaw from "./curriculum-42.json";
 import tacticsAndResourcesRaw from "./tactics-and-resources.json";
+import vocabDeckRaw from "./vocab-deck.json";
 import type {
   BookRoiRow,
   CefrBand,
@@ -21,8 +22,25 @@ import type {
 
 export * from "./types";
 
+export interface VocabCard {
+  id: string;
+  term: string;
+  tr: string;
+  category: "conjunction" | "academic_vocab" | "phrasal_verb" | "preposition";
+  level: string;
+  day: number;
+  examTip: string;
+  exampleEn: string;
+  exampleTr: string;
+}
+
 export const ERASMUS_QUESTIONS: ErasmusQuestion[] = questionsRaw as ErasmusQuestion[];
 export const ERASMUS_CURRICULUM: ErasmusDayPlan[] = curriculumRaw as ErasmusDayPlan[];
+export const ERASMUS_VOCAB_DECK: VocabCard[] = vocabDeckRaw as VocabCard[];
+
+export function getVocabCardsForDay(day: number): VocabCard[] {
+  return ERASMUS_VOCAB_DECK.filter((card) => card.day === day);
+}
 
 const tacticsBundle = tacticsAndResourcesRaw as TacticsAndResourcesData;
 export const ERASMUS_TACTICS: TacticCard[] = tacticsBundle.tactics;
@@ -111,15 +129,37 @@ export const ERASMUS_SECTION_META: Record<
   },
 };
 
+export const SECTION_LABELS: Record<ErasmusSection, string> = {
+  cloze_test: ERASMUS_SECTION_META.cloze_test.labelTr,
+  reading_comprehension: ERASMUS_SECTION_META.reading_comprehension.labelTr,
+  closest_meaning: ERASMUS_SECTION_META.closest_meaning.labelTr,
+  situation: ERASMUS_SECTION_META.situation.labelTr,
+  sentence_completion: ERASMUS_SECTION_META.sentence_completion.labelTr,
+  dialogue_completion: ERASMUS_SECTION_META.dialogue_completion.labelTr,
+  paragraph_completion: ERASMUS_SECTION_META.paragraph_completion.labelTr,
+  translation_en_to_tr: ERASMUS_SECTION_META.translation_en_to_tr.labelTr,
+  translation_tr_to_en: ERASMUS_SECTION_META.translation_tr_to_en.labelTr,
+  irrelevant_sentence: ERASMUS_SECTION_META.irrelevant_sentence.labelTr,
+};
+
 export const MOCK_EXAM_PRESETS: MockExamPreset[] = [
   {
     id: "esogu_2024",
     title: "ESOGÜ 2024 Resmi Tam Deneme",
-    subtitle: "80 Soru · 120 dk · 02.02.2024 Kitapçığı",
+    subtitle: "80 Soru · 120 dk · 02.02.2024 (%100 Dokunulmamış Final)",
     questionCount: 80,
     durationMinutes: 120,
     description:
-      "En güncel resmi ESOGÜ Erasmus+ sınavının birebir 80 soruluk, 4 şıklı provası.",
+      "En güncel resmi ESOGÜ Erasmus+ sınavının günlük drill'lerde hiç ifşa edilmemiş 80 soruluk, 4 şıklı final provası.",
+  },
+  {
+    id: "esogu_2017" as MockExamPresetId,
+    title: "ESOGÜ 2017 Resmi Deneme",
+    subtitle: "70 Soru · 105 dk · 03.03.2017 Kitapçığı",
+    questionCount: 70,
+    durationMinutes: 105,
+    description:
+      "29 gerçek Cloze ve 16 Reading içeren 03.03.2017 resmi ESOGÜ Erasmus+ sınav kitapçığı.",
   },
   {
     id: "esogu_2018",
@@ -459,14 +499,18 @@ function takeByBlueprint(
 }
 
 /**
- * 6 resmi ESOGÜ deneme preset'i için deterministik, bölüm sıralı 4-şıklı sınav üretir.
+ * 7 resmi ESOGÜ deneme preset'i için deterministik, bölüm sıralı 4-şıklı sınav üretir.
  */
 export function buildMockExam(
-  preset: MockExamPresetId,
+  preset: MockExamPresetId | "esogu_2017",
   questions: ErasmusQuestion[] = ERASMUS_QUESTIONS,
 ): ErasmusQuestion[] {
   if (preset === "esogu_2024") {
     return questions.filter((q) => q.source_tag === "esogu_2024");
+  }
+
+  if (preset === "esogu_2017") {
+    return questions.filter((q) => q.source_tag === "esogu_2017");
   }
 
   if (preset === "esogu_2018") {
@@ -490,8 +534,9 @@ export function buildMockExam(
   }
 
   if (preset === "karma_80") {
-    // 2024 sorularını koruyup 2018 + 2020 + adapted + 2024 karmasından tam 2024 oranında 80 soru
+    // 2024 final denemesini koruyup 2017 + adapted + 2020 + 2018 karmasından tam 2024 oranında 80 soru
     const prioritized = [
+      ...questions.filter((q) => q.source_tag === "esogu_2017"),
       ...questions.filter((q) => q.source_tag === "adapted_tr_exam"),
       ...questions.filter((q) => q.source_tag === "esogu_2020"),
       ...questions.filter((q) => q.source_tag === "esogu_2018"),
@@ -514,10 +559,11 @@ export function buildMockExam(
 
   if (preset === "half_40") {
     const prioritized = [
-      ...questions.filter((q) => q.source_tag === "esogu_2020"),
+      ...questions.filter((q) => q.source_tag === "esogu_2017"),
       ...questions.filter((q) => q.source_tag === "adapted_tr_exam"),
+      ...questions.filter((q) => q.source_tag === "hakkari_erasmus"),
+      ...questions.filter((q) => q.source_tag === "topic_ladder"),
       ...questions.filter((q) => q.source_tag === "esogu_2018"),
-      ...questions.filter((q) => q.source_tag === "esogu_2024"),
     ];
     const blueprint40: Array<[ErasmusSection, number]> = [
       ["cloze_test", 20],
@@ -534,11 +580,12 @@ export function buildMockExam(
     return takeByBlueprint(prioritized, blueprint40);
   }
 
-  // core_53: 40 Cloze + 13 Reading (%66.25 ağırlık merkezi provası)
+  // core_53: 40 Cloze + 13 Reading (%66.25 ağırlık merkezi provası — 2017/2020/2018 öncelikli)
   const corePool = [
-    ...questions.filter((q) => q.source_tag === "esogu_2024"),
+    ...questions.filter((q) => q.source_tag === "esogu_2017"),
     ...questions.filter((q) => q.source_tag === "esogu_2020"),
     ...questions.filter((q) => q.source_tag === "esogu_2018"),
+    ...questions.filter((q) => q.source_tag === "esogu_2024"),
   ];
   return takeByBlueprint(corePool, [
     ["cloze_test", 40],
