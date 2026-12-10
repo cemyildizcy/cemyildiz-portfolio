@@ -94,6 +94,24 @@ export interface DayVideoItem {
   watchNote?: string;
 }
 
+export type ImmersionContext = "sleep" | "commute" | "anytime";
+
+export type ImmersionCefrLevel = CefrBand | "B1+";
+
+export interface DayImmersionItem {
+  id: string;
+  videoId: string;
+  title: string;
+  channel: string;
+  url: string;
+  durationMin: number;
+  context: ImmersionContext;
+  cefrLevel: ImmersionCefrLevel;
+  format: string;
+  whyTodayTr: string;
+  listenTipTr: string;
+}
+
 export interface DayBookTask {
   book: "ceviriyle_ogren_1" | "reader_at_work_1" | "summary";
   bookTitle: string;
@@ -131,6 +149,7 @@ export interface ErasmusDayPlan {
   estimatedMinutes: number;
   warmupQuestionIds: string[];
   videos: DayVideoItem[];
+  immersionVideos?: DayImmersionItem[];
   bookTasks: DayBookTask[];
   pdfTask?: DayPdfTask;
   dailyTacticId: string;

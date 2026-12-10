@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, BookOpen, CalendarDays, Compass, Target } from "lucide-react";
+import { AlertTriangle, BookOpen, CalendarDays, Compass, Headphones, Target } from "lucide-react";
 import {
   buildMockExam,
   ERASMUS_BOOK_ROI,
@@ -59,10 +59,14 @@ import { PinGate } from "@/components/erasmus/PinGate";
 import { OnboardingGuide } from "@/components/erasmus/OnboardingGuide";
 import { TodayFocusView } from "@/components/erasmus/TodayFocusView";
 import { SprintMapView } from "@/components/erasmus/SprintMapView";
+import {
+  getImmersionResourceKey,
+  ImmersionShelfView,
+} from "@/components/erasmus/ImmersionShelfView";
 import { QuestionStudioView } from "@/components/erasmus/QuestionStudioView";
 import { TacticsVaultView } from "@/components/erasmus/TacticsVaultView";
 
-type TabId = "today" | "map" | "studio" | "vault";
+type TabId = "today" | "map" | "immersion" | "studio" | "vault";
 const ONBOARDING_SEEN_KEY = "erasmus42_onboarding_seen_v4";
 
 export function ErasmusApp() {
@@ -270,6 +274,21 @@ export function ErasmusApp() {
       );
     },
     [commitState, currentDayPlan.day, currentDayPlan.isFinalMaintenance],
+  );
+
+  const handleToggleImmersionTick = useCallback(
+    (dayNumber: number, itemId: string) => {
+      const plan = ERASMUS_CURRICULUM.find((d) => d.day === dayNumber);
+      commitState((prev) =>
+        toggleDayResourceTick(
+          prev,
+          dayNumber,
+          getImmersionResourceKey(itemId),
+          plan?.isFinalMaintenance ? "final_maintenance" : "full",
+        ),
+      );
+    },
+    [commitState],
   );
 
   const handleCompleteStep = useCallback(
@@ -529,11 +548,17 @@ export function ErasmusApp() {
     setActiveTab(nextTab);
   };
 
-  const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: "today", label: `Bugün (G${selectedDay})`, icon: Compass },
-    { id: "map", label: "42 Gün", icon: CalendarDays },
-    { id: "studio", label: isMockActive ? "Stüdyo ●" : "Stüdyo", icon: Target },
-    { id: "vault", label: "Taktik & Kasa", icon: BookOpen },
+  const TABS: {
+    id: TabId;
+    label: string;
+    mobileLabel: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: "today", label: `Bugün (G${selectedDay})`, mobileLabel: `G${selectedDay}`, icon: Compass },
+    { id: "map", label: "42 Gün", mobileLabel: "42 Gün", icon: CalendarDays },
+    { id: "immersion", label: "Maruz Kalma", mobileLabel: "Dinle", icon: Headphones },
+    { id: "studio", label: isMockActive ? "Stüdyo ●" : "Stüdyo", mobileLabel: isMockActive ? "Stüdyo ●" : "Stüdyo", icon: Target },
+    { id: "vault", label: "Taktik & Kasa", mobileLabel: "Kasa", icon: BookOpen },
   ];
 
   if (!hydrated) {
@@ -683,6 +708,7 @@ export function ErasmusApp() {
                   setActiveTab("studio");
                 }}
                 onSelectDay={(d) => setSelectedDay(d)}
+                onOpenImmersionShelf={() => requestTabChange("immersion")}
               />
             )}
 
@@ -692,6 +718,20 @@ export function ErasmusApp() {
                 dayProgressMap={state.dayProgress}
                 todayDayNumber={todayMeta.currentDay}
                 selectedDayNumber={selectedDay}
+                onOpenDayInToday={(dayNum) => {
+                  setSelectedDay(dayNum);
+                  setActiveTab("today");
+                }}
+              />
+            )}
+
+            {activeTab === "immersion" && (
+              <ImmersionShelfView
+                days={ERASMUS_CURRICULUM}
+                dayProgressMap={state.dayProgress}
+                todayDayNumber={todayMeta.currentDay}
+                selectedDayNumber={selectedDay}
+                onToggleImmersionTick={handleToggleImmersionTick}
                 onOpenDayInToday={(dayNum) => {
                   setSelectedDay(dayNum);
                   setActiveTab("today");
@@ -746,12 +786,12 @@ export function ErasmusApp() {
             )}
           </main>
 
-          {/* Mobil Sabit Alt 4-Sekme Navigasyonu */}
+          {/* Mobil Sabit Alt 5-Sekme Navigasyonu */}
           <nav
             aria-label="Mobil alt navigasyon"
             className="erasmus-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] sm:hidden"
           >
-            <div className="grid grid-cols-4">
+            <div className="grid grid-cols-5">
               {TABS.map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -768,7 +808,7 @@ export function ErasmusApp() {
                     }}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="truncate">{tab.label}</span>
+                    <span className="truncate">{tab.mobileLabel}</span>
                   </button>
                 );
               })}

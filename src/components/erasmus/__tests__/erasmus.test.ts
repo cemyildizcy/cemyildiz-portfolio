@@ -19,6 +19,7 @@ import {
   mergeUserStates,
   recordAttemptInState,
   reviewVocabCardInState,
+  toggleDayResourceTick,
   updateDayStep,
   validateAndMergeImportedState,
   type VocabCard,
@@ -465,5 +466,86 @@ describe("ESOGÜ Production Data Integrity (4-Choice Only, 42 Days)", () => {
       expect(card.exampleEn.trim().length).toBeGreaterThan(0);
       expect(card.exampleTr.trim().length).toBeGreaterThan(0);
     }
+  });
+
+  it("verifies 42/42 passive immersion videos: unique IDs, zero lesson collisions, valid URL/duration/CEFR", () => {
+    const ytWatchRegex = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/;
+    const extractVideoId = (url: string): string | null => {
+      const m1 = url.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+      if (m1) return m1[1];
+      const m2 = url.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+      return m2 ? m2[1] : null;
+    };
+
+    const lessonVideoIds = new Set<string>();
+    for (const day of ERASMUS_CURRICULUM) {
+      for (const video of day.videos) {
+        const vid = extractVideoId(video.url);
+        if (vid) lessonVideoIds.add(vid);
+      }
+    }
+
+    const phaseAllowedCefr: Record<number, Set<string>> = {
+      1: new Set(["A1"]),
+      2: new Set(["A2"]),
+      3: new Set(["B1"]),
+      4: new Set(["B1", "B1+", "B2"]),
+      5: new Set(["B1", "B1+", "B2"]),
+      6: new Set(["B1", "B1+", "B2"]),
+    };
+    const validContexts = new Set(["sleep", "commute", "anytime"]);
+
+    const seenItemIds = new Set<string>();
+    const seenVideoIds = new Set<string>();
+
+    for (const day of ERASMUS_CURRICULUM) {
+      const items = day.immersionVideos ?? [];
+      expect(items.length).toBeGreaterThanOrEqual(1);
+
+      for (const item of items) {
+        expect(item.id.trim().length).toBeGreaterThan(0);
+        expect(seenItemIds.has(item.id)).toBe(false);
+        seenItemIds.add(item.id);
+
+        expect(item.videoId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+        expect(seenVideoIds.has(item.videoId)).toBe(false);
+        expect(lessonVideoIds.has(item.videoId)).toBe(false);
+        seenVideoIds.add(item.videoId);
+
+        const match = item.url.match(ytWatchRegex);
+        expect(match).not.toBeNull();
+        expect(match?.[1]).toBe(item.videoId);
+
+        expect(item.durationMin).toBeGreaterThan(0);
+        expect(validContexts.has(item.context)).toBe(true);
+        expect(phaseAllowedCefr[day.phase].has(item.cefrLevel)).toBe(true);
+        expect(item.title.trim().length).toBeGreaterThan(0);
+        expect(item.channel.trim().length).toBeGreaterThan(0);
+        expect(item.format.trim().length).toBeGreaterThan(0);
+        expect(item.whyTodayTr.trim().length).toBeGreaterThan(0);
+        expect(item.listenTipTr.trim().length).toBeGreaterThan(0);
+        expect("verifiedTranscriptNote" in item).toBe(false);
+      }
+    }
+
+    expect(seenVideoIds.size).toBeGreaterThanOrEqual(42);
+  });
+
+  it("tracks immersion:<id> ticks via resourceTicks and merges losslessly without breaking day steps", () => {
+    const day1ImmersionId = ERASMUS_CURRICULUM[0].immersionVideos![0].id;
+    const resourceKey = `immersion:${day1ImmersionId}`;
+
+    let local = createInitialUserState();
+    local = updateDayStep(local, 1, "warmup", true, "full", "2026-12-10T08:00:00.000Z");
+
+    let remote = createInitialUserState();
+    remote = toggleDayResourceTick(remote, 1, resourceKey, "full", "2026-12-10T09:00:00.000Z");
+
+    expect(remote.dayProgress[1].resourceTicks[resourceKey]).toBe(true);
+    expect(remote.dayProgress[1].completedAt).toBeNull();
+
+    const merged = mergeUserStates(local, remote);
+    expect(merged.dayProgress[1].steps.warmup).toBe(true);
+    expect(merged.dayProgress[1].resourceTicks[resourceKey]).toBe(true);
   });
 });

@@ -8,12 +8,14 @@ import {
   Clock,
   FileCheck2,
   Flame,
+  Headphones,
   Play,
   ShieldAlert,
   Zap,
 } from "lucide-react";
 import type { ErasmusDayPlan } from "@/data/erasmus/types";
 import type { DayProgressRecord } from "@/lib/erasmus/engine";
+import { getImmersionResourceKey } from "@/components/erasmus/ImmersionShelfView";
 
 interface SprintMapViewProps {
   days: ErasmusDayPlan[];
@@ -481,6 +483,35 @@ export function SprintMapView({
                     : "Açık"}
                 </strong>
               </p>
+
+              {activePlan.immersionVideos && activePlan.immersionVideos.length > 0 && (
+                <div className="border-t border-[var(--border-hairline)] pt-2">
+                  <div className="font-mono-tech text-[10px] uppercase text-[var(--ink-muted)]">
+                    Pasif Maruz Kalma
+                  </div>
+                  {activePlan.immersionVideos.map((imm) => {
+                    const listened = Boolean(
+                      activeProgress?.resourceTicks?.[getImmersionResourceKey(imm.id)],
+                    );
+                    return (
+                      <div
+                        key={imm.id}
+                        className="mt-1 flex items-center gap-1.5 text-xs text-[var(--ink-primary)]"
+                      >
+                        <Headphones
+                          className={`h-3 w-3 shrink-0 ${
+                            listened ? "text-[var(--status-live)]" : "text-[var(--erasmus-accent)]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className={`truncate ${listened ? "line-through text-[var(--ink-muted)]" : ""}`}>
+                          {imm.title} ({imm.durationMin} dk · {imm.cefrLevel})
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </section>

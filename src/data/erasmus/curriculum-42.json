@@ -31,6 +31,21 @@
         "durationMin": 8
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g01-1",
+        "videoId": "v6Y05_zxoic",
+        "title": "Slow English Listening for Beginners (A1–A2): Introducing Myself",
+        "channel": "English with Maria",
+        "url": "https://www.youtube.com/watch?v=v6Y05_zxoic",
+        "durationMin": 5,
+        "context": "commute",
+        "cefrLevel": "A1",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "Bugünkü to be (am/is/are), iyelik sıfatları (my/her) ve temel kişisel bilgi kalıplarını 100 wpm yavaşlıkta doğal bir kendini tanıtma hikâyesinde kulaktan duyarsın.",
+        "listenTipTr": "Otobüste veya yürürken tek seferde çevirmeden dinle; 'my family', 'it's a hard job' gibi kısa cümlelerin ritmine odaklan."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -107,6 +122,21 @@
         "title": "This, That, These, Those (#10) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=NYYMfTDZP4c",
         "durationMin": 12
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g02-1",
+        "videoId": "DDjWTWHHkpk",
+        "title": "Talking to People in London | Easy English 4",
+        "channel": "Easy Languages",
+        "url": "https://www.youtube.com/watch?v=DDjWTWHHkpk",
+        "durationMin": 5,
+        "context": "commute",
+        "cefrLevel": "A1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Londra sokak röportajlarında yer edatları (in London, in the UK) ve şehir/insan betimleyen temel sıfatları gerçek aksanlarla duyarsın.",
+        "listenTipTr": "Altyazıya takılmadan insanların nereden geldiklerini ve Londra'da neyi sevdiklerini anahtar kelimelerden yakala."
       }
     ],
     "bookTasks": [
@@ -186,6 +216,21 @@
         "durationMin": 11
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g03-1",
+        "videoId": "xVOtjsqcElg",
+        "title": "Nothing is Free — Graded English Story (Level 1)",
+        "channel": "English Avenue",
+        "url": "https://www.youtube.com/watch?v=xVOtjsqcElg",
+        "durationMin": 14,
+        "context": "sleep",
+        "cefrLevel": "A1",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "Küçük bir kasabada fırın açan Leo'nun A1 seviye hikâyesinde there was, zamirler ve yiyecek (bread, cookies, tea) sayılabilir/sayılamaz yapıları doğal akışta geçer.",
+        "listenTipTr": "Yatmadan önce ekranı kapatıp sadece kulakla dinle; bilmediğin kelime olursa durdurma, hikâyenin akışını takip et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -259,6 +304,21 @@
         "title": "Simple Present Tense (#25) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=QUVscCzjlEg",
         "durationMin": 12
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g04-1",
+        "videoId": "PoEYp5uZDgA",
+        "title": "100 Daily Routine English Sentences — Slow Listening (A1–A2)",
+        "channel": "English Unleashed: The Podcast",
+        "url": "https://www.youtube.com/watch?v=PoEYp5uZDgA",
+        "durationMin": 27,
+        "context": "sleep",
+        "cefrLevel": "A1",
+        "format": "Uyku Tekrarı",
+        "whyTodayTr": "Günün Simple Present ve zaman ifadeleri (in the morning, then, finally) konusunu 87 wpm çok sakin bir tempoda günlük rutin cümleleriyle zihnine yerleştirir.",
+        "listenTipTr": "Uyumadan önce düşük seste aç; gözlerin kapalıyken cümleleri Türkçe'ye çevirmeden sadece ses kalıbını dinle."
       }
     ],
     "bookTasks": [
@@ -337,6 +397,21 @@
         "durationMin": 14
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g05-1",
+        "videoId": "yLu_M4yiCho",
+        "title": "Talking About Sleep — Real Easy English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=yLu_M4yiCho",
+        "durationMin": 5,
+        "context": "anytime",
+        "cefrLevel": "A1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "BBC sunucularının uyku ve rüyalar üzerine çok kolay sohbetinde think, feel, sound gibi durum fiilleri (stative verbs) ve temel edatlar doğal diyalog içinde akar.",
+        "listenTipTr": "Kahve molasında veya yürürken dinle; iki kişinin birbirine soru sorup tepki verme kalıplarına kulak kesil."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -405,6 +480,21 @@
         "title": "Simple Past Tense (#29) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=iej7kmyqMQM",
         "durationMin": 14
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g06-1",
+        "videoId": "5QOcANSJyUE",
+        "title": "The Scariest Beach Day! — Slow English Podcast (A1–A2)",
+        "channel": "Miss Honey",
+        "url": "https://www.youtube.com/watch?v=5QOcANSJyUE",
+        "durationMin": 15,
+        "context": "anytime",
+        "cefrLevel": "A1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Bugünkü Simple Past Tense düzenli/düzensiz fiillerini (had, met, went, ate, drove) 78 wpm gibi ultra anlaşılır gerçek bir anı anlatımında duyarsın.",
+        "listenTipTr": "Boş vakitte hızı değiştirmeden dinle; geçmiş zaman fiillerinin cümle içindeki doğal vurgusunu yakala."
       }
     ],
     "bookTasks": [
@@ -482,6 +572,21 @@
         "durationMin": 16
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g07-1",
+        "videoId": "OlyYE6USuO0",
+        "title": "Easy English 29 — Talking About the Future",
+        "channel": "Easy Languages",
+        "url": "https://www.youtube.com/watch?v=OlyYE6USuO0",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "A1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Bugünün Future (will / going to) konusunu sokaktaki insanların bugünkü ve 5 yıl sonraki planlarını anlattığı gerçek cevaplarda doğrudan duyarsın.",
+        "listenTipTr": "Yolda kısa mola gibi dinle; özellikle 'going to' ve 'hope to' ile kurulan plan cümlelerini yakala."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -556,6 +661,21 @@
         "title": "YDS Kelime Soruları Teknikleri — Akın Dil",
         "url": "https://www.youtube.com/watch?v=dObuOypVuP8",
         "durationMin": 9
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g08-1",
+        "videoId": "pjFlVc-EDzc",
+        "title": "What Should You Eat for a Better Night’s Sleep? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=pjFlVc-EDzc",
+        "durationMin": 7,
+        "context": "commute",
+        "cefrLevel": "A2",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Beslenme ve uyku bilimi üzerine bu 6 dakikalık sohbette miktar belirleyiciler (many of us, a lot of, more) ve temel bağlaçlar ESOGÜ sağlık paragrafları tadında geçer.",
+        "listenTipTr": "Otobüste dinlerken sunucuların bölüm başında sorduğu sorunun cevabını kulaktan tahmin etmeye çalış."
       }
     ],
     "bookTasks": [
@@ -642,6 +762,21 @@
         "durationMin": 11
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g09-1",
+        "videoId": "UsvNXyblKz8",
+        "title": "Conversations with Retired People: Life Advice | Easy English 226",
+        "channel": "Easy English",
+        "url": "https://www.youtube.com/watch?v=UsvNXyblKz8",
+        "durationMin": 11,
+        "context": "anytime",
+        "cefrLevel": "A2",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Brighton sahilindeki emeklilerin hayat tavsiyeleri, bugünkü tavsiye/zorunluluk (modals) ve ESOGÜ Diyalog & Durum sorularındaki doğal konuşma akışına kulak aşinalığı kazandırır.",
+        "listenTipTr": "Yürüyüşte dinle; farklı İngiliz aksanlarında insanların geçmiş işlerini ve tavsiyelerini nasıl özetlediğine dikkat et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -721,6 +856,21 @@
         "durationMin": 24
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g10-1",
+        "videoId": "-SyVeZYXuy8",
+        "title": "My Trip to the USA! — Slow English Podcast (A2–B1)",
+        "channel": "Miss Honey",
+        "url": "https://www.youtube.com/watch?v=-SyVeZYXuy8",
+        "durationMin": 13,
+        "context": "anytime",
+        "cefrLevel": "A2",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "ABD seyahat anısını 59 wpm netlikle anlatan bu bölüm, geçmişte arka plan tasvirleri (blowing, playing) ve okuma/dinleme bütünlüğü için harika bir A2→B1 köprüsüdür.",
+        "listenTipTr": "Ekrana bakmadan dinle ve anlatılan sahneleri zihninde film gibi canlandır; çeviri yapma."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -797,6 +947,21 @@
         "title": "While, Whereas, On the other hand, Otherwise (#92) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=BLQ5zoEGZ8Y",
         "durationMin": 16
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g11-1",
+        "videoId": "Y681hXWwhQY",
+        "title": "The Benefits of Doing Nothing — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=Y681hXWwhQY",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "A2",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Günün Altın ROI konusu olan zıtlık akışını (yoğun çalışma vs. hiçbir şey yapmamanın psikolojik faydası) iki uç görüşün tartışıldığı gerçek bir BBC bölümünde duyarsın.",
+        "listenTipTr": "Dinlerken 'but' ve karşıt fikir geçişlerinde konuşmanın yönünün nasıl değiştiğini kulakla yakala."
       }
     ],
     "bookTasks": [
@@ -880,6 +1045,21 @@
         "title": "For ve Since Konu Anlatımı (#52) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=JJYptFzyxRs",
         "durationMin": 15
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g12-1",
+        "videoId": "BNq17ed4Bc8",
+        "title": "English Conversations About Jobs and Work | Easy English 210",
+        "channel": "Easy English",
+        "url": "https://www.youtube.com/watch?v=BNq17ed4Bc8",
+        "durationMin": 11,
+        "context": "commute",
+        "cefrLevel": "A2",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "İnsanların şu anki işlerine nasıl geldiklerini ve deneyimlerini anlattıkları bu sohbetler, Present Perfect ve deneyim/süreç anlatımını doğal kulak alışkanlığına dönüştürür.",
+        "listenTipTr": "Otobüste dinlerken her kişinin mesleğini ve işinde en sevdiği tek şeyi aklında tutmaya çalış."
       }
     ],
     "bookTasks": [
@@ -971,6 +1151,21 @@
         "durationMin": 12
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g13-1",
+        "videoId": "bZUAgS6yZ2I",
+        "title": "The History of Ottoman Empire — Graded Story (Level 2)",
+        "channel": "English Avenue",
+        "url": "https://www.youtube.com/watch?v=bZUAgS6yZ2I",
+        "durationMin": 31,
+        "context": "sleep",
+        "cefrLevel": "A2",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "Tanıdık bir tarih konusu sayesinde 12 zamanın özellikle geçmiş anlatım akışını (Simple Past / Past Perfect) anlam kopmadan uzun süre kesintisiz dinleyebilirsin.",
+        "listenTipTr": "Gece yatmadan önce 15–30 dk arası aç; hikâyeyi zaten bildiğin için bilmediğin kelimeleri bağlamdan tahmin etmek çok kolay olacak."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -1039,6 +1234,21 @@
       "esogu_2017_03_03_q16"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g14-1",
+        "videoId": "2C2JKqi3CWc",
+        "title": "Maya’s First Day of School — Easy English Story Compilation (A1–A2)",
+        "channel": "Grace Daily English",
+        "url": "https://www.youtube.com/watch?v=2C2JKqi3CWc",
+        "durationMin": 35,
+        "context": "sleep",
+        "cefrLevel": "A2",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "40 soruluk Yarım Deneme ve otopsi sonrası beyni yormadan kulağı İngilizce'de sıcak tutan, 95 wpm hızında sakin ve akıcı bir uyku öncesi hikâye derlemesi.",
+        "listenTipTr": "Deneme günü ekstra efor harcama; sadece uykuya geçerken dinlendirici arka plan hikâyesi olarak aç."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_cloze",
     "dailyTacticTitle": "60 Dakika Yarım Deneme Pacing",
@@ -1101,6 +1311,21 @@
         "title": "Cloze Test 6 Taktik (Çıkmış Sorularla) — Hakanhoca King",
         "url": "https://www.youtube.com/watch?v=YwZioWmQ-aA",
         "durationMin": 9
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g15-1",
+        "videoId": "3d1RP1DwOos",
+        "title": "The Truth About Money and Happiness — B1 English Podcast",
+        "channel": "Speak English With Class",
+        "url": "https://www.youtube.com/watch?v=3d1RP1DwOos",
+        "durationMin": 17,
+        "context": "anytime",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Bugünkü karşılaştırma yapıları (more purposeful, more fulfilled) ve B1 Cloze kelime dünyasını para-mutluluk ilişkisi üzerine net bir B1 podcast sohbetinde duyarsın.",
+        "listenTipTr": "Yürürken veya dinlenirken aç; iki sunucunun karşılaştırma ve örnek verme geçişlerini takip et."
       }
     ],
     "bookTasks": [
@@ -1187,6 +1412,21 @@
         "durationMin": 17
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g16-1",
+        "videoId": "qoNRZKgLDhg",
+        "title": "Climate Change: Are There Too Many People? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=qoNRZKgLDhg",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Hem günün too/enough ve miktar yapılarını hem de ESOGÜ Reading & Cloze'un favori temalarından iklim değişikliği ve aşırı tüketim sözlüğünü 6 dakikada kulaktan alırsın.",
+        "listenTipTr": "Otobüste dinle; 'carbon footprint', 'overpopulation', 'overconsumption' gibi akademik kelimelerin cümle içi kullanımına kulak ver."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -1263,6 +1503,21 @@
         "title": "Would, Used to, Get used to, Be used to (#75) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=jb6SnHgivRU",
         "durationMin": 15
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g17-1",
+        "videoId": "FjU9qyTZ_OU",
+        "title": "Addicted to Sugar — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=FjU9qyTZ_OU",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Şeker alışkanlığı ve gıda tarihi üzerine bu B1 bölümde Gerunds/Infinitives (like eating, began to realise, began using) gerçek bağlamda doğal olarak karşına çıkar.",
+        "listenTipTr": "Kısa yolculukta dinle; alışkanlık ve geçmiş-şimdi kıyaslaması yapan ifadeleri yakalamaya odaklan."
       }
     ],
     "bookTasks": [
@@ -1345,6 +1600,21 @@
         "durationMin": 12
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g18-1",
+        "videoId": "kf0yY5ZBz6A",
+        "title": "Easy English 26 — If You Won the Lottery",
+        "channel": "Easy Languages",
+        "url": "https://www.youtube.com/watch?v=kf0yY5ZBz6A",
+        "durationMin": 5,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Bugünkü If Clauses Type 2 (if you won... what would you do?) yapısını kural ezberi olmadan onlarca gerçek sokak cevabında art arda duyarak refleks haline getirirsin.",
+        "listenTipTr": "5 dakikalık hızlı mola gibi dinle; her konuşmacının 'would' ile başlayan hayali planını yakala."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -1421,6 +1691,21 @@
         "title": "Past Modals (#80) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=ZdIyBlyicQI",
         "durationMin": 17
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g19-1",
+        "videoId": "DJSvLo9dA9U",
+        "title": "Did a Civilisation Exist on Earth Before Humans? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=DJSvLo9dA9U",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "NASA astrofizikçilerinin insan öncesi uygarlık ihtimali üzerine tartışması, geçmişe dönük olasılık/çıkarım (past modals) ve ESOGÜ bilim-tarih pasajları için birebir B1 maruziyeti sunar.",
+        "listenTipTr": "Otobüste dinlerken bilim insanlarının kanıt ve olasılık (must be, might) dilini nasıl kurduğuna dikkat et."
       }
     ],
     "bookTasks": [
@@ -1506,6 +1791,21 @@
         "durationMin": 17
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g20-1",
+        "videoId": "0R9NLQM4ZKA",
+        "title": "Training Artificial Intelligence — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=0R9NLQM4ZKA",
+        "durationMin": 7,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Yapay zekânın algoritmalarla nasıl eğitildiğini anlatan bu bölüm, hem ilgi alanına girer hem de bugünkü Passive Voice (is done by, to be followed) yapısını teknoloji bağlamında kulaktan öğretir.",
+        "listenTipTr": "Yolda dinle; teknik süreç anlatılırken edilgen (passive) fiillerin nasıl doğal aktığını fark et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -1570,6 +1870,21 @@
       "esogu_2017_03_03_q13"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g21-1",
+        "videoId": "wA27bVHcgEI",
+        "title": "Sophia Is Moving Abroad — B1 Listening Story",
+        "channel": "Learn English Through Story",
+        "url": "https://www.youtube.com/watch?v=wA27bVHcgEI",
+        "durationMin": 12,
+        "context": "sleep",
+        "cefrLevel": "B1",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "İlk 80 soruluk ESOGÜ 2018 tam denemesinin akşamında yurt dışına taşınan Sophia'nın B1 hikâyesi hem Erasmus+ motivasyonunu tazeler hem de kulağını yormadan dinlendirir.",
+        "listenTipTr": "Deneme yorgunluğunun üstüne yatmadan önce sadece hikâyenin tadını çıkararak dinle; sonda kelimeleri tekrar dinlemek istersen kulak ver."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_cloze",
     "dailyTacticTitle": "120 Dakika Resmi ESOGÜ Triage Provası",
@@ -1627,6 +1942,21 @@
         "title": "Diyalog Tamamlama Nasıl Çözülür? — Full up English",
         "url": "https://www.youtube.com/watch?v=R3xy1UCoAEw",
         "durationMin": 14
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g22-1",
+        "videoId": "bGxdYW_6rjQ",
+        "title": "What are the pros and cons of living in a city? — Real Easy English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=bGxdYW_6rjQ",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Diyalog Tamamlama ve Relative Clauses gününde Neil ile Georgie'nin doğal şehir yaşamı sohbeti konuşma içi dönüş tepkilerini ve 'which/where' akışını kulağa yerleştirir.",
+        "listenTipTr": "Otobüste veya yürürken sadece karşılıklı soru-cevap ritmine odaklan; konuşmacıların 'what is convenient / what is not' gibi değerlendirme kalıplarını yakala."
       }
     ],
     "bookTasks": [
@@ -1707,6 +2037,21 @@
         "durationMin": 24
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g23-1",
+        "videoId": "R0JKCYZ8hng",
+        "title": "How playing an instrument benefits your brain — Anita Collins",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=R0JKCYZ8hng",
+        "durationMin": 5,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "Relative Reduction ve İleri Bağlaçlar gününde bu 5 dakikalık nörobilim anlatımı, ESOGÜ Reading ve Cloze pasajlarındaki yoğun akademik cümle yapısını doğal dinlemeyle pekiştirir.",
+        "listenTipTr": "Kısa bir molada altyazısız izle/dinle; cümlelerdeki bağlaç geçişlerini (but, while, when) ve kısaltılmış sıfat öbeklerini akışta fark etmeye çalış."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -1776,6 +2121,21 @@
         "title": "Can, Could, Be able to (#42) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=tbpGvEVBKD8",
         "durationMin": 12
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g24-1",
+        "videoId": "QdE63sYqwd8",
+        "title": "Why are we all so stressed? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=QdE63sYqwd8",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Sebep-Sonuç ve Amaç/Koşul Bağlaçları gününde modern stresin nedenlerini tartışan bu bölüm, ESOGÜ Cümle Tamamlama mantığındaki neden-sonuç zincirini kulak refleksine çevirir.",
+        "listenTipTr": "Yolda tek seferde dinle; konuşmacıların stres nedenlerini ve psikolog alıntılarını hangi bağlaçlarla bağladığına kulak kabart."
       }
     ],
     "bookTasks": [
@@ -1860,6 +2220,21 @@
         "title": "So...that & Such...that (#86) — Özer Kiraz",
         "url": "https://www.youtube.com/watch?v=ZgHJ6CHJj8k",
         "durationMin": 15
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g25-1",
+        "videoId": "z03FQGlGgo0",
+        "title": "The power of the placebo effect — Emma Bryce",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=z03FQGlGgo0",
+        "durationMin": 5,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "Prepositions ve Determiners gününde plasebo etkisini anlatan bu kısa bilim belgeseli, ESOGÜ sağlık/bilim Cloze metinlerindeki edatlı tamlamalara yoğun maruziyet sağlar.",
+        "listenTipTr": "5 dakikalık bir kahve molasında dinle; tek tek kelimeye takılmadan bilimsel neden-etki akışını bütün olarak takip et."
       }
     ],
     "bookTasks": [
@@ -1953,6 +2328,21 @@
         "watchNote": "İlk 20 dk taktik + 2 örnek çözümünü izle; kalan soru çözümlerini istersen hızlandır."
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g26-1",
+        "videoId": "obpKWRcXezA",
+        "title": "Restoring trust in science — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=obpKWRcXezA",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Noun Clauses ve Paragraf Tamamlama gününde Neil deGrasse Tyson'ın bilimsel yöntem ve olgu/görüş ayrımı tartışması, dolaylı aktarım ve 'what/that' yapılarını canlı örneklerle duyurur.",
+        "listenTipTr": "Kulaklıkla yürürken dinle; uzman görüşü aktarılırken kurulan 'scientists believe that / what matters is' tarzı yan cümlelere dikkat et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "ceviriyle_ogren_1",
@@ -2013,6 +2403,21 @@
       "esogu_2018_01_15_q01"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g27-1",
+        "videoId": "fJiqPuHNhGY",
+        "title": "The House of Usher — Level 4 (B1–B2) Graded Story",
+        "channel": "English Latte",
+        "url": "https://www.youtube.com/watch?v=fJiqPuHNhGY",
+        "durationMin": 14,
+        "context": "sleep",
+        "cefrLevel": "B1+",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "80 soruluk ESOGÜ 2020 tam denemesinin ardından yorulan zihni sınav stresinden çıkarıp Edgar Allan Poe uyarlamasıyla B1+ okuma/dinleme kondisyonunu zahmetsizce korur.",
+        "listenTipTr": "Gece yatmadan önce ışığı kıs, ekranı bırak ve sadece hikâyenin atmosferini gözünde canlandırarak dinle."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_cloze",
     "dailyTacticTitle": "Deneme Sonrası 4 Etiketli Otopsi",
@@ -2064,6 +2469,21 @@
         "title": "Hayat Kurtaran Phrasal Verb Taktikleri — Mehmet Erdoğan",
         "url": "https://www.youtube.com/watch?v=pkGtmES5K8Q",
         "durationMin": 25
+      }
+    ],
+    "immersionVideos": [
+      {
+        "id": "imm-g28-1",
+        "videoId": "s1HxJVusR2w",
+        "title": "What is the future of work? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=s1HxJVusR2w",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Sembolik Hesaplama finali gününde yapay zekâ ve 4 günlük çalışma haftasını konuşan bu 6 dakikalık bölüm, kafa yormadan doğal phrasal verb ve akademik kelime kulağını sıcak tutar.",
+        "listenTipTr": "Final çıkışı otobüste dinle; yapay zekâ ve iş geleceği üzerine geçen güncel kelimeleri not almadan sadece akışta duy."
       }
     ],
     "bookTasks": [],
@@ -2122,6 +2542,21 @@
         "durationMin": 24
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g29-1",
+        "videoId": "emyi4z-O0ls",
+        "title": "How to outsmart the Prisoner’s Dilemma — Lucas Husted",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=emyi4z-O0ls",
+        "durationMin": 6,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "TBB I final hazırlığı ve Cloze Pasaj gününde oyun teorisi ve Nash Dengesi'ni anlatan bu TED-Ed videosu, matematik-bilgisayar zihnini yormadan ESOGÜ akademik pasaj diline alıştırır.",
+        "listenTipTr": "Final çalışması arasında 6 dakikalık kafa dağıtma molasında izle/dinle; strateji kurgusu içindeki koşul ve sonuç cümlelerini yakala."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_cloze",
     "dailyTacticTitle": "Cloze Reduction İstisnası",
@@ -2175,6 +2610,21 @@
       "esogu_2017_03_03_q56"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g30-1",
+        "videoId": "FZDImEiPgMk",
+        "title": "Feed your brain — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=FZDImEiPgMk",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "TBB I finali sonrası hafif Cümle Tamamlama bakımında beyin sağlığı ve beslenme üzerine rahat bir BBC sohbeti, stres atarken İngilizce kulağını sıcak tutar.",
+        "listenTipTr": "Sınav sonrası yürürken veya yemek yerken dinle; Phil ve Georgie'nin soru-cevap ritmine eşlik et, çevirmeye çalışma."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2238,6 +2688,21 @@
       "adapted_tr_pc_09"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g31-1",
+        "videoId": "i0WH4SFpeB8",
+        "title": "Can you solve the computer virus riddle? — James Tanton",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=i0WH4SFpeB8",
+        "durationMin": 6,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "Modern Cebir finali ve başvuru son günü yoğunluğunda 6 dakikalık bu algoritma/mantık bilmecesi, paragraf akışı ve adım adım İngilizce mantık takibini eğlenceli tutar.",
+        "listenTipTr": "Final sonrası kısa bir molada izle; bilmeceyi çözerken anlatıcının adım adım kullandığı geçiş ifadelerine dikkat et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2303,6 +2768,21 @@
       "esogu_2018_01_15_q56"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g32-1",
+        "videoId": "I4G9TjlbdtM",
+        "title": "Films at home or at the cinema — Real Easy English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=I4G9TjlbdtM",
+        "durationMin": 7,
+        "context": "anytime",
+        "cefrLevel": "B1",
+        "format": "Günlük Diyalog",
+        "whyTodayTr": "Çifte final (Mat. Yazım + Analiz III) yorgunluğunda sıfır yük bindiren bu sinema sohbeti, günün Diyalog Tamamlama ve Durum (Situation) refleksini doğrudan besler.",
+        "listenTipTr": "Çifte finalden sonra tamamen gevşemiş halde dinle; iki kişinin fikir bildirip birbirine katılma/karşı çıkma kalıplarını doğalca duy."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_dialogue",
     "dailyTacticTitle": "Diyalogda Alt Satır Kilidi",
@@ -2366,6 +2846,21 @@
         "durationMin": 16
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g33-1",
+        "videoId": "hhmNNs47PMo",
+        "title": "Searching for life on another planet — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=hhmNNs47PMo",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "DifGeo Kampı 1 ve Akışı Bozan Cümle gününde TRAPPIST-1e gezegeni araştırmasını anlatan bu bölüm, tek bir bilimsel konu etrafında tutarlı paragraf akışı hissini güçlendirir.",
+        "listenTipTr": "DifGeo molasında veya yolda 6 dakika dinle; uzay gazetecisinin ana fikirden sapmadan kanıtları nasıl sıraladığına kulak ver."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_irrelevant",
     "dailyTacticTitle": "Irrelevant Sentence Skip-Bridge Testi",
@@ -2416,6 +2911,21 @@
       "ladder_para_03"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g34-1",
+        "videoId": "RBfsyQ5o5EA",
+        "title": "Sherlock Holmes: The Speckled Band — B1 Audiobook",
+        "channel": "EWA: Learn Languages",
+        "url": "https://www.youtube.com/watch?v=RBfsyQ5o5EA",
+        "durationMin": 25,
+        "context": "sleep",
+        "cefrLevel": "B1",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "DifGeo Kampı 2'nin yoğun matematiğinden sonra gece Sherlock Holmes gizemi dinlemek, zihni dinlendirirken B1/B1+ hikâye içi bağlam ve paragraf bütünlüğü kulağını diri tutar.",
+        "listenTipTr": "Uyumadan önce 15–25 dakika dinle; uykun gelirse yarıda bırak, amaç her kelimeyi değil olay örgüsünü akıcı takip etmek."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2485,6 +2995,21 @@
         "durationMin": 19
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g35-1",
+        "videoId": "ZQUxL4Jm1Lo",
+        "title": "What is imposter syndrome and how can you combat it? — Elizabeth Cox",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=ZQUxL4Jm1Lo",
+        "durationMin": 4,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "DifGeo Kampı 3 ve Yakın Anlam (Restatement) gününde 4 dakikalık bu psikoloji anlatımı, aynı duygu ve kavramı farklı akademik eş anlamlılarla ifade etme refleksini besler.",
+        "listenTipTr": "Sadece 4 dakika: yoğun çalışma arasında nefes alırken izle; 'doubt / fraudulence / worthy' gibi yakın anlamlı ifadelerin bağlamını hisset."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_closest",
     "dailyTacticTitle": "Restatement 3 Çapa",
@@ -2540,6 +3065,21 @@
       "esogu_2018_01_15_q67"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g36-1",
+        "videoId": "Oq2bnLC_DXU",
+        "title": "Are artistic brains different? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=Oq2bnLC_DXU",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "Diferansiyel Geometri finalinden çıktıktan sonra Mozart ve sanatçı beyni üzerine bu hafif kültür-bilim bölümü, ESOGÜ Reading pasajı tadında keyifli bir ödül dinlemesi sunar.",
+        "listenTipTr": "DifGeo finali çıkışı dönüş yolunda dinle; sanat ve nörobilim arasındaki karşılaştırmaları rahatça takip et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2604,6 +3144,21 @@
         "durationMin": 21
       }
     ],
+    "immersionVideos": [
+      {
+        "id": "imm-g37-1",
+        "videoId": "gedoSfZvBgE",
+        "title": "The benefits of a good night's sleep — Shai Marcu",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=gedoSfZvBgE",
+        "durationMin": 6,
+        "context": "sleep",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "Simülasyon sunuş provası ve Noun Clauses/Çeviri gününde uykunun hafızayı nasıl pekiştirdiğini anlatan bu TED-Ed, hem akademik İngilizce hem sınav öncesi uyku bilinci kazandırır.",
+        "listenTipTr": "Akşam yatmadan önce izle/dinle; hafıza konsolidasyonu anlatılırken kurulan uzun akademik cümlelerin ana fikrini Türkçeye çevirmeden kavra."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_reading",
     "dailyTacticTitle": "Paragraf Konum Haritası",
@@ -2655,6 +3210,21 @@
       "esogu_2020_09_q105"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g38-1",
+        "videoId": "3lThIyVuZuw",
+        "title": "Cleopatra's Story — Historical Graded Reader",
+        "channel": "English Avenue",
+        "url": "https://www.youtube.com/watch?v=3lThIyVuZuw",
+        "durationMin": 26,
+        "context": "sleep",
+        "cefrLevel": "B1+",
+        "format": "Sesli Hikâye",
+        "whyTodayTr": "Üniversite finallerinin bittiği akşam bu tarihi Kleopatra anlatısı, ESOGÜ'nün en sevdiği tarih/biyografi Reading pasajlarına keyifli bir uyku öncesi geçiş sağlar.",
+        "listenTipTr": "Finallerin bitişini kutlarken gece yatakta dinle; olay akışını ve geçmiş zaman anlatımını belgesel tadında takip et."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2720,6 +3290,21 @@
       "esogu_2018_01_15_q31"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g39-1",
+        "videoId": "2Z5iHh2omRA",
+        "title": "3D printers — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=2Z5iHh2omRA",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "ESOGÜ 2024 tam denemesinden sonra Gutenberg matbaasından 3D tıbbi yazıcılara uzanan bu bölüm, sınavın teknoloji-tarih okuma pasajlarıyla birebir aynı tonda B1+ kondisyon korur.",
+        "listenTipTr": "Deneme otopsisi sonrası açık havada yürürken dinle; tarihî geçişleri ve tıptaki kullanım örneklerini zahmetsizce takip et."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_cloze",
     "dailyTacticTitle": "Soru Geri Dönüşüm & Gerçek Sınav Disiplini",
@@ -2768,6 +3353,21 @@
       "esogu_2020_09_q062"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g40-1",
+        "videoId": "eakyDiXX6Uc",
+        "title": "The mysterious science of pain — Joshua W. Pate",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=eakyDiXX6Uc",
+        "durationMin": 5,
+        "context": "anytime",
+        "cefrLevel": "B1+",
+        "format": "Mini Belgesel",
+        "whyTodayTr": "Karma 80 soru denemesi ve ileri paragraf otopsisi gününde bu 5 dakikalık tıp/psikoloji belgeseli, ESOGÜ'nün en zorlayıcı bilim pasajlarının dil ritmini yormadan taze tutar.",
+        "listenTipTr": "Günün denemesinden saatler sonra tek oturuşta dinle; 1995'teki şaşırtıcı vaka örneğinden bilimsel açıklamaya geçişi izle."
+      }
+    ],
     "bookTasks": [],
     "dailyTacticId": "tactic_reading",
     "dailyTacticTitle": "110. Dakika Bitiş Hedefi",
@@ -2816,6 +3416,21 @@
       "esogu_2017_03_03_q67"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g41-1",
+        "videoId": "-ukHyqiEH1U",
+        "title": "Could vaccines cure cancer? — 6 Minute English",
+        "channel": "BBC Learning English",
+        "url": "https://www.youtube.com/watch?v=-ukHyqiEH1U",
+        "durationMin": 6,
+        "context": "commute",
+        "cefrLevel": "B1+",
+        "format": "Podcast / Dinleme",
+        "whyTodayTr": "40 Cloze + 13 Reading ağırlık merkezi provası gününde kişiselleştirilmiş kanser aşılarını inceleyen bu bölüm, sınavın %66.25'ini oluşturan akademik metin tonunu son kez cilalar.",
+        "listenTipTr": "Son yoğun günün ardından yürüyüşte kulaklıkla dinle; sadece doğal İngilizce hızına ve tıp/bilim kavramlarının bağlamına alış."
+      }
+    ],
     "bookTasks": [
       {
         "book": "reader_at_work_1",
@@ -2879,6 +3494,21 @@
       "esogu_2018_01_15_q58"
     ],
     "videos": [],
+    "immersionVideos": [
+      {
+        "id": "imm-g42-1",
+        "videoId": "5mGifCwig8I",
+        "title": "Blue Gold (Provence Lavender Fields) — Stephen Fry Calm Sleep Story",
+        "channel": "Calm",
+        "url": "https://www.youtube.com/watch?v=5mGifCwig8I",
+        "durationMin": 25,
+        "context": "sleep",
+        "cefrLevel": "B1",
+        "format": "Uyku Tekrarı",
+        "whyTodayTr": "Yarın 09:30 ESOGÜ sınavı öncesi sıfır stres: Stephen Fry'ın yumuşacık Britanya İngilizcesiyle Provence lavanta tarlalarını dinlemek kaygıyı düşürür ve beyni İngilizce modunda uykuya uğurlar.",
+        "listenTipTr": "Sınav arifesi gece ışıkları kapat, telefonu kenara koy ve sadece Stephen Fry'ın dingin sesine bırak kendini; uykuya daldığın yerde bitsin."
+      }
+    ],
     "bookTasks": [
       {
         "book": "summary",

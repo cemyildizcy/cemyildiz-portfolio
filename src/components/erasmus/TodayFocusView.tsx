@@ -13,6 +13,7 @@ import {
   ExternalLink,
   FileText,
   Flame,
+  Headphones,
   Play,
   ShieldAlert,
   Sparkles,
@@ -44,6 +45,10 @@ import {
 } from "@/components/erasmus/QuestionCard";
 import { VocabFlashcardsView } from "@/components/erasmus/VocabFlashcardsView";
 import { CheckStampSvg } from "@/components/erasmus/CheckStampSvg";
+import {
+  getImmersionResourceKey,
+  ImmersionItemCard,
+} from "@/components/erasmus/ImmersionShelfView";
 
 interface TodayFocusViewProps {
   dayPlan: ErasmusDayPlan;
@@ -67,6 +72,7 @@ interface TodayFocusViewProps {
   onPracticeWeakSection: (section: ErasmusSection) => void;
   onLaunchMockFromDay: (presetId: MockExamPresetId) => void;
   onSelectDay: (dayNumber: number) => void;
+  onOpenImmersionShelf?: () => void;
 }
 
 function toCardItem(q: ErasmusQuestion): QuestionCardItem {
@@ -105,6 +111,7 @@ export function TodayFocusView({
   onPracticeWeakSection,
   onLaunchMockFromDay,
   onSelectDay,
+  onOpenImmersionShelf,
 }: TodayFocusViewProps) {
   const [rescueMode, setRescueMode] = useState<boolean>(
     dayProgress.mode === "rescue",
@@ -763,6 +770,53 @@ export function TodayFocusView({
           );
         })}
       </div>
+
+      {/* Gece & Yolculuk · Pasif Maruz Kalma (Ders dışı, kulak dolgunluğu) */}
+      {dayPlan.immersionVideos && dayPlan.immersionVideos.length > 0 && (
+        <section
+          data-testid="today-immersion-card"
+          className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5"
+        >
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--erasmus-accent)]">
+                <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Gece &amp; Yolculuk · Pasif Maruz Kalma</span>
+              </div>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                Ders değil, zorunlu değil — otobüste veya uyumadan önce sadece İngilizce kulağını açık tut.
+              </p>
+            </div>
+
+            {onOpenImmersionShelf && (
+              <button
+                type="button"
+                onClick={onOpenImmersionShelf}
+                data-testid="open-immersion-shelf-btn"
+                className="erasmus-btn-secondary inline-flex min-h-[34px] shrink-0 items-center gap-1.5 px-2.5 font-mono-tech text-[11px]"
+              >
+                <span>42 Günlük Kütüphane</span>
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            {dayPlan.immersionVideos.map((item) => {
+              const resKey = getImmersionResourceKey(item.id);
+              const listened = Boolean(dayProgress.resourceTicks[resKey]);
+              return (
+                <ImmersionItemCard
+                  key={item.id}
+                  item={item}
+                  listened={listened}
+                  onToggleListened={() => onToggleResourceTick(resKey)}
+                />
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Günlük Kelime & Bağlaç SRS Kartları (5–8 Kartlık Kısa Adım) */}
       {vocabDeck.length > 0 && (
