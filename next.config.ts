@@ -39,6 +39,26 @@ const nextConfig: NextConfig = {
           ],
           destination: "/erasmus/manifest.webmanifest",
         },
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "exomind.cemyildiz.net",
+            },
+          ],
+          destination: "/exomind",
+        },
+        {
+          source: "/paper.pdf",
+          has: [
+            {
+              type: "host",
+              value: "exomind.cemyildiz.net",
+            },
+          ],
+          destination: "/exomind/ExoMind_TUBITAK_2209A_Paper.pdf",
+        },
       ],
       afterFiles: [
         {
