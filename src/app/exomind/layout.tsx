@@ -62,8 +62,8 @@ export default function ExoMindLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} exomind-root`}
       style={{
         fontFamily: "var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif",
-        backgroundColor: "#F8F7F4",
-        color: "#0D1117",
+        backgroundColor: "#050608",
+        color: "#F3F4F6",
       }}
     >
       {children}

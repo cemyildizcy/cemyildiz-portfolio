@@ -1,18 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
-import { ExternalLink, FileText, Globe } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 import { ExoMindMark } from "./ExoMindMark";
-import { HeroCausalCanvas } from "./HeroCausalCanvas";
-import { ArchitectureStory } from "./ArchitectureStory";
+import { CinemaVideoHero } from "./CinemaVideoHero";
+import { PinnedArchitectureScroll } from "./PinnedArchitectureScroll";
+import { ProductFilmTheater } from "./ProductFilmTheater";
 import { InteractiveMcdmLab } from "./InteractiveMcdmLab";
-import { TerminalWalkthrough } from "./TerminalWalkthrough";
-import { BenchmarkExplorer } from "./BenchmarkExplorer";
+import { LiveCliSandbox } from "./LiveCliSandbox";
+import { BenchmarkLedger } from "./BenchmarkLedger";
 import type { Lang } from "./exomindData";
 
 export function ExoMindSite() {
   const [lang, setLang] = useState<Lang>("tr");
+  const [scrolled, setScrolled] = useState(false);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -20,105 +23,82 @@ export function ExoMindSite() {
     restDelta: 0.001,
   });
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const navItems =
     lang === "tr"
       ? [
           { href: "#architecture", label: "Mimari" },
-          { href: "#mcdm-lab", label: "MCDM Lab" },
-          { href: "#walkthrough", label: "CLI & SDK" },
-          { href: "#benchmarks", label: "Benchmark" },
+          { href: "#mcdm-lab", label: "Enstrüman" },
+          { href: "#benchmarks", label: "Deneyler" },
         ]
       : [
           { href: "#architecture", label: "Architecture" },
-          { href: "#mcdm-lab", label: "MCDM Lab" },
-          { href: "#walkthrough", label: "CLI & SDK" },
+          { href: "#mcdm-lab", label: "Instrument" },
           { href: "#benchmarks", label: "Benchmarks" },
         ];
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8F7F4] text-[#0D1117] selection:bg-[#1D4ED8]/15 selection:text-[#0D1117]">
-        {/* Scoped Warm Archival Ivory slider styling (Swiss Cobalt thumb, zero portfolio orange) */}
-        <style>{`
-          input[type="range"].exomind-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 4px;
-            border-radius: 2px;
-            background: #E2DDD5;
-            cursor: pointer;
-          }
-          input[type="range"].exomind-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 15px;
-            height: 15px;
-            border-radius: 2px;
-            background: #1D4ED8;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 0 0 1px #1D4ED8;
-            cursor: pointer;
-          }
-          input[type="range"].exomind-slider::-moz-range-thumb {
-            width: 15px;
-            height: 15px;
-            border-radius: 2px;
-            background: #1D4ED8;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 0 0 1px #1D4ED8;
-            cursor: pointer;
-          }
-        `}</style>
-
-        {/* Top 2px Swiss Cobalt Reading Progress Rail */}
+      <div className="min-h-screen bg-[#050608] text-[#F3F4F6] selection:bg-[#93C5FD]/20 selection:text-[#F3F4F6]">
+        {/* Top 2px Optical Ice Reading Progress Rail */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX, transformOrigin: "0%" }}
-          className="fixed top-0 left-0 right-0 h-[2px] bg-[#1D4ED8] z-50"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-[#93C5FD] z-50"
         />
 
-        {/* Standalone Product Navbar (zero portfolio branding) */}
-        <header className="sticky top-0 z-40 border-b border-[#E2DDD5] bg-[#F8F7F4]">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+        {/* Minimal 48px Floating Top Rail (borderless until scrolled, solid dark canvas) */}
+        <header
+          className={`fixed top-0 inset-x-0 z-40 h-12 transition-colors duration-300 ${
+            scrolled
+              ? "bg-[#050608]/95 border-b border-white/[0.09]"
+              : "bg-transparent border-b border-transparent"
+          }`}
+        >
+          <div className="mx-auto max-w-[1280px] h-full px-6 sm:px-10 flex items-center justify-between gap-4">
             <a href="#top" aria-label="ExoMind Home">
-              <ExoMindMark size={28} />
+              <ExoMindMark size={24} />
             </a>
 
-            <nav
-              aria-label="ExoMind sections"
-              className="hidden md:flex items-center gap-6"
-              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-            >
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-[0.75rem] text-[#4B5563] hover:text-[#1D4ED8] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <a
-                href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[0.75rem] text-[#B45309] hover:text-[#0D1117] transition-colors font-medium"
+            <div className="flex items-center gap-6">
+              <nav
+                aria-label="ExoMind sections"
+                className="hidden md:flex items-center gap-6"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                <FileText className="h-3.5 w-3.5" />
-                <span>PDF</span>
-              </a>
-            </nav>
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-[0.72rem] uppercase tracking-[0.08em] text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <a
+                  href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[0.72rem] uppercase tracking-[0.08em] text-[#D4A359] hover:text-[#F3F4F6] transition-colors"
+                >
+                  <FileText className="h-3 w-3" />
+                  <span>PDF</span>
+                </a>
+              </nav>
 
-            {/* Instant TR / EN Toggle */}
-            <div className="flex items-center gap-2">
+              {/* Micro TR / EN Toggle */}
               <div
                 role="group"
                 aria-label="Language switch"
-                className="inline-flex items-center border border-[#E2DDD5] bg-[#FFFFFF] rounded-[2px] p-0.5"
+                className="inline-flex items-center border border-white/[0.12] bg-[#0C0E13] rounded-[2px] p-0.5"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                <Globe className="h-3.5 w-3.5 text-[#6B7280] mx-1.5" />
                 {(["tr", "en"] as const).map((code) => {
                   const active = lang === code;
                   return (
@@ -126,10 +106,10 @@ export function ExoMindSite() {
                       key={code}
                       type="button"
                       onClick={() => setLang(code)}
-                      className={`text-[0.7rem] uppercase px-2 py-1 rounded-[2px] transition-colors cursor-pointer ${
+                      className={`text-[0.66rem] uppercase px-2 py-0.5 rounded-[1px] transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#1D4ED8] text-[#FFFFFF] font-semibold"
-                          : "text-[#4B5563] hover:text-[#0D1117]"
+                          ? "bg-[#F3F4F6] text-[#050608] font-semibold"
+                          : "text-[#9CA3AF] hover:text-[#F3F4F6]"
                       }`}
                     >
                       {code}
@@ -141,42 +121,43 @@ export function ExoMindSite() {
           </div>
         </header>
 
-        {/* Main Content */}
+        {/* 6-Act Cinema Flow */}
         <main id="top">
-          <HeroCausalCanvas lang={lang} />
-          <ArchitectureStory lang={lang} />
+          <CinemaVideoHero lang={lang} />
+          <PinnedArchitectureScroll lang={lang} />
+          <ProductFilmTheater lang={lang} />
           <InteractiveMcdmLab lang={lang} />
-          <TerminalWalkthrough lang={lang} />
-          <BenchmarkExplorer lang={lang} />
+          <LiveCliSandbox lang={lang} />
+          <BenchmarkLedger lang={lang} />
         </main>
 
-        {/* Crisp Academic Citation & Open-Source Footer */}
-        <footer className="bg-[#EFECE6] py-12">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8 flex flex-col md:flex-row md:items-start justify-between gap-8">
-            <div className="space-y-2.5 max-w-[56ch]">
-              <ExoMindMark size={24} />
-              <p className="text-[0.82rem] text-[#4B5563] leading-[1.6]">
+        {/* Quiet Academic Colophon Footer */}
+        <footer className="bg-[#050608] py-14">
+          <div className="mx-auto max-w-[1280px] px-6 sm:px-10 flex flex-col md:flex-row md:items-start justify-between gap-8">
+            <div className="space-y-3 max-w-[58ch]">
+              <ExoMindMark size={22} />
+              <p className="text-[0.82rem] text-[#9CA3AF] leading-[1.68]">
                 {lang === "tr"
                   ? "ExoMind (CogMem-MCDM), Eskişehir Osmangazi Üniversitesi Matematik ve Bilgisayar Bilimleri Bölümü bünyesinde yürütülen TÜBİTAK 2209-A araştırma projesinin açık kaynaklı (MIT) bellek mimarisidir."
                   : "ExoMind (CogMem-MCDM) is an open-source (MIT) cognitive memory architecture developed under a TÜBİTAK 2209-A research grant at Eskişehir Osmangazi University."}
               </p>
               <p
-                className="text-[0.7rem] text-[#6B7280]"
+                className="text-[0.68rem] text-[#6B7280]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                Citation: C. Yıldız (2026). CogMem-MCDM: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations.
+                C. Yıldız (2026) · CogMem-MCDM · MIT License · Python 3.11+
               </p>
             </div>
 
             <div
-              className="flex flex-wrap items-center gap-5 text-[0.76rem] text-[#4B5563]"
+              className="flex flex-wrap items-center gap-6 text-[0.74rem] text-[#9CA3AF]"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               <a
                 href="https://github.com/cemyildizcy/exomind"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#1D4ED8] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-[#F3F4F6] transition-colors"
               >
                 <span>GitHub</span>
                 <ExternalLink className="h-3 w-3" />
@@ -185,7 +166,7 @@ export function ExoMindSite() {
                 href="https://pypi.org/project/exomind/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#1D4ED8] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-[#F3F4F6] transition-colors"
               >
                 <span>PyPI</span>
                 <ExternalLink className="h-3 w-3" />
@@ -194,7 +175,7 @@ export function ExoMindSite() {
                 href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#B45309] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-[#D4A359] transition-colors"
               >
                 <span>{lang === "tr" ? "PDF Bildiri" : "Paper PDF"}</span>
                 <ExternalLink className="h-3 w-3" />

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Lock, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Lock, RotateCcw } from "lucide-react";
 import {
   EXOMIND_PARAMS,
   SIM_MEMORY_CARDS,
@@ -21,59 +21,188 @@ const BUDGET_OPTIONS = [500, 1000, 1500, 2000] as const;
 
 const OMEGA_COLORS: Record<OmegaLevel, string> = {
   1.0: "#6B7280",
-  2.0: "#047857",
-  3.0: "#1D4ED8",
-  5.0: "#B45309",
+  2.0: "#34D399",
+  3.0: "#93C5FD",
+  5.0: "#D4A359",
 };
+
+interface TactileScrubTrackProps {
+  id: string;
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  displayValue: string;
+  accentColor: string;
+  ticks: Array<{ value: number; label: string }>;
+  onChange: (next: number) => void;
+}
+
+/**
+ * Custom Braun / Teenage-Engineering tactile pointer-drag scrub track.
+ * Full pointer capture + keyboard ARIA slider support without native range controls.
+ */
+function TactileScrubTrack({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step,
+  displayValue,
+  accentColor,
+  ticks,
+  onChange,
+}: TactileScrubTrackProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
+
+  const updateFromClientX = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const raw = min + ratio * (max - min);
+    const snapped = Math.round(raw / step) * step;
+    onChange(Math.max(min, Math.min(max, snapped)));
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div
+        className="flex items-baseline justify-between"
+        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+      >
+        <span id={id} className="text-[0.72rem] uppercase tracking-[0.1em] text-[#9CA3AF]">
+          {label}
+        </span>
+        <span className="text-[0.86rem] font-medium tabular-nums" style={{ color: accentColor }}>
+          {displayValue}
+        </span>
+      </div>
+
+      {/* Tactile scrub track */}
+      <div
+        ref={trackRef}
+        role="slider"
+        tabIndex={0}
+        aria-labelledby={id}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          updateFromClientX(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (e.buttons === 1) {
+            updateFromClientX(e.clientX);
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            onChange(Math.min(max, value + step));
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            onChange(Math.max(min, value - step));
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            onChange(min);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            onChange(max);
+          }
+        }}
+        className="relative h-10 bg-[#050608] border border-white/[0.12] rounded-[2px] cursor-ew-resize select-none touch-none px-3 flex items-center"
+      >
+        {/* Calibrated ruler ticks */}
+        <div className="absolute inset-x-3 inset-y-0 flex items-center justify-between pointer-events-none">
+          {Array.from({ length: 21 }).map((_, idx) => (
+            <span
+              key={idx}
+              className={`w-[1px] ${
+                idx % 5 === 0 ? "h-4 bg-white/[0.24]" : "h-2 bg-white/[0.1]"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Active hairline fill */}
+        <div className="relative w-full h-[2px] bg-white/[0.1] pointer-events-none">
+          <div
+            style={{ width: `${pct}%`, backgroundColor: accentColor }}
+            className="h-full"
+          />
+        </div>
+
+        {/* Machined detent thumb */}
+        <div
+          style={{
+            left: `calc(12px + (100% - 24px) * ${pct / 100})`,
+            borderColor: accentColor,
+          }}
+          className="pointer-events-none absolute top-1.5 bottom-1.5 w-3 -translate-x-1/2 bg-[#0C0E13] border flex items-center justify-center"
+        >
+          <span className="h-3 w-[1px]" style={{ backgroundColor: accentColor }} />
+        </div>
+      </div>
+
+      {/* Tick labels */}
+      <div
+        className="flex justify-between text-[0.65rem] text-[#6B7280] tabular-nums"
+        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+      >
+        {ticks.map((tk) => (
+          <button
+            key={tk.label}
+            type="button"
+            onClick={() => onChange(tk.value)}
+            className="hover:text-[#F3F4F6] transition-colors cursor-pointer"
+          >
+            {tk.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const LAB_COPY = {
   tr: {
-    eyebrow: "CANLI SİMÜLATÖR · EQ. (2) & EQ. (5)",
-    title: "İnteraktif Ebbinghaus & Açıklanabilir MCDM Laboratuvarı",
+    index: "03 / 05 · DOKUNSAL ENSTRÜMAN · EQ. (2) & EQ. (5)",
+    title: "Kalibre edilmiş",
+    titleItalic: "Ebbinghaus & MCDM",
+    titleEnd: "osiloskopu.",
     subtitle:
-      "Doğrulama kümesinde kalibre edilen dondurulmuş parametrelerle (S₀ = 450.49 saat, β = 0.6928, w = [0.50, 0.05, 0.45]) geçen süre, pekiştirme sayısı ve token bütçesinin kart sıralamasını ve η katkı paylarını nasıl değiştirdiğini canlı gözlemleyin.",
-    reset: "Varsayılana Dön",
+      "Dondurulmuş doğrulama parametreleriyle (S₀ = 450.49s, β = 0.6928, w = [0.50, 0.05, 0.45]) kadranları sürükleyin; bellek satırlarının canlı yay fiziğiyle yeniden sıralanmasını ve η katkı paylarını izleyin.",
+    reset: "Sıfırla",
     deltaLabel: "Geçen Süre (Δt)",
-    hoursUnit: "saat",
-    daysUnit: "gün",
     reinfLabel: "Pekiştirme Sayısı (nᵢ)",
-    reinfUnit: "tekrar",
-    budgetLabel: "Toplam Token Bütçesi (B)",
-    curveTitle: "Eq. (2) Ebbinghaus / ACT-R Zamansal Kalıcılık Eğrileri",
-    curveSub: "S_eff = S₀ · ω · (1 + β · ln(1 + nᵢ))",
-    budgetGauge: "Bütçe Kullanımı (Kesin L_used ≤ B)",
-    pinnedRuleCap: "Sabitlenen Kural (B_rule ≤ 250)",
-    dynamicPack: "Dinamik MCDM Paketi (B_dyn)",
-    pinnedLaneTitle: "Korumalı Kural Şeridi · M_rule (B_rule ≤ 250)",
-    dynamicLaneTitle: "Dinamik MCDM Sıralaması · Canlı Yaylı Yeniden Sıralama",
-    pinnedBadge: "SABİTLENMİŞ KURAL",
+    budgetLabel: "Token Bütçesi (B)",
+    pinnedBadge: "KİLİTLİ M_rule",
     selectedBadge: "SEÇİLDİ",
-    excludedBadge: "BÜTÇE DIŞI",
-    stabilityLabel: "S_eff",
+    excludedBadge: "DIŞARIDA",
+    oscTitle: "EQ. (2) EBBINGHAUS OSİLOSKOPU · ω ∈ {1, 2, 3, 5}",
+    ledgerTitle: "BÜTÇELİ BELLEK SIRALAMASI · CANLI η ATIFLARI",
   },
   en: {
-    eyebrow: "LIVE SIMULATOR · EQ. (2) & EQ. (5)",
-    title: "Interactive Ebbinghaus & Explainable MCDM Lab",
+    index: "03 / 05 · TACTILE INSTRUMENT · EQ. (2) & EQ. (5)",
+    title: "Calibrated",
+    titleItalic: "Ebbinghaus & MCDM",
+    titleEnd: "oscilloscope.",
     subtitle:
-      "Manipulate elapsed time, reinforcement count, and token budget under frozen validation parameters (S₀ = 450.49 h, β = 0.6928, w = [0.50, 0.05, 0.45]) to watch memory cards physically reorder via spring physics alongside live η attribution bars.",
-    reset: "Reset Defaults",
+      "Drag the calibrated scrub tracks under frozen validation parameters (S₀ = 450.49h, β = 0.6928, w = [0.50, 0.05, 0.45]) to watch memory rows reorder with spring physics alongside live η attribution bars.",
+    reset: "Reset",
     deltaLabel: "Elapsed Time (Δt)",
-    hoursUnit: "h",
-    daysUnit: "d",
     reinfLabel: "Reinforcements (nᵢ)",
-    reinfUnit: "hits",
-    budgetLabel: "Total Token Budget (B)",
-    curveTitle: "Eq. (2) Ebbinghaus / ACT-R Temporal Retention Curves",
-    curveSub: "S_eff = S₀ · ω · (1 + β · ln(1 + nᵢ))",
-    budgetGauge: "Budget Allocation (Strict L_used ≤ B)",
-    pinnedRuleCap: "Pinned Rules (B_rule ≤ 250)",
-    dynamicPack: "Dynamic MCDM Pack (B_dyn)",
-    pinnedLaneTitle: "Protected Invariant Lane · M_rule (B_rule ≤ 250)",
-    dynamicLaneTitle: "Dynamic MCDM Ranking · Live Spring Reordering",
-    pinnedBadge: "PINNED RULE",
+    budgetLabel: "Token Budget (B)",
+    pinnedBadge: "PINNED M_rule",
     selectedBadge: "SELECTED",
     excludedBadge: "EVICTED",
-    stabilityLabel: "S_eff",
+    oscTitle: "EQ. (2) EBBINGHAUS OSCILLOSCOPE · ω ∈ {1, 2, 3, 5}",
+    ledgerTitle: "BUDGETED MEMORY LEDGER · LIVE η ATTRIBUTIONS",
   },
 } as const;
 
@@ -89,15 +218,12 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
     [deltaHours, reinforcements, budget]
   );
 
-  const pinnedCards = useMemo(() => pack.cards.filter((c) => c.pinned), [pack.cards]);
-  const dynamicCards = useMemo(() => pack.cards.filter((c) => !c.pinned), [pack.cards]);
-
-  const chartW = 540;
-  const chartH = 210;
-  const padL = 42;
-  const padR = 18;
+  const chartW = 580;
+  const chartH = 220;
+  const padL = 40;
+  const padR = 16;
   const padT = 16;
-  const padB = 30;
+  const padB = 28;
   const plotW = chartW - padL - padR;
   const plotH = chartH - padT - padB;
 
@@ -130,151 +256,108 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
 
   const cursorX = padL + (deltaHours / 720) * plotW;
   const rulePct = Math.min(100, (pack.ruleTokensUsed / pack.budgetTotal) * 100);
-  const dynPct = Math.min(
-    100 - rulePct,
-    (pack.dynamicTokensUsed / pack.budgetTotal) * 100
-  );
+  const dynPct = Math.min(100 - rulePct, (pack.dynamicTokensUsed / pack.budgetTotal) * 100);
 
   return (
-    <motion.section
+    <section
       id="mcdm-lab"
       aria-labelledby="exomind-lab-title"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="border-b border-[#E2DDD5] bg-[#F8F7F4]"
+      className="border-b border-white/[0.09] bg-[#050608] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-16 lg:py-20">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div className="space-y-2.5">
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
+        {/* Asymmetric Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="space-y-3">
             <div
-              className="inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.08em] text-[#1D4ED8]"
+              className="text-[0.7rem] tracking-[0.14em] uppercase text-[#D4A359]"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>{t.eyebrow}</span>
+              {t.index}
             </div>
             <h2
               id="exomind-lab-title"
-              className="text-[clamp(1.65rem,3.1vw,2.25rem)] leading-[1.15] tracking-[-0.03em] font-semibold text-[#0D1117]"
+              className="text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.025em] text-[#F3F4F6] font-normal"
+              style={{ fontFamily: "var(--font-exomind-serif), Georgia, serif" }}
             >
-              {t.title}
+              {t.title} <em className="italic text-[#93C5FD]">{t.titleItalic}</em>{" "}
+              {t.titleEnd}
             </h2>
-            <p className="text-[0.94rem] text-[#4B5563] max-w-[68ch] leading-[1.68]">
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+            <p className="text-[0.9rem] text-[#9CA3AF] max-w-[46ch] leading-[1.68]">
               {t.subtitle}
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setDeltaHours(168);
+                setReinforcements(2);
+                setBudget(1000);
+              }}
+              className="inline-flex items-center gap-1.5 shrink-0 border border-white/[0.14] hover:border-[#93C5FD] px-3 py-2 rounded-[2px] text-[0.72rem] text-[#E5E7EB] transition-colors cursor-pointer self-start"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[#9CA3AF]" />
+              <span>{t.reset}</span>
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setDeltaHours(168);
-              setReinforcements(2);
-              setBudget(1000);
-            }}
-            className="inline-flex items-center gap-1.5 self-start md:self-auto border border-[#E2DDD5] bg-[#FFFFFF] hover:border-[#1D4ED8] text-[#0D1117] text-[0.76rem] px-3 py-2 rounded-[3px] transition-colors cursor-pointer"
-            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-          >
-            <RotateCcw className="h-3.5 w-3.5 text-[#4B5563]" />
-            <span>{t.reset}</span>
-          </button>
         </div>
 
-        {/* Controls + Ebbinghaus Chart Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left: Interactive Controls + Budget Gauge */}
-          <div className="lg:col-span-5 border border-[#E2DDD5] bg-[#FFFFFF] rounded-[4px] p-5 flex flex-col justify-between gap-6">
-            <div className="space-y-6">
-              {/* Delta t slider */}
-              <div>
-                <div
-                  className="flex items-center justify-between mb-2"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  <label
-                    htmlFor="slider-delta-t"
-                    className="text-[0.78rem] font-medium text-[#0D1117]"
-                  >
-                    {t.deltaLabel}
-                  </label>
-                  <span className="text-[0.8rem] font-semibold text-[#047857] tabular-nums">
-                    {deltaHours} {t.hoursUnit} ({(deltaHours / 24).toFixed(1)}{" "}
-                    {t.daysUnit})
-                  </span>
-                </div>
-                <input
-                  id="slider-delta-t"
-                  type="range"
-                  min={0}
-                  max={720}
-                  step={6}
-                  value={deltaHours}
-                  onChange={(e) => setDeltaHours(Number(e.target.value))}
-                  className="exomind-slider"
-                />
-                <div
-                  className="mt-1.5 flex justify-between text-[0.68rem] text-[#6B7280]"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  <span>0 h</span>
-                  <span>168 h (7d)</span>
-                  <span>360 h (15d)</span>
-                  <span>720 h (30d)</span>
-                </div>
-              </div>
+        {/* Instrument Console Deck */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-white/[0.09] bg-[#0C0E13] rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.09]">
+          {/* Left: Tactile Scrub Controls */}
+          <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-7">
+            <div className="space-y-7">
+              <TactileScrubTrack
+                id="scrub-delta-t"
+                label={t.deltaLabel}
+                value={deltaHours}
+                min={0}
+                max={720}
+                step={6}
+                displayValue={`${deltaHours} h (${(deltaHours / 24).toFixed(1)} d)`}
+                accentColor="#34D399"
+                ticks={[
+                  { value: 0, label: "0h" },
+                  { value: 168, label: "7d" },
+                  { value: 360, label: "15d" },
+                  { value: 720, label: "30d" },
+                ]}
+                onChange={setDeltaHours}
+              />
 
-              {/* Reinforcement n_i slider */}
-              <div>
-                <div
-                  className="flex items-center justify-between mb-2"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  <label
-                    htmlFor="slider-reinforcement"
-                    className="text-[0.78rem] font-medium text-[#0D1117]"
-                  >
-                    {t.reinfLabel}
-                  </label>
-                  <span className="text-[0.8rem] font-semibold text-[#1D4ED8] tabular-nums">
-                    n = {reinforcements} {t.reinfUnit}
-                  </span>
-                </div>
-                <input
-                  id="slider-reinforcement"
-                  type="range"
-                  min={0}
-                  max={10}
-                  step={1}
-                  value={reinforcements}
-                  onChange={(e) => setReinforcements(Number(e.target.value))}
-                  className="exomind-slider"
-                />
-                <div
-                  className="mt-1.5 flex justify-between text-[0.68rem] text-[#6B7280]"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  <span>0</span>
-                  <span>2</span>
-                  <span>5</span>
-                  <span>10</span>
-                </div>
-              </div>
+              <TactileScrubTrack
+                id="scrub-reinforcement"
+                label={t.reinfLabel}
+                value={reinforcements}
+                min={0}
+                max={10}
+                step={1}
+                displayValue={`n = ${reinforcements}`}
+                accentColor="#93C5FD"
+                ticks={[
+                  { value: 0, label: "0" },
+                  { value: 2, label: "2" },
+                  { value: 5, label: "5" },
+                  { value: 10, label: "10" },
+                ]}
+                onChange={setReinforcements}
+              />
 
-              {/* Token Budget B selector */}
-              <div>
+              {/* Segmented Budget Selector */}
+              <div className="space-y-2.5">
                 <div
-                  className="flex items-center justify-between mb-2"
+                  className="flex items-baseline justify-between"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  <span className="text-[0.78rem] font-medium text-[#0D1117]">
+                  <span className="text-[0.72rem] uppercase tracking-[0.1em] text-[#9CA3AF]">
                     {t.budgetLabel}
                   </span>
-                  <span className="text-[0.78rem] font-semibold text-[#B45309] tabular-nums">
+                  <span className="text-[0.84rem] text-[#D4A359] tabular-nums">
                     B = {budget} tok
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 border border-white/[0.12] divide-x divide-white/[0.12] rounded-[2px] overflow-hidden">
                   {BUDGET_OPTIONS.map((b) => {
                     const active = budget === b;
                     return (
@@ -282,10 +365,10 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                         key={b}
                         type="button"
                         onClick={() => setBudget(b)}
-                        className={`text-[0.78rem] py-2 rounded-[2px] border transition-colors cursor-pointer ${
+                        className={`py-2.5 text-[0.76rem] transition-colors cursor-pointer ${
                           active
-                            ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8] font-semibold"
-                            : "border-[#E2DDD5] bg-[#F8F7F4] text-[#4B5563] hover:border-[#1D4ED8]"
+                            ? "bg-[#D4A359] text-[#050608] font-semibold"
+                            : "bg-[#050608] text-[#9CA3AF] hover:text-[#F3F4F6]"
                         }`}
                         style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                       >
@@ -297,85 +380,58 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
               </div>
             </div>
 
-            {/* Live Budget Allocation Gauge */}
+            {/* Budget Hairline Meter */}
             <div
-              className="border-t border-[#E2DDD5] pt-4 space-y-2.5"
+              className="border-t border-white/[0.09] pt-5 space-y-2"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
-              <div className="flex items-center justify-between text-[0.74rem]">
-                <span className="text-[#4B5563]">{t.budgetGauge}</span>
-                <span className="text-[#0D1117] font-semibold tabular-nums">
+              <div className="flex justify-between text-[0.7rem]">
+                <span className="text-[#9CA3AF]">L_used ≤ B</span>
+                <span className="text-[#F3F4F6] tabular-nums">
                   {pack.totalTokensUsed} / {pack.budgetTotal} tok
                 </span>
               </div>
-              <div className="h-3 w-full bg-[#EFECE6] border border-[#E2DDD5] rounded-[2px] overflow-hidden flex">
+              <div className="h-2 w-full bg-[#050608] border border-white/[0.1] flex overflow-hidden">
                 <div
                   style={{ width: `${rulePct}%` }}
-                  className="h-full bg-[#B45309] transition-all duration-300"
-                  title={t.pinnedRuleCap}
+                  className="h-full bg-[#D4A359] transition-all duration-300"
                 />
                 <div
                   style={{ width: `${dynPct}%` }}
-                  className="h-full bg-[#1D4ED8] transition-all duration-300"
-                  title={t.dynamicPack}
+                  className="h-full bg-[#93C5FD] transition-all duration-300"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[0.7rem] text-[#4B5563]">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 bg-[#B45309] rounded-[1px]" />
-                  {t.pinnedRuleCap}: {pack.ruleTokensUsed} tok
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 bg-[#1D4ED8] rounded-[1px]" />
-                  {t.dynamicPack}: {pack.dynamicTokensUsed} tok
-                </span>
+              <div className="flex justify-between text-[0.66rem] text-[#6B7280] tabular-nums">
+                <span className="text-[#D4A359]">B_rule: {pack.ruleTokensUsed} / 250</span>
+                <span className="text-[#93C5FD]">B_dyn: {pack.dynamicTokensUsed}</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Live Ebbinghaus Curves SVG */}
-          <div className="lg:col-span-7 border border-[#E2DDD5] bg-[#FFFFFF] rounded-[4px] p-5 flex flex-col justify-between">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <div>
-                <h3
-                  className="text-[0.8rem] font-semibold text-[#0D1117]"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  {t.curveTitle}
-                </h3>
-                <p
-                  className="text-[0.72rem] text-[#6B7280] mt-0.5"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  {t.curveSub} · S₀ = 450.49h, β = 0.6928
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
+          {/* Right: Oscilloscope SVG */}
+          <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 text-[0.68rem]"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
+              <span className="text-[#9CA3AF] tracking-[0.08em]">{t.oscTitle}</span>
+              <div className="flex flex-wrap gap-3 tabular-nums">
                 {curves.map((c) => (
-                  <span
-                    key={c.omega}
-                    className="inline-flex items-center gap-1.5 border border-[#E2DDD5] bg-[#F8F7F4] px-2 py-0.5 rounded-[2px] text-[0.7rem] tabular-nums"
-                    style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                  >
-                    <span
-                      className="h-2 w-2 rounded-[1px]"
-                      style={{ backgroundColor: c.color }}
-                    />
-                    <span className="text-[#4B5563]">ω={c.omega.toFixed(1)}</span>
-                    <span className="text-[#0D1117] font-medium">
-                      {(c.currentR * 100).toFixed(1)}%
-                    </span>
+                  <span key={c.omega} className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5" style={{ backgroundColor: c.color }} />
+                    <span className="text-[#6B7280]">ω={c.omega.toFixed(0)}</span>
+                    <span className="text-[#F3F4F6]">{(c.currentR * 100).toFixed(1)}%</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[#F8F7F4] border border-[#E2DDD5] rounded-[3px] p-2">
+            <div className="bg-[#050608] border border-white/[0.09] rounded-[2px] p-2">
               <svg
                 viewBox={`0 0 ${chartW} ${chartH}`}
                 className="w-full h-auto block"
                 role="img"
-                aria-label="Ebbinghaus temporal retention curves across omega importance weights"
+                aria-label="Calibrated Ebbinghaus retention oscilloscope"
               >
                 {[0, 0.25, 0.5, 0.75, 1.0].map((v) => {
                   const y = padT + (1 - v) * plotH;
@@ -386,7 +442,7 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                         y1={y}
                         x2={chartW - padR}
                         y2={y}
-                        stroke="#E2DDD5"
+                        stroke="rgba(255,255,255,0.06)"
                         strokeWidth="1"
                       />
                       <text
@@ -394,7 +450,7 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                         y={y + 3}
                         textAnchor="end"
                         fill="#6B7280"
-                        fontSize="9"
+                        fontSize="8.5"
                         fontFamily="var(--font-exomind-mono), monospace"
                       >
                         {v.toFixed(2)}
@@ -402,7 +458,6 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                     </g>
                   );
                 })}
-
                 {[0, 180, 360, 540, 720].map((h) => {
                   const x = padL + (h / 720) * plotW;
                   return (
@@ -412,15 +467,15 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                         y1={padT}
                         x2={x}
                         y2={padT + plotH}
-                        stroke="#E2DDD5"
+                        stroke="rgba(255,255,255,0.06)"
                         strokeWidth="1"
                       />
                       <text
                         x={x}
-                        y={chartH - 10}
+                        y={chartH - 8}
                         textAnchor="middle"
                         fill="#6B7280"
-                        fontSize="9"
+                        fontSize="8.5"
                         fontFamily="var(--font-exomind-mono), monospace"
                       >
                         {h}h
@@ -434,7 +489,7 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                     key={c.omega}
                     fill="none"
                     stroke={c.color}
-                    strokeWidth={c.omega === 5.0 ? "2.2" : "1.7"}
+                    strokeWidth={c.omega === 5.0 ? "2" : "1.5"}
                     points={c.points}
                   />
                 ))}
@@ -444,8 +499,8 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                   y1={padT}
                   x2={cursorX}
                   y2={padT + plotH}
-                  stroke="#0D1117"
-                  strokeWidth="1.2"
+                  stroke="#F3F4F6"
+                  strokeWidth="1"
                   strokeDasharray="3 3"
                 />
 
@@ -454,244 +509,127 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
                     key={`dot-${c.omega}`}
                     cx={c.currentX}
                     cy={c.currentY}
-                    r="3.8"
-                    fill="#FFFFFF"
+                    r="3.5"
+                    fill="#050608"
                     stroke={c.color}
-                    strokeWidth="2"
+                    strokeWidth="1.8"
                   />
                 ))}
               </svg>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div
+              className="grid grid-cols-2 sm:grid-cols-4 border border-white/[0.09] divide-x divide-white/[0.09] bg-[#050608]"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
               {curves.map((c) => (
-                <div
-                  key={`stab-${c.omega}`}
-                  className="border border-[#E2DDD5] bg-[#F8F7F4] px-2.5 py-1.5 rounded-[2px] text-[0.7rem]"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  <span className="text-[#6B7280]">
-                    {t.stabilityLabel} (ω={c.omega.toFixed(1)})
-                  </span>
-                  <div className="text-[#0D1117] font-semibold tabular-nums mt-0.5">
-                    {c.sEff.toFixed(0)} h
-                  </div>
+                <div key={`stab-${c.omega}`} className="px-3 py-2 text-[0.68rem]">
+                  <div className="text-[#6B7280]">S_eff (ω={c.omega.toFixed(0)})</div>
+                  <div className="text-[#F3F4F6] tabular-nums mt-0.5">{c.sEff.toFixed(0)} h</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Protected Ochre-Amber Pinned Rule Rail */}
-        <div className="mt-6 border border-[#B45309]/40 bg-[#FFFBEB] rounded-[4px] overflow-hidden">
+        {/* Unboxed Hairline Spring-Reordering Memory Ledger */}
+        <div className="mt-10">
           <div
-            className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B45309]/25 px-5 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.05em] text-[#B45309]"
+            className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.12] pb-3 text-[0.68rem] uppercase tracking-[0.1em] text-[#9CA3AF]"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
           >
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5" />
-              {t.pinnedLaneTitle}
-            </span>
-            <span>{pack.ruleTokensUsed} / 250 tok</span>
+            <span>{t.ledgerTitle}</span>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 text-[#93C5FD]">
+                <span className="h-1.5 w-1.5 bg-[#93C5FD]" /> η_sem
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#34D399]">
+                <span className="h-1.5 w-1.5 bg-[#34D399]" /> η_temp
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#D4A359]">
+                <span className="h-1.5 w-1.5 bg-[#D4A359]" /> η_graph
+              </span>
+            </div>
           </div>
-          <div className="divide-y divide-[#B45309]/20">
-            {pinnedCards.map((card) => {
+
+          <div className="divide-y divide-white/[0.08]">
+            {pack.cards.map((card) => {
               const etaSemPct = card.mcdm.etaSem * 100;
               const etaTempPct = card.mcdm.etaTemp * 100;
               const etaGraphPct = card.mcdm.etaGraph * 100;
+
               return (
                 <motion.div
                   key={card.id}
                   layout
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="p-4 sm:px-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+                  className={`py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center transition-opacity ${
+                    card.selected ? "opacity-100" : "opacity-40"
+                  }`}
                 >
                   <div className="lg:col-span-6 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="inline-flex items-center gap-1 bg-[#B45309] text-[#FFFFFF] text-[0.65rem] px-1.5 py-0.5 rounded-[2px]"
-                        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                      >
-                        <Lock className="h-2.5 w-2.5" />
-                        {t.pinnedBadge}
-                      </span>
-                      <span
-                        className="text-[0.7rem] text-[#92400E]"
-                        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                      >
+                    <div
+                      className="flex flex-wrap items-center gap-2.5 text-[0.66rem]"
+                      style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                    >
+                      {card.pinned ? (
+                        <span className="inline-flex items-center gap-1 text-[#D4A359] font-semibold">
+                          <Lock className="h-3 w-3" />
+                          {t.pinnedBadge}
+                        </span>
+                      ) : card.selected ? (
+                        <span className="text-[#34D399]">{t.selectedBadge}</span>
+                      ) : (
+                        <span className="text-[#6B7280]">{t.excludedBadge}</span>
+                      )}
+                      <span className="text-[#6B7280]">
                         {card.tier} · ω={card.omega.toFixed(1)} · {card.tokens} tok
                       </span>
                     </div>
-                    <div className="font-semibold text-[0.94rem] text-[#0D1117]">
+                    <div className="text-[0.94rem] text-[#F3F4F6] font-medium">
                       {card.title[lang]}
                     </div>
-                    <p className="text-[0.82rem] text-[#4B5563]">{card.excerpt[lang]}</p>
+                    <p className="text-[0.82rem] text-[#9CA3AF]">{card.excerpt[lang]}</p>
                   </div>
+
                   <div
                     className="lg:col-span-2 flex lg:flex-col justify-between gap-1 text-[0.74rem] tabular-nums"
                     style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                   >
                     <div>
-                      <span className="text-[#6B7280]">S(c,q) </span>
-                      <span className="text-[#0D1117] font-semibold">
+                      <span className="text-[#6B7280]">S </span>
+                      <span className="text-[#F3F4F6] font-medium">
                         {card.mcdm.score.toFixed(4)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#6B7280]">C_temp </span>
-                      <span className="text-[#047857] font-medium">1.000</span>
+                      <span className="text-[#6B7280]">R </span>
+                      <span className="text-[#34D399]">{card.cTemp.toFixed(3)}</span>
                     </div>
                   </div>
+
                   <div className="lg:col-span-4 space-y-1.5">
-                    <div className="h-3 w-full bg-[#FFFFFF] border border-[#B45309]/30 rounded-[2px] overflow-hidden flex">
+                    <div className="h-2 w-full bg-[#0C0E13] border border-white/[0.09] flex overflow-hidden">
                       <div
                         style={{ width: `${etaSemPct}%` }}
-                        className="h-full bg-[#1D4ED8] transition-all duration-300"
+                        className="h-full bg-[#93C5FD] transition-all duration-300"
                       />
                       <div
                         style={{ width: `${etaTempPct}%` }}
-                        className="h-full bg-[#047857] transition-all duration-300"
+                        className="h-full bg-[#34D399] transition-all duration-300"
                       />
                       <div
                         style={{ width: `${etaGraphPct}%` }}
-                        className="h-full bg-[#334155] transition-all duration-300"
+                        className="h-full bg-[#D4A359] transition-all duration-300"
                       />
                     </div>
                     <div
-                      className="flex justify-between text-[0.68rem] tabular-nums"
+                      className="flex justify-between text-[0.66rem] tabular-nums"
                       style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                     >
-                      <span className="text-[#1D4ED8]">η_s {etaSemPct.toFixed(1)}%</span>
-                      <span className="text-[#047857]">η_t {etaTempPct.toFixed(1)}%</span>
-                      <span className="text-[#334155]">η_g {etaGraphPct.toFixed(1)}%</span>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Live Spring-Reordering Dynamic MCDM Cards */}
-        <div className="mt-5 border border-[#E2DDD5] bg-[#FFFFFF] rounded-[4px] overflow-hidden">
-          <div
-            className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD5] px-5 py-3 bg-[#EFECE6]"
-            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-          >
-            <h3 className="text-[0.76rem] font-semibold uppercase tracking-[0.05em] text-[#0D1117]">
-              {t.dynamicLaneTitle}
-            </h3>
-            <div className="flex flex-wrap items-center gap-4 text-[0.7rem] text-[#4B5563]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 bg-[#1D4ED8] rounded-[1px]" />
-                η_sem (w₁=0.50)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 bg-[#047857] rounded-[1px]" />
-                η_temp (w₂=0.05)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 bg-[#334155] rounded-[1px]" />
-                η_graph (w₃=0.45)
-              </span>
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#E2DDD5]">
-            {dynamicCards.map((card) => {
-              const etaSemPct = card.mcdm.etaSem * 100;
-              const etaTempPct = card.mcdm.etaTemp * 100;
-              const etaGraphPct = card.mcdm.etaGraph * 100;
-
-              return (
-                <motion.div
-                  key={card.id}
-                  layout
-                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className={`p-4 sm:px-5 ${
-                    card.selected ? "bg-[#FFFFFF]" : "bg-[#F8F7F4] opacity-60"
-                  }`}
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                    <div className="lg:col-span-6 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {card.selected ? (
-                          <span
-                            className="border border-[#047857]/35 bg-[#ECFDF5] text-[#047857] text-[0.66rem] font-semibold px-1.5 py-0.5 rounded-[2px]"
-                            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                          >
-                            {t.selectedBadge}
-                          </span>
-                        ) : (
-                          <span
-                            className="border border-[#E2DDD5] bg-[#EFECE6] text-[#6B7280] text-[0.66rem] px-1.5 py-0.5 rounded-[2px]"
-                            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                          >
-                            {t.excludedBadge}
-                          </span>
-                        )}
-                        <span
-                          className="text-[0.7rem] text-[#6B7280]"
-                          style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                        >
-                          {card.tier} · ω={card.omega.toFixed(1)} · {card.tokens} tok
-                        </span>
-                      </div>
-                      <div className="font-semibold text-[0.94rem] text-[#0D1117]">
-                        {card.title[lang]}
-                      </div>
-                      <p className="text-[0.82rem] text-[#4B5563] leading-[1.5]">
-                        {card.excerpt[lang]}
-                      </p>
-                    </div>
-
-                    <div
-                      className="lg:col-span-2 flex lg:flex-col justify-between gap-1 text-[0.74rem] tabular-nums"
-                      style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                    >
-                      <div>
-                        <span className="text-[#6B7280]">S(c,q) </span>
-                        <span className="text-[#0D1117] font-semibold">
-                          {card.mcdm.score.toFixed(4)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-[#6B7280]">C_temp </span>
-                        <span className="text-[#047857] font-medium">
-                          {card.cTemp.toFixed(3)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-4 space-y-1.5">
-                      <div className="h-3 w-full bg-[#EFECE6] border border-[#E2DDD5] rounded-[2px] overflow-hidden flex">
-                        <div
-                          style={{ width: `${etaSemPct}%` }}
-                          className="h-full bg-[#1D4ED8] transition-all duration-300"
-                        />
-                        <div
-                          style={{ width: `${etaTempPct}%` }}
-                          className="h-full bg-[#047857] transition-all duration-300"
-                        />
-                        <div
-                          style={{ width: `${etaGraphPct}%` }}
-                          className="h-full bg-[#334155] transition-all duration-300"
-                        />
-                      </div>
-                      <div
-                        className="flex justify-between text-[0.68rem] tabular-nums"
-                        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                      >
-                        <span className="text-[#1D4ED8]">
-                          η_s {etaSemPct.toFixed(1)}%
-                        </span>
-                        <span className="text-[#047857]">
-                          η_t {etaTempPct.toFixed(1)}%
-                        </span>
-                        <span className="text-[#334155]">
-                          η_g {etaGraphPct.toFixed(1)}%
-                        </span>
-                      </div>
+                      <span className="text-[#93C5FD]">{etaSemPct.toFixed(1)}%</span>
+                      <span className="text-[#34D399]">{etaTempPct.toFixed(1)}%</span>
+                      <span className="text-[#D4A359]">{etaGraphPct.toFixed(1)}%</span>
                     </div>
                   </div>
                 </motion.div>
@@ -700,6 +638,6 @@ export function InteractiveMcdmLab({ lang }: InteractiveMcdmLabProps) {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
