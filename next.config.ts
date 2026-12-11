@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
           ],
           destination: "/exomind/ExoMind_TUBITAK_2209A_Paper.pdf",
         },
+        {
+          source: "/docs",
+          has: [
+            {
+              type: "host",
+              value: "exomind.cemyildiz.net",
+            },
+          ],
+          destination: "/exomind/docs",
+        },
       ],
       afterFiles: [
         {
