@@ -1,14 +1,38 @@
 import type { Metadata } from "next";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import React from "react";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-exomind-serif",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-exomind-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-exomind-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://exomind.cemyildiz.net"),
   title: {
-    default: "ExoMind — Explainable Cognitive Memory Architecture (CogMem-MCDM)",
-    template: "%s | ExoMind",
+    absolute: "ExoMind — Explainable Cognitive Memory for AI Agents",
   },
   description:
-    "TÜBİTAK 2209-A open-source cognitive memory architecture for budgeted long-term LLM conversations: BAAI/bge-m3 semantics, Ebbinghaus temporal retention, causal concept-graph PPR, and pinned invariant rules (pip install exomind).",
+    "Open-source cognitive memory architecture (CogMem-MCDM) for budgeted long-term LLM conversations: BAAI/bge-m3 semantics, Ebbinghaus temporal retention, causal concept-graph PPR, and pinned invariant rules (pip install exomind).",
   alternates: {
     canonical: "https://exomind.cemyildiz.net",
   },
@@ -16,7 +40,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://exomind.cemyildiz.net",
     siteName: "ExoMind",
-    title: "ExoMind — Explainable Cognitive Memory Architecture (CogMem-MCDM)",
+    title: "ExoMind — Explainable Cognitive Memory Architecture",
     description:
       "Replace flat top-k retrieval with a strictly causal, token-budgeted 3-axis MCDM memory gate. 0.8584 MRR (p_holm = 3.08e-55 vs Semantic-Only), 94.77% LoCoMo TCR, 19.83 ms latency.",
   },
@@ -33,5 +57,16 @@ export default function ExoMindLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <div
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} exomind-root`}
+      style={{
+        fontFamily: "var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif",
+        backgroundColor: "#F8F7F4",
+        color: "#0D1117",
+      }}
+    >
+      {children}
+    </div>
+  );
 }

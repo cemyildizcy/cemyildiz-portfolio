@@ -9,9 +9,11 @@ interface ExoMindMarkProps {
 }
 
 /**
- * Custom minimal geometric SVG emblem for ExoMind:
- * 3 layered architectural strata frames (Episodic, Semantic, Invariant Rule)
- * anchored by a Signal Vermilion-Amber (#E85D2A) rule pin.
+ * Standalone ExoMind Brand Emblem:
+ * Nested Split-Ring Orbital Monogram on 1.5px architectural strokes:
+ * - Outer broken circular orbit (#0D1117) representing bounded context window B
+ * - Inner concentric half-arc (#1D4ED8) representing semantic + causal graph core
+ * - Solid rotated diamond rule node (#B45309) anchored at the 2 o'clock break
  */
 export function ExoMindMark({
   size = 28,
@@ -29,57 +31,49 @@ export function ExoMindMark({
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Outer architectural frame */}
+        {/* Outer broken circular orbit (bounded context window B) */}
+        <path
+          d="M 27.6 13.5 A 12 12 0 1 1 21.8 5.5"
+          stroke="#0D1117"
+          strokeWidth="1.65"
+          strokeLinecap="square"
+        />
+        {/* Inner concentric half-arc (Swiss Cobalt semantic + PPR core) */}
+        <path
+          d="M 10.6 11.8 A 6.8 6.8 0 1 0 21.6 19.8"
+          stroke="#1D4ED8"
+          strokeWidth="1.65"
+          strokeLinecap="square"
+        />
+        {/* Subtle inner center node */}
+        <circle cx="16" cy="16" r="2.1" fill="#0D1117" />
+        {/* Anchored invariant rule diamond at 2 o'clock break (Ochre-Amber #B45309) */}
         <rect
-          x="1.5"
-          y="1.5"
-          width="29"
-          height="29"
-          rx="2.5"
-          fill="#111318"
-          stroke="#222630"
-          strokeWidth="1.25"
+          x="24.5"
+          y="4.2"
+          width="5.2"
+          height="5.2"
+          rx="0.6"
+          transform="rotate(45 24.5 4.2)"
+          fill="#B45309"
         />
-        {/* Strata 1: Episodic (bottom, Emerald) */}
-        <path
-          d="M7 22.5H25"
-          stroke="#34D399"
-          strokeWidth="1.5"
-          strokeLinecap="square"
-        />
-        <rect x="7" y="21" width="3" height="3" fill="#34D399" />
-        {/* Strata 2: Semantic + Graph (middle, Cyan -> Gold) */}
-        <path
-          d="M7 16H25"
-          stroke="#38BDF8"
-          strokeWidth="1.5"
-          strokeLinecap="square"
-        />
-        <rect x="14.5" y="14.5" width="3" height="3" fill="#F59E0B" />
-        {/* Strata 3: Invariant Rule (top, Alabaster) */}
-        <path
-          d="M7 9.5H20"
-          stroke="#F4F3EE"
-          strokeWidth="1.5"
-          strokeLinecap="square"
-        />
-        {/* Vertical causal spine */}
-        <path
-          d="M16 9.5V22.5"
-          stroke="#222630"
-          strokeWidth="1.25"
-          strokeDasharray="2 2"
-        />
-        {/* Anchored Rule Pin (Vermilion-Amber #E85D2A) */}
-        <rect x="21.5" y="7.5" width="4" height="4" rx="0.5" fill="#E85D2A" />
       </svg>
       {showWordmark && (
-        <span className="inline-flex items-baseline gap-1.5">
-          <span className="font-display text-[1.05rem] font-semibold tracking-[-0.03em] text-[#F4F3EE]">
-            ExoMind
+        <span className="inline-flex items-baseline gap-2">
+          <span className="text-[1.16rem] tracking-[-0.03em] text-[#0D1117] leading-none">
+            <span className="font-semibold">Exo</span>
+            <span
+              className="italic font-normal text-[1.28rem] ml-[1px]"
+              style={{ fontFamily: "var(--font-exomind-serif), Georgia, serif" }}
+            >
+              Mind
+            </span>
           </span>
-          <span className="font-mono-tech text-[0.68rem] uppercase tracking-[0.08em] text-[#8E95A4] border border-[#222630] bg-[#111318] px-1.5 py-0.5 rounded-[2px]">
-            MCDM
+          <span
+            className="text-[0.65rem] uppercase tracking-[0.08em] text-[#4B5563] border border-[#E2DDD5] bg-[#EFECE6] px-1.5 py-0.5 rounded-[2px]"
+            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+          >
+            v1.0
           </span>
         </span>
       )}
