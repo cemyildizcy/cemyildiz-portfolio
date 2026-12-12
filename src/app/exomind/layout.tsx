@@ -15,18 +15,18 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://exomind.cemyildiz.net"),
+  metadataBase: new URL("https://exomind.tr"),
   title: {
     absolute: "ExoMind — Explainable Cognitive Memory for AI Agents",
   },
   description:
     "Open-source cognitive memory architecture for AI agents: forgets irrelevant noise over time, reinforces important context, and never breaks pinned user rules (pip install exomind).",
   alternates: {
-    canonical: "https://exomind.cemyildiz.net",
+    canonical: "https://exomind.tr",
   },
   openGraph: {
     type: "website",
-    url: "https://exomind.cemyildiz.net",
+    url: "https://exomind.tr",
     siteName: "ExoMind",
     title: "ExoMind — Explainable Cognitive Memory for AI Agents",
     description:

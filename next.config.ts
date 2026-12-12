@@ -69,6 +69,66 @@ const nextConfig: NextConfig = {
           ],
           destination: "/exomind/docs",
         },
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "exomind.tr",
+            },
+          ],
+          destination: "/exomind",
+        },
+        {
+          source: "/paper.pdf",
+          has: [
+            {
+              type: "host",
+              value: "exomind.tr",
+            },
+          ],
+          destination: "/exomind/ExoMind_TUBITAK_2209A_Paper.pdf",
+        },
+        {
+          source: "/docs",
+          has: [
+            {
+              type: "host",
+              value: "exomind.tr",
+            },
+          ],
+          destination: "/exomind/docs",
+        },
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "www.exomind.tr",
+            },
+          ],
+          destination: "/exomind",
+        },
+        {
+          source: "/paper.pdf",
+          has: [
+            {
+              type: "host",
+              value: "www.exomind.tr",
+            },
+          ],
+          destination: "/exomind/ExoMind_TUBITAK_2209A_Paper.pdf",
+        },
+        {
+          source: "/docs",
+          has: [
+            {
+              type: "host",
+              value: "www.exomind.tr",
+            },
+          ],
+          destination: "/exomind/docs",
+        },
       ],
       afterFiles: [
         {

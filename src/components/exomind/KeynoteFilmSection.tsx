@@ -23,12 +23,13 @@ const FILM_COPY = {
         tab: "1. ExoMind Nedir? (Tanıtım Filmi)",
         src: "/exomind/media/exomind-teaser-tr.mp4",
         poster: "/exomind/media/teaser-poster-tr.jpg",
-        defaultDuration: 28,
+        defaultDuration: 84,
         chapters: [
-          { time: 0, label: "00:00 · Sorun" },
-          { time: 4.5, label: "00:05 · Nasıl Çalışır" },
-          { time: 12.4, label: "00:12 · Sonuçlar" },
-          { time: 22.1, label: "00:22 · Kurulum" },
+          { time: 0.0, label: "00:00 · Sorun" },
+          { time: 14.2, label: "00:14 · Üç Katman" },
+          { time: 32.9, label: "00:33 · Şeffaf Karar" },
+          { time: 49.5, label: "00:50 · Sonuçlar" },
+          { time: 71.3, label: "01:11 · Başla" },
         ],
       },
       setup: {
@@ -47,12 +48,13 @@ const FILM_COPY = {
         tab: "3. Ajanlarla Kullanım",
         src: "/exomind/media/exomind-agents-tr.mp4",
         poster: "/exomind/media/agents-poster-tr.jpg",
-        defaultDuration: 41,
+        defaultDuration: 89,
         chapters: [
-          { time: 0, label: "00:00 · Tek Prompt" },
-          { time: 10, label: "00:10 · Otomatik Kurulum" },
-          { time: 22, label: "00:22 · Yeni Oturum" },
-          { time: 34, label: "00:34 · Hazır" },
+          { time: 0.0, label: "00:00 · Kopyala" },
+          { time: 12.1, label: "00:12 · Canlı Kurulum" },
+          { time: 34.4, label: "00:34 · Arka Plan" },
+          { time: 54.1, label: "00:54 · 3 Gün Sonra" },
+          { time: 75.2, label: "01:15 · Başla" },
         ],
       },
     },
@@ -93,12 +95,13 @@ const FILM_COPY = {
         tab: "1. What is ExoMind? (Launch Film)",
         src: "/exomind/media/exomind-teaser-en.mp4",
         poster: "/exomind/media/teaser-poster-en.jpg",
-        defaultDuration: 28,
+        defaultDuration: 84,
         chapters: [
-          { time: 0, label: "00:00 · Problem" },
-          { time: 4.5, label: "00:05 · How It Works" },
-          { time: 12.4, label: "00:12 · Results" },
-          { time: 22.1, label: "00:22 · Setup" },
+          { time: 0.0, label: "00:00 · Problem" },
+          { time: 14.3, label: "00:14 · Three Tiers" },
+          { time: 31.9, label: "00:32 · Explainable" },
+          { time: 50.2, label: "00:50 · Proof" },
+          { time: 70.9, label: "01:11 · Start" },
         ],
       },
       setup: {
@@ -117,12 +120,13 @@ const FILM_COPY = {
         tab: "3. Using with AI Agents",
         src: "/exomind/media/exomind-agents-en.mp4",
         poster: "/exomind/media/agents-poster-en.jpg",
-        defaultDuration: 41,
+        defaultDuration: 90,
         chapters: [
-          { time: 0, label: "00:00 · One Prompt" },
-          { time: 10, label: "00:10 · Auto Setup" },
-          { time: 22, label: "00:22 · Next Session" },
-          { time: 34, label: "00:34 · Ready" },
+          { time: 0.0, label: "00:00 · Copy & Paste" },
+          { time: 12.5, label: "00:13 · Live Setup" },
+          { time: 35.3, label: "00:35 · Behind the Scenes" },
+          { time: 53.5, label: "00:54 · 3 Days Later" },
+          { time: 75.1, label: "01:15 · Start" },
         ],
       },
     },
@@ -178,6 +182,13 @@ const STACK_PILLS = [
   "MIT License",
 ] as const;
 
+function formatTime(sec: number): string {
+  const total = Math.max(0, Math.floor(sec));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
 export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [activeVideo, setActiveVideo] = useState<"teaser" | "setup" | "agents">("teaser");
@@ -186,7 +197,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(31);
+  const [duration, setDuration] = useState(84);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const t = FILM_COPY[lang];
@@ -415,8 +426,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                   {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
                 </button>
                 <span className="tabular-nums text-[#9CA3AF] ml-1">
-                  00:{String(Math.floor(currentTime)).padStart(2, "0")} / 00:
-                  {String(Math.round(duration)).padStart(2, "0")}
+                  {formatTime(currentTime)} / {formatTime(duration)}
                 </span>
               </div>
 
@@ -495,9 +505,11 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                   : step.code;
               const isCopied = copiedCode === activeCode;
               return (
-                <div
+                <motion.div
                   key={step.num}
-                  className="border border-[#E5E7EB] bg-[#F9FAFB] rounded-[10px] p-6 flex flex-col justify-between gap-5"
+                  whileHover={{ y: -3 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                  className="border border-[#E5E7EB] hover:border-[#D1D5DB] bg-[#F9FAFB] rounded-[10px] p-6 flex flex-col justify-between gap-5 transition-colors"
                 >
                   <div className="space-y-2.5">
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0B0E] text-[#FFFFFF] text-[0.78rem] font-bold">
@@ -527,7 +539,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                       <Copy className="h-3.5 w-3.5 text-[#9CA3AF] shrink-0" />
                     )}
                   </button>
-                </div>
+                </motion.div>
               );
             })}
           </div>

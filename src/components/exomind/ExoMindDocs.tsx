@@ -68,6 +68,7 @@ const BIBTEX = `@inproceedings{yildiz2026cogmem,
   title     = {CogMem-MCDM: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
   author    = {Y{\\i}ld{\\i}z, Cem},
   year      = {2026},
+  url       = {https://exomind.tr},
   note      = {T{\\"U}B{\\.I}TAK 2209-A Research Project, Eski{\\c{s}}ehir Osmangazi University}
 }`;
 

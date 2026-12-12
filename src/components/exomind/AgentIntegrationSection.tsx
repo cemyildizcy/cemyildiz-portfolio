@@ -211,21 +211,25 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
   };
 
   return (
-    <section
+    <motion.section
       id="agents"
       aria-labelledby="exomind-agents-title"
-      className="bg-[#FFFFFF] text-[#0A0B0E] py-24 lg:py-32 border-t border-[#E5E7EB]"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="bg-[#090A0D] text-[#F9FAFB] py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
         {/* Header */}
         <div className="max-w-[700px] mb-10">
           <h2
             id="exomind-agents-title"
-            className="text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0A0B0E]"
+            className="text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#FFFFFF]"
           >
             {t.heading}
           </h2>
-          <p className="mt-4 text-[1.02rem] leading-[1.68] text-[#4B5563]">
+          <p className="mt-4 text-[1.02rem] leading-[1.68] text-[#9CA3AF]">
             {t.sub}
           </p>
         </div>
@@ -239,26 +243,28 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
           {AGENTS.map((item) => {
             const active = item.key === activeKey;
             return (
-              <button
+              <motion.button
                 key={item.key}
                 role="tab"
                 type="button"
                 aria-selected={active}
+                whileHover={{ y: -2 }}
+                transition={{ type: "spring", stiffness: 420, damping: 28 }}
                 onClick={() => {
                   setActiveKey(item.key);
                   setCopied(false);
                 }}
                 className={`relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border text-[0.84rem] font-bold transition-colors cursor-pointer ${
                   active
-                    ? "border-[#0A0B0E] text-[#FFFFFF]"
-                    : "border-[#E5E7EB] bg-[#F9FAFB] text-[#374151] hover:border-[#0A0B0E]"
+                    ? "border-[#FFFFFF] text-[#0A0B0E]"
+                    : "border-white/[0.14] bg-[#11131A] text-[#D1D5DB] hover:border-white/[0.35] hover:text-[#FFFFFF]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="exomind-agent-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 bg-[#0A0B0E] rounded-full"
+                    className="absolute inset-0 bg-[#FFFFFF] rounded-full"
                   />
                 )}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -268,11 +274,11 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
                   width={18}
                   height={18}
                   className={`relative z-10 h-[18px] w-[18px] object-contain ${
-                    active ? "brightness-0 invert" : ""
+                    active ? "" : "brightness-0 invert"
                   }`}
                 />
                 <span className="relative z-10">{item.name}</span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -280,8 +286,12 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
         {/* Tailored Prompt Box + Embedded Behind-the-Scenes Video */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left 7 cols: 1-Click Copy Tailored Prompt */}
-          <div className="lg:col-span-7 border border-[#1F2937] bg-[#0A0B0E] text-[#F9FAFB] rounded-[12px] overflow-hidden flex flex-col justify-between">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-[#11131A] border-b border-white/[0.08]">
+          <motion.div
+            whileHover={{ y: -2 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="lg:col-span-7 border border-white/[0.12] bg-[#0F1117] text-[#F9FAFB] rounded-[12px] overflow-hidden flex flex-col justify-between"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-[#141720] border-b border-white/[0.08]">
               <div className="inline-flex items-center gap-2.5">
                 <Sparkles className="h-4 w-4 text-[#D4A359]" />
                 <span className="text-[0.84rem] font-bold text-[#FFFFFF]">{agent.name}</span>
@@ -318,10 +328,14 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
             >
               {agent.prompt[lang]}
             </pre>
-          </div>
+          </motion.div>
 
           {/* Right 5 cols: Sleek Agent Workflow Video Player */}
-          <div className="lg:col-span-5 border border-[#E5E7EB] bg-[#0A0B0E] rounded-[12px] overflow-hidden flex flex-col">
+          <motion.div
+            whileHover={{ y: -2 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="lg:col-span-5 border border-white/[0.12] bg-[#0F1117] rounded-[12px] overflow-hidden flex flex-col"
+          >
             <div className="relative aspect-video w-full bg-[#0A0B0E] flex-1">
               <video
                 key={videoSrc}
@@ -351,7 +365,7 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
             </div>
 
             <div
-              className="px-4 py-2.5 bg-[#11131A] border-t border-white/[0.08] flex items-center justify-between text-[0.72rem] text-[#9CA3AF]"
+              className="px-4 py-2.5 bg-[#141720] border-t border-white/[0.08] flex items-center justify-between text-[0.72rem] text-[#9CA3AF]"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               <div className="flex items-center gap-2">
@@ -379,30 +393,30 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
               </div>
               <span>{t.videoBadge}</span>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Visual "Arka Planda Ne Oluyor?" 3-Step Strip */}
-        <div className="mt-10 pt-8 border-t border-[#E5E7EB]">
-          <div className="text-[0.84rem] font-extrabold uppercase tracking-[0.06em] text-[#4B5563] mb-5">
+        <div className="mt-12 pt-8 border-t border-white/[0.1]">
+          <div className="text-[0.82rem] font-extrabold uppercase tracking-[0.06em] text-[#9CA3AF] mb-5">
             {t.behindHeading}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.steps.map((s) => (
               <div key={s.num} className="space-y-1.5">
                 <div
-                  className="text-[0.74rem] font-bold text-[#2563EB]"
+                  className="text-[0.74rem] font-bold text-[#60A5FA]"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
                   {s.num}
                 </div>
-                <h3 className="text-[1rem] font-bold text-[#0A0B0E]">{s.title}</h3>
-                <p className="text-[0.86rem] leading-[1.6] text-[#4B5563] m-0">{s.desc}</p>
+                <h3 className="text-[1rem] font-bold text-[#FFFFFF]">{s.title}</h3>
+                <p className="text-[0.86rem] leading-[1.6] text-[#9CA3AF] m-0">{s.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

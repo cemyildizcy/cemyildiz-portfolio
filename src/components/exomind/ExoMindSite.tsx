@@ -8,7 +8,6 @@ import { KeynoteHero } from "./KeynoteHero";
 import { KeynoteFilmSection } from "./KeynoteFilmSection";
 import { VideoBentoSection } from "./VideoBentoSection";
 import { AgentIntegrationSection } from "./AgentIntegrationSection";
-import { ConnectedPlayground } from "./ConnectedPlayground";
 import { KeynoteProofSection } from "./KeynoteProofSection";
 import type { Lang } from "./exomindData";
 
@@ -31,14 +30,14 @@ export function ExoMindSite() {
       ? [
           { href: "#film", label: "Film" },
           { href: "#architecture", label: "Mimari" },
-          { href: "#playground", label: "Dene" },
+          { href: "#agents", label: "Ajanlar" },
           { href: "#results", label: "Sonuçlar" },
           { href: "/exomind/docs", label: "Dokümantasyon" },
         ]
       : [
           { href: "#film", label: "Film" },
-          { href: "#architecture", label: "How It Works" },
-          { href: "#playground", label: "Try Live" },
+          { href: "#architecture", label: "Architecture" },
+          { href: "#agents", label: "Agents" },
           { href: "#results", label: "Results" },
           { href: "/exomind/docs", label: "Docs" },
         ];
@@ -145,13 +144,12 @@ export function ExoMindSite() {
           </div>
         </header>
 
-        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> White Agents -> Dark Studio -> Pure White Proof */}
+        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> White Agents -> Pure White Proof */}
         <main id="top">
           <KeynoteHero lang={lang} />
           <KeynoteFilmSection lang={lang} />
           <VideoBentoSection lang={lang} />
           <AgentIntegrationSection lang={lang} />
-          <ConnectedPlayground lang={lang} />
           <KeynoteProofSection lang={lang} />
         </main>
       </div>

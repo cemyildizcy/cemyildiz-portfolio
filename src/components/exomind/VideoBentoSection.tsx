@@ -142,7 +142,11 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
         {/* Asymmetric 2-Row Video-Backed Architectural Bento */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* TILE A: Wide 7-col Dark Cinema Video (decay-loop.mp4) */}
-          <article className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10">
+          <motion.article
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10 hover:border-white/25 transition-colors"
+          >
             <video
               autoPlay
               loop
@@ -173,10 +177,14 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 {t.tileA.desc}
               </p>
             </div>
-          </article>
+          </motion.article>
 
           {/* TILE B: 5-col Pure White Interactive Rule Lock Demo */}
-          <article className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <motion.article
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
+          >
             <div className="space-y-2.5">
               <div className="text-[0.76rem] font-semibold text-[#B45309]">
                 {t.tileB.tag}
@@ -237,10 +245,14 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 )}
               </button>
             </div>
-          </article>
+          </motion.article>
 
           {/* TILE C: 5-col Pure White Transparent Attribution Bars */}
-          <article className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <motion.article
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
+          >
             <div className="space-y-2.5">
               <div className="text-[0.76rem] font-semibold text-[#2563EB]">
                 {t.tileC.tag}
@@ -273,10 +285,14 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 </div>
               ))}
             </div>
-          </article>
+          </motion.article>
 
           {/* TILE D: Wide 7-col Dark Cinema Video (graph-ppr-loop.mp4) */}
-          <article className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10">
+          <motion.article
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10 hover:border-white/25 transition-colors"
+          >
             <video
               autoPlay
               loop
@@ -307,7 +323,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 {t.tileD.desc}
               </p>
             </div>
-          </article>
+          </motion.article>
         </div>
       </div>
     </section>

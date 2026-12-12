@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Copy, Download, ExternalLink, Info } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import {
   ABLATION_ARMS,
   BENCHMARK_META,
@@ -23,6 +30,7 @@ const BIBTEX = `@inproceedings{yildiz2026cogmem,
   title     = {CogMem-MCDM: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
   author    = {Y{\\i}ld{\\i}z, Cem},
   year      = {2026},
+  url       = {https://exomind.tr},
   note      = {T{\\"U}B{\\.I}TAK 2209-A Research Project, Eski{\\c{s}}ehir Osmangazi University}
 }`;
 
@@ -84,10 +92,34 @@ const PROOF_COPY = {
 } as const;
 
 export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [tab, setTab] = useState<BenchTab>("ablation");
   const [selectedBudget, setSelectedBudget] = useState<500 | 1000 | 1500 | 2000>(1000);
   const [bibCopied, setBibCopied] = useState(false);
+
+  useGSAP(
+    () => {
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      gsap.from(".proof-metric-col", {
+        y: 22,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const t = PROOF_COPY[lang];
   const activeBudgetData =
@@ -106,6 +138,7 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
   return (
     <section
       id="results"
+      ref={sectionRef}
       aria-labelledby="exomind-proof-title"
       className="bg-[#FFFFFF] text-[#0A0B0E] py-24 lg:py-32"
     >
@@ -125,7 +158,10 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
         {/* Monumental Apple-Keynote Metric Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#E5E7EB] divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB]">
           {t.metrics.map((m) => (
-            <div key={m.label} className="py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0">
+            <div
+              key={m.label}
+              className="proof-metric-col py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 transition-transform duration-300 hover:-translate-y-0.5"
+            >
               <div className="text-[clamp(2.2rem,4vw,3.35rem)] font-extrabold tracking-[-0.04em] leading-none text-[#0A0B0E] tabular-nums">
                 {m.value}
               </div>
