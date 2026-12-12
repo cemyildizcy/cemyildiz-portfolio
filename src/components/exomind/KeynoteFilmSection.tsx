@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { ExoMindVideoPlayer } from "./ExoMindVideoPlayer";
 import type { Lang } from "./exomindData";
@@ -12,194 +11,177 @@ interface KeynoteFilmSectionProps {
 
 const FILM_COPY = {
   tr: {
-    title: "İzle ve saniyeler içinde öğren.",
+    eyebrow: "ÜRÜN TANITIMI & YEREL KURULUM",
+    title: "Üç dakikada çalışma düzeni.",
     subtitle:
-      "Önce ExoMind'ın ne işe yaradığını kısa tanıtım filminde izle; ardından kurulum ve günlük kullanımı adım adım anlatan animasyonlu rehbere geç.",
+      "Mimariyi kısa tanıtımda izle; ardından yerel kurulum, otomatik kancalar ve çoklu ajan akışına geç.",
     play: "Filmi Oynat",
     pause: "Duraklat",
     replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
     videos: {
       teaser: {
-        tab: "1. ExoMind Nedir? (Tanıtım Filmi)",
+        tab: "01 · ExoMind Nedir?",
         src: "/exomind/media/exomind-teaser-tr.mp4",
         poster: "/exomind/media/teaser-poster-tr.jpg",
-        defaultDuration: 84,
+        defaultDuration: 60,
         chapters: [
           { time: 0.0, label: "00:00 · Sorun" },
           { time: 14.2, label: "00:14 · Üç Katman" },
           { time: 32.9, label: "00:33 · Şeffaf Karar" },
           { time: 49.5, label: "00:50 · Sonuçlar" },
-          { time: 71.3, label: "01:11 · Başla" },
         ],
       },
       usage: {
-        tab: "2. Canlı Kullanım & Otomatik Hooklar",
+        tab: "02 · Kurulum & Otomatik Kancalar",
         src: "/exomind/media/exomind-usage-tr.mp4",
         poster: "/exomind/media/usage-poster-tr.jpg",
         defaultDuration: 66,
         chapters: [
-          { time: 0.0, label: "00:00 · Kurulum & Obsidian" },
-          { time: 14.4, label: "00:14 · Hook Kurulumu" },
-          { time: 25.9, label: "00:26 · Otomatik Oturum" },
-          { time: 41.6, label: "00:42 · Sağlık & Graph View" },
-          { time: 54.5, label: "00:55 · Başla" },
+          { time: 0.0, label: "00:00 · Init" },
+          { time: 14.4, label: "00:14 · Hooks & MCP" },
+          { time: 25.9, label: "00:26 · Oturum Döngüsü" },
+          { time: 41.6, label: "00:42 · Doctor & Sync" },
         ],
       },
       agents: {
-        tab: "3. Ajanlarla Kullanım",
+        tab: "03 · Çoklu Ajan Akışı",
         src: "/exomind/media/exomind-agents-tr.mp4",
         poster: "/exomind/media/agents-poster-tr.jpg",
-        defaultDuration: 89,
+        defaultDuration: 75,
         chapters: [
-          { time: 0.0, label: "00:00 · Kopyala" },
-          { time: 12.1, label: "00:12 · Canlı Kurulum" },
-          { time: 34.4, label: "00:34 · Arka Plan" },
-          { time: 54.1, label: "00:54 · 3 Gün Sonra" },
-          { time: 75.2, label: "01:15 · Başla" },
+          { time: 0.0, label: "00:00 · Prompt & MCP" },
+          { time: 15.0, label: "00:15 · Canlı Kurulum" },
+          { time: 35.0, label: "00:35 · Ortak Bellek" },
+          { time: 55.0, label: "00:55 · Oturum Devri" },
         ],
       },
     },
-    stepsHeading: "3 Adımda Kurulum ve Kullanım",
-    stepsSub:
-      "Karmaşık sunucu kurulumu veya bulut aboneliği yok. Kendi bilgisayarında tek komutla başla.",
-    steps: [
-      {
-        num: "1",
-        title: "Paketi Kur",
-        desc: "Python 3.11+ ortamında ExoMind'ı saniyeler içinde indir.",
-        code: "pip install exomind",
-      },
-      {
-        num: "2",
-        title: "Projeyi Tanıt",
-        desc: "5 soruluk Türkçe/İngilizce sihirbazla projeni ve değişmez kurallarını kaydet.",
-        code: "exomind init",
-      },
-      {
-        num: "3",
-        title: "Hatırla & Çağır",
-        desc: "Terminalden veya Python kodundan bilgi ekle; en doğru bağlamı anında çek.",
-        code: 'exomind recall "veritabanı kuralı"',
-      },
+    setupHeading: "Üç komutta yerel kurulum",
+    setupSub:
+      "Bulut hesabı veya harici veritabanı sunucusu yok. Tüm bellek proje kökündeki .exomind/ dizininde düz Markdown ve SQLite olarak tutulur.",
+    copy: "Kopyala",
+    copied: "Kopyalandı",
+    specHeading: "Çalışma Ortamı Özellikleri",
+    specs: [
+      { key: "Çekirdek Paket", val: "Python 3.11+ · <50 MB minimal kurulum" },
+      { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
+      { key: "MCP Sunucusu", val: "Native stdio JSON-RPC (exomind mcp)" },
+      { key: "Kurulum Sihirbazı", val: "6 adımlık TR/EN proje kurulumu (exomind init)" },
+      { key: "İsteğe Bağlı Ekler", val: "exomind[dense] · exomind[nlp] · --obsidian" },
+      { key: "Lisans", val: "MIT Açık Kaynak" },
     ],
+    walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
+${installCmd}
+
+# 2. 6 adımlık TR/EN sihirbazla .exomind/ çalışma alanını başlat
+exomind init
+
+# 3. Kurulu ajanları algıla, kancaları ve native MCP'yi bağla
+exomind hooks install --auto --mcp`,
   },
   en: {
-    title: "Watch and get started in seconds.",
+    eyebrow: "OVERVIEW & LOCAL SETUP",
+    title: "See how it runs in three minutes.",
     subtitle:
-      "Start with the short launch film to see what ExoMind solves, then switch to the animated step-by-step setup and daily usage guide.",
+      "Watch the short overview of the scoring engine, then step through local setup, lifecycle hooks, and multi-agent sessions.",
     play: "Play Film",
     pause: "Pause",
     replay: "Watch Again",
     badge: "EN Audio · 1080p",
     videos: {
       teaser: {
-        tab: "1. What is ExoMind? (Launch Film)",
+        tab: "01 · What is ExoMind?",
         src: "/exomind/media/exomind-teaser-en.mp4",
         poster: "/exomind/media/teaser-poster-en.jpg",
-        defaultDuration: 84,
+        defaultDuration: 60,
         chapters: [
           { time: 0.0, label: "00:00 · Problem" },
           { time: 14.3, label: "00:14 · Three Tiers" },
           { time: 31.9, label: "00:32 · Explainable" },
           { time: 50.2, label: "00:50 · Proof" },
-          { time: 70.9, label: "01:11 · Start" },
         ],
       },
       usage: {
-        tab: "2. Live Usage & Auto-Hooks",
+        tab: "02 · Setup & Auto-Hooks",
         src: "/exomind/media/exomind-usage-en.mp4",
         poster: "/exomind/media/usage-poster-en.jpg",
-        defaultDuration: 70,
+        defaultDuration: 66,
         chapters: [
-          { time: 0.0, label: "00:00 · Init & Obsidian" },
-          { time: 14.4, label: "00:14 · Hooks Install" },
+          { time: 0.0, label: "00:00 · Init" },
+          { time: 14.4, label: "00:14 · Hooks & MCP" },
           { time: 26.2, label: "00:26 · Auto Session" },
-          { time: 41.9, label: "00:42 · Doctor & Graph" },
-          { time: 57.9, label: "00:58 · Start" },
+          { time: 41.9, label: "00:42 · Doctor & Sync" },
         ],
       },
       agents: {
-        tab: "3. Using with AI Agents",
+        tab: "03 · Multi-Agent Workflow",
         src: "/exomind/media/exomind-agents-en.mp4",
         poster: "/exomind/media/agents-poster-en.jpg",
-        defaultDuration: 90,
+        defaultDuration: 75,
         chapters: [
-          { time: 0.0, label: "00:00 · Copy & Paste" },
-          { time: 12.5, label: "00:13 · Live Setup" },
-          { time: 35.3, label: "00:35 · Behind the Scenes" },
-          { time: 53.5, label: "00:54 · 3 Days Later" },
-          { time: 75.1, label: "01:15 · Start" },
+          { time: 0.0, label: "00:00 · Prompt & MCP" },
+          { time: 15.0, label: "00:15 · Live Setup" },
+          { time: 35.0, label: "00:35 · Shared Memory" },
+          { time: 55.0, label: "00:55 · Handoff" },
         ],
       },
     },
-    stepsHeading: "Up and Running in 3 Steps",
-    stepsSub:
-      "No cloud lock-in or heavy infrastructure. Install locally and attach to any agent workflow.",
-    steps: [
-      {
-        num: "1",
-        title: "Install Package",
-        desc: "Install ExoMind from PyPI on Python 3.11+ in seconds.",
-        code: "pip install exomind",
-      },
-      {
-        num: "2",
-        title: "Initialize Workspace",
-        desc: "Run the 5-step onboarding wizard to set your project goals and locked rules.",
-        code: "exomind init",
-      },
-      {
-        num: "3",
-        title: "Remember & Recall",
-        desc: "Store turns from CLI or Python and retrieve the sharpest context under budget.",
-        code: 'exomind recall "database rule"',
-      },
+    setupHeading: "Running locally in three commands",
+    setupSub:
+      "No cloud account or external database server. All memory stays inside .exomind/ in your repository as plain Markdown and SQLite.",
+    copy: "Copy",
+    copied: "Copied",
+    specHeading: "Runtime Specification",
+    specs: [
+      { key: "Core Package", val: "Python 3.11+ · <50 MB lean install" },
+      { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
+      { key: "MCP Server", val: "Native stdio JSON-RPC (exomind mcp)" },
+      { key: "Setup Wizard", val: "6-step EN/TR workspace init (exomind init)" },
+      { key: "Optional Extras", val: "exomind[dense] · exomind[nlp] · --obsidian" },
+      { key: "License", val: "MIT Open Source" },
     ],
+    walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
+${installCmd}
+
+# 2. Initialize .exomind/ with the 6-step EN/TR wizard
+exomind init
+
+# 3. Auto-detect installed agents and wire hooks + native MCP
+exomind hooks install --auto --mcp`,
   },
 } as const;
 
 const INSTALL_METHODS = [
   { key: "pip", label: "pip", cmd: "pip install exomind" },
   { key: "uv", label: "uv", cmd: "uv pip install exomind" },
+  { key: "dense", label: "pip[dense]", cmd: 'pip install "exomind[dense]"' },
   {
     key: "github",
     label: "GitHub",
     cmd: "pip install git+https://github.com/cemyildizcy/exomind.git",
   },
-  {
-    key: "dev",
-    label: "Dev",
-    cmd: 'git clone https://github.com/cemyildizcy/exomind.git && uv pip install -e ".[dev]"',
-  },
-] as const;
-
-const STACK_PILLS = [
-  "Python 3.11+",
-  "Ollama",
-  "HuggingFace",
-  "FAISS HNSW",
-  "SQLite FTS5",
-  "NetworkX",
-  "BAAI/bge-m3",
-  "MIT License",
 ] as const;
 
 export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
   const [activeVideo, setActiveVideo] = useState<"teaser" | "usage" | "agents">("teaser");
-  const [installMethod, setInstallMethod] = useState<(typeof INSTALL_METHODS)[number]["key"]>("pip");
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [installMethod, setInstallMethod] =
+    useState<(typeof INSTALL_METHODS)[number]["key"]>("pip");
+  const [copiedBlock, setCopiedBlock] = useState(false);
 
   const t = FILM_COPY[lang];
   const currentFilm = t.videos[activeVideo];
+  const currentInstallCmd =
+    INSTALL_METHODS.find((m) => m.key === installMethod)?.cmd ?? INSTALL_METHODS[0].cmd;
+  const walkthroughCode = t.walkthrough(currentInstallCmd);
 
-  const copySnippet = async (code: string) => {
+  const handleCopyWalkthrough = async () => {
     try {
-      await navigator.clipboard.writeText(code);
-      setCopiedCode(code);
-      setTimeout(() => setCopiedCode(null), 1500);
+      await navigator.clipboard.writeText(walkthroughCode);
+      setCopiedBlock(true);
+      setTimeout(() => setCopiedBlock(false), 1600);
     } catch {
-      setCopiedCode(null);
+      setCopiedBlock(false);
     }
   };
 
@@ -207,34 +189,34 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
     <section
       id="film"
       aria-labelledby="exomind-film-title"
-      className="bg-[#FFFFFF] text-[#0A0B0E] py-24 lg:py-32"
+      className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
-        {/* Centered Editorial Intro */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-[680px] mx-auto mb-12"
-        >
-          <h2
-            id="exomind-film-title"
-            className="text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0A0B0E]"
-          >
-            {t.title}
-          </h2>
-          <p className="mt-4 text-[1.02rem] leading-[1.7] text-[#4B5563]">
-            {t.subtitle}
-          </p>
-        </motion.div>
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
+        {/* Left-Aligned Editorial Header + Architectural Film Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-[620px]">
+            <p
+              className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
+              {t.eyebrow}
+            </p>
+            <h2
+              id="exomind-film-title"
+              className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12]"
+            >
+              {t.title}
+            </h2>
+            <p className="mt-3.5 text-[1rem] leading-[1.68] text-[#4B5563]">
+              {t.subtitle}
+            </p>
+          </div>
 
-        {/* 2-Pill Video Switcher */}
-        <div className="flex justify-center mb-7">
+          {/* Crisp Bordered Film Switcher (no pill-in-pill) */}
           <div
             role="tablist"
             aria-label="ExoMind video selector"
-            className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-[#F3F4F6] border border-[#E5E7EB]"
+            className="inline-flex flex-wrap gap-1.5 border border-[#E5E7EB] bg-[#F8F9FB] p-1 rounded-[8px] self-start lg:self-end"
           >
             {(["teaser", "usage", "agents"] as const).map((key) => {
               const active = activeVideo === key;
@@ -245,10 +227,10 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                   type="button"
                   aria-selected={active}
                   onClick={() => setActiveVideo(key)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-[0.8rem] font-bold transition-colors cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-[6px] text-[0.78rem] font-semibold transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#0A0B0E] text-[#FFFFFF]"
-                      : "text-[#4B5563] hover:text-[#0A0B0E]"
+                      ? "bg-[#0B0D12] text-[#FFFFFF]"
+                      : "text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   {t.videos[key].tab}
@@ -258,14 +240,8 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
           </div>
         </div>
 
-        {/* Oversized Floating 16:9 Pro Cinema Video Player */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[12px] overflow-hidden border border-[#E5E7EB] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.22)]"
-        >
+        {/* Authoritative 16:9 Video Stage (single home for all 3 narrated films) */}
+        <div className="rounded-[10px] overflow-hidden border border-[#E5E7EB] shadow-[0_20px_60px_-24px_rgba(11,13,18,0.22)]">
           <ExoMindVideoPlayer
             key={currentFilm.src}
             src={currentFilm.src}
@@ -277,104 +253,97 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             replayLabel={t.replay}
             badgeText={t.badge}
           />
-        </motion.div>
+        </div>
 
-        {/* Ecosystem & Stack Compatibility Strip (NumPy / scikit-learn pattern) */}
-        <div className="mt-20 pt-10 border-t border-[#E5E7EB]">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
-            <span className="text-[0.84rem] font-bold text-[#4B5563]">
-              {lang === "tr"
-                ? "Mevcut yığınınla doğrudan çalışır"
-                : "Works natively with your stack"}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {STACK_PILLS.map((pill) => (
-                <span
-                  key={pill}
-                  className="px-3 py-1 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[0.74rem] font-semibold text-[#374151]"
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                >
-                  {pill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-[620px]">
-              <h3 className="text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold tracking-[-0.035em] text-[#0A0B0E]">
-                {t.stepsHeading}
-              </h3>
-              <p className="mt-2 text-[0.96rem] text-[#4B5563] leading-[1.65]">
-                {t.stepsSub}
-              </p>
+        {/* Compact Local Quickstart + Hairline Runtime Spec (replaces 8-pill soup & redundant step cards) */}
+        <div className="mt-16 pt-12 border-t border-[#E5E7EB] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h3 className="text-[1.45rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+                  {t.setupHeading}
+                </h3>
+                <p className="mt-1.5 text-[0.92rem] leading-[1.65] text-[#4B5563] max-w-[54ch]">
+                  {t.setupSub}
+                </p>
+              </div>
             </div>
 
-            {/* Interactive 4-pill Install Command Switcher */}
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] self-start">
-              {INSTALL_METHODS.map((m) => (
+            <div className="rounded-[8px] overflow-hidden border border-[#1F2430] bg-[#0B0D12]">
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#11141C] border-b border-white/[0.08]"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
+                <div className="flex items-center gap-1">
+                  {INSTALL_METHODS.map((m) => (
+                    <button
+                      key={m.key}
+                      type="button"
+                      onClick={() => setInstallMethod(m.key)}
+                      className={`px-2.5 py-1 rounded-[4px] text-[0.72rem] font-semibold transition-colors cursor-pointer ${
+                        installMethod === m.key
+                          ? "bg-[#2563EB] text-[#FFFFFF]"
+                          : "text-[#9CA3AF] hover:text-[#FFFFFF]"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
                 <button
-                  key={m.key}
                   type="button"
-                  onClick={() => setInstallMethod(m.key)}
-                  className={`px-3 py-1 rounded-full text-[0.74rem] font-bold transition-colors cursor-pointer ${
-                    installMethod === m.key
-                      ? "bg-[#0A0B0E] text-[#FFFFFF]"
-                      : "text-[#4B5563] hover:text-[#0A0B0E]"
-                  }`}
-                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                  onClick={handleCopyWalkthrough}
+                  className="inline-flex items-center gap-1.5 text-[0.72rem] text-[#D1D5DB] hover:text-[#FFFFFF] px-2 py-1 rounded-[4px] bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer"
                 >
-                  {m.label}
+                  {copiedBlock ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                      <span className="text-[#34D399]">{t.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>{t.copy}</span>
+                    </>
+                  )}
                 </button>
-              ))}
+              </div>
+
+              <pre
+                className="m-0 p-4 sm:p-5 text-[0.8rem] leading-[1.72] text-[#E5E7EB] overflow-x-auto"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
+                <code>{walkthroughCode}</code>
+              </pre>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {t.steps.map((step, idx) => {
-              const activeCode =
-                idx === 0
-                  ? (INSTALL_METHODS.find((m) => m.key === installMethod)?.cmd ?? step.code)
-                  : step.code;
-              const isCopied = copiedCode === activeCode;
-              return (
-                <motion.div
-                  key={step.num}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                  className="border border-[#E5E7EB] hover:border-[#D1D5DB] bg-[#F9FAFB] rounded-[10px] p-6 flex flex-col justify-between gap-5 transition-colors"
+          <div className="lg:col-span-5">
+            <h3
+              className="text-[0.74rem] font-bold uppercase tracking-[0.08em] text-[#4B5563] mb-4"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
+              {t.specHeading}
+            </h3>
+            <dl className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
+              {t.specs.map((row) => (
+                <div
+                  key={row.key}
+                  className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
                 >
-                  <div className="space-y-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0B0E] text-[#FFFFFF] text-[0.78rem] font-bold">
-                      {step.num}
-                    </span>
-                    <h4 className="text-[1.1rem] font-bold tracking-[-0.02em] text-[#0A0B0E]">
-                      {step.title}
-                    </h4>
-                    <p className="text-[0.88rem] leading-[1.6] text-[#4B5563]">
-                      {step.desc}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => copySnippet(activeCode)}
-                    className="w-full flex items-center justify-between gap-2 bg-[#0A0B0E] hover:bg-[#111827] text-[#F9FAFB] px-3.5 py-2.5 rounded-[6px] text-[0.76rem] transition-colors cursor-pointer text-left"
+                  <dt className="text-[0.82rem] font-semibold text-[#0B0D12] shrink-0">
+                    {row.key}
+                  </dt>
+                  <dd
+                    className="m-0 text-[0.78rem] text-[#4B5563] sm:text-right"
                     style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                   >
-                    <span className="truncate">
-                      <span className="text-[#6B7280] mr-1.5">$</span>
-                      {activeCode}
-                    </span>
-                    {isCopied ? (
-                      <Check className="h-3.5 w-3.5 text-[#34D399] shrink-0" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5 text-[#9CA3AF] shrink-0" />
-                    )}
-                  </button>
-                </motion.div>
-              );
-            })}
+                    {row.val}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

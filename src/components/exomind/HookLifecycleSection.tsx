@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
-import { CheckCircle2, FolderGit2, Layers, Sparkles } from "lucide-react";
+import { Check, Copy, FolderTree } from "lucide-react";
 import type { Lang } from "./exomindData";
 
 interface HookLifecycleSectionProps {
@@ -11,376 +10,272 @@ interface HookLifecycleSectionProps {
 
 const HOOK_COPY = {
   tr: {
-    heading: "Arka planda otomatik çalışan bellek döngüsü.",
-    sub: "Her oturumda komut yazmak zorunda değilsin. Otomatik kancalar (hooks) oturum açıldığında hafızayı yükler, işin bitince özetleyip kilitli kuralları günceller.",
-    steps: [
+    eyebrow: "YAŞAM DÖNGÜSÜ & DÜZ MARKDOWN",
+    heading: "Oturum açılırken yükler, biterken kaydeder.",
+    sub: "Yerel yaşam döngüsü kancaları ve native stdio MCP sunucusu oturum başında bütçeli bağlamı verir; iş bitince transkript özeti, günlük kayıt ve kaynaklı fiş üretir.",
+    stages: [
       {
         num: "01",
-        title: "Session Start Hook",
-        desc: "Yeni sohbet açıldığı anda Core.md, sabit Rules.md kuralları ve son oturum özeti bütçe içinde ajana enjekte edilir.",
+        title: "Oturum Başlangıcı",
+        cmd: "exomind hook session-start",
+        desc: "Oturum açıldığında Core.md, sabit Rules.md kısıtları, son devir kartı ve açık başlıklar bütçe içinde enjekte edilir.",
         files: ["Core.md", "Rules.md", "Last-Session.md"],
-        color: "#3B82F6",
       },
       {
         num: "02",
-        title: "Günlük Ajan Sohbeti",
-        desc: "Ajan sabit kurallarını çiğnemeden ve eski bağlamı hatırlayarak ilk denemede doğru yanıtı üretir.",
-        files: ["Threads.md", "memory.sqlite"],
-        color: "#10B981",
+        title: "Native MCP & Hatırlama",
+        cmd: "exomind mcp",
+        desc: "Ajanlar kabuk komutu yazmadan doğrudan stdio MCP araçlarıyla (exomind_recall, exomind_remember) hibrit FTS5 + nedensel sorgu çalıştırır.",
+        files: ["memory.sqlite", "Threads.md"],
       },
       {
         num: "03",
-        title: "Session End Hook + Receipt",
-        desc: "Oturum bitiminde günlük kayıt (daily/) eklenir, Last-Session kartı güncellenir ve yeni kararlar kalıcı hafızaya yazılır.",
-        files: ["daily/YYYY-MM-DD.md", "Last-Session.md", "Rules.md"],
-        color: "#D4A359",
+        title: "Oturum Kapanışı & Kayıt",
+        cmd: "exomind hook session-end",
+        desc: "Ajan kancasından gelen stdin JSON ve transkript yolunu okur; oturum kimliğiyle tekilleştirilmiş devir kartı, daily/ kaydı ve fiş yazar.",
+        files: ["daily/YYYY-MM-DD.md", "receipts/"],
       },
       {
         num: "04",
-        title: "Ertesi Gün Hatırlama",
-        desc: "Haftalar sonra yeni bir oturum açtığında gereksiz sohbetler elenmiş, kurallar ve kritik kararlar hazır bekler.",
-        files: ["knowledge/index.md", "memory.sqlite"],
-        color: "#60A5FA",
+        title: "Eşitleme & Kural Döngüsü",
+        cmd: "exomind sync · doctor --fix",
+        desc: "Elle düzenlediğin Markdown dosyalarını SQLite diziniyle çift yönlü eşitler; supersede ve forget komutlarıyla eski kuralları arşivler.",
+        files: ["Rules.md", "archive/"],
       },
     ],
-    obsidianBadge: "TAMAMEN İSTEĞE BAĞLI",
-    obsidianTitle: "İstersen Obsidian Graph View ile görsel olarak gez.",
-    obsidianDesc:
-      "Obsidian zorunlu değildir — ExoMind tek başına terminal ve Python ile tam kapasite çalışır. Yalnızca görsel Graph View ve şık not görünümü isterseniz kurulumda tek tuşla Obsidian Vault modunu açabilirsiniz.",
+    markdownEyebrow: "İSTEĞE BAĞLI GÖRSEL KATMAN",
+    markdownTitle: "Düz Markdown gerçek kaynaktır; dilersen Obsidian ile gez.",
+    markdownDesc:
+      "Obsidian zorunlu değildir; çekirdek tüm özellikleriyle yalnızca düz Markdown ve SQLite üzerinde çalışır. Kurulumda --obsidian bayrağını eklersen bağlantı haritası ve Dashboard.md hazır gelir.",
     obsidianCmd: "exomind init --obsidian",
-    obsidianLegend: [
-      { label: "Rules.md (Kilitli)", color: "#D4A359" },
-      { label: "Core.md", color: "#3B82F6" },
-      { label: "Threads.md", color: "#10B981" },
-      { label: "daily/ & knowledge/", color: "#9CA3AF" },
-    ],
+    copy: "Kopyala",
+    copied: "Kopyalandı",
+    treeTitle: ".exomind/<proje>/ · Git ile izlenebilir dosya düzeni",
+    treeCode: `.exomind/
+├── active.json            # Aktif proje işaretçisi (üst dizin araması)
+└── orion-agent/
+    ├── profile.yaml       # Proje profili ve token bütçesi ayarları
+    ├── Core.md            # Ajan kimliği ve proje bağlamı
+    ├── Rules.md           # Sabit kurallar (değişmez şerit, ω=5.0)
+    ├── Last-Session.md    # Oturum kimliğiyle tekilleştirilmiş devir kartları
+    ├── Threads.md         # Açık iş başlıkları
+    ├── daily/             # Otomatik günlük oturum logları
+    ├── receipts/          # Kaynak dosya bağlantılı iş fişleri
+    ├── archive/           # compact ve supersede ile arşivlenen kayıtlar
+    ├── memory.sqlite      # Yerel SQLite FTS5 (WAL) + nedensel dizin
+    └── .obsidian/         # Yalnızca --obsidian ile üretilir`,
   },
   en: {
-    heading: "Automatic memory lifecycle behind the scenes.",
-    sub: "You never have to manually remind your agent. Native lifecycle hooks inject context at session start and persist decisions when work wraps up.",
-    steps: [
+    eyebrow: "LIFECYCLE & PLAIN MARKDOWN",
+    heading: "Injects on start. Persists on exit.",
+    sub: "Local lifecycle hooks and the native stdio MCP server load budgeted context when a session opens, then write transcript summaries, daily logs, and source-linked receipts on exit.",
+    stages: [
       {
         num: "01",
-        title: "Session Start Hook",
-        desc: "As soon as a chat opens, Core.md, pinned Rules.md, and the latest handoff card are injected cleanly within budget.",
+        title: "Session Start",
+        cmd: "exomind hook session-start",
+        desc: "When a chat opens, Core.md, pinned Rules.md constraints, the latest handoff card, and open threads load within budget.",
         files: ["Core.md", "Rules.md", "Last-Session.md"],
-        color: "#3B82F6",
       },
       {
         num: "02",
-        title: "Daily Agent Session",
-        desc: "Your agent answers accurately on the first try—grounded in prior decisions and locked constraints.",
-        files: ["Threads.md", "memory.sqlite"],
-        color: "#10B981",
+        title: "Native MCP & Recall",
+        cmd: "exomind mcp",
+        desc: "Agents call typed stdio MCP tools (exomind_recall, exomind_remember) directly for hybrid FTS5 + causal retrieval without shell overhead.",
+        files: ["memory.sqlite", "Threads.md"],
       },
       {
         num: "03",
-        title: "Session End Hook + Receipt",
-        desc: "On completion, daily logs append cleanly, Last-Session updates in place, and new facts/rules sync to SQLite.",
-        files: ["daily/YYYY-MM-DD.md", "Last-Session.md", "Rules.md"],
-        color: "#D4A359",
+        title: "Session End & Capture",
+        cmd: "exomind hook session-end",
+        desc: "Reads hook stdin JSON and transcript_path, deduplicates by session_id, updates Last-Session.md in place, and writes daily logs and receipts.",
+        files: ["daily/YYYY-MM-DD.md", "receipts/"],
       },
       {
         num: "04",
-        title: "Next-Day Recall",
-        desc: "Weeks later in a fresh session, casual noise has faded while your rules and verified knowledge surface instantly.",
-        files: ["knowledge/index.md", "memory.sqlite"],
-        color: "#60A5FA",
+        title: "Sync & Rule Lifecycle",
+        cmd: "exomind sync · doctor --fix",
+        desc: "Reconciles manual Markdown edits with SQLite in both directions and archives retired constraints via supersede and forget.",
+        files: ["Rules.md", "archive/"],
       },
     ],
-    obsidianBadge: "100% OPTIONAL",
-    obsidianTitle: "Optional Obsidian Vault & Graph View support.",
-    obsidianDesc:
-      "Obsidian is never required—ExoMind runs standalone via CLI and Python. If you want a visual Graph View and sleek Markdown browsing, enable Obsidian mode with one flag during setup.",
+    markdownEyebrow: "OPTIONAL VISUAL LAYER",
+    markdownTitle: "Plain Markdown is truth; browse in Obsidian when you want.",
+    markdownDesc:
+      "Obsidian is never required. The core runs standalone on plain Markdown and SQLite so you can read, diff, and revert every note in Git. Pass --obsidian during init to add Graph View and Dashboard.md.",
     obsidianCmd: "exomind init --obsidian",
-    obsidianLegend: [
-      { label: "Rules.md (Pinned)", color: "#D4A359" },
-      { label: "Core.md", color: "#3B82F6" },
-      { label: "Threads.md", color: "#10B981" },
-      { label: "daily/ & knowledge/", color: "#9CA3AF" },
-    ],
+    copy: "Copy",
+    copied: "Copied",
+    treeTitle: ".exomind/<project>/ · Git-friendly local workspace",
+    treeCode: `.exomind/
+├── active.json            # Active project pointer (walks up parent dirs)
+└── orion-agent/
+    ├── profile.yaml       # Project profile and token budget config
+    ├── Core.md            # Agent identity and project scope
+    ├── Rules.md           # Pinned invariant constraints (ω=5.0)
+    ├── Last-Session.md    # Session-ID deduplicated handoff cards
+    ├── Threads.md         # Open work streams
+    ├── daily/             # Daily session logs (YYYY-MM-DD.md)
+    ├── receipts/          # Source-linked work receipts
+    ├── archive/           # Archived cards from compact and supersede
+    ├── memory.sqlite      # Local SQLite FTS5 (WAL) + causal index
+    └── .obsidian/         # Generated only when --obsidian is passed`,
   },
 } as const;
 
 export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
-  const [activeStep, setActiveStep] = useState(0);
+  const [copiedObsidian, setCopiedObsidian] = useState(false);
   const t = HOOK_COPY[lang];
-  const current = t.steps[activeStep];
+
+  const handleCopyObsidian = async () => {
+    try {
+      await navigator.clipboard.writeText(t.obsidianCmd);
+      setCopiedObsidian(true);
+      setTimeout(() => setCopiedObsidian(false), 1600);
+    } catch {
+      setCopiedObsidian(false);
+    }
+  };
 
   return (
     <section
+      id="lifecycle"
       aria-labelledby="exomind-hooks-title"
-      className="bg-[#FFFFFF] text-[#0A0B0E] py-24 lg:py-28 border-t border-[#E5E7EB]"
+      className="scroll-mt-16 bg-[#0B0D12] text-[#F9FAFB] py-20 lg:py-24 border-t border-white/[0.08]"
     >
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 space-y-14">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-10 space-y-14">
         {/* Header */}
         <div className="max-w-[700px]">
+          <p
+            className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#60A5FA] mb-3"
+            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+          >
+            {t.eyebrow}
+          </p>
           <h2
             id="exomind-hooks-title"
-            className="text-[clamp(1.95rem,4vw,3rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0A0B0E]"
+            className="text-[clamp(1.95rem,3.8vw,2.95rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#FFFFFF]"
           >
             {t.heading}
           </h2>
-          <p className="mt-4 text-[1rem] leading-[1.68] text-[#4B5563]">{t.sub}</p>
+          <p className="mt-3.5 text-[1rem] leading-[1.68] text-[#A1A7B3]">{t.sub}</p>
         </div>
 
-        {/* Interactive 4-Step Animated Hook Conduit Flow */}
-        <div className="space-y-6">
-          {/* Desktop Animated Conduit SVG */}
-          <div className="hidden lg:block px-12" aria-hidden="true">
-            <svg viewBox="0 0 960 32" className="w-full h-8 overflow-visible">
-              <line
-                x1="20"
-                y1="16"
-                x2="940"
-                y2="16"
-                stroke="#E5E7EB"
-                strokeWidth="2"
-              />
-              <motion.line
-                x1="20"
-                y1="16"
-                x2={20 + (activeStep / 3) * 920}
-                y2="16"
-                stroke={current.color}
-                strokeWidth="2.5"
-                animate={{ x2: 20 + (activeStep / 3) * 920 }}
-                transition={{ type: "spring", stiffness: 260, damping: 28 }}
-              />
-              {[0, 1, 2, 3].map((i) => {
-                const cx = 20 + (i / 3) * 920;
-                const reached = i <= activeStep;
-                return (
-                  <circle
-                    key={i}
-                    cx={cx}
-                    cy="16"
-                    r={i === activeStep ? 6.5 : 4.5}
-                    fill={reached ? current.color : "#FFFFFF"}
-                    stroke={reached ? current.color : "#D1D5DB"}
-                    strokeWidth="2"
-                  />
-                );
-              })}
-            </svg>
-          </div>
-
-          {/* 4 Interactive Step Tiles */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.steps.map((step, idx) => {
-              const isActive = idx === activeStep;
-              return (
-                <motion.button
-                  key={step.num}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  onMouseEnter={() => setActiveStep(idx)}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                  className={`text-left rounded-[10px] p-5 border transition-colors cursor-pointer flex flex-col justify-between gap-4 ${
-                    isActive
-                      ? "bg-[#0A0B0E] text-[#FFFFFF] border-[#0A0B0E]"
-                      : "bg-[#F9FAFB] text-[#0A0B0E] border-[#E5E7EB] hover:border-[#D1D5DB]"
-                  }`}
-                >
-                  <div className="space-y-2">
-                    <div
-                      className="text-[0.72rem] font-bold"
-                      style={{
-                        color: step.color,
-                        fontFamily: "var(--font-exomind-mono), monospace",
-                      }}
-                    >
-                      {step.num}
-                    </div>
-                    <h3 className="text-[1.02rem] font-bold tracking-[-0.02em]">
-                      {step.title}
-                    </h3>
-                    <p
-                      className={`text-[0.84rem] leading-[1.6] m-0 ${
-                        isActive ? "text-[#D1D5DB]" : "text-[#4B5563]"
-                      }`}
-                    >
-                      {step.desc}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-current/10">
-                    {step.files.map((f) => (
-                      <span
-                        key={f}
-                        className={`text-[0.68rem] px-2 py-0.5 rounded-[4px] ${
-                          isActive
-                            ? "bg-white/[0.1] text-[#E5E7EB]"
-                            : "bg-[#FFFFFF] border border-[#E5E7EB] text-[#4B5563]"
-                        }`}
-                        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-                      >
-                        {f}
-                      </span>
-                    ))}
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Optional Obsidian Vault Showcase Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[12px] overflow-hidden bg-[#0A0B0E] text-[#F9FAFB] border border-[#1F2937] grid grid-cols-1 lg:grid-cols-12"
-        >
-          <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.06em] text-[#34D399]">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>{t.obsidianBadge}</span>
+        {/* 4-Stage Architectural Pipeline Ledger (clean hairline dividers, zero jumpy hover swaps) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/[0.1] rounded-[8px] overflow-hidden bg-[#11141C]">
+          {t.stages.map((stage, idx) => (
+            <div
+              key={stage.num}
+              className={`p-6 flex flex-col justify-between gap-5 ${
+                idx > 0 ? "border-t md:border-t-0 border-white/[0.08]" : ""
+              } ${idx % 2 === 1 ? "md:border-l border-white/[0.08]" : ""} ${
+                idx >= 2 ? "md:border-t lg:border-t-0 border-white/[0.08]" : ""
+              } ${idx > 0 ? "lg:border-l lg:border-white/[0.08]" : ""}`}
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-[0.72rem] font-bold text-[#D4A359]"
+                    style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                  >
+                    {stage.num}
+                  </span>
+                  <code
+                    className="text-[0.68rem] text-[#60A5FA] truncate"
+                    style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                  >
+                    {stage.cmd}
+                  </code>
+                </div>
+                <h3 className="text-[1.02rem] font-bold tracking-[-0.02em] text-[#FFFFFF]">
+                  {stage.title}
+                </h3>
+                <p className="text-[0.84rem] leading-[1.62] text-[#A1A7B3] m-0">
+                  {stage.desc}
+                </p>
               </div>
-              <h3 className="text-[1.5rem] sm:text-[1.75rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#FFFFFF]">
-                {t.obsidianTitle}
+
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.08]">
+                {stage.files.map((f) => (
+                  <span
+                    key={f}
+                    className="text-[0.68rem] px-2 py-0.5 rounded-[4px] bg-white/[0.05] border border-white/[0.08] text-[#D1D5DB]"
+                    style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Plain Markdown Tree + Optional Obsidian Layer (replaces fake 5-circle SVG & Sparkles) */}
+        <div className="rounded-[10px] overflow-hidden bg-[#11141C] border border-white/[0.1] grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <p
+                className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#D4A359] m-0"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
+                {t.markdownEyebrow}
+              </p>
+              <h3 className="text-[1.45rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#FFFFFF]">
+                {t.markdownTitle}
               </h3>
-              <p className="text-[0.92rem] leading-[1.68] text-[#D1D5DB] m-0">
-                {t.obsidianDesc}
+              <p className="text-[0.92rem] leading-[1.68] text-[#A1A7B3] m-0">
+                {t.markdownDesc}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <code
-                className="inline-flex items-center gap-2 bg-[#141720] border border-white/[0.12] px-3.5 py-2 rounded-[6px] text-[0.8rem] text-[#F9FAFB]"
+              <div
+                className="inline-flex items-center justify-between gap-3 bg-[#080A0F] border border-white/[0.12] px-3.5 py-2 rounded-[6px] text-[0.78rem] text-[#F9FAFB]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                <FolderGit2 className="h-3.5 w-3.5 text-[#D4A359]" />
-                <span>$ {t.obsidianCmd}</span>
-              </code>
-              <span className="inline-flex items-center gap-1.5 text-[0.76rem] text-[#9CA3AF]">
-                <Layers className="h-3.5 w-3.5 text-[#60A5FA]" />
-                <span>.obsidian/graph.json + [[wikilinks]]</span>
-              </span>
+                <div>
+                  <span className="text-[#60A5FA] mr-1.5">$</span>
+                  <code>{t.obsidianCmd}</code>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyObsidian}
+                  aria-label="Copy obsidian init command"
+                  className="inline-flex items-center gap-1 text-[0.7rem] text-[#D1D5DB] hover:text-[#FFFFFF] px-2 py-0.5 rounded-[4px] bg-white/[0.06] hover:bg-white/[0.12] transition-colors cursor-pointer"
+                >
+                  {copiedObsidian ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#34D399]" />
+                      <span className="text-[#34D399]">{t.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      <span>{t.copy}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Animated Dark Graph View Preview */}
-          <div className="lg:col-span-5 bg-[#06070A] border-t lg:border-t-0 lg:border-l border-white/[0.08] p-6 flex flex-col justify-between gap-4">
+          {/* Authentic Monospace Workspace Directory Tree */}
+          <div className="lg:col-span-6 bg-[#080A0F] border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col">
             <div
-              className="flex items-center justify-between text-[0.7rem] text-[#9CA3AF]"
+              className="flex items-center gap-2 px-5 py-3 bg-[#0E1118] border-b border-white/[0.08] text-[0.72rem] text-[#A1A7B3]"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#D4A359]" />
-                <span>OBSIDIAN GRAPH PREVIEW</span>
-              </span>
-              <span>OPTIONAL</span>
+              <FolderTree className="h-3.5 w-3.5 text-[#D4A359] shrink-0" />
+              <span className="truncate">{t.treeTitle}</span>
             </div>
-
-            <svg
-              viewBox="0 0 360 190"
-              className="w-full h-auto block"
-              role="img"
-              aria-label="Optional Obsidian Graph View showing linked ExoMind companion notes"
+            <pre
+              className="m-0 p-5 text-[0.74rem] leading-[1.68] text-[#D1D5DB] overflow-x-auto flex-1"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
-              {/* Edges */}
-              {[
-                [180, 95, 76, 48],
-                [180, 95, 286, 52],
-                [180, 95, 84, 148],
-                [180, 95, 282, 146],
-                [76, 48, 286, 52],
-                [84, 148, 282, 146],
-              ].map(([x1, y1, x2, y2], idx) => (
-                <line
-                  key={idx}
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke="rgba(255,255,255,0.14)"
-                  strokeWidth="1.2"
-                />
-              ))}
-
-              {/* Center Hub: Dashboard.md */}
-              <circle cx="180" cy="95" r="10" fill="#3B82F6" />
-              <text
-                x="180"
-                y="120"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontSize="9.5"
-                fontFamily="var(--font-exomind-mono), monospace"
-              >
-                Dashboard.md
-              </text>
-
-              {/* Rules.md (Gold) */}
-              <circle cx="76" cy="48" r="8" fill="#D4A359" />
-              <text
-                x="76"
-                y="32"
-                textAnchor="middle"
-                fill="#D4A359"
-                fontSize="9"
-                fontFamily="var(--font-exomind-mono), monospace"
-              >
-                Rules.md
-              </text>
-
-              {/* Core.md (Blue) */}
-              <circle cx="286" cy="52" r="7" fill="#60A5FA" />
-              <text
-                x="286"
-                y="36"
-                textAnchor="middle"
-                fill="#93C5FD"
-                fontSize="9"
-                fontFamily="var(--font-exomind-mono), monospace"
-              >
-                Core.md
-              </text>
-
-              {/* Threads.md (Emerald) */}
-              <circle cx="84" cy="148" r="7" fill="#10B981" />
-              <text
-                x="84"
-                y="170"
-                textAnchor="middle"
-                fill="#34D399"
-                fontSize="9"
-                fontFamily="var(--font-exomind-mono), monospace"
-              >
-                Threads.md
-              </text>
-
-              {/* daily/ & knowledge/ */}
-              <circle cx="282" cy="146" r="6.5" fill="#9CA3AF" />
-              <text
-                x="282"
-                y="168"
-                textAnchor="middle"
-                fill="#D1D5DB"
-                fontSize="9"
-                fontFamily="var(--font-exomind-mono), monospace"
-              >
-                daily/ · knowledge/
-              </text>
-            </svg>
-
-            <div className="flex flex-wrap gap-3 text-[0.68rem] text-[#9CA3AF]">
-              {t.obsidianLegend.map((item) => (
-                <span key={item.label} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <span>{item.label}</span>
-                </span>
-              ))}
-            </div>
+              <code>{t.treeCode}</code>
+            </pre>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

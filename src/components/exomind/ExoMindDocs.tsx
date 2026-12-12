@@ -28,9 +28,9 @@ function CodeBlock({
   };
 
   return (
-    <div className="rounded-[8px] overflow-hidden border border-[#1F2937] bg-[#0A0B0E] my-4">
+    <div className="rounded-[8px] overflow-hidden border border-[#1F2430] bg-[#0B0D12] my-4">
       <div
-        className="flex items-center justify-between px-4 py-2 bg-[#11131A] border-b border-white/[0.08] text-[0.72rem] text-[#9CA3AF]"
+        className="flex items-center justify-between px-4 py-2 bg-[#11141C] border-b border-white/[0.08] text-[0.72rem] text-[#9CA3AF]"
         style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
       >
         <span>{label ?? "shell"}</span>
@@ -75,34 +75,30 @@ const BIBTEX = `@inproceedings{yildiz2026exomind,
 const INSTALL_TABS = [
   { key: "pip", label: "pip", cmd: "pip install exomind" },
   { key: "uv", label: "uv", cmd: "uv pip install exomind" },
-  {
-    key: "github",
-    label: "GitHub",
-    cmd: "pip install git+https://github.com/cemyildizcy/exomind.git",
-  },
+  { key: "dense", label: "pip[dense]", cmd: 'pip install "exomind[dense]"' },
   {
     key: "dev",
     label: "Dev",
-    cmd: 'git clone https://github.com/cemyildizcy/exomind.git && uv pip install -e ".[dev]"',
+    cmd: 'git clone https://github.com/cemyildizcy/exomind.git && uv pip install -e ".[dev,research]"',
   },
 ] as const;
 
 const DOCS_NAV = {
   tr: [
-    { id: "ten-minutes", label: "1. 10 Dakikada ExoMind", keywords: "kurulum quickstart pip uv init demo" },
-    { id: "when-to-use", label: "2. Ne Zaman ExoMind?", keywords: "karşılaştırma vector rag sliding window fark" },
-    { id: "cli", label: "3. CLI Referansı", keywords: "init status remember recall demo info komut" },
-    { id: "python", label: "4. Python SDK & Veri Yapıları", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Hafıza Yapısı & Gotchas", keywords: "exomind rules core goals sqlite windows utf-8" },
-    { id: "release", label: "6. Sürüm Notları, Lisans & Atıf", keywords: "v1.0 mit bibtex pdf katkı" },
+    { id: "quickstart", label: "1. Hızlı Kurulum", keywords: "kurulum quickstart pip uv init mcp hooks" },
+    { id: "when-to-use", label: "2. Mimari Karşılaştırma", keywords: "karşılaştırma vector rag sliding window fark" },
+    { id: "cli", label: "3. CLI & MCP Referansı", keywords: "init mcp hooks list inspect supersede forget sync doctor compact remember recall" },
+    { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
+    { id: "workspace", label: "5. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite obsidian windows utf-8" },
+    { id: "release", label: "6. Sürüm v0.3.0, Lisans & Atıf", keywords: "v0.3.0 mit bibtex pdf katkı" },
   ],
   en: [
-    { id: "ten-minutes", label: "1. 10 Minutes to ExoMind", keywords: "install quickstart pip uv init demo" },
-    { id: "when-to-use", label: "2. When to Use ExoMind?", keywords: "comparison vector rag sliding window" },
-    { id: "cli", label: "3. CLI Reference", keywords: "init status remember recall demo info commands" },
-    { id: "python", label: "4. Python SDK & Data Types", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Workspace Layout & Gotchas", keywords: "exomind rules core goals sqlite windows utf-8" },
-    { id: "release", label: "6. Release Notes, License & Cite", keywords: "v1.0 mit bibtex pdf contribute" },
+    { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv init mcp hooks" },
+    { id: "when-to-use", label: "2. Architecture Comparison", keywords: "comparison vector rag sliding window" },
+    { id: "cli", label: "3. CLI & MCP Reference", keywords: "init mcp hooks list inspect supersede forget sync doctor compact remember recall" },
+    { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
+    { id: "workspace", label: "5. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite obsidian windows utf-8" },
+    { id: "release", label: "6. Release v0.3.0, License & Cite", keywords: "v0.3.0 mit bibtex pdf contribute" },
   ],
 } as const;
 
@@ -135,15 +131,149 @@ export function ExoMindDocs() {
     }
   };
 
+  const walkthroughCode =
+    lang === "tr"
+      ? `# 1. 6 adımlık sihirbazla .exomind/<proje>/ alanını oluştur
+exomind init
+
+# 2. Sabit bir kural ve bir karar notu kaydet
+exomind remember "Üretimde daima PostgreSQL kullan, asla SQLite kullanma." --rule
+exomind remember "PgBouncer bağlantı havuzu testi 19.8 ms ortalama gecikme verdi."
+
+# 3. Kurulu ajanları algıla, yerel kancaları ve native stdio MCP sunucusunu bağla
+exomind hooks install --auto --mcp
+
+# 4. 1000 token bütçesi içinde üç eksenli skoruyla hatırlama sorgusu çalıştır
+exomind recall "Üretim veritabanı olarak ne seçmeliyiz?"
+
+# 5. Kuralları listele, gerektiğinde supersede ile güncelle veya senkronize et
+exomind list --tier rule
+exomind sync
+exomind doctor --fix`
+      : `# 1. Initialize .exomind/<project>/ with the 6-step wizard
+exomind init
+
+# 2. Pin an invariant rule and record a technical decision
+exomind remember "Always use PostgreSQL in production; never use SQLite." --rule
+exomind remember "PgBouncer pooling benchmark measured 19.8 ms mean query latency."
+
+# 3. Auto-detect installed agents and wire hooks + native stdio MCP
+exomind hooks install --auto --mcp
+
+# 4. Run a budgeted recall with three-axis score attribution
+exomind recall "Which database should we use in production?"
+
+# 5. Inspect rules, reconcile manual Markdown edits, and run health checks
+exomind list --tier rule
+exomind sync
+exomind doctor --fix`;
+
+  const pythonSdkCode =
+    lang === "tr"
+      ? `from exomind import (
+    ExoMindProfile,
+    init_exomind_workspace,
+    create_offline_pipeline,
+    GateDecision,
+)
+
+profile = ExoMindProfile(
+    language="tr",
+    user_name="Cem",
+    project_name="Orion Agent",
+    rules=["Üretimde daima PostgreSQL kullan, asla SQLite kullanma."],
+)
+ws = init_exomind_workspace(profile)
+
+pipeline = create_offline_pipeline(arm="arm4", token_budget=1000)
+decision: GateDecision = pipeline.query("Üretimde hangi DB kullanılmalı?", current_turn=12)
+
+for card in decision.selected_cards:
+    print(card.tier, card.score, card.content)`
+      : `from exomind import (
+    ExoMindProfile,
+    init_exomind_workspace,
+    create_offline_pipeline,
+    GateDecision,
+)
+
+profile = ExoMindProfile(
+    language="en",
+    user_name="Cem",
+    project_name="Orion Agent",
+    rules=["Always use PostgreSQL in production; never use SQLite."],
+)
+ws = init_exomind_workspace(profile)
+
+pipeline = create_offline_pipeline(arm="arm4", token_budget=1000)
+decision: GateDecision = pipeline.query("Which database is required in production?", current_turn=12)
+
+for card in decision.selected_cards:
+    print(card.tier, card.score, card.content)`;
+
+  const pythonBackendCode =
+    lang === "tr"
+      ? `from exomind import OllamaLlamaCppBackend, HuggingFaceNF4Backend
+
+# Yerel Ollama modeli (llama3:8b, qwen2.5:7b vb.)
+backend = OllamaLlamaCppBackend(model_name="llama3:8b")
+
+# Veya 4-bit NF4 yerel HuggingFace GPU modeli (exomind[dense] ile)
+# backend = HuggingFaceNF4Backend(model_id="meta-llama/Meta-Llama-3-8B-Instruct")`
+      : `from exomind import OllamaLlamaCppBackend, HuggingFaceNF4Backend
+
+# Local Ollama backend (llama3:8b, qwen2.5:7b, etc.)
+backend = OllamaLlamaCppBackend(model_name="llama3:8b")
+
+# Or 4-bit NF4 local HuggingFace GPU backend (requires exomind[dense])
+# backend = HuggingFaceNF4Backend(model_id="meta-llama/Meta-Llama-3-8B-Instruct")`;
+
+  const workspaceTreeCode =
+    lang === "tr"
+      ? `.exomind/
+├── active.json            # Aktif proje işaretçisi (üst dizin araması destekli)
+└── orion-agent/
+    ├── profile.yaml       # Proje profili ve bütçe ayarları
+    ├── Core.md            # Ajan kimliği ve proje bağlamı
+    ├── Rules.md           # Sabit değişmez kurallar (zaman bozunmasından muaf)
+    ├── Goals.md           # Proje hedefleri
+    ├── Last-Session.md    # Oturum kimliğiyle tekilleştirilmiş devir kartları
+    ├── Threads.md         # Açık iş başlıkları
+    ├── Journal.md         # Kilometre taşı günlüğü
+    ├── daily/             # Otomatik günlük oturum logları (YYYY-MM-DD.md)
+    ├── knowledge/         # Derlenmiş bilgi notları (index.md + concepts/)
+    ├── receipts/          # Kaynak bağlantılı iş fişleri
+    ├── archive/           # compact ve supersede ile arşivlenen eski kayıtlar
+    ├── cards/             # Markdown bellek kartları
+    ├── memory.sqlite      # Yerel SQLite FTS5 (WAL) + nedensel indeks
+    └── .obsidian/         # İsteğe bağlı: --obsidian ile Graph View + Dashboard.md`
+      : `.exomind/
+├── active.json            # Active project pointer (supports parent-dir lookup)
+└── orion-agent/
+    ├── profile.yaml       # Project profile and token budget settings
+    ├── Core.md            # Agent identity and repository scope
+    ├── Rules.md           # Pinned invariant rules (exempt from decay)
+    ├── Goals.md           # Project milestones
+    ├── Last-Session.md    # Session-ID deduplicated handoff cards
+    ├── Threads.md         # Open work streams
+    ├── Journal.md         # Milestone journal
+    ├── daily/             # Daily session logs (YYYY-MM-DD.md)
+    ├── knowledge/         # Synthesized knowledge notes (index.md + concepts/)
+    ├── receipts/          # Source-linked work receipts
+    ├── archive/           # Archived cards from compact and supersede
+    ├── cards/             # Plain Markdown memory cards
+    ├── memory.sqlite      # Local SQLite FTS5 (WAL) + causal index
+    └── .obsidian/         # Optional: generated only via --obsidian`;
+
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0A0B0E] overflow-x-clip">
-      {/* Sticky Clean Light Docs Header */}
-      <header className="sticky top-0 z-40 h-14 bg-[#FFFFFF] border-b border-[#E5E7EB]">
+    <div lang={lang} className="min-h-screen bg-[#FFFFFF] text-[#0B0D12] overflow-x-clip">
+      {/* Sticky Clean Architectural Docs Header */}
+      <header className="sticky top-0 z-40 h-14 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E5E7EB]">
         <div className="mx-auto max-w-[1220px] h-full px-4 sm:px-10 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link
               href="/exomind"
-              className="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#4B5563] hover:text-[#0A0B0E] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#4B5563] hover:text-[#0B0D12] transition-colors shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>ExoMind</span>
@@ -151,14 +281,14 @@ export function ExoMindDocs() {
             <span className="h-4 w-[1px] bg-[#E5E7EB] shrink-0" />
             <div className="inline-flex items-center gap-2 min-w-0">
               <ExoMindMark size={20} tone="light" showWordmark={false} />
-              <span className="text-[0.84rem] sm:text-[0.88rem] font-bold text-[#0A0B0E] truncate">
+              <span className="text-[0.84rem] sm:text-[0.88rem] font-bold text-[#0B0D12] truncate">
                 {lang === "tr" ? "Dokümantasyon" : "Documentation"}
               </span>
               <span
-                className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
+                className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.2.0
+                v0.3.0
               </span>
             </div>
           </div>
@@ -176,17 +306,17 @@ export function ExoMindDocs() {
             <div
               role="group"
               aria-label="Language switch"
-              className="inline-flex items-center rounded-full p-0.5 bg-[#F3F4F6] border border-[#E5E7EB]"
+              className="inline-flex items-center rounded-[6px] p-0.5 bg-[#F3F4F6] border border-[#E5E7EB]"
             >
               {(["tr", "en"] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLang(code)}
-                  className={`text-[0.68rem] font-bold uppercase px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
+                  className={`text-[0.68rem] font-bold uppercase px-2.5 py-0.5 rounded-[4px] transition-colors cursor-pointer ${
                     lang === code
-                      ? "bg-[#0A0B0E] text-[#FFFFFF]"
-                      : "text-[#6B7280] hover:text-[#0A0B0E]"
+                      ? "bg-[#0B0D12] text-[#FFFFFF]"
+                      : "text-[#6B7280] hover:text-[#0B0D12]"
                   }`}
                 >
                   {code}
@@ -207,7 +337,7 @@ export function ExoMindDocs() {
               <span>{lang === "tr" ? "Kütüphane Rehberi" : "Library Reference"}</span>
             </div>
 
-            {/* Instant Search / Filter Input */}
+            {/* Instant Search / Filter Input (single crisp cobalt focus ring, zero double border) */}
             <div className="relative">
               <Search className="h-3.5 w-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -216,16 +346,19 @@ export function ExoMindDocs() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={lang === "tr" ? "Dokümanlarda ara..." : "Filter sections..."}
                 aria-label={lang === "tr" ? "Dokümanlarda ara" : "Filter documentation sections"}
-                className="w-full pl-8 pr-3 py-2 text-[0.8rem] bg-[#F9FAFB] border border-[#E5E7EB] rounded-[6px] text-[#0A0B0E] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
+                className="w-full pl-8 pr-3 py-2 text-[0.8rem] bg-[#F8F9FB] border border-[#E5E7EB] rounded-[6px] text-[#0B0D12] placeholder:text-[#9CA3AF] focus:outline-none focus-visible:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25"
               />
             </div>
 
-            <nav aria-label="Documentation sections" className="flex flex-row lg:flex-col flex-wrap gap-1">
+            <nav
+              aria-label="Documentation sections"
+              className="flex flex-row lg:flex-col flex-wrap gap-1"
+            >
               {filteredNav.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="px-3 py-2 rounded-[6px] text-[0.84rem] font-semibold text-[#4B5563] hover:text-[#0A0B0E] hover:bg-[#F3F4F6] transition-colors"
+                  className="px-3 py-2 rounded-[6px] text-[0.84rem] font-semibold text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#F3F4F6] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -242,7 +375,7 @@ export function ExoMindDocs() {
                 href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#B45309] hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#8C6220] hover:underline"
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>{lang === "tr" ? "IEEE Bildiri (PDF)" : "IEEE Paper (PDF)"}</span>
@@ -252,41 +385,57 @@ export function ExoMindDocs() {
         </aside>
 
         {/* Documentation Article */}
-        <main className="lg:col-span-9 min-w-0 w-full max-w-[800px] space-y-16">
+        <main className="lg:col-span-9 min-w-0 w-full max-w-[820px] space-y-16">
           {/* Intro */}
           <div className="space-y-3 border-b border-[#E5E7EB] pb-8">
-            <h1 className="text-[clamp(2rem,4vw,2.9rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-[#0A0B0E]">
+            <h1 className="text-[clamp(2rem,4vw,2.85rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-[#0B0D12]">
               {lang === "tr" ? "ExoMind Dokümantasyonu" : "ExoMind Documentation"}
             </h1>
-            <p className="text-[1.02rem] leading-[1.7] text-[#4B5563]">
+            <p className="text-[1rem] leading-[1.7] text-[#4B5563] m-0">
               {lang === "tr"
-                ? "ExoMind, yapay zekâ ajanlarına kalıcı, bütçe kontrollü ve açıklanabilir hafıza kazandıran açık kaynaklı bir Python kütüphanesi ve CLI aracıdır. Python 3.11+ üzerinde ek sunucu gerektirmeden yerel olarak çalışır."
-                : "ExoMind is an open-source Python library and CLI that gives AI agents persistent, token-budgeted, explainable memory. Runs locally on Python 3.11+ with zero external infrastructure."}
+                ? "Yerel kurulum, CLI komutları, native stdio MCP sunucusu, kanca yaşam döngüsü, Python SDK ve düz Markdown çalışma alanı dosya düzeni."
+                : "Local setup, CLI commands, native stdio MCP server, agent lifecycle hooks, Python SDK, and plain Markdown workspace layout."}
             </p>
           </div>
 
-          {/* 1. 10 MINUTES TO EXOMIND */}
-          <section id="ten-minutes" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
-              {lang === "tr" ? "1. 10 Dakikada ExoMind" : "1. 10 Minutes to ExoMind"}
+          {/* 1. QUICKSTART */}
+          <section id="quickstart" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr" ? "1. Hızlı Kurulum" : "1. Local Quickstart"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
-              {lang === "tr"
-                ? "Paketi kurun, proje çalışma alanını başlatın, bir kural kilitleyin ve ilk bütçeli hatırlama sorgunuzu çalıştırın:"
-                : "Install the package, initialize your project workspace, pin an invariant rule, and run your first budgeted recall:"}
+              {lang === "tr" ? (
+                <>
+                  ExoMind v0.3.0 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
+                  Yoğun vektör gömme (
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    bge-m3
+                  </code>{" "}
+                  + FAISS) veya NLP ekleri isteğe bağlı olarak kurulabilir:
+                </>
+              ) : (
+                <>
+                  The ExoMind v0.3.0 core install is under 50 MB with zero external database
+                  servers. Dense embedding (
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    bge-m3
+                  </code>{" "}
+                  + FAISS) and NLP extras are opt-in:
+                </>
+              )}
             </p>
 
-            {/* 4-Pill Install Command Switcher */}
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F3F4F6] border border-[#E5E7EB]">
+            {/* 4-Tab Install Switcher */}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[6px] bg-[#F3F4F6] border border-[#E5E7EB]">
               {INSTALL_TABS.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setInstallKey(tab.key)}
-                  className={`px-3.5 py-1 rounded-full text-[0.74rem] font-bold transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-[4px] text-[0.74rem] font-bold transition-colors cursor-pointer ${
                     installKey === tab.key
-                      ? "bg-[#0A0B0E] text-[#FFFFFF]"
-                      : "text-[#4B5563] hover:text-[#0A0B0E]"
+                      ? "bg-[#0B0D12] text-[#FFFFFF]"
+                      : "text-[#4B5563] hover:text-[#0B0D12]"
                   }`}
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
@@ -299,108 +448,97 @@ export function ExoMindDocs() {
 
             <CodeBlock
               lang={lang}
-              label="end-to-end 5-step walkthrough"
-              code={`# 1. 5 soruluk sihirbazla .exomind/<proje>/ alanını oluştur
-exomind init
-
-# 2. Sabit bir kural ve geçici bir not kaydet
-exomind remember "Üretimde daima PostgreSQL kullan, asla SQLite kullanma."
-exomind remember "PgBouncer bağlantı havuzu testi 19.8 ms ortalama gecikme verdi."
-
-# 3. 1000 token bütçesi içinde en alakalı anıları açıklamasıyla çek
-exomind recall "Üretim veritabanı olarak ne seçmeliyiz?"
-
-# 4. Yerleşik uçtan uca demoyu gör
-exomind demo`}
+              label={lang === "tr" ? "uçtan uca yerel akış" : "end-to-end local walkthrough"}
+              code={walkthroughCode}
             />
 
             <div className="pt-2 space-y-2">
-              <h3 className="text-[1.15rem] font-extrabold tracking-[-0.02em] text-[#0A0B0E]">
+              <h3 className="text-[1.12rem] font-extrabold tracking-[-0.02em] text-[#0B0D12]">
                 {lang === "tr"
-                  ? "Tek Promptla Ajanına Kurdur (Claude Code / Codex / Hermes / OpenCode)"
-                  : "Install with One Prompt in Your AI Agent"}
+                  ? "Tek Promptla Ajanına Kurdur (Claude Code / Codex / Cursor / OpenCode / Hermes / Antigravity)"
+                  : "Install with One Prompt in Your Coding Agent"}
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki tek promptu ajanına yapıştır; kurulumu, .exomind/ kurulumunu ve CLAUDE.md / AGENTS.md bağlantısını kendisi tamamlasın:"
-                  : "Paste this single prompt into your coding agent to install ExoMind, initialize .exomind/, and wire CLAUDE.md / AGENTS.md automatically:"}
+                  ? "Aşağıdaki promptu ajanına yapıştır; paketi kursun, .exomind/ alanını başlatsın, kancalar + native MCP sunucusunu bağlasın ve exomind doctor ile doğrulasın:"
+                  : "Paste this prompt into your coding agent to install ExoMind v0.3.0, initialize .exomind/, wire hooks + native MCP, and verify with exomind doctor:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `Bu projeye ExoMind'ı kalıcı bilişsel bellek olarak kur ve bağla:
-1. Terminalde \`pip install exomind\` çalıştır.
-2. \`exomind init\` ile \`.exomind/<proje>/\` alanını oluştur ve sabit kurallarımızı \`Rules.md\` dosyasına kilitle.
-3. Ajan talimat dosyasına (CLAUDE.md / AGENTS.md) her oturum başında \`exomind recall\` çağırma ve önemli kararları \`exomind remember\` ile kaydetme kuralını ekle.`
-                    : `Install and wire ExoMind as persistent cognitive memory for this project:
-1. Run \`pip install exomind\` in the terminal.
-2. Initialize \`.exomind/<project>/\` with \`exomind init\` and pin our invariant rules in \`Rules.md\`.
-3. Update the agent instruction file (CLAUDE.md / AGENTS.md) to run \`exomind recall\` at session start and persist key decisions via \`exomind remember\`.`
+                    ? `Bu projeye ExoMind v0.3.0 yerel belleğini, kancalarını ve native MCP sunucusunu kur:
+1. Terminalde \`pip install -U exomind\` çalıştır.
+2. Proje kökünde \`exomind init\` çalıştır ve değişmez kurallarımızı \`Rules.md\` dosyasına sabitle.
+3. \`exomind hooks install --auto --mcp\` ile yerel kancaları ve native stdio MCP sunucusunu bağla, ardından \`exomind doctor\` ile doğrula.`
+                    : `Install and wire ExoMind v0.3.0 local memory, hooks, and native MCP server for this repository:
+1. Run \`pip install -U exomind\` in the terminal.
+2. Run \`exomind init\` in the project root and pin our invariant rules in \`Rules.md\`.
+3. Run \`exomind hooks install --auto --mcp\` to wire local lifecycle hooks and the stdio MCP server, then verify with \`exomind doctor\`.`
                 }
               />
             </div>
           </section>
 
-          {/* 2. WHEN TO USE EXOMIND */}
-          <section id="when-to-use" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
-              {lang === "tr" ? "2. Ne Zaman ExoMind Kullanmalıyım?" : "2. When to Use ExoMind?"}
+          {/* 2. ARCHITECTURE COMPARISON */}
+          <section id="when-to-use" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr" ? "2. Mimari Karşılaştırma" : "2. Architecture Comparison"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
-                ? "Kısa tek seferlik sohbetlerde standart bağlam yeterlidir. Ancak haftalarca süren proje ve ajan akışlarında fark hızla büyür:"
-                : "For short one-off chats, a raw prompt is fine. For multi-session agents and long-horizon projects, memory structure matters:"}
+                ? "Tek seferlik kısa sohbetlerde ham bağlam yeterlidir. Haftalarca süren çok oturumlu kodlama akışlarında bellek yapısı belirleyici olur:"
+                : "Raw context windows work for short one-off chats. Across multi-session coding workflows, explicit memory mechanics matter:"}
             </p>
             <div className="border border-[#E5E7EB] rounded-[8px] overflow-x-auto">
               <table className="w-full text-left border-collapse text-[0.84rem] min-w-[600px]">
                 <thead>
-                  <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#4B5563]">
+                  <tr className="bg-[#F8F9FB] border-b border-[#E5E7EB] text-[#4B5563]">
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Özellik" : "Capability"}</th>
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Kayan Pencere" : "Sliding Window"}</th>
                     <th className="py-3 px-4 font-bold">Vector RAG</th>
-                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind</th>
+                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.3.0</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
                   {[
                     [
                       lang === "tr" ? "Uzun sohbet hatırlama" : "Long-horizon recall",
-                      lang === "tr" ? "Eski mesajlar silinir" : "Old turns dropped",
+                      lang === "tr" ? "Eski mesajlar düşer" : "Old turns dropped",
                       lang === "tr" ? "Orta (tek adım)" : "Moderate (single-hop)",
-                      lang === "tr" ? "Yüksek (+18.8 MRR)" : "High (+18.8 MRR)",
+                      lang === "tr" ? "Yüksek (+0.1876 MRR)" : "High (+0.1876 MRR)",
                     ],
                     [
-                      lang === "tr" ? "Gereksiz sohbeti ayıklama" : "Noise attenuation",
-                      lang === "tr" ? "Sadece süreye göre keser" : "Hard cutoff only",
+                      lang === "tr" ? "Gürültü süzme" : "Noise attenuation",
+                      lang === "tr" ? "Yalnızca sabit kesme" : "Hard cutoff only",
                       lang === "tr" ? "Eski gürültü geri gelir" : "Old noise resurfaces",
-                      lang === "tr" ? "Doğal zaman + pekiştirme" : "Natural decay + reinforcement",
+                      lang === "tr" ? "Saat tabanlı Ebbinghaus + pekiştirme" : "Wall-clock Ebbinghaus + reinforcement",
                     ],
                     [
-                      lang === "tr" ? "Koyduğun kuralları koruma" : "Invariant rule lock",
-                      lang === "tr" ? "Hayır" : "No",
-                      lang === "tr" ? "Hayır" : "No",
-                      lang === "tr" ? "Korumalı kural şeridi" : "Protected pinned rule lane",
-                    ],
-                    [
-                      lang === "tr" ? "Token bütçesi kontrolü" : "Strict token budget",
-                      lang === "tr" ? "Evet" : "Yes",
-                      lang === "tr" ? "Kısmi (top-k)" : "Approximate (top-k)",
-                      lang === "tr" ? "Kesin (0 ihlal, %94.8 tasarruf)" : "Strict (0 violations, 94.8% TCR)",
-                    ],
-                    [
-                      lang === "tr" ? "Seçim açıklaması" : "Explainable selection",
+                      lang === "tr" ? "Değişmez kural koruması" : "Invariant rule lane",
                       lang === "tr" ? "Yok" : "None",
-                      lang === "tr" ? "Sadece benzerlik skoru" : "Cosine score only",
-                      lang === "tr" ? "3 eksenli şeffaf paylar" : "3-axis transparent attribution",
+                      lang === "tr" ? "Yok" : "None",
+                      lang === "tr" ? "Sabit Rules.md şeridi + supersede" : "Pinned Rules.md lane + supersede",
+                    ],
+                    [
+                      lang === "tr" ? "Token bütçesi" : "Token budget",
+                      lang === "tr" ? "Sabit" : "Fixed",
+                      lang === "tr" ? "Yaklaşık (top-k)" : "Approximate (top-k)",
+                      lang === "tr" ? "Kesin (0 ihlal, %94.77 LoCoMo TCR)" : "Strict (0 violations, 94.77% LoCoMo TCR)",
+                    ],
+                    [
+                      lang === "tr" ? "Seçim açıklaması" : "Recall explainability",
+                      lang === "tr" ? "Yok" : "None",
+                      lang === "tr" ? "Yalnızca kosinüs skoru" : "Cosine score only",
+                      lang === "tr" ? "3 eksenli η katkı payları" : "3-axis η score breakdown",
                     ],
                   ].map(([feat, sw, rag, exo]) => (
                     <tr key={feat}>
-                      <td className="py-3 px-4 font-semibold text-[#0A0B0E]">{feat}</td>
+                      <td className="py-3 px-4 font-semibold text-[#0B0D12]">{feat}</td>
                       <td className="py-3 px-4 text-[#6B7280]">{sw}</td>
                       <td className="py-3 px-4 text-[#6B7280]">{rag}</td>
-                      <td className="py-3 px-4 font-semibold text-[#0A0B0E] bg-[#EFF6FF]/60">{exo}</td>
+                      <td className="py-3 px-4 font-semibold text-[#0B0D12] bg-[#EFF6FF]/60">{exo}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -408,90 +546,116 @@ exomind demo`}
             </div>
           </section>
 
-          {/* 3. CLI REFERENCE */}
-          <section id="cli" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
-              {lang === "tr" ? "3. CLI Referansı" : "3. CLI Reference"}
+          {/* 3. CLI & MCP REFERENCE */}
+          <section id="cli" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr" ? "3. CLI & MCP Referansı" : "3. CLI & MCP Reference"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
-              {lang === "tr"
-                ? "Günlük kullanımda tüm bellek işlemlerini doğrudan terminalden yönetebilirsiniz:"
-                : "Manage your agent memory directly from the terminal:"}
+              {lang === "tr" ? (
+                <>
+                  Tüm komutlar alt dizinlerden yukarı doğru{" "}
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    .exomind/
+                  </code>{" "}
+                  çalışma alanını otomatik bulur ve Windows UTF-8 konsol uyumludur.{" "}
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    python -m exomind
+                  </code>{" "}
+                  doğrudan desteklenir:
+                </>
+              ) : (
+                <>
+                  Every command walks up parent directories to locate{" "}
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    .exomind/
+                  </code>
+                  , enforces UTF-8 console output on Windows, and works via both{" "}
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    exomind
+                  </code>{" "}
+                  and{" "}
+                  <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
+                    python -m exomind
+                  </code>
+                  :
+                </>
+              )}
             </p>
             <div className="border border-[#E5E7EB] rounded-[8px] overflow-x-auto max-w-full">
-              <table className="w-full text-left border-collapse text-[0.84rem] min-w-[540px]">
+              <table className="w-full text-left border-collapse text-[0.82rem] min-w-[580px]">
                 <thead>
-                  <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#4B5563]">
+                  <tr className="bg-[#F8F9FB] border-b border-[#E5E7EB] text-[#4B5563]">
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Komut" : "Command"}</th>
-                    <th className="py-3 px-4 font-bold">{lang === "tr" ? "Ne İşe Yarar?" : "Description"}</th>
+                    <th className="py-3 px-4 font-bold">{lang === "tr" ? "Açıklama" : "Description"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
                   {[
                     [
-                      "exomind init [--obsidian | --no-obsidian]",
+                      "exomind init [--obsidian | --no-obsidian] [--force]",
                       lang === "tr"
-                        ? "6 adımlı sihirbazla .exomind/<proje>/ dizinini, kuralları ve isteğe bağlı Obsidian Graph View'ı oluşturur."
-                        : "Runs the 6-step wizard to scaffold .exomind/<project>/, pin rules, and optionally enable Obsidian Graph View.",
+                        ? "6 adımlık sihirbazla .exomind/<proje>/ dizinini kurar. Mevcut çalışma alanını --force olmadan ezmez."
+                        : "Runs the 6-step setup wizard to scaffold .exomind/<project>/. Guards existing workspaces unless --force is passed.",
                     ],
                     [
-                      "exomind hooks install --agent <agent>",
+                      "exomind mcp [--dir PATH]",
                       lang === "tr"
-                        ? "claude, codex, cursor, opencode, hermes, antigravity veya all için otomatik oturum kancalarını kurar."
-                        : "Idempotently installs automatic session hooks for claude, codex, cursor, opencode, hermes, antigravity, or all.",
+                        ? "Sıfır ağır bağımlılıkla native stdio JSON-RPC 2.0 MCP sunucusunu başlatır (exomind_recall, exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor)."
+                        : "Starts the native stdio JSON-RPC 2.0 MCP server exposing exomind_recall, exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, and exomind_doctor.",
                     ],
                     [
-                      "exomind hook session-start",
+                      "exomind hooks install --auto [--mcp] / detect / uninstall",
                       lang === "tr"
-                        ? "Yeni oturum açılışında Core, Rules, Last-Session, Threads ve ilgili anıları bütçe içinde enjekte eder."
-                        : "Emits a token-budgeted context injection block (Core, Rules, Last-Session, Threads, MCDM recall).",
+                        ? "Projede algılanan ajanlar (claude, codex, cursor, opencode, hermes, antigravity) için venv-uyumlu kanca ve MCP yapılandırmasını algılar, kurar veya kaldırır."
+                        : "Detects installed agents (claude, codex, cursor, opencode, hermes, antigravity) and installs or uninstalls venv-safe hooks + optional MCP config.",
                     ],
                     [
-                      'exomind hook session-end --summary "..."',
+                      "exomind hook session-start / session-end",
                       lang === "tr"
-                        ? "Oturum sonunda daily/ logunu, Last-Session kartını, Threads'i ve SQLite hafızasını otomatik günceller."
-                        : "Appends daily logs, updates Last-Session/Threads in place, syncs rules/facts, and emits a receipt.",
-                    ],
-                    [
-                      'exomind receipt --summary "..."',
-                      lang === "tr"
-                        ? "Kaynak dosya bağlantılı iş fişi (receipt) kaydeder."
-                        : "Records a source-linked work receipt cleanly.",
-                    ],
-                    [
-                      "exomind doctor [--json]",
-                      lang === "tr"
-                        ? "Çalışma alanı dosyalarını, SQLite bütünlüğünü, Rules.md eşleşmesini ve kurulu kancaları denetler."
-                        : "Audits workspace health, SQLite integrity, Rules.md parity, installed hooks, and optional Obsidian config.",
-                    ],
-                    [
-                      "exomind compact [--keep 5]",
-                      lang === "tr"
-                        ? "Eski Last-Session kartlarını silmeden archive/ altına taşır."
-                        : "Non-destructively archives older Last-Session cards into archive/ while keeping recent handoffs lean.",
+                        ? "Açılışta bütçeli bağlamı enjekte eder; kapanışta stdin JSON ve transcript_path okuyarak session_id bazlı tekilleştirilmiş devir kartı ve günlük kayıt yazar."
+                        : "Injects budgeted context at start; on exit reads stdin JSON and transcript_path to upsert a session_id-deduplicated handoff card and daily log.",
                     ],
                     [
                       'exomind remember "<metin>" [--rule]',
                       lang === "tr"
-                        ? "Yeni bir konuşma notunu veya sabit kuralı (--rule) kaydedip indeksler."
-                        : "Stores and indexes a new memory turn or pinned invariant rule (--rule).",
+                        ? "Yeni bir konuşma notu veya sabit kural (--rule) kaydeder; aktif kurallarla çelişki tespit ederse uyarı verir."
+                        : "Stores a memory card or pinned invariant rule (--rule), issuing a write-time warning if it conflicts with an active rule.",
                     ],
                     [
                       'exomind recall "<sorgu>" [--budget 1000]',
                       lang === "tr"
-                        ? "Bütçe içinde en alakalı kartları ve şeffaf katkı paylarını getirir."
-                        : "Retrieves top budgeted memory cards with transparent attribution scores.",
+                        ? "Hibrit SQLite FTS5 BM25 + semantik + gerçek saat Ebbinghaus puanlamasıyla bütçe içi kartları ve katkı paylarını döndürür."
+                        : "Runs hybrid SQLite FTS5 BM25 + semantic + wall-clock Ebbinghaus recall within budget with score breakdowns.",
                     ],
                     [
-                      "exomind status / demo / info",
+                      "exomind list / inspect / supersede / forget",
                       lang === "tr"
-                        ? "Aktif proje durumunu gösterir, yerleşik demoyu çalıştırır veya sürüm/parametre bilgisini yazdırır."
-                        : "Shows active project status, runs the built-in demo, or prints package version & config details.",
+                        ? "Kart ve kuralları listeler, tekil kartı inceler, eski bir kuralı yeni metinle değiştirip arşivler (supersede) veya kaydı yumuşak biçimde arşivler (forget)."
+                        : "Lists cards/rules, inspects a single card, replaces a rule while archiving the prior version (supersede), or soft-archives a card (forget).",
+                    ],
+                    [
+                      "exomind sync / doctor [--fix] [--json]",
+                      lang === "tr"
+                        ? "Elle düzenlenen Rules.md ile SQLite dizinini çift yönlü eşitler; bütünlük ve kanca sağlığını denetler (--fix ile onarır)."
+                        : "Reconciles manual Rules.md edits with SQLite in both directions; audits workspace integrity and hooks (--fix auto-repairs drift).",
+                    ],
+                    [
+                      "exomind compact [--keep 5] / receipt",
+                      lang === "tr"
+                        ? "Eski Last-Session kartlarını silmeden archive/ altına taşır veya kaynak bağlantılı iş fişi (receipt) kaydeder."
+                        : "Non-destructively archives older Last-Session cards into archive/ or records a source-linked work receipt.",
+                    ],
+                    [
+                      "exomind status / demo / info / --version",
+                      lang === "tr"
+                        ? "Aktif proje özetini, yerleşik demoyu, yapılandırma parametrelerini veya sürüm bilgisini yazdırır."
+                        : "Prints active project summary, runs the built-in demo, shows package metadata, or outputs CLI version.",
                     ],
                   ].map(([cmd, desc]) => (
                     <tr key={cmd}>
                       <td
-                        className="py-3 px-4 font-semibold text-[#0A0B0E] whitespace-nowrap"
+                        className="py-3 px-4 font-semibold text-[#0B0D12] whitespace-nowrap"
                         style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                       >
                         {cmd}
@@ -504,153 +668,111 @@ exomind demo`}
             </div>
           </section>
 
-          {/* 4. PYTHON SDK & DATA TYPES */}
-          <section id="python" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
-              {lang === "tr" ? "4. Python SDK & Çekirdek Veri Yapıları" : "4. Python SDK & Core Data Types"}
+          {/* 4. PYTHON SDK */}
+          <section id="python" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr" ? "4. Python SDK" : "4. Python SDK"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
                 ? "ExoMind'ı doğrudan kendi Python ajanınıza veya yerel LLM hattınıza (Ollama / HuggingFace NF4) bağlayın:"
-                : "Integrate ExoMind directly into your Python agent or local LLM pipeline (Ollama / HuggingFace NF4):"}
+                : "Embed ExoMind directly inside your Python agent or local LLM pipeline (Ollama / HuggingFace NF4):"}
             </p>
             <CodeBlock
               lang={lang}
               label="python · workspace & recall"
-              code={`from exomind import (
-    ExoMindProfile,
-    init_exomind_workspace,
-    create_offline_pipeline,
-    MemoryTier,
-    MemoryCard,
-    CausalQuery,
-    GateDecision,
-)
-
-profile = ExoMindProfile(
-    language="tr",
-    user_name="Cem",
-    project_name="Orion Agent",
-    rules=["Üretimde daima PostgreSQL kullan, asla SQLite kullanma."],
-)
-ws = init_exomind_workspace(profile)
-
-pipeline = create_offline_pipeline(arm="arm4", token_budget=1000)
-decision: GateDecision = pipeline.query("Üretimde hangi DB kullanılmalı?", current_turn=12)
-
-for card in decision.selected_cards:
-    print(card.tier, card.score, card.content)`}
+              code={pythonSdkCode}
             />
             <CodeBlock
               lang={lang}
               label="python · local LLM backends (Ollama / HuggingFace NF4)"
-              code={`from exomind import OllamaLlamaCppBackend, HuggingFaceNF4Backend
-
-# Yerel Ollama (llama3:8b, qwen2.5:7b vb.)
-backend = OllamaLlamaCppBackend(model_name="llama3:8b")
-
-# Veya 4-bit NF4 yerel HuggingFace GPU modeli
-# backend = HuggingFaceNF4Backend(model_id="meta-llama/Meta-Llama-3-8B-Instruct")`}
+              code={pythonBackendCode}
             />
           </section>
 
-          {/* 5. WORKSPACE LAYOUT & GOTCHAS */}
-          <section id="workspace" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
-              {lang === "tr" ? "5. Proje Hafıza Yapısı & Sık Sorulanlar (Gotchas)" : "5. Workspace Layout & Gotchas"}
+          {/* 5. WORKSPACE LAYOUT & NOTES */}
+          <section id="workspace" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr" ? "5. Çalışma Alanı & Pratik Notlar" : "5. Workspace Layout & Practical Notes"}
             </h2>
             <CodeBlock
               lang={lang}
-              label=".exomind/<project>/"
-              code={`.exomind/
-├── active.json            # Aktif proje işaretçisi
-└── orion-agent/
-    ├── profile.yaml       # Proje profili ve bütçe ayarları
-    ├── Core.md            # Ajan kimliği ve çalışma tonu
-    ├── Rules.md           # Kilitli değişmez kurallar (asla silinmez)
-    ├── Goals.md           # Proje hedefleri
-    ├── Last-Session.md    # Oturum devir kartları (compact ile arşivlenir)
-    ├── Threads.md         # Açık iş hikâyeleri
-    ├── Journal.md         # Kilometre taşı günlüğü
-    ├── daily/             # Otomatik günlük oturum logları (YYYY-MM-DD.md)
-    ├── knowledge/         # Derlenmiş bilgi notları (index.md + concepts/)
-    ├── receipts/          # Kaynak bağlantılı iş fişleri
-    ├── archive/           # Arşivlenen eski oturum kartları
-    ├── cards/             # Markdown bellek kartları
-    ├── memory.sqlite      # Yerel SQLite FTS5 + nedensel indeks
-    └── .obsidian/         # (İsteğe bağlı: --obsidian ile Graph View + Dashboard.md)`}
+              label={lang === "tr" ? ".exomind/<proje>/" : ".exomind/<project>/"}
+              code={workspaceTreeCode}
             />
-            <div className="border border-[#E5E7EB] bg-[#F9FAFB] rounded-[8px] p-5 space-y-3 text-[0.88rem] text-[#4B5563]">
-              <div className="font-bold text-[#0A0B0E]">
-                {lang === "tr" ? "Dikkat Edilmesi Gerekenler (Gotchas)" : "Practical Gotchas"}
+            <div className="border border-[#E5E7EB] bg-[#F8F9FB] rounded-[8px] p-5 space-y-3 text-[0.88rem] text-[#4B5563]">
+              <div className="font-bold text-[#0B0D12]">
+                {lang === "tr" ? "Önemli Teknik Ayrıntılar" : "Key Technical Notes"}
               </div>
               <ul className="m-0 pl-5 space-y-2 list-disc">
                 <li>
-                  <strong className="text-[#0A0B0E]">Windows UTF-8:</strong>{" "}
+                  <strong className="text-[#0B0D12]">Windows UTF-8:</strong>{" "}
                   {lang === "tr"
-                    ? "PowerShell üzerinde Türkçe karakterlerle çalışırken $OutputEncoding UTF-8 kullanın; tüm ExoMind dosyaları UTF-8 olarak yazılır."
-                    : "All ExoMind Markdown and SQLite files are strictly UTF-8 encoded."}
+                    ? "v0.3.0 giriş noktasında stdout/stderr otomatik UTF-8'e alınır; cp857/cp1252 Windows konsollarında Türkçe karakterler hata vermez."
+                    : "ExoMind v0.3.0 reconfigures stdout/stderr to UTF-8 at CLI entry so Windows cp857/cp1252 consoles never crash on Unicode characters."}
                 </li>
                 <li>
-                  <strong className="text-[#0A0B0E]">Nedensel Sıralama (t_i &lt; t_q):</strong>{" "}
-                  {lang === "tr"
-                    ? "Sorgu anındaki turdan daha yeni veya aynı turdaki kartlar veri sızıntısını önlemek için otomatik maskelenir."
-                    : "Cards from the current or future turn are strictly masked to prevent temporal leakage."}
-                </li>
-                <li>
-                  <strong className="text-[#0A0B0E]">Kural Bütçesi Önceliği (250 token):</strong>{" "}
-                  {lang === "tr"
-                    ? "Sabitlenen kurallar toplam 250 token sınırını aşarsa en yüksek öncelikli kurallar korunur; toplam bütçe asla aşılmaz."
-                    : "Pinned rules are capped at 250 tokens so dynamic context is never starved and total budget is never violated."}
-                </li>
-                <li>
-                  <strong className="text-[#0A0B0E]">
-                    {lang === "tr"
-                      ? "İsteğe Bağlı Obsidian Vault (--obsidian):"
-                      : "Optional Obsidian Vault (--obsidian):"}
+                  <strong className="text-[#0B0D12]">
+                    {lang === "tr" ? "Nedensel Maskeleme (t_i < t_q):" : "Causal Masking (t_i < t_q):"}
                   </strong>{" "}
                   {lang === "tr"
-                    ? "Obsidian zorunlu değildir — ExoMind tek başına CLI ve Python ile tam çalışır. Yalnızca görsel Graph View ve şık Markdown gezintisi isterseniz exomind init --obsidian kullanabilirsiniz."
-                    : "Obsidian is 100% optional—ExoMind runs standalone via CLI and Python. Enable exomind init --obsidian purely if you want a visual Graph View and note browsing."}
+                    ? "Sorgu anındaki veya sonraki turlardaki kartlar zamansal sızıntıyı önlemek için otomatik olarak maskelenir."
+                    : "Cards from the current or future turns are masked to prevent temporal leakage."}
+                </li>
+                <li>
+                  <strong className="text-[#0B0D12]">
+                    {lang === "tr" ? "Kural Bütçesi Sınırı (250 token):" : "Pinned Rule Cap (250 tokens):"}
+                  </strong>{" "}
+                  {lang === "tr"
+                    ? "Sabitlenen kurallar en fazla 250 token kullanır; dinamik bağlam alanı korunur ve toplam bütçe hiçbir zaman aşılmaz."
+                    : "Pinned rules are capped at 250 tokens so dynamic context is never starved and the total token budget is never exceeded."}
+                </li>
+                <li>
+                  <strong className="text-[#0B0D12]">
+                    {lang === "tr" ? "İsteğe Bağlı Obsidian (--obsidian):" : "Optional Obsidian (--obsidian):"}
+                  </strong>{" "}
+                  {lang === "tr"
+                    ? "Obsidian zorunlu değildir; çekirdek yalnızca düz Markdown ve SQLite ile tam çalışır. Görsel bağlantı haritası isterseniz kurulumda exomind init --obsidian kullanabilirsiniz."
+                    : "Obsidian is optional. The core runs standalone on plain Markdown and SQLite. Pass exomind init --obsidian only if you want Obsidian Graph View."}
                 </li>
               </ul>
             </div>
           </section>
 
           {/* 6. RELEASE NOTES, LICENSE & CITE */}
-          <section id="release" className="scroll-mt-24 space-y-4">
-            <h2 className="text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#0A0B0E]">
+          <section id="release" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
               {lang === "tr" ? "6. Sürüm Notları, Lisans & Atıf" : "6. Release Notes, License & Citation"}
             </h2>
             <div className="border border-[#E5E7EB] rounded-[8px] p-5 space-y-3 text-[0.88rem] text-[#4B5563]">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="text-[0.72rem] font-bold px-2.5 py-0.5 rounded-full bg-[#0A0B0E] text-[#FFFFFF]"
+                  className="text-[0.72rem] font-bold px-2 py-0.5 rounded-[4px] bg-[#0B0D12] text-[#FFFFFF]"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v0.2.0
+                  v0.3.0
                 </span>
-                <span className="font-semibold text-[#0A0B0E]">
+                <span className="font-semibold text-[#0B0D12]">
                   {lang === "tr"
-                    ? "Otomatik Hook Motoru, Süreklilik Katmanı & İsteğe Bağlı Obsidian (99/99 test · %95 kapsam)"
-                    : "Automatic Hooks Engine, Continuity Layer & Optional Obsidian (99/99 tests · 95% coverage)"}
+                    ? "Native stdio MCP, <50 MB Çekirdek, Hibrit FTS5 + Gerçek Saat Bozunumu, Kural Yaşam Döngüsü ve İki Yönlü Sync (111/111 test · %92 kapsam)"
+                    : "Native stdio MCP, <50 MB Core, Hybrid FTS5 + Wall-Clock Decay, Rule Lifecycle & Two-Way Sync (111/111 tests · 92% coverage)"}
                 </span>
               </div>
               <p className="m-0 leading-[1.65]">
                 {lang === "tr"
                   ? "Kaynak kodu MIT lisansı altındadır. LoCoMo değerlendirme verisi CC BY-NC 4.0 üst lisansına tabidir. Hata bildirimi veya katkı için GitHub deposunu kullanabilirsiniz."
-                  : "Source code is MIT licensed. Derived LoCoMo evaluation data follows CC BY-NC 4.0 upstream terms. Contributions and issues are welcome on GitHub."}
+                  : "Source code is MIT licensed. Derived LoCoMo evaluation data follows CC BY-NC 4.0 upstream terms. Contributions and issue reports are welcome on GitHub."}
               </p>
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleCopyBib}
-                  className="inline-flex items-center gap-1.5 border border-[#D1D5DB] hover:border-[#0A0B0E] bg-[#FFFFFF] px-4 py-2 rounded-full text-[0.8rem] font-bold text-[#0A0B0E] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 border border-[#D1D5DB] hover:border-[#0B0D12] bg-[#FFFFFF] px-3.5 py-2 rounded-[6px] text-[0.8rem] font-bold text-[#0B0D12] transition-colors cursor-pointer"
                 >
                   {bibCopied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#059669]" />
-                      <span className="text-[#059669]">
+                      <Check className="h-3.5 w-3.5 text-[#15803D]" />
+                      <span className="text-[#15803D]">
                         {lang === "tr" ? "BibTeX Kopyalandı" : "BibTeX Copied"}
                       </span>
                     </>
@@ -665,7 +787,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#0A0B0E] hover:bg-[#1F2937] text-[#FFFFFF] px-4 py-2 rounded-full text-[0.8rem] font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 bg-[#0B0D12] hover:bg-[#1F2430] text-[#FFFFFF] px-3.5 py-2 rounded-[6px] text-[0.8rem] font-bold transition-colors"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span>{lang === "tr" ? "IEEE Bildiri (PDF)" : "IEEE Paper (PDF)"}</span>
@@ -674,7 +796,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   href="https://github.com/cemyildizcy/exomind/issues"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-[#D1D5DB] hover:border-[#2563EB] bg-[#FFFFFF] px-4 py-2 rounded-full text-[0.8rem] font-bold text-[#0A0B0E] transition-colors"
+                  className="inline-flex items-center gap-1.5 border border-[#D1D5DB] hover:border-[#2563EB] bg-[#FFFFFF] px-3.5 py-2 rounded-[6px] text-[0.8rem] font-bold text-[#0B0D12] transition-colors"
                 >
                   <span>GitHub Issues</span>
                   <ExternalLink className="h-3.5 w-3.5" />

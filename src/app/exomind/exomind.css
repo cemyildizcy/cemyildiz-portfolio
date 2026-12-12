@@ -1,0 +1,51 @@
+/* Scoped ExoMind Brand & Accessibility Isolation
+ * Overrides inherited portfolio accent tokens whenever an ExoMind route
+ * (.exomind-root) is active so cobalt (#2563EB) and brass (#D4A359) stay locked.
+ */
+
+html:has(.exomind-root),
+body:has(.exomind-root),
+.exomind-root {
+  --accent-primary: #2563EB;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --selection-bg: rgba(37, 99, 235, 0.22);
+  --bg-canvas: #0B0D12;
+  --ink-primary: #F9FAFB;
+}
+
+.exomind-root ::selection {
+  background: rgba(37, 99, 235, 0.22);
+  color: inherit;
+}
+
+.exomind-root :focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Form inputs render a single custom cobalt ring via Tailwind without double outline */
+.exomind-root input:focus-visible {
+  outline: none;
+}
+
+/* Enforce Fira Code over Tailwind v4 preflight monospace fallback */
+.exomind-root code,
+.exomind-root pre,
+.exomind-root kbd,
+.exomind-root samp {
+  font-family: var(--font-exomind-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Override SiteChrome skip link rendered above #main when on /exomind routes */
+body:has(.exomind-root) .skip {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-family: var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body:has(.exomind-root) .skip:focus-visible {
+  outline: 2px solid #D4A359;
+  outline-offset: 2px;
+}

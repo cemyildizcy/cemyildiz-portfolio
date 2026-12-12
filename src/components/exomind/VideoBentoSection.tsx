@@ -1,16 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { motion } from "motion/react";
-import { FastForward, Lock, RotateCcw } from "lucide-react";
+import React from "react";
+import { Lock } from "lucide-react";
 import type { Lang } from "./exomindData";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 interface VideoBentoSectionProps {
   lang: Lang;
@@ -18,135 +10,107 @@ interface VideoBentoSectionProps {
 
 const BENTO_COPY = {
   tr: {
-    heading: "İnsan hafızası gibi çalışan dört ilke.",
-    sub: "Tüm geçmişi körü körüne yapay zekâya yığmak yerine, neyin kalacağına ve neyin gideceğine akıllıca karar verir.",
+    eyebrow: "BELLEK MİMARİSİ",
+    heading: "Dört mekanikle çalışan bellek kapısı.",
+    sub: "Her bellek kartı anlam uyumu, nedensel bağlantı ve zaman tazeliğine göre puanlanır; yalnızca token bütçesine sığan en yüksek sinyal bağlama girer.",
     tileA: {
-      tag: "Doğal Unutma & Pekiştirme",
-      title: "Gereksiz sohbeti zamanla unutur.",
-      desc: "Bir kez geçen küçük detaylar günler içinde yumuşakça geri plana çekilir. Sık başvurduğun önemli bilgiler ise her tekrarda daha da sağlamlaşır.",
+      tag: "EBBINGHAUS + PEKİŞTİRME",
+      title: "Sinyal güçlenir, gürültü geri çekilir.",
+      desc: "Tek seferlik sohbet detayları gerçek saat akışıyla düşük önceliğe iner. Oturumlar boyunca tekrar başvurulan kararlar her erişimde kalıcılık kazanır.",
     },
     tileB: {
-      tag: "Sabit Kural Kilidi",
-      title: "Koyduğun kurallar asla silinmez.",
-      desc: "Kritik tercihlerini ve kısıtlarını ayrı bir koruma şeridine kilitler. Aradan aylar geçse de yapay zekâ kurallarını unutmaz.",
-      btnForward: "30 gün ileri sar",
-      btnReset: "Bugüne dön",
+      tag: "SABİT KURAL ŞERİDİ",
+      title: "Değişmez kurallar ayrı şeritte sabitlenir.",
+      desc: "Rules.md içindeki kısıtlar zaman bozunmasından muaf tutulur (B_rule ≤ 250 token). Bir karar değiştiğinde supersede komutu eski kuralı arşivleyerek çelişkiyi kapatır.",
+      ruleBadge: "SABİT · ω=5.0",
       ruleText: "Üretimde daima PostgreSQL kullan.",
-      chatText: "Dünkü geçici log denemesi notu...",
-      locked: "KİLİTLİ · %100",
-      faded: "Zamanla silindi",
-      fresh: "Taze · %92",
+      cmdLine: 'exomind supersede rule-01 "PostgreSQL 16 + PgBouncer"',
+      statusLine: "Rules.md <-> memory.sqlite senkron · eski kayıt arşivlendi",
     },
     tileC: {
-      tag: "Şeffaf Puanlama",
-      title: "Neden o bilgiyi seçtiğini gösterir.",
-      desc: "Kara kutu gibi davranmaz. Bir anının neden öne çıkarıldığını üç anlaşılır pay halinde raporlar.",
+      tag: "ÜÇ EKSENLİ ŞEFFAF SKOR",
+      title: "Her hatırlama kararının puanı görünür.",
+      desc: "Her seçilen kart üç eksendeki katkı payını (η_sem + η_graph + η_temp = 1) doğrudan raporlar.",
       bars: [
-        { label: "Anlam Uyumu", pct: 57.9, color: "#2563EB" },
-        { label: "Bağlantı Ağı", pct: 25.9, color: "#D4A359" },
-        { label: "Zaman Tazeliği", pct: 16.2, color: "#059669" },
+        { label: "Anlam Uyumu (η_sem)", pct: 57.9, color: "#2563EB" },
+        { label: "Nedensel Graf (η_graph)", pct: 25.9, color: "#D4A359" },
+        { label: "Zaman Tazeliği (η_temp)", pct: 16.2, color: "#334155" },
       ],
     },
     tileD: {
-      tag: "İlişkisel Bağlantı Ağı",
-      title: "Haftalar önceki bilgileri birbirine bağlar.",
-      desc: "Yalnızca benzer kelimeleri değil, aynı proje veya kavram etrafındaki ilişkili konuşmaları da bulup getirir. Standart vektör aramasına göre +18.8 puan daha isabetlidir.",
+      tag: "NEDENSEL KAVRAM GRAFI (PPR)",
+      title: "Ayrı oturumlardaki kararları birbirine bağlar.",
+      desc: "Sorgu varlıklarından başlatılan seyrek CSR PPR (t_i < t_q), farklı oturumlardaki ilişkili kararları ortaya çıkarır ve standart vektör aramasına göre +0.1876 MRR artışı sağlar.",
     },
   },
   en: {
-    heading: "Four principles inspired by human memory.",
-    sub: "Instead of dumping every past message into the prompt, ExoMind decides what fades, what strengthens, and what stays locked forever.",
+    eyebrow: "MEMORY ARCHITECTURE",
+    heading: "A memory gate built on four mechanics.",
+    sub: "Every memory card is scored across meaning, causal links, and recency. Only the highest-ranked context within your token budget enters the prompt.",
     tileA: {
-      tag: "Natural Forgetting & Reinforcement",
-      title: "Noise fades cleanly over time.",
-      desc: "One-off small talk recedes gracefully over days, while frequently reused knowledge grows stronger every time you rely on it.",
+      tag: "EBBINGHAUS + REINFORCEMENT",
+      title: "Reused knowledge strengthens; noise fades.",
+      desc: "One-off chat chatter decays as wall-clock hours pass. Decisions referenced across sessions gain stability with every recall.",
     },
     tileB: {
-      tag: "Pinned Rule Protection",
-      title: "Your rules are never forgotten.",
-      desc: "Critical constraints live in a protected lane that never decays, no matter how long the conversation runs.",
-      btnForward: "Fast-forward 30 days",
-      btnReset: "Back to today",
+      tag: "PINNED RULE LANE",
+      title: "Invariant rules stay pinned in a dedicated lane.",
+      desc: "Constraints in Rules.md are exempt from decay (B_rule ≤ 250 tokens). When a decision changes, exomind supersede retires the old entry with an audit trail.",
+      ruleBadge: "PINNED · ω=5.0",
       ruleText: "Always use PostgreSQL in production.",
-      chatText: "Temporary debug log note from yesterday...",
-      locked: "LOCKED · 100%",
-      faded: "Faded out",
-      fresh: "Fresh · 92%",
+      cmdLine: 'exomind supersede rule-01 "PostgreSQL 16 + PgBouncer"',
+      statusLine: "Rules.md <-> memory.sqlite synced · prior rule archived",
     },
     tileC: {
-      tag: "Transparent Decisions",
-      title: "See why every memory was chosen.",
-      desc: "No black-box retrieval. Every recalled memory shows a clear breakdown of what drove its selection.",
+      tag: "THREE-AXIS ATTRIBUTION",
+      title: "Every recall exposes its exact score breakdown.",
+      desc: "Every recalled card reports its exact normalized share across all three scoring axes (η_sem + η_graph + η_temp = 1).",
       bars: [
-        { label: "Meaning Match", pct: 57.9, color: "#2563EB" },
-        { label: "Concept Links", pct: 25.9, color: "#D4A359" },
-        { label: "Time Freshness", pct: 16.2, color: "#059669" },
+        { label: "Semantic Match (η_sem)", pct: 57.9, color: "#2563EB" },
+        { label: "Causal Graph (η_graph)", pct: 25.9, color: "#D4A359" },
+        { label: "Recency Decay (η_temp)", pct: 16.2, color: "#334155" },
       ],
     },
     tileD: {
-      tag: "Relational Concept Links",
-      title: "Connects related context across weeks.",
-      desc: "Finds linked facts across separate sessions—not just keyword matches—delivering +18.8 points higher recall precision than standard vector RAG.",
+      tag: "CAUSAL CONCEPT GRAPH (PPR)",
+      title: "Links related decisions across separate sessions.",
+      desc: "Sparse CSR Personalized PageRank (t_i < t_q) walks shared project entities to surface related prior decisions, delivering +0.1876 MRR over semantic-only RAG.",
     },
   },
 } as const;
 
 export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [fastForwarded, setFastForwarded] = useState(false);
   const t = BENTO_COPY[lang];
-
-  useGSAP(
-    () => {
-      const prefersReduced =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) return;
-
-      gsap.from(".bento-tile", {
-        y: 26,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef }
-  );
 
   return (
     <section
       id="architecture"
-      ref={sectionRef}
       aria-labelledby="exomind-bento-title"
-      className="bg-[#F5F5F7] text-[#0A0B0E] py-24 lg:py-32 border-t border-[#E5E7EB]"
+      className="scroll-mt-16 bg-[#F8F9FB] text-[#0B0D12] py-20 lg:py-28 border-t border-[#E5E7EB]"
     >
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         <div className="max-w-[680px] mb-12">
+          <p
+            className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
+            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+          >
+            {t.eyebrow}
+          </p>
           <h2
             id="exomind-bento-title"
-            className="text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0A0B0E]"
+            className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12]"
           >
             {t.heading}
           </h2>
-          <p className="mt-4 text-[1.02rem] leading-[1.68] text-[#4B5563]">
+          <p className="mt-3.5 text-[1rem] leading-[1.68] text-[#4B5563]">
             {t.sub}
           </p>
         </div>
 
-        {/* Asymmetric 2-Row Video-Backed Architectural Bento */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* TILE A: Wide 7-col Dark Cinema Video (decay-loop.mp4) */}
-          <motion.article
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10 hover:border-white/25 transition-colors"
-          >
+        {/* Asymmetric 12-Col Architectural Grid (static editorial tiles, zero gimmicks) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* TILE 1: 7-col Decay Loop Visual */}
+          <article className="lg:col-span-7 relative min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-8 border border-[#0B0D12]">
             <video
               autoPlay
               loop
@@ -156,143 +120,123 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
               poster="/exomind/media/decay-poster.jpg"
               src="/exomind/media/decay-loop.mp4"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-90"
+              className="absolute inset-0 h-full w-full object-cover opacity-80"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(11,12,16,0.12) 0%, rgba(11,12,16,0.45) 48%, rgba(11,12,16,0.92) 100%)",
+                  "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
               }}
             />
-            <div className="relative z-10 max-w-[46ch] space-y-2.5">
-              <div className="text-[0.76rem] font-semibold text-[#60A5FA]">
+            <div className="relative z-10 max-w-[48ch] space-y-2">
+              <div
+                className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#60A5FA]"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
                 {t.tileA.tag}
               </div>
-              <h3 className="text-[1.6rem] sm:text-[1.85rem] font-extrabold tracking-[-0.03em] leading-[1.12]">
+              <h3 className="text-[1.45rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
                 {t.tileA.title}
               </h3>
-              <p className="text-[0.92rem] leading-[1.65] text-[#D1D5DB]">
+              <p className="text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
                 {t.tileA.desc}
               </p>
             </div>
-          </motion.article>
+          </article>
 
-          {/* TILE B: 5-col Pure White Interactive Rule Lock Demo */}
-          <motion.article
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
-          >
+          {/* TILE 2: 5-col Pinned Rule Lane & Supersede Spec (replaces fake 30-day mini-game) */}
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-2.5">
-              <div className="text-[0.76rem] font-semibold text-[#B45309]">
+              <div
+                className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#8C6220]"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
                 {t.tileB.tag}
               </div>
-              <h3 className="text-[1.55rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#0A0B0E]">
+              <h3 className="text-[1.45rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#0B0D12]">
                 {t.tileB.title}
               </h3>
-              <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
+              <p className="text-[0.9rem] leading-[1.64] text-[#4B5563] m-0">
                 {t.tileB.desc}
               </p>
             </div>
 
-            {/* Mini interactive 30-day fast-forward demo */}
-            <div className="space-y-3">
-              <div className="border border-[#B45309]/35 bg-[#FFFBEB] rounded-[8px] p-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <Lock className="h-4 w-4 text-[#B45309] shrink-0" />
-                  <span className="text-[0.84rem] font-semibold text-[#0A0B0E] truncate">
+            {/* Authentic Rules.md + Supersede CLI Snapshot */}
+            <div className="space-y-2.5">
+              <div className="border border-[#D4A359]/45 bg-[#FAF6EE] rounded-[6px] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Lock className="h-3.5 w-3.5 text-[#8C6220] shrink-0" />
+                  <span className="text-[0.82rem] font-semibold leading-[1.4] text-[#0B0D12]">
                     {t.tileB.ruleText}
                   </span>
                 </div>
-                <span className="text-[0.72rem] font-bold text-[#B45309] shrink-0">
-                  {t.tileB.locked}
+                <span
+                  className="text-[0.68rem] font-bold text-[#8C6220] shrink-0"
+                  style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                >
+                  {t.tileB.ruleBadge}
                 </span>
               </div>
 
-              <motion.div
-                animate={{
-                  opacity: fastForwarded ? 0.3 : 1,
-                  scale: fastForwarded ? 0.98 : 1,
-                }}
-                transition={{ duration: 0.35 }}
-                className="border border-[#E5E7EB] bg-[#F9FAFB] rounded-[8px] p-3.5 flex items-center justify-between gap-3"
+              <div
+                className="rounded-[6px] bg-[#0B0D12] border border-[#1F2430] p-3.5 text-[0.74rem] leading-[1.6] text-[#E5E7EB] space-y-1.5"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                <span className="text-[0.84rem] text-[#4B5563] truncate">
-                  {t.tileB.chatText}
-                </span>
-                <span className="text-[0.72rem] font-medium text-[#6B7280] shrink-0">
-                  {fastForwarded ? t.tileB.faded : t.tileB.fresh}
-                </span>
-              </motion.div>
-
-              <button
-                type="button"
-                onClick={() => setFastForwarded((v) => !v)}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#0A0B0E] hover:bg-[#1F2937] text-[#FFFFFF] text-[0.82rem] font-semibold py-2.5 px-4 rounded-[8px] transition-colors cursor-pointer"
-              >
-                {fastForwarded ? (
-                  <>
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>{t.tileB.btnReset}</span>
-                  </>
-                ) : (
-                  <>
-                    <FastForward className="h-3.5 w-3.5" />
-                    <span>{t.tileB.btnForward}</span>
-                  </>
-                )}
-              </button>
+                <div className="whitespace-pre-wrap break-words">
+                  <span className="text-[#60A5FA] mr-1.5">$</span>
+                  <code>{t.tileB.cmdLine}</code>
+                </div>
+                <div className="text-[#D4A359] text-[0.7rem] leading-[1.5]">
+                  {t.tileB.statusLine}
+                </div>
+              </div>
             </div>
-          </motion.article>
+          </article>
 
-          {/* TILE C: 5-col Pure White Transparent Attribution Bars */}
-          <motion.article
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="bento-tile lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
-          >
+          {/* TILE 3: 5-col Verified 3-Axis Attribution Breakdown */}
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-2.5">
-              <div className="text-[0.76rem] font-semibold text-[#2563EB]">
+              <div
+                className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#2563EB]"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
                 {t.tileC.tag}
               </div>
-              <h3 className="text-[1.55rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#0A0B0E]">
+              <h3 className="text-[1.45rem] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#0B0D12]">
                 {t.tileC.title}
               </h3>
-              <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
+              <p className="text-[0.9rem] leading-[1.64] text-[#4B5563] m-0">
                 {t.tileC.desc}
               </p>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {t.tileC.bars.map((bar) => (
                 <div key={bar.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[0.82rem] font-semibold text-[#0A0B0E]">
+                  <div className="flex items-center justify-between text-[0.8rem] font-semibold text-[#0B0D12]">
                     <span>{bar.label}</span>
-                    <span className="tabular-nums text-[#4B5563]">%{bar.pct}</span>
+                    <span
+                      className="tabular-nums text-[#4B5563]"
+                      style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                    >
+                      {lang === "tr" ? `%${bar.pct}` : `${bar.pct}%`}
+                    </span>
                   </div>
-                  <div className="h-2.5 w-full bg-[#F3F4F6] rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${bar.pct}%` }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ backgroundColor: bar.color }}
-                      className="h-full rounded-full"
+                  <div className="h-2 w-full bg-[#ECEEF2] rounded-[2px] overflow-hidden">
+                    <div
+                      style={{ width: `${bar.pct}%`, backgroundColor: bar.color }}
+                      className="h-full rounded-[2px]"
                     />
                   </div>
                 </div>
               ))}
             </div>
-          </motion.article>
+          </article>
 
-          {/* TILE D: Wide 7-col Dark Cinema Video (graph-ppr-loop.mp4) */}
-          <motion.article
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="bento-tile lg:col-span-7 relative min-h-[380px] rounded-[12px] overflow-hidden bg-[#0B0C10] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-9 border border-black/10 hover:border-white/25 transition-colors"
-          >
+          {/* TILE 4: 7-col Causal Graph Loop Visual */}
+          <article className="lg:col-span-7 relative min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-8 border border-[#0B0D12]">
             <video
               autoPlay
               loop
@@ -302,28 +246,31 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
               poster="/exomind/media/graph-ppr-poster.jpg"
               src="/exomind/media/graph-ppr-loop.mp4"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-90"
+              className="absolute inset-0 h-full w-full object-cover opacity-80"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(11,12,16,0.12) 0%, rgba(11,12,16,0.45) 48%, rgba(11,12,16,0.92) 100%)",
+                  "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
               }}
             />
-            <div className="relative z-10 max-w-[48ch] space-y-2.5">
-              <div className="text-[0.76rem] font-semibold text-[#D4A359]">
+            <div className="relative z-10 max-w-[48ch] space-y-2">
+              <div
+                className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#D4A359]"
+                style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+              >
                 {t.tileD.tag}
               </div>
-              <h3 className="text-[1.6rem] sm:text-[1.85rem] font-extrabold tracking-[-0.03em] leading-[1.12]">
+              <h3 className="text-[1.45rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
                 {t.tileD.title}
               </h3>
-              <p className="text-[0.92rem] leading-[1.65] text-[#D1D5DB]">
+              <p className="text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
                 {t.tileD.desc}
               </p>
             </div>
-          </motion.article>
+          </article>
         </div>
       </div>
     </section>

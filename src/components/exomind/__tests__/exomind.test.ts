@@ -188,3 +188,114 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
     );
   });
 });
+
+describe("ExoMind v0.3.0 brand hygiene, anti-slop & playback invariants", () => {
+  const repoRoot = path.resolve(__dirname, "../../../..");
+  const sourceFiles = [
+    "src/app/exomind/layout.tsx",
+    "src/app/exomind/exomind.css",
+    "src/app/exomind/page.tsx",
+    "src/app/exomind/docs/page.tsx",
+    "src/components/exomind/ExoMindSite.tsx",
+    "src/components/exomind/KeynoteHero.tsx",
+    "src/components/exomind/KeynoteFilmSection.tsx",
+    "src/components/exomind/VideoBentoSection.tsx",
+    "src/components/exomind/AgentIntegrationSection.tsx",
+    "src/components/exomind/HookLifecycleSection.tsx",
+    "src/components/exomind/KeynoteProofSection.tsx",
+    "src/components/exomind/ExoMindVideoPlayer.tsx",
+    "src/components/exomind/ExoMindDocs.tsx",
+    "src/components/exomind/exomindData.ts",
+  ].map((rel) => ({
+    rel,
+    content: fs.readFileSync(path.join(repoRoot, rel), "utf-8"),
+  }));
+
+  it("contains zero retired tagline or banned AI-slop phrases", () => {
+    const bannedPatterns = [
+      /unutmay[ıi]\s+bilen/i,
+      /knows\s+what\s+to\s+forget/i,
+      /knows\s+how\s+to\s+forget/i,
+      /s[ıi]f[ıi]r\s+unutma/i,
+      /zero\s+forgetting/i,
+      /devrim\s+niteli[ğg]inde/i,
+      /saniyeler\s+i[çc]inde/i,
+      /ak[ıi]ll[ıi]ca/i,
+      /sorunsuz/i,
+      /kilidini\s+a[çc]/i,
+      /\bgracefully\b/i,
+      /\bcleanly\b/i,
+      /\bsleek\b/i,
+      /\bseamlessly\b/i,
+      /\bsupercharge\b/i,
+      /\brevolutionary\b/i,
+      /not\s+just\s+keyword/i,
+      /yaln[ıi]zca\s+benzer\s+kelimeleri\s+de[ğg]il/i,
+      /30\s+g[üu]n\s+ileri\s+sar/i,
+      /fast-forward\s+30\s+days/i,
+      /<Sparkles\b/,
+      /OBSIDIAN GRAPH PREVIEW/,
+    ];
+
+    for (const file of sourceFiles) {
+      for (const pattern of bannedPatterns) {
+        expect(
+          pattern.test(file.content),
+          `${file.rel} matched forbidden pattern ${pattern}`
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("contains zero portfolio orange or rusty amber color leaks", () => {
+    const forbiddenHex = [/#e86a33/i, /#ea580c/i, /#a4351d/i, /#b45309/i, /#fffbeb/i];
+    for (const file of sourceFiles) {
+      for (const hex of forbiddenHex) {
+        expect(
+          hex.test(file.content),
+          `${file.rel} contains forbidden off-brand hex ${hex}`
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("enforces autoPlay={false} and loop={false} on narrated ExoMindVideoPlayer and embeds exomind-agents only once", () => {
+    const player = sourceFiles.find((f) => f.rel.endsWith("ExoMindVideoPlayer.tsx"))!;
+    expect(player.content).toContain("autoPlay={false}");
+    expect(player.content).toContain("loop={false}");
+
+    const agentsVideoRefs = sourceFiles.filter((f) =>
+      /exomind-agents-(?:tr|en)\.mp4/.test(f.content)
+    );
+    expect(agentsVideoRefs.map((f) => f.rel)).toEqual([
+      "src/components/exomind/KeynoteFilmSection.tsx",
+    ]);
+
+    const playerUsages = sourceFiles.filter((f) => f.content.includes("<ExoMindVideoPlayer"));
+    expect(playerUsages.map((f) => f.rel)).toEqual([
+      "src/components/exomind/KeynoteFilmSection.tsx",
+    ]);
+  });
+
+  it("reflects approved v0.3.0 hero positioning, native MCP, and 6-step init parity", () => {
+    const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
+    expect(hero.content).toContain("Kodlama ajanları için yerel bellek.");
+    expect(hero.content).toContain("Local-first memory for coding agents.");
+
+    const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
+    expect(docs.content).toContain("v0.3.0");
+    expect(docs.content).toContain("exomind mcp");
+    expect(docs.content).toContain("exomind hooks install --auto --mcp");
+    expect(docs.content).toContain("exomind sync");
+    expect(docs.content).toContain("lang={lang}");
+    expect(docs.content).not.toContain("5 soruluk");
+    expect(docs.content).not.toContain("5-step");
+
+    const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
+    expect(site.content).toContain("lang={lang}");
+
+    const css = sourceFiles.find((f) => f.rel.endsWith("exomind.css"))!;
+    expect(css.content).toContain(".exomind-root code");
+    expect(css.content).toContain("--font-exomind-mono");
+  });
+});

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fira_Code, Manrope } from "next/font/google";
 import React from "react";
+import "./exomind.css";
 
 const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
@@ -17,10 +18,10 @@ const firaCode = Fira_Code({
 export const metadata: Metadata = {
   metadataBase: new URL("https://exomind.tr"),
   title: {
-    absolute: "ExoMind — Explainable Cognitive Memory for AI Agents",
+    absolute: "ExoMind — Local-First Memory for Coding Agents",
   },
   description:
-    "Open-source cognitive memory architecture for AI agents: forgets irrelevant noise over time, reinforces important context, and never breaks pinned user rules (pip install exomind).",
+    "Open-source local memory engine for coding agents. ExoMind scores, links, and decays project context in plain Markdown and SQLite with pinned rules, native stdio MCP, and strict token budgets (pip install exomind).",
   alternates: {
     canonical: "https://exomind.tr",
   },
@@ -31,15 +32,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://exomind.tr",
     siteName: "ExoMind",
-    title: "ExoMind — Explainable Cognitive Memory for AI Agents",
+    title: "ExoMind — Local-First Memory for Coding Agents",
     description:
-      "AI memory that knows what to forget and what to lock forever. +18.8 MRR over Vector RAG, 94.77% LoCoMo token compression, 19.8 ms latency.",
+      "Plain Markdown and SQLite memory for coding agents. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ExoMind — Explainable Cognitive Memory for AI Agents",
+    title: "ExoMind — Local-First Memory for Coding Agents",
     description:
-      "pip install exomind · Cognitive memory for long-term AI agents.",
+      "pip install exomind · Plain Markdown + SQLite memory with native stdio MCP for coding agents.",
   },
 };
 
@@ -53,8 +54,8 @@ export default function ExoMindLayout({
       className={`${manrope.variable} ${firaCode.variable} exomind-root`}
       style={{
         fontFamily: "var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif",
-        backgroundColor: "#040507",
-        color: "#0A0B0E",
+        backgroundColor: "#0B0D12",
+        color: "#F9FAFB",
       }}
     >
       {children}
