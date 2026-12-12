@@ -57,6 +57,7 @@ export function ExoMindVideoPlayer({
   const idleTimerRef = useRef<number | null>(null);
 
   const [playing, setPlaying] = useState(false);
+  const [hasEnded, setHasEnded] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [playbackRate, setPlaybackRate] = useState<(typeof SPEED_OPTIONS)[number]>(1);
@@ -93,12 +94,17 @@ export function ExoMindVideoPlayer({
   const togglePlay = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused) {
+    if (v.paused || v.ended) {
+      if (v.ended) {
+        v.currentTime = 0;
+        setCurrentTime(0);
+      }
       v.muted = muted;
       v.volume = volume;
       v.playbackRate = playbackRate;
       void v.play();
       setPlaying(true);
+      setHasEnded(false);
       resetIdleTimer();
     } else {
       v.pause();
@@ -214,6 +220,8 @@ export function ExoMindVideoPlayer({
         <video
           key={src}
           ref={videoRef}
+          autoPlay={false}
+          loop={false}
           playsInline
           muted={muted}
           preload="metadata"
@@ -235,25 +243,35 @@ export function ExoMindVideoPlayer({
               }
             }
           }}
-          onEnded={() => {
+          onEnded={(e) => {
+            e.currentTarget.pause();
             setPlaying(false);
+            setHasEnded(true);
             setControlsVisible(true);
           }}
           className="h-full w-full object-cover cursor-pointer"
         />
 
-        {/* Center Play Overlay when Paused */}
+        {/* Center Play / Watch Again Overlay when Paused or Ended */}
         {!playing && (
           <button
             type="button"
             onClick={togglePlay}
-            aria-label={playLabel}
-            className="absolute inset-0 flex items-center justify-center bg-[#040507]/30 hover:bg-[#040507]/15 transition-colors cursor-pointer"
+            aria-label={hasEnded ? replayLabel : playLabel}
+            className={`absolute inset-0 flex items-center justify-center transition-colors cursor-pointer ${
+              hasEnded
+                ? "bg-[#040507]/20 hover:bg-[#040507]/10"
+                : "bg-[#040507]/30 hover:bg-[#040507]/15"
+            }`}
           >
             <span className="inline-flex items-center gap-3 bg-[#FFFFFF] text-[#0A0B0E] font-bold text-[0.86rem] px-5 sm:px-6 py-3 rounded-full shadow-lg transition-transform duration-200 group-hover:scale-[1.03]">
-              <Play className="h-4 w-4 fill-current text-[#2563EB]" />
-              <span>{playLabel}</span>
-              {badgeText && !compact && (
+              {hasEnded ? (
+                <RotateCcw className="h-4 w-4 text-[#2563EB]" />
+              ) : (
+                <Play className="h-4 w-4 fill-current text-[#2563EB]" />
+              )}
+              <span>{hasEnded ? replayLabel : playLabel}</span>
+              {!hasEnded && badgeText && !compact && (
                 <span className="hidden sm:inline text-[0.74rem] font-medium text-[#6B7280] pl-2 border-l border-[#E5E7EB]">
                   {badgeText}
                 </span>

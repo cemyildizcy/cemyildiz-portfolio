@@ -17,7 +17,7 @@ const FILM_COPY = {
       "Önce ExoMind'ın ne işe yaradığını kısa tanıtım filminde izle; ardından kurulum ve günlük kullanımı adım adım anlatan animasyonlu rehbere geç.",
     play: "Filmi Oynat",
     pause: "Duraklat",
-    replay: "Başa Sar",
+    replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
     videos: {
       teaser: {
@@ -90,7 +90,7 @@ const FILM_COPY = {
       "Start with the short launch film to see what ExoMind solves, then switch to the animated step-by-step setup and daily usage guide.",
     play: "Play Film",
     pause: "Pause",
-    replay: "Replay",
+    replay: "Watch Again",
     badge: "EN Audio · 1080p",
     videos: {
       teaser: {

@@ -330,6 +330,7 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
               defaultDuration={88}
               playLabel={t.videoPlay}
               pauseLabel={t.videoPause}
+              replayLabel={lang === "tr" ? "Tekrar İzle" : "Watch Again"}
               badgeText={t.videoBadge}
               compact
               className="w-full"
