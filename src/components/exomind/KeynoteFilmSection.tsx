@@ -35,12 +35,24 @@ const FILM_COPY = {
         tab: "2. Kurulum ve Kullanım Rehberi (Animasyonlu)",
         src: "/exomind/media/exomind-setup-tr.mp4",
         poster: "/exomind/media/setup-poster-tr.jpg",
-        defaultDuration: 34,
+        defaultDuration: 42,
         chapters: [
           { time: 0, label: "00:00 · pip install" },
-          { time: 8, label: "00:08 · exomind init" },
-          { time: 18, label: "00:18 · Hatırla & Çağır" },
-          { time: 26, label: "00:26 · Python API" },
+          { time: 10, label: "00:10 · exomind init" },
+          { time: 21, label: "00:21 · Hatırla & Çağır" },
+          { time: 32, label: "00:32 · Python API" },
+        ],
+      },
+      agents: {
+        tab: "3. Ajanlarla Kullanım",
+        src: "/exomind/media/exomind-agents-tr.mp4",
+        poster: "/exomind/media/agents-poster-tr.jpg",
+        defaultDuration: 41,
+        chapters: [
+          { time: 0, label: "00:00 · Tek Prompt" },
+          { time: 10, label: "00:10 · Otomatik Kurulum" },
+          { time: 22, label: "00:22 · Yeni Oturum" },
+          { time: 34, label: "00:34 · Hazır" },
         ],
       },
     },
@@ -93,12 +105,24 @@ const FILM_COPY = {
         tab: "2. Setup & Usage Guide (Animated)",
         src: "/exomind/media/exomind-setup-en.mp4",
         poster: "/exomind/media/setup-poster-en.jpg",
-        defaultDuration: 34,
+        defaultDuration: 43,
         chapters: [
           { time: 0, label: "00:00 · pip install" },
-          { time: 8, label: "00:08 · exomind init" },
-          { time: 18, label: "00:18 · Remember & Recall" },
-          { time: 26, label: "00:26 · Python API" },
+          { time: 10, label: "00:10 · exomind init" },
+          { time: 22, label: "00:22 · Remember & Recall" },
+          { time: 33, label: "00:33 · Python API" },
+        ],
+      },
+      agents: {
+        tab: "3. Using with AI Agents",
+        src: "/exomind/media/exomind-agents-en.mp4",
+        poster: "/exomind/media/agents-poster-en.jpg",
+        defaultDuration: 41,
+        chapters: [
+          { time: 0, label: "00:00 · One Prompt" },
+          { time: 10, label: "00:10 · Auto Setup" },
+          { time: 22, label: "00:22 · Next Session" },
+          { time: 34, label: "00:34 · Ready" },
         ],
       },
     },
@@ -156,19 +180,19 @@ const STACK_PILLS = [
 
 export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [activeVideo, setActiveVideo] = useState<"teaser" | "setup">("teaser");
+  const [activeVideo, setActiveVideo] = useState<"teaser" | "setup" | "agents">("teaser");
   const [installMethod, setInstallMethod] = useState<(typeof INSTALL_METHODS)[number]["key"]>("pip");
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(28);
+  const [duration, setDuration] = useState(31);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const t = FILM_COPY[lang];
   const currentFilm = t.videos[activeVideo];
 
-  const switchFilm = (key: "teaser" | "setup") => {
+  const switchFilm = (key: "teaser" | "setup" | "agents") => {
     if (key === activeVideo) return;
     if (videoRef.current) {
       videoRef.current.pause();
@@ -252,7 +276,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             aria-label="ExoMind video selector"
             className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-[#F3F4F6] border border-[#E5E7EB]"
           >
-            {(["teaser", "setup"] as const).map((key) => {
+            {(["teaser", "setup", "agents"] as const).map((key) => {
               const active = activeVideo === key;
               return (
                 <button

@@ -7,6 +7,7 @@ import { ExoMindMark } from "./ExoMindMark";
 import { KeynoteHero } from "./KeynoteHero";
 import { KeynoteFilmSection } from "./KeynoteFilmSection";
 import { VideoBentoSection } from "./VideoBentoSection";
+import { AgentIntegrationSection } from "./AgentIntegrationSection";
 import { ConnectedPlayground } from "./ConnectedPlayground";
 import { KeynoteProofSection } from "./KeynoteProofSection";
 import type { Lang } from "./exomindData";
@@ -144,11 +145,12 @@ export function ExoMindSite() {
           </div>
         </header>
 
-        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> Dark Studio -> Pure White Proof */}
+        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> White Agents -> Dark Studio -> Pure White Proof */}
         <main id="top">
           <KeynoteHero lang={lang} />
           <KeynoteFilmSection lang={lang} />
           <VideoBentoSection lang={lang} />
+          <AgentIntegrationSection lang={lang} />
           <ConnectedPlayground lang={lang} />
           <KeynoteProofSection lang={lang} />
         </main>

@@ -11,7 +11,6 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    badge: "Açık Kaynak Yapay Zekâ Bellek Motoru",
     title: "Unutmayı bilen yapay zekâ belleği.",
     subtitle:
       "Yapay zekâ sohbeti kapatınca her şeyi unutur ya da tüm geçmişi okuyup kafası karışır. ExoMind gereksiz sohbeti zamanla unutur, sık kullandığın bilgileri sağlamlaştırır ve koyduğun kuralları asla çiğnetmez.",
@@ -21,7 +20,6 @@ const HERO_COPY = {
     scrollHint: "Keşfetmek için kaydır",
   },
   en: {
-    badge: "Open-Source AI Memory Engine",
     title: "AI memory that knows what to forget.",
     subtitle:
       "AI agents either forget everything between sessions or drown in raw chat history. ExoMind lets noise fade naturally, strengthens knowledge you reuse, and locks your rules so they are never broken.",
@@ -94,21 +92,11 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
         style={{ scale: contentScale, opacity: contentOpacity }}
         className="relative z-10 mx-auto max-w-[880px] text-center flex flex-col items-center"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 border border-white/[0.14] bg-[#0B0C10]/85 px-3.5 py-1.5 rounded-full text-[0.76rem] font-medium text-[#D1D5DB] mb-7"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
-          <span>{t.badge}</span>
-        </motion.div>
-
         <motion.h1
           id="exomind-hero-title"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
           className="text-[clamp(2.75rem,6.8vw,5.65rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#FFFFFF]"
         >
           {t.title}

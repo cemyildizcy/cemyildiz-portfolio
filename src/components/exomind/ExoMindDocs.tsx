@@ -312,6 +312,34 @@ exomind recall "Üretim veritabanı olarak ne seçmeliyiz?"
 # 4. Yerleşik uçtan uca demoyu gör
 exomind demo`}
             />
+
+            <div className="pt-2 space-y-2">
+              <h3 className="text-[1.15rem] font-extrabold tracking-[-0.02em] text-[#0A0B0E]">
+                {lang === "tr"
+                  ? "Tek Promptla Ajanına Kurdur (Claude Code / Codex / Hermes / OpenCode)"
+                  : "Install with One Prompt in Your AI Agent"}
+              </h3>
+              <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
+                {lang === "tr"
+                  ? "Aşağıdaki tek promptu ajanına yapıştır; kurulumu, .exomind/ kurulumunu ve CLAUDE.md / AGENTS.md bağlantısını kendisi tamamlasın:"
+                  : "Paste this single prompt into your coding agent to install ExoMind, initialize .exomind/, and wire CLAUDE.md / AGENTS.md automatically:"}
+              </p>
+              <CodeBlock
+                lang={lang}
+                label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
+                code={
+                  lang === "tr"
+                    ? `Bu projeye ExoMind'ı kalıcı bilişsel bellek olarak kur ve bağla:
+1. Terminalde \`pip install exomind\` çalıştır.
+2. \`exomind init\` ile \`.exomind/<proje>/\` alanını oluştur ve sabit kurallarımızı \`Rules.md\` dosyasına kilitle.
+3. Ajan talimat dosyasına (CLAUDE.md / AGENTS.md) her oturum başında \`exomind recall\` çağırma ve önemli kararları \`exomind remember\` ile kaydetme kuralını ekle.`
+                    : `Install and wire ExoMind as persistent cognitive memory for this project:
+1. Run \`pip install exomind\` in the terminal.
+2. Initialize \`.exomind/<project>/\` with \`exomind init\` and pin our invariant rules in \`Rules.md\`.
+3. Update the agent instruction file (CLAUDE.md / AGENTS.md) to run \`exomind recall\` at session start and persist key decisions via \`exomind remember\`.`
+                }
+              />
+            </div>
           </section>
 
           {/* 2. WHEN TO USE EXOMIND */}
