@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { MotionConfig } from "motion/react";
+import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { ExoMindMark } from "./ExoMindMark";
 import { KeynoteHero } from "./KeynoteHero";
 import { KeynoteFilmSection } from "./KeynoteFilmSection";
 import { VideoBentoSection } from "./VideoBentoSection";
 import { AgentIntegrationSection } from "./AgentIntegrationSection";
+import { HookLifecycleSection } from "./HookLifecycleSection";
 import { KeynoteProofSection } from "./KeynoteProofSection";
 import type { Lang } from "./exomindData";
 
@@ -15,6 +16,12 @@ export function ExoMindSite() {
   const [lang, setLang] = useState<Lang>("tr");
   const [pastHero, setPastHero] = useState(false);
   const [copiedNav, setCopiedNav] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,6 +62,13 @@ export function ExoMindSite() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#040507] selection:bg-[#2563EB]/20">
+        {/* Subtle 2px top reading progress hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX, transformOrigin: "0%" }}
+          className="fixed top-0 left-0 right-0 h-[2px] bg-[#3B82F6] z-[60]"
+        />
+
         {/* Centered Floating Adaptive Pill Navbar (solid crisp surface) */}
         <header className="fixed top-4 inset-x-0 z-50 px-4 pointer-events-none flex justify-center">
           <div
@@ -144,12 +158,13 @@ export function ExoMindSite() {
           </div>
         </header>
 
-        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> White Agents -> Pure White Proof */}
+        {/* Alternating Keynote Flow: Dark Cinema -> Pure White -> Cool Silver Bento -> Dark Agents -> White Hooks/Obsidian -> White Proof */}
         <main id="top">
           <KeynoteHero lang={lang} />
           <KeynoteFilmSection lang={lang} />
           <VideoBentoSection lang={lang} />
           <AgentIntegrationSection lang={lang} />
+          <HookLifecycleSection lang={lang} />
           <KeynoteProofSection lang={lang} />
         </main>
       </div>

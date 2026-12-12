@@ -64,8 +64,8 @@ function CodeBlock({
   );
 }
 
-const BIBTEX = `@inproceedings{yildiz2026cogmem,
-  title     = {CogMem-MCDM: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
+const BIBTEX = `@inproceedings{yildiz2026exomind,
+  title     = {ExoMind: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
   author    = {Y{\\i}ld{\\i}z, Cem},
   year      = {2026},
   url       = {https://exomind.tr},
@@ -158,7 +158,7 @@ export function ExoMindDocs() {
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v1.0.0
+                v0.2.0
               </span>
             </div>
           </div>
@@ -415,8 +415,8 @@ exomind demo`}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
-                ? "Günlük kullanımda tüm bellek işlemlerini terminalden yönetebilirsiniz (cogmem kısayolu da desteklenir):"
-                : "Manage your agent memory directly from the terminal (the cogmem alias is also installed):"}
+                ? "Günlük kullanımda tüm bellek işlemlerini doğrudan terminalden yönetebilirsiniz:"
+                : "Manage your agent memory directly from the terminal:"}
             </p>
             <div className="border border-[#E5E7EB] rounded-[8px] overflow-x-auto max-w-full">
               <table className="w-full text-left border-collapse text-[0.84rem] min-w-[540px]">
@@ -429,40 +429,64 @@ exomind demo`}
                 <tbody className="divide-y divide-[#E5E7EB]">
                   {[
                     [
-                      "exomind init",
+                      "exomind init [--obsidian | --no-obsidian]",
                       lang === "tr"
-                        ? "5 soruluk sihirbazla .exomind/<proje>/ dizinini ve değişmez kuralları oluşturur."
-                        : "Runs the 5-step wizard to create .exomind/<project>/ and pin invariant rules.",
+                        ? "6 adımlı sihirbazla .exomind/<proje>/ dizinini, kuralları ve isteğe bağlı Obsidian Graph View'ı oluşturur."
+                        : "Runs the 6-step wizard to scaffold .exomind/<project>/, pin rules, and optionally enable Obsidian Graph View.",
                     ],
                     [
-                      "exomind status",
+                      "exomind hooks install --agent <agent>",
                       lang === "tr"
-                        ? "Aktif proje profilini, kilitli kuralları ve kayıtlı kart sayısını gösterir."
-                        : "Displays active workspace profile, pinned rules, and memory card counts.",
+                        ? "claude, codex, cursor, opencode, hermes, antigravity veya all için otomatik oturum kancalarını kurar."
+                        : "Idempotently installs automatic session hooks for claude, codex, cursor, opencode, hermes, antigravity, or all.",
                     ],
                     [
-                      'exomind remember "<metin>"',
+                      "exomind hook session-start",
                       lang === "tr"
-                        ? "Yeni bir konuşma notunu veya kuralı kaydedip indeksler."
-                        : "Stores and indexes a new memory turn or user constraint.",
+                        ? "Yeni oturum açılışında Core, Rules, Last-Session, Threads ve ilgili anıları bütçe içinde enjekte eder."
+                        : "Emits a token-budgeted context injection block (Core, Rules, Last-Session, Threads, MCDM recall).",
                     ],
                     [
-                      'exomind recall "<sorgu>"',
+                      'exomind hook session-end --summary "..."',
+                      lang === "tr"
+                        ? "Oturum sonunda daily/ logunu, Last-Session kartını, Threads'i ve SQLite hafızasını otomatik günceller."
+                        : "Appends daily logs, updates Last-Session/Threads in place, syncs rules/facts, and emits a receipt.",
+                    ],
+                    [
+                      'exomind receipt --summary "..."',
+                      lang === "tr"
+                        ? "Kaynak dosya bağlantılı iş fişi (receipt) kaydeder."
+                        : "Records a source-linked work receipt cleanly.",
+                    ],
+                    [
+                      "exomind doctor [--json]",
+                      lang === "tr"
+                        ? "Çalışma alanı dosyalarını, SQLite bütünlüğünü, Rules.md eşleşmesini ve kurulu kancaları denetler."
+                        : "Audits workspace health, SQLite integrity, Rules.md parity, installed hooks, and optional Obsidian config.",
+                    ],
+                    [
+                      "exomind compact [--keep 5]",
+                      lang === "tr"
+                        ? "Eski Last-Session kartlarını silmeden archive/ altına taşır."
+                        : "Non-destructively archives older Last-Session cards into archive/ while keeping recent handoffs lean.",
+                    ],
+                    [
+                      'exomind remember "<metin>" [--rule]',
+                      lang === "tr"
+                        ? "Yeni bir konuşma notunu veya sabit kuralı (--rule) kaydedip indeksler."
+                        : "Stores and indexes a new memory turn or pinned invariant rule (--rule).",
+                    ],
+                    [
+                      'exomind recall "<sorgu>" [--budget 1000]',
                       lang === "tr"
                         ? "Bütçe içinde en alakalı kartları ve şeffaf katkı paylarını getirir."
                         : "Retrieves top budgeted memory cards with transparent attribution scores.",
                     ],
                     [
-                      "exomind demo",
+                      "exomind status / demo / info",
                       lang === "tr"
-                        ? "Kısa bir senaryoda kural kilidi ve hatırlama farkını canlı gösterir."
-                        : "Runs a built-in cognitive memory demonstration.",
-                    ],
-                    [
-                      "exomind info",
-                      lang === "tr"
-                        ? "Sürüm, kalibre edilmiş ağırlıklar ve ortam bilgisini yazdırır."
-                        : "Prints package version, calibrated parameters, and environment details.",
+                        ? "Aktif proje durumunu gösterir, yerleşik demoyu çalıştırır veya sürüm/parametre bilgisini yazdırır."
+                        : "Shows active project status, runs the built-in demo, or prints package version & config details.",
                     ],
                   ].map(([cmd, desc]) => (
                     <tr key={cmd}>
@@ -520,7 +544,7 @@ for card in decision.selected_cards:
             <CodeBlock
               lang={lang}
               label="python · local LLM backends (Ollama / HuggingFace NF4)"
-              code={`from cogmem.eval.llm_backends import OllamaLlamaCppBackend, HuggingFaceNF4Backend
+              code={`from exomind import OllamaLlamaCppBackend, HuggingFaceNF4Backend
 
 # Yerel Ollama (llama3:8b, qwen2.5:7b vb.)
 backend = OllamaLlamaCppBackend(model_name="llama3:8b")
@@ -543,10 +567,18 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
 └── orion-agent/
     ├── profile.yaml       # Proje profili ve bütçe ayarları
     ├── Core.md            # Ajan kimliği ve çalışma tonu
-    ├── Goals.md           # Proje hedefleri
     ├── Rules.md           # Kilitli değişmez kurallar (asla silinmez)
-    ├── cards/             # İnsan tarafından okunabilir Markdown kartları
-    └── index.sqlite3      # Yerel SQLite FTS5 arama indeksi`}
+    ├── Goals.md           # Proje hedefleri
+    ├── Last-Session.md    # Oturum devir kartları (compact ile arşivlenir)
+    ├── Threads.md         # Açık iş hikâyeleri
+    ├── Journal.md         # Kilometre taşı günlüğü
+    ├── daily/             # Otomatik günlük oturum logları (YYYY-MM-DD.md)
+    ├── knowledge/         # Derlenmiş bilgi notları (index.md + concepts/)
+    ├── receipts/          # Kaynak bağlantılı iş fişleri
+    ├── archive/           # Arşivlenen eski oturum kartları
+    ├── cards/             # Markdown bellek kartları
+    ├── memory.sqlite      # Yerel SQLite FTS5 + nedensel indeks
+    └── .obsidian/         # (İsteğe bağlı: --obsidian ile Graph View + Dashboard.md)`}
             />
             <div className="border border-[#E5E7EB] bg-[#F9FAFB] rounded-[8px] p-5 space-y-3 text-[0.88rem] text-[#4B5563]">
               <div className="font-bold text-[#0A0B0E]">
@@ -571,6 +603,16 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                     ? "Sabitlenen kurallar toplam 250 token sınırını aşarsa en yüksek öncelikli kurallar korunur; toplam bütçe asla aşılmaz."
                     : "Pinned rules are capped at 250 tokens so dynamic context is never starved and total budget is never violated."}
                 </li>
+                <li>
+                  <strong className="text-[#0A0B0E]">
+                    {lang === "tr"
+                      ? "İsteğe Bağlı Obsidian Vault (--obsidian):"
+                      : "Optional Obsidian Vault (--obsidian):"}
+                  </strong>{" "}
+                  {lang === "tr"
+                    ? "Obsidian zorunlu değildir — ExoMind tek başına CLI ve Python ile tam çalışır. Yalnızca görsel Graph View ve şık Markdown gezintisi isterseniz exomind init --obsidian kullanabilirsiniz."
+                    : "Obsidian is 100% optional—ExoMind runs standalone via CLI and Python. Enable exomind init --obsidian purely if you want a visual Graph View and note browsing."}
+                </li>
               </ul>
             </div>
           </section>
@@ -586,10 +628,12 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   className="text-[0.72rem] font-bold px-2.5 py-0.5 rounded-full bg-[#0A0B0E] text-[#FFFFFF]"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v1.0.0
+                  v0.2.0
                 </span>
                 <span className="font-semibold text-[#0A0B0E]">
-                  {lang === "tr" ? "İlk Kararlı Sürüm (TÜBİTAK 2209-A)" : "Initial Stable Release (TÜBİTAK 2209-A)"}
+                  {lang === "tr"
+                    ? "Otomatik Hook Motoru, Süreklilik Katmanı & İsteğe Bağlı Obsidian (99/99 test · %95 kapsam)"
+                    : "Automatic Hooks Engine, Continuity Layer & Optional Obsidian (99/99 tests · 95% coverage)"}
                 </span>
               </div>
               <p className="m-0 leading-[1.65]">

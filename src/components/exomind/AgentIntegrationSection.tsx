@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
-import { Check, Copy, Pause, Play, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { Check, Copy, Sparkles } from "lucide-react";
+import { ExoMindVideoPlayer } from "./ExoMindVideoPlayer";
 import type { Lang } from "./exomindData";
 
 interface AgentIntegrationSectionProps {
@@ -24,16 +25,16 @@ const AGENTS: AgentSpec[] = [
     key: "claude",
     name: "Claude Code",
     logo: "/exomind/logos/claude.svg",
-    configTarget: "CLAUDE.md",
+    configTarget: ".claude/settings.json + CLAUDE.md",
     prompt: {
-      tr: `Bu projeye ExoMind'ı kalıcı bilişsel bellek olarak kur ve bağla:
-1. Terminalde \`pip install exomind\` komutunu çalıştır.
-2. Proje kökünde \`exomind init\` ile \`.exomind/\` çalışma alanını oluştur; proje kurallarımızı \`Rules.md\` dosyasına kilitle.
-3. \`CLAUDE.md\` içine şu kuralı ekle: Her yeni oturumda yanıt vermeden önce \`exomind recall "<konu>"\` ile ilgili anıları ve sabit kuralları yükle; önemli kararları \`exomind remember\` ile kaydet.`,
-      en: `Install and wire ExoMind as persistent cognitive memory for this project:
-1. Run \`pip install exomind\` in the terminal.
-2. Initialize \`.exomind/\` via \`exomind init\` and pin our invariant project constraints in \`Rules.md\`.
-3. Update \`CLAUDE.md\`: at the start of every session, run \`exomind recall "<topic>"\` before answering and persist key architectural decisions with \`exomind remember\`.`,
+      tr: `Bu projeye ExoMind v0.2.0 kalıcı bilişsel belleğini ve otomatik oturum kancalarını kur:
+1. Terminalde \`pip install -U exomind\` komutunu çalıştır.
+2. Proje kökünde \`exomind init\` çalıştır (görsel Graph View istersem \`--obsidian\` ekle, zorunlu değil).
+3. \`exomind hooks install --agent claude\` çalıştırarak \`.claude/settings.json\` SessionStart/Stop kancalarını ve \`CLAUDE.md\` talimatını otomatik bağla; \`exomind doctor\` ile doğrula.`,
+      en: `Install ExoMind v0.2.0 persistent cognitive memory and automatic lifecycle hooks for this project:
+1. Run \`pip install -U exomind\` in the terminal.
+2. Run \`exomind init\` in the project root (add \`--obsidian\` only if you want optional Obsidian Graph View).
+3. Run \`exomind hooks install --agent claude\` to wire \`.claude/settings.json\` SessionStart/Stop hooks + \`CLAUDE.md\`, then verify with \`exomind doctor\`.`,
     },
   },
   {
@@ -42,76 +43,78 @@ const AGENTS: AgentSpec[] = [
     logo: "/exomind/logos/openai.svg",
     configTarget: "AGENTS.md",
     prompt: {
-      tr: `Bu projede kalıcı hafıza için ExoMind kurulumunu tamamla:
-1. \`pip install exomind\` ile kütüphaneyi kur.
-2. \`exomind init\` çalıştırarak \`.exomind/<proje>/\` dizinini (Core.md, Rules.md, Goals.md) hazırla.
-3. \`AGENTS.md\` dosyasına her görev başında \`exomind recall\` ile kilitli kuralları ve geçmiş bağlamı okuma, görev sonunda \`exomind remember\` ile önemli çıktıları kaydetme talimatını ekle.`,
-      en: `Set up ExoMind as persistent project memory for Codex:
-1. Install the package with \`pip install exomind\`.
-2. Run \`exomind init\` to create \`.exomind/<project>/\` (Core.md, Rules.md, Goals.md).
-3. Add a rule to \`AGENTS.md\` instructing the agent to run \`exomind recall\` before starting each task and save verified decisions with \`exomind remember\`.`,
+      tr: `Bu projede ExoMind v0.2.0 kalıcı hafızasını kur ve otomatik bağla:
+1. \`pip install -U exomind\` ile kütüphaneyi kur.
+2. \`exomind init\` ile \`.exomind/<proje>/\` süreklilik alanını (Core.md, Rules.md, Last-Session.md, Threads.md) hazırla.
+3. \`exomind hooks install --agent codex\` çalıştırarak \`AGENTS.md\` bellek kancasını yaz ve \`exomind doctor\` ile doğrula.`,
+      en: `Set up ExoMind v0.2.0 persistent project memory for Codex:
+1. Install the package with \`pip install -U exomind\`.
+2. Run \`exomind init\` to scaffold \`.exomind/<project>/\` (Core.md, Rules.md, Last-Session.md, Threads.md).
+3. Run \`exomind hooks install --agent codex\` to wire \`AGENTS.md\` and verify with \`exomind doctor\`.`,
     },
   },
   {
     key: "hermes",
     name: "Hermes Agent",
     logo: "/exomind/logos/hermes.svg",
-    configTarget: "~/.hermes/config.yaml",
+    configTarget: ".hermes/exomind-hooks.yaml",
     prompt: {
-      tr: `Hermes Agent ortamıma ExoMind bilişsel belleğini entegre et:
-1. \`pip install exomind\` kurulumunu yap ve proje klasöründe \`exomind init\` çalıştır.
-2. \`~/.hermes/config.yaml\` çalışma protokolüne oturum açılışında \`exomind recall\`, kritik karar sonrası \`exomind remember\` çağrısı yapan bellek kancasını ekle.
-3. Kurulumu \`exomind status\` ile doğrula.`,
-      en: `Integrate ExoMind cognitive memory into my Hermes Agent setup:
-1. Run \`pip install exomind\` and initialize \`.exomind/\` with \`exomind init\`.
-2. Wire \`~/.hermes/config.yaml\` so Hermes queries \`exomind recall\` at session start and stores key decisions via \`exomind remember\`.
-3. Verify the workspace with \`exomind status\`.`,
+      tr: `Hermes Agent ortamıma ExoMind v0.2.0 bilişsel belleğini entegre et:
+1. \`pip install -U exomind\` kur ve proje klasöründe \`exomind init\` çalıştır.
+2. \`exomind hooks install --agent hermes\` ile \`.hermes/exomind-hooks.yaml\` otomatik session-start / session-end kancalarını kur.
+3. Kurulumu \`exomind doctor\` ile doğrula.`,
+      en: `Integrate ExoMind v0.2.0 cognitive memory into my Hermes Agent setup:
+1. Run \`pip install -U exomind\` and initialize \`.exomind/\` with \`exomind init\`.
+2. Run \`exomind hooks install --agent hermes\` to install \`.hermes/exomind-hooks.yaml\` lifecycle hooks.
+3. Verify the workspace with \`exomind doctor\`.`,
     },
   },
   {
     key: "grok",
     name: "Grok",
     logo: "/exomind/logos/grok.svg",
-    configTarget: "System Prompt / CLI",
+    configTarget: "System Prompt + exomind hook",
     prompt: {
-      tr: `Bu proje boyunca ExoMind bellek akışını kullanmanı istiyorum:
-1. Yerel ortamda \`pip install exomind && exomind init\` çalıştırarak \`.exomind/\` klasörünü hazırladım.
-2. Her yeni sohbette benden \`exomind recall "<konu>"\` çıktısını iste veya araç erişimin varsa doğrudan çalıştır; \`Rules.md\` içindeki sabit kuralları asla çiğneme.
-3. Önemli kararların sonunda kaydetmem için tek satırlık \`exomind remember "..."\` komutu öner.`,
-      en: `Use ExoMind as our persistent memory workflow for this project:
-1. Local workspace is initialized via \`pip install exomind && exomind init\` under \`.exomind/\`.
-2. Before answering new-session questions, run (or request) \`exomind recall "<topic>"\` and strictly respect all pinned constraints in \`Rules.md\`.
-3. At the end of key decisions, emit a one-line \`exomind remember "..."\` command to persist them.`,
+      tr: `Bu proje boyunca ExoMind v0.2.0 bellek akışını kullanmanı istiyorum:
+1. Yerel ortamda \`pip install -U exomind && exomind init\` çalıştırarak \`.exomind/\` klasörünü hazırladım (görsel Graph View istersem \`--obsidian\` ekliyorum, zorunlu değil).
+2. Her yeni sohbette \`exomind hook session-start\` çıktısını bağlam olarak al; \`Rules.md\` içindeki sabit kuralları asla çiğneme.
+3. Oturum sonunda tek satırlık \`exomind hook session-end --summary "..."\` komutu öner.`,
+      en: `Use ExoMind v0.2.0 as our persistent memory workflow for this project:
+1. Local workspace is initialized via \`pip install -U exomind && exomind init\` under \`.exomind/\` (optional \`--obsidian\` for visual Graph View).
+2. Ground every new session with \`exomind hook session-start\` output and strictly respect all pinned constraints in \`Rules.md\`.
+3. At session end, emit a one-line \`exomind hook session-end --summary "..."\` command to persist decisions and logs.`,
     },
   },
   {
     key: "deepseek",
     name: "DeepSeek",
     logo: "/exomind/logos/deepseek.svg",
-    configTarget: "System Prompt / API",
+    configTarget: "System Prompt + exomind hook",
     prompt: {
-      tr: `Bu projede ExoMind ile bütçeli uzun dönem hafıza kullanıyoruz:
-1. \`pip install exomind\` ve \`exomind init\` ile proje hafızası \`.exomind/\` altında oluşturuldu.
-2. Yanıt üretirken önce \`exomind recall\` tarafından getirilen kilitli kurallara (Rules.md) ve ilişkili kartlara uy.
-3. Yeni bir mimari kısıt belirlediğimizde \`exomind remember "KURAL: ..."\` kaydı üret.`,
-      en: `We use ExoMind for budgeted long-term memory in this project:
-1. Project memory lives in \`.exomind/\` via \`pip install exomind && exomind init\`.
-2. Ground every response in the pinned \`Rules.md\` constraints and top recalled cards from \`exomind recall\`.
-3. Whenever we agree on a new invariant, output an \`exomind remember "RULE: ..."\` entry to lock it.`,
+      tr: `Bu projede ExoMind v0.2.0 ile bütçeli uzun dönem hafıza kullanıyoruz:
+1. \`pip install -U exomind && exomind init\` ile proje hafızası \`.exomind/\` altında oluşturuldu.
+2. Yanıt üretirken \`exomind hook session-start\` ve \`exomind recall\` ile gelen kilitli kurallara (Rules.md) ve aktif Threads'e uy.
+3. İş bittiğinde \`exomind hook session-end --summary "..."\` ve gerekirse \`exomind doctor\` ile doğrulama öner.`,
+      en: `We use ExoMind v0.2.0 for budgeted long-term memory in this project:
+1. Project memory lives in \`.exomind/\` via \`pip install -U exomind && exomind init\`.
+2. Ground every response in pinned \`Rules.md\` constraints and active Threads returned by \`exomind hook session-start\` / \`exomind recall\`.
+3. Wrap up sessions with \`exomind hook session-end --summary "..."\` and verify health with \`exomind doctor\`.`,
     },
   },
   {
     key: "opencode",
     name: "OpenCode",
     logo: "/exomind/logos/opencode.svg",
-    configTarget: ".opencode/instructions.md",
+    configTarget: ".opencode/plugins/exomind.js",
     prompt: {
-      tr: `OpenCode çalışma alanıma ExoMind'ı bağla:
-1. \`pip install exomind\` kur ve \`exomind init\` ile \`.exomind/<proje>/\` klasörünü oluştur.
-2. \`.opencode/instructions.md\` dosyasına şu akışı yaz: Yeni görevlerde önce \`exomind recall\` ile ilgili hafızayı ve sabit kuralları çek; tamamlanan kararları \`exomind remember\` ile kaydet.`,
-      en: `Wire ExoMind into my OpenCode workspace:
-1. Run \`pip install exomind\` and initialize \`.exomind/<project>/\` with \`exomind init\`.
-2. Add to \`.opencode/instructions.md\`: query \`exomind recall\` before starting tasks to load pinned rules and relevant context, and persist major decisions via \`exomind remember\`.`,
+      tr: `OpenCode çalışma alanıma ExoMind v0.2.0 kalıcı belleğini bağla:
+1. \`pip install -U exomind\` kur ve \`exomind init\` ile \`.exomind/<proje>/\` klasörünü oluştur (Obsidian isteğe bağlı: \`--obsidian\`).
+2. \`exomind hooks install --agent opencode\` çalıştırarak \`.opencode/plugins/exomind.js\` otomatik oturum kancasını kur.
+3. Kurulumu \`exomind doctor\` ile doğrula.`,
+      en: `Wire ExoMind v0.2.0 persistent memory into my OpenCode workspace:
+1. Run \`pip install -U exomind\` and initialize \`.exomind/<project>/\` with \`exomind init\` (optional \`--obsidian\`).
+2. Run \`exomind hooks install --agent opencode\` to install the \`.opencode/plugins/exomind.js\` lifecycle plugin.
+3. Verify the setup with \`exomind doctor\`.`,
     },
   },
 ];
@@ -178,9 +181,6 @@ const COPY = {
 export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) {
   const [activeKey, setActiveKey] = useState<AgentKey>("claude");
   const [copied, setCopied] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const t = COPY[lang];
   const agent = AGENTS.find((a) => a.key === activeKey) ?? AGENTS[0];
@@ -194,19 +194,6 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
       setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
-    }
-  };
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.muted = muted;
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
     }
   };
 
@@ -330,69 +317,23 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
             </pre>
           </motion.div>
 
-          {/* Right 5 cols: Sleek Agent Workflow Video Player */}
+          {/* Right 5 cols: Pro Agent Workflow Video Player */}
           <motion.div
             whileHover={{ y: -2 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="lg:col-span-5 border border-white/[0.12] bg-[#0F1117] rounded-[12px] overflow-hidden flex flex-col"
+            className="lg:col-span-5 border border-white/[0.12] bg-[#0F1117] rounded-[12px] overflow-hidden flex flex-col justify-center"
           >
-            <div className="relative aspect-video w-full bg-[#0A0B0E] flex-1">
-              <video
-                key={videoSrc}
-                ref={videoRef}
-                playsInline
-                muted={muted}
-                preload="metadata"
-                poster={posterSrc}
-                src={videoSrc}
-                onClick={togglePlay}
-                onEnded={() => setPlaying(false)}
-                className="h-full w-full object-cover cursor-pointer"
-              />
-              {!playing && (
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  aria-label={t.videoPlay}
-                  className="absolute inset-0 flex items-center justify-center bg-[#040507]/35 hover:bg-[#040507]/20 transition-colors cursor-pointer"
-                >
-                  <span className="inline-flex items-center gap-2.5 bg-[#FFFFFF] text-[#0A0B0E] font-bold text-[0.82rem] px-5 py-2.5 rounded-full shadow-lg">
-                    <Play className="h-3.5 w-3.5 fill-current text-[#2563EB]" />
-                    <span>{t.videoPlay}</span>
-                  </span>
-                </button>
-              )}
-            </div>
-
-            <div
-              className="px-4 py-2.5 bg-[#141720] border-t border-white/[0.08] flex items-center justify-between text-[0.72rem] text-[#9CA3AF]"
-              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-            >
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  className="inline-flex items-center gap-1 text-[#FFFFFF] hover:text-[#60A5FA] cursor-pointer"
-                >
-                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  <span>{playing ? t.videoPause : t.videoPlay}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (videoRef.current) {
-                      videoRef.current.muted = !muted;
-                    }
-                    setMuted((m) => !m);
-                  }}
-                  aria-label={muted ? "Unmute" : "Mute"}
-                  className="text-[#9CA3AF] hover:text-[#FFFFFF] cursor-pointer ml-1"
-                >
-                  {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                </button>
-              </div>
-              <span>{t.videoBadge}</span>
-            </div>
+            <ExoMindVideoPlayer
+              key={videoSrc}
+              src={videoSrc}
+              poster={posterSrc}
+              defaultDuration={88}
+              playLabel={t.videoPlay}
+              pauseLabel={t.videoPause}
+              badgeText={t.videoBadge}
+              compact
+              className="w-full"
+            />
           </motion.div>
         </div>
 

@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://exomind.tr",
   },
+  icons: {
+    icon: "/exomind/logo.svg",
+  },
   openGraph: {
     type: "website",
     url: "https://exomind.tr",

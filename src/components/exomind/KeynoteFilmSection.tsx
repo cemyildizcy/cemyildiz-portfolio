@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
-import { Check, Copy, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Check, Copy } from "lucide-react";
+import { ExoMindVideoPlayer } from "./ExoMindVideoPlayer";
 import type { Lang } from "./exomindData";
 
 interface KeynoteFilmSectionProps {
@@ -32,16 +33,17 @@ const FILM_COPY = {
           { time: 71.3, label: "01:11 · Başla" },
         ],
       },
-      setup: {
-        tab: "2. Kurulum ve Kullanım Rehberi (Animasyonlu)",
-        src: "/exomind/media/exomind-setup-tr.mp4",
-        poster: "/exomind/media/setup-poster-tr.jpg",
-        defaultDuration: 42,
+      usage: {
+        tab: "2. Canlı Kullanım & Otomatik Hooklar",
+        src: "/exomind/media/exomind-usage-tr.mp4",
+        poster: "/exomind/media/usage-poster-tr.jpg",
+        defaultDuration: 66,
         chapters: [
-          { time: 0, label: "00:00 · pip install" },
-          { time: 10, label: "00:10 · exomind init" },
-          { time: 21, label: "00:21 · Hatırla & Çağır" },
-          { time: 32, label: "00:32 · Python API" },
+          { time: 0.0, label: "00:00 · Kurulum & Obsidian" },
+          { time: 14.4, label: "00:14 · Hook Kurulumu" },
+          { time: 25.9, label: "00:26 · Otomatik Oturum" },
+          { time: 41.6, label: "00:42 · Sağlık & Graph View" },
+          { time: 54.5, label: "00:55 · Başla" },
         ],
       },
       agents: {
@@ -104,16 +106,17 @@ const FILM_COPY = {
           { time: 70.9, label: "01:11 · Start" },
         ],
       },
-      setup: {
-        tab: "2. Setup & Usage Guide (Animated)",
-        src: "/exomind/media/exomind-setup-en.mp4",
-        poster: "/exomind/media/setup-poster-en.jpg",
-        defaultDuration: 43,
+      usage: {
+        tab: "2. Live Usage & Auto-Hooks",
+        src: "/exomind/media/exomind-usage-en.mp4",
+        poster: "/exomind/media/usage-poster-en.jpg",
+        defaultDuration: 70,
         chapters: [
-          { time: 0, label: "00:00 · pip install" },
-          { time: 10, label: "00:10 · exomind init" },
-          { time: 22, label: "00:22 · Remember & Recall" },
-          { time: 33, label: "00:33 · Python API" },
+          { time: 0.0, label: "00:00 · Init & Obsidian" },
+          { time: 14.4, label: "00:14 · Hooks Install" },
+          { time: 26.2, label: "00:26 · Auto Session" },
+          { time: 41.9, label: "00:42 · Doctor & Graph" },
+          { time: 57.9, label: "00:58 · Start" },
         ],
       },
       agents: {
@@ -182,67 +185,13 @@ const STACK_PILLS = [
   "MIT License",
 ] as const;
 
-function formatTime(sec: number): string {
-  const total = Math.max(0, Math.floor(sec));
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
 export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [activeVideo, setActiveVideo] = useState<"teaser" | "setup" | "agents">("teaser");
+  const [activeVideo, setActiveVideo] = useState<"teaser" | "usage" | "agents">("teaser");
   const [installMethod, setInstallMethod] = useState<(typeof INSTALL_METHODS)[number]["key"]>("pip");
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(84);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const t = FILM_COPY[lang];
   const currentFilm = t.videos[activeVideo];
-
-  const switchFilm = (key: "teaser" | "setup" | "agents") => {
-    if (key === activeVideo) return;
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-    setActiveVideo(key);
-    setPlaying(false);
-    setProgress(0);
-    setCurrentTime(0);
-    setDuration(t.videos[key].defaultDuration);
-  };
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.muted = muted;
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
-  };
-
-  const seekTo = (sec: number) => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.currentTime = Math.max(0, Math.min(duration, sec));
-    setCurrentTime(v.currentTime);
-    setProgress(duration > 0 ? (v.currentTime / duration) * 100 : 0);
-  };
 
   const copySnippet = async (code: string) => {
     try {
@@ -287,7 +236,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             aria-label="ExoMind video selector"
             className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-[#F3F4F6] border border-[#E5E7EB]"
           >
-            {(["teaser", "setup", "agents"] as const).map((key) => {
+            {(["teaser", "usage", "agents"] as const).map((key) => {
               const active = activeVideo === key;
               return (
                 <button
@@ -295,7 +244,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => switchFilm(key)}
+                  onClick={() => setActiveVideo(key)}
                   className={`px-4 sm:px-5 py-2 rounded-full text-[0.8rem] font-bold transition-colors cursor-pointer ${
                     active
                       ? "bg-[#0A0B0E] text-[#FFFFFF]"
@@ -309,141 +258,25 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
           </div>
         </div>
 
-        {/* Oversized Floating 16:9 Hardware-Bezel Video Theater */}
+        {/* Oversized Floating 16:9 Pro Cinema Video Player */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[12px] overflow-hidden bg-[#0A0B0E] border border-[#E5E7EB] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.22)]"
+          className="rounded-[12px] overflow-hidden border border-[#E5E7EB] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.22)]"
         >
-          <div className="relative aspect-video w-full bg-[#0A0B0E]">
-            <video
-              key={currentFilm.src}
-              ref={videoRef}
-              playsInline
-              muted={muted}
-              preload="metadata"
-              poster={currentFilm.poster}
-              src={currentFilm.src}
-              onClick={togglePlay}
-              onTimeUpdate={(e) => {
-                const v = e.currentTarget;
-                setCurrentTime(v.currentTime);
-                if (v.duration && Number.isFinite(v.duration)) {
-                  setDuration(v.duration);
-                  setProgress((v.currentTime / v.duration) * 100);
-                }
-              }}
-              onEnded={() => setPlaying(false)}
-              className="h-full w-full object-cover cursor-pointer"
-            />
-
-            {!playing && (
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={t.play}
-                className="absolute inset-0 flex items-center justify-center bg-[#040507]/30 hover:bg-[#040507]/15 transition-colors cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-3 bg-[#FFFFFF] text-[#0A0B0E] font-bold text-[0.88rem] px-6 py-3.5 rounded-full shadow-lg">
-                  <Play className="h-4 w-4 fill-current text-[#2563EB]" />
-                  <span>{t.play}</span>
-                  <span className="text-[0.74rem] font-medium text-[#6B7280] pl-1 border-l border-[#E5E7EB]">
-                    {t.badge}
-                  </span>
-                </span>
-              </button>
-            )}
-          </div>
-
-          {/* Sleek Minimal Transport Bar */}
-          <div
-            className="px-5 py-3.5 bg-[#0A0B0E] border-t border-white/[0.1] space-y-2.5"
-            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-          >
-            <div
-              role="slider"
-              tabIndex={0}
-              aria-label="Film timeline"
-              aria-valuemin={0}
-              aria-valuemax={Math.round(duration)}
-              aria-valuenow={Math.round(currentTime)}
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                seekTo(ratio * duration);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowRight") seekTo(currentTime + 2);
-                if (e.key === "ArrowLeft") seekTo(currentTime - 2);
-              }}
-              className="relative h-4 flex items-center cursor-pointer"
-            >
-              <div className="h-[3px] w-full bg-white/[0.14] rounded-full overflow-hidden">
-                <div
-                  style={{ width: `${progress}%` }}
-                  className="h-full bg-[#3B82F6] transition-[width] duration-100"
-                />
-              </div>
-              <div
-                style={{ left: `${progress}%` }}
-                className="absolute h-3 w-3 rounded-full bg-[#FFFFFF] -translate-x-1/2"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 text-[0.72rem] text-[#9CA3AF]">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  className="inline-flex items-center gap-1.5 bg-white/[0.1] hover:bg-white/[0.18] text-[#FFFFFF] px-3 py-1 rounded-full transition-colors cursor-pointer"
-                >
-                  {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                  <span>{playing ? t.pause : t.play}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    seekTo(0);
-                    if (videoRef.current) {
-                      videoRef.current.muted = muted;
-                      void videoRef.current.play();
-                      setPlaying(true);
-                    }
-                  }}
-                  aria-label={t.replay}
-                  className="p-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-[#D1D5DB] cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={muted ? "Unmute" : "Mute"}
-                  className="p-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-[#D1D5DB] cursor-pointer"
-                >
-                  {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
-                </button>
-                <span className="tabular-nums text-[#9CA3AF] ml-1">
-                  {formatTime(currentTime)} / {formatTime(duration)}
-                </span>
-              </div>
-
-              <div className="hidden md:flex items-center gap-1.5">
-                {currentFilm.chapters.map((ch) => (
-                  <button
-                    key={ch.label}
-                    type="button"
-                    onClick={() => seekTo(ch.time)}
-                    className="px-2.5 py-1 rounded-full text-[0.68rem] text-[#D1D5DB] hover:bg-white/[0.12] transition-colors cursor-pointer"
-                  >
-                    {ch.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ExoMindVideoPlayer
+            key={currentFilm.src}
+            src={currentFilm.src}
+            poster={currentFilm.poster}
+            defaultDuration={currentFilm.defaultDuration}
+            chapters={currentFilm.chapters}
+            playLabel={t.play}
+            pauseLabel={t.pause}
+            replayLabel={t.replay}
+            badgeText={t.badge}
+          />
         </motion.div>
 
         {/* Ecosystem & Stack Compatibility Strip (NumPy / scikit-learn pattern) */}

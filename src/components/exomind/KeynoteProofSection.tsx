@@ -26,8 +26,8 @@ interface KeynoteProofSectionProps {
 
 type BenchTab = "ablation" | "cr" | "budget";
 
-const BIBTEX = `@inproceedings{yildiz2026cogmem,
-  title     = {CogMem-MCDM: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
+const BIBTEX = `@inproceedings{yildiz2026exomind,
+  title     = {ExoMind: Cognitive-Inspired Multi-Criteria Decision Making Memory Architecture for Budgeted Long-Term LLM Conversations},
   author    = {Y{\\i}ld{\\i}z, Cem},
   year      = {2026},
   url       = {https://exomind.tr},
