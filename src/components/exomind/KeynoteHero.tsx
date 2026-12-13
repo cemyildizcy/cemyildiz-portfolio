@@ -83,7 +83,7 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
           preload="metadata"
           poster="/exomind/media/hero-poster.jpg"
           src="/exomind/media/hero-loop.mp4"
-          className="h-full w-full object-cover object-right opacity-60"
+          className="h-full w-full object-cover object-center sm:object-right opacity-55 sm:opacity-60"
           aria-hidden="true"
         />
         {/* Strong left-side editorial scrim so zero wireframe lines collide with H1 text */}
@@ -106,7 +106,7 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
       </motion.div>
 
       {/* Main Editorial Left-Aligned Composition */}
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-10 pt-16 sm:pt-24 pb-12 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-10 pt-10 sm:pt-24 pb-10 sm:pb-12 flex-1 flex flex-col justify-center">
         <div className="max-w-[680px]">
           <p
             className="text-[0.74rem] font-semibold tracking-[0.08em] text-[#D4A359] mb-5"

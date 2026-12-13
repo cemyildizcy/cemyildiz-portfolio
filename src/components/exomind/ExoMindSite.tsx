@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Menu, X } from "lucide-react";
 import { ExoMindMark } from "./ExoMindMark";
 import { KeynoteHero } from "./KeynoteHero";
 import { KeynoteFilmSection } from "./KeynoteFilmSection";
@@ -15,6 +15,7 @@ import type { Lang } from "./exomindData";
 
 export function ExoMindSite() {
   const [lang, setLang] = useState<Lang>("tr");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks =
     lang === "tr"
@@ -82,14 +83,7 @@ export function ExoMindSite() {
               )}
             </nav>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href="/exomind/docs"
-                className="md:hidden text-[0.78rem] font-semibold text-[#A1A7B3] hover:text-[#FFFFFF] transition-colors"
-              >
-                {lang === "tr" ? "Doküman" : "Docs"}
-              </Link>
-
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
               <a
                 href="https://github.com/cemyildizcy/exomind"
                 target="_blank"
@@ -124,8 +118,59 @@ export function ExoMindSite() {
                   );
                 })}
               </div>
+
+              {/* Mobile Section Navigation Toggle */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-expanded={mobileMenuOpen}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                className="md:hidden inline-flex items-center justify-center p-1.5 rounded-[6px] border border-white/[0.12] bg-[#11141C] text-[#E5E7EB] hover:text-[#FFFFFF] cursor-pointer"
+              >
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
             </div>
           </div>
+
+          {/* Clean Mobile Dropdown Navigation */}
+          {mobileMenuOpen && (
+            <nav
+              aria-label="Mobile ExoMind navigation"
+              className="md:hidden border-b border-white/[0.08] bg-[#0B0D12]/98 backdrop-blur-md px-5 py-3.5 space-y-1"
+            >
+              {navLinks.map((item) =>
+                item.isRoute ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-2 text-[0.88rem] font-semibold text-[#D1D5DB] hover:text-[#FFFFFF]"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-2 text-[0.88rem] font-semibold text-[#D1D5DB] hover:text-[#FFFFFF]"
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
+              <a
+                href="https://github.com/cemyildizcy/exomind"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 py-2 text-[0.84rem] font-semibold text-[#9CA3AF] hover:text-[#FFFFFF]"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </nav>
+          )}
         </header>
 
         {/* Cohesive 2-Tone Architecture: Dark Hero -> Light Overview & Mechanics -> Dark Agent/Hooks Workbench -> Light Benchmarks & Footer */}

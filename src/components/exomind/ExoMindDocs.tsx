@@ -360,13 +360,13 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
 
             <nav
               aria-label="Documentation sections"
-              className="flex flex-row lg:flex-col flex-wrap gap-1"
+              className="flex flex-row lg:flex-col flex-nowrap lg:flex-wrap overflow-x-auto lg:overflow-visible exomind-scroll gap-1 pb-1 lg:pb-0"
             >
               {filteredNav.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="px-3 py-2 rounded-[6px] text-[0.84rem] font-semibold text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#F3F4F6] transition-colors"
+                  className="px-3 py-2 rounded-[6px] text-[0.8rem] lg:text-[0.84rem] font-semibold text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#F3F4F6] whitespace-nowrap lg:whitespace-normal shrink-0 transition-colors"
                 >
                   {item.label}
                 </a>

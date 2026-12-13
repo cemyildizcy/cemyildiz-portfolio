@@ -109,38 +109,40 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
 
         {/* Asymmetric 12-Col Architectural Grid (static editorial tiles, zero gimmicks) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* TILE 1: 7-col Decay Loop Visual */}
-          <article className="lg:col-span-7 relative min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-8 border border-[#0B0D12]">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster="/exomind/media/decay-poster.jpg"
-              src="/exomind/media/decay-loop.mp4"
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
-              }}
-            />
-            <div className="relative z-10 max-w-[48ch] space-y-2">
+          {/* TILE 1: 7-col Decay Loop Visual (uncropped 16:9 top stage on mobile, full-bleed overlay on sm+) */}
+          <article className="lg:col-span-7 relative sm:min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col sm:justify-end border border-[#0B0D12]">
+            <div className="relative aspect-video w-full sm:aspect-auto sm:absolute sm:inset-0 bg-[#0B0D12]">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/exomind/media/decay-poster.jpg"
+                src="/exomind/media/decay-loop.mp4"
+                aria-hidden="true"
+                className="h-full w-full object-contain sm:object-cover opacity-90 sm:opacity-80"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
+                }}
+              />
+            </div>
+            <div className="relative z-10 p-6 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#60A5FA]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
                 {t.tileA.tag}
               </div>
-              <h3 className="text-[1.45rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
+              <h3 className="text-[1.35rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
                 {t.tileA.title}
               </h3>
-              <p className="text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
+              <p className="text-[0.88rem] sm:text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
                 {t.tileA.desc}
               </p>
             </div>
@@ -235,38 +237,40 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
             </div>
           </article>
 
-          {/* TILE 4: 7-col Causal Graph Loop Visual */}
-          <article className="lg:col-span-7 relative min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col justify-end p-7 sm:p-8 border border-[#0B0D12]">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster="/exomind/media/graph-ppr-poster.jpg"
-              src="/exomind/media/graph-ppr-loop.mp4"
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
-              }}
-            />
-            <div className="relative z-10 max-w-[48ch] space-y-2">
+          {/* TILE 4: 7-col Causal Graph Loop Visual (uncropped 16:9 top stage on mobile, full-bleed overlay on sm+) */}
+          <article className="lg:col-span-7 relative sm:min-h-[360px] rounded-[10px] overflow-hidden bg-[#0B0D12] text-[#FFFFFF] flex flex-col sm:justify-end border border-[#0B0D12]">
+            <div className="relative aspect-video w-full sm:aspect-auto sm:absolute sm:inset-0 bg-[#0B0D12]">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/exomind/media/graph-ppr-poster.jpg"
+                src="/exomind/media/graph-ppr-loop.mp4"
+                aria-hidden="true"
+                className="h-full w-full object-contain sm:object-cover opacity-90 sm:opacity-80"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(11,13,18,0.18) 0%, rgba(11,13,18,0.52) 48%, rgba(11,13,18,0.95) 100%)",
+                }}
+              />
+            </div>
+            <div className="relative z-10 p-6 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#D4A359]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
                 {t.tileD.tag}
               </div>
-              <h3 className="text-[1.45rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
+              <h3 className="text-[1.35rem] sm:text-[1.7rem] font-extrabold tracking-[-0.03em] leading-[1.14]">
                 {t.tileD.title}
               </h3>
-              <p className="text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
+              <p className="text-[0.88rem] sm:text-[0.9rem] leading-[1.64] text-[#D1D5DB] m-0">
                 {t.tileD.desc}
               </p>
             </div>

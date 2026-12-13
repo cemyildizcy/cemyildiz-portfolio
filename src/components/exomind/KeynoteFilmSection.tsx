@@ -218,11 +218,11 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             </p>
           </div>
 
-          {/* Crisp Bordered Film Switcher (no pill-in-pill) */}
+          {/* Crisp Bordered Film Switcher (horizontally scrollable single-row on mobile, inline on desktop) */}
           <div
             role="tablist"
             aria-label="ExoMind video selector"
-            className="inline-flex flex-wrap gap-1.5 border border-[#E5E7EB] bg-[#F8F9FB] p-1 rounded-[8px] self-start lg:self-end"
+            className="flex flex-nowrap sm:inline-flex sm:flex-wrap gap-1.5 border border-[#E5E7EB] bg-[#F8F9FB] p-1 rounded-[8px] w-full sm:w-auto overflow-x-auto exomind-scroll self-start lg:self-end"
           >
             {(["teaser", "usage", "agents"] as const).map((key) => {
               const active = activeVideo === key;
@@ -233,7 +233,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                   type="button"
                   aria-selected={active}
                   onClick={() => setActiveVideo(key)}
-                  className={`px-3.5 py-2 rounded-[6px] text-[0.78rem] font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-2 rounded-[6px] text-[0.75rem] sm:text-[0.78rem] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
                       ? "bg-[#0B0D12] text-[#FFFFFF]"
                       : "text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#FFFFFF]"
@@ -277,16 +277,16 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
 
             <div className="rounded-[8px] overflow-hidden border border-[#1F2430] bg-[#0B0D12]">
               <div
-                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#11141C] border-b border-white/[0.08]"
+                className="flex flex-nowrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#11141C] border-b border-white/[0.08]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 overflow-x-auto exomind-scroll min-w-0">
                   {INSTALL_METHODS.map((m) => (
                     <button
                       key={m.key}
                       type="button"
                       onClick={() => setInstallMethod(m.key)}
-                      className={`px-2.5 py-1 rounded-[4px] text-[0.72rem] font-semibold transition-colors cursor-pointer ${
+                      className={`px-2 sm:px-2.5 py-1 rounded-[4px] text-[0.68rem] sm:text-[0.72rem] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         installMethod === m.key
                           ? "bg-[#2563EB] text-[#FFFFFF]"
                           : "text-[#9CA3AF] hover:text-[#FFFFFF]"
@@ -300,7 +300,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyWalkthrough}
-                  className={`inline-flex items-center gap-1.5 text-[0.72rem] px-2.5 py-1 rounded-[4px] border transition-colors duration-150 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 text-[0.68rem] sm:text-[0.72rem] px-2 sm:px-2.5 py-1 rounded-[4px] border shrink-0 transition-colors duration-150 cursor-pointer ${
                     copiedBlock
                       ? "border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]"
                       : "border-transparent text-[#D1D5DB] hover:text-[#FFFFFF] bg-white/[0.05] hover:bg-white/[0.12]"
@@ -321,7 +321,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
               </div>
 
               <pre
-                className="m-0 p-4 sm:p-5 text-[0.8rem] leading-[1.72] text-[#E5E7EB] overflow-x-auto"
+                className="m-0 p-4 sm:p-5 text-[0.75rem] sm:text-[0.8rem] leading-[1.72] text-[#E5E7EB] whitespace-pre-wrap break-words sm:whitespace-pre sm:overflow-x-auto"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
                 <code>{walkthroughCode}</code>

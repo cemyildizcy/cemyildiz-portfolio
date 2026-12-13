@@ -215,10 +215,12 @@ export function ExoMindVideoPlayer({
         if (playing) setControlsVisible(false);
       }}
       aria-label="ExoMind Video Player"
-      className={`group relative overflow-hidden bg-[#0B0D12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${className}`}
+      className={`group relative overflow-hidden bg-[#0B0D12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+        isFullscreen ? "h-full w-full flex flex-col justify-center" : ""
+      } ${className}`}
     >
-      {/* 16:9 Video Stage */}
-      <div className="relative aspect-video w-full bg-[#0B0D12]">
+      {/* 16:9 Video Stage (object-contain prevents cropping on mobile portrait/fullscreen) */}
+      <div className={`relative aspect-video w-full bg-[#0B0D12] ${isFullscreen ? "max-h-[calc(100vh-110px)]" : ""}`}>
         <video
           key={src}
           ref={videoRef}
@@ -251,7 +253,7 @@ export function ExoMindVideoPlayer({
             setHasEnded(true);
             setControlsVisible(true);
           }}
-          className="h-full w-full object-cover cursor-pointer"
+          className="h-full w-full object-contain cursor-pointer bg-[#0B0D12]"
         />
 
         {/* Unobtrusive Architectural Play / Watch Again Overlay when Paused or Ended */}
@@ -260,237 +262,251 @@ export function ExoMindVideoPlayer({
             type="button"
             onClick={togglePlay}
             aria-label={hasEnded ? replayLabel : playLabel}
-            className="absolute inset-0 flex items-center justify-center bg-[#0B0D12]/22 hover:bg-[#0B0D12]/12 transition-colors cursor-pointer"
+            className="absolute inset-0 flex items-center justify-center bg-[#0B0D12]/25 hover:bg-[#0B0D12]/12 transition-colors cursor-pointer"
           >
-            <span className="inline-flex items-center gap-2.5 bg-[#0B0D12]/88 hover:bg-[#0B0D12] border border-white/[0.22] backdrop-blur-md text-[#FFFFFF] font-semibold text-[0.84rem] px-4 py-2.5 rounded-[6px] shadow-md transition-colors">
+            <span className="inline-flex items-center gap-2 bg-[#0B0D12]/90 hover:bg-[#0B0D12] border border-white/[0.24] backdrop-blur-md text-[#FFFFFF] font-semibold text-[0.78rem] sm:text-[0.84rem] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[6px] shadow-md transition-colors">
               {hasEnded ? (
-                <RotateCcw className="h-4 w-4 text-[#D4A359]" />
+                <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D4A359]" />
               ) : (
-                <Play className="h-4 w-4 fill-current text-[#60A5FA]" />
+                <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current text-[#60A5FA]" />
               )}
               <span>{hasEnded ? replayLabel : playLabel}</span>
             </span>
           </button>
         )}
 
-        {/* Auto-Hiding Bottom Control Bar Overlay */}
+        {/* Desktop-only Overlay Scrim behind controls (mobile uses dedicated dock below video so 0% of video is ever covered) */}
         <div
-          className={`absolute inset-x-0 bottom-0 pt-10 pb-3 px-4 sm:px-5 transition-opacity duration-200 ${
-            controlsVisible || !playing ? "opacity-100" : "opacity-0 pointer-events-none"
+          aria-hidden="true"
+          className={`hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-28 transition-opacity duration-200 ${
+            controlsVisible && (playing || currentTime > 0 || hasEnded) ? "opacity-100" : "opacity-0"
           }`}
           style={{
             background:
-              "linear-gradient(180deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.82) 50%, rgba(11,13,18,0.96) 100%)",
-            fontFamily: "var(--font-exomind-mono), monospace",
+              "linear-gradient(180deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.82) 55%, rgba(11,13,18,0.96) 100%)",
           }}
+        />
+      </div>
+
+      {/* Control Bar: Static clean dock BELOW video on mobile (< sm); auto-hiding overlay on desktop (>= sm) */}
+      <div
+        className={`relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 px-3 sm:px-5 py-2.5 sm:pt-3 sm:pb-3 bg-[#0E1118] sm:bg-transparent border-t border-white/[0.08] sm:border-t-0 transition-opacity duration-200 ${
+          !playing && currentTime === 0 && !hasEnded
+            ? "sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto"
+            : controlsVisible || !playing
+              ? "sm:opacity-100"
+              : "sm:opacity-0 sm:pointer-events-none"
+        } ${chapters.length > 0 && !compact ? "sm:bottom-[44px]" : ""}`}
+        style={{
+          fontFamily: "var(--font-exomind-mono), monospace",
+        }}
+      >
+        {/* Interactive Scrub Bar + Hover Preview + Chapter Markers */}
+        <div
+          ref={scrubRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Video timeline"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(duration)}
+          aria-valuenow={Math.round(currentTime)}
+          onPointerDown={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            seekTo(ratio * duration);
+          }}
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            setHoverTime({ pct: ratio * 100, sec: ratio * duration });
+          }}
+          onMouseLeave={() => setHoverTime(null)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") {
+              e.stopPropagation();
+              seekTo(currentTime + 5);
+            } else if (e.key === "ArrowLeft") {
+              e.stopPropagation();
+              seekTo(currentTime - 5);
+            }
+          }}
+          className="relative h-6 sm:h-5 flex items-center cursor-pointer mb-1.5 touch-none"
         >
-          {/* Interactive Scrub Bar + Hover Preview + Chapter Markers */}
-          <div
-            ref={scrubRef}
-            role="slider"
-            tabIndex={0}
-            aria-label="Video timeline"
-            aria-valuemin={0}
-            aria-valuemax={Math.round(duration)}
-            aria-valuenow={Math.round(currentTime)}
-            onPointerDown={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-              seekTo(ratio * duration);
-            }}
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-              setHoverTime({ pct: ratio * 100, sec: ratio * duration });
-            }}
-            onMouseLeave={() => setHoverTime(null)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") {
-                e.stopPropagation();
-                seekTo(currentTime + 5);
-              } else if (e.key === "ArrowLeft") {
-                e.stopPropagation();
-                seekTo(currentTime - 5);
-              }
-            }}
-            className="relative h-5 flex items-center cursor-pointer mb-1.5"
-          >
-            {hoverTime && (
-              <div
-                style={{ left: `${Math.max(4, Math.min(96, hoverTime.pct))}%` }}
-                className="pointer-events-none absolute -top-7 -translate-x-1/2 bg-[#0B0D12] border border-white/[0.18] text-[#FFFFFF] text-[0.65rem] px-1.5 py-0.5 rounded-[4px] tabular-nums"
-              >
-                {formatTime(hoverTime.sec)}
-              </div>
-            )}
-
-            <div className="relative h-[3px] w-full bg-white/[0.2] rounded-[2px] overflow-hidden">
-              <div
-                style={{ width: `${bufferedPct}%` }}
-                className="absolute inset-y-0 left-0 bg-white/[0.22]"
-              />
-              <div
-                style={{ width: `${progressPct}%` }}
-                className="absolute inset-y-0 left-0 bg-[#2563EB]"
-              />
-            </div>
-
-            {chapters.map((ch) => {
-              const dotPct = duration > 0 ? Math.min(99, (ch.time / duration) * 100) : 0;
-              return (
-                <button
-                  key={ch.label}
-                  type="button"
-                  title={ch.label}
-                  aria-label={ch.label}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    seekTo(ch.time);
-                  }}
-                  style={{ left: `${dotPct}%` }}
-                  className="absolute h-2 w-2 -translate-x-1/2 rounded-[2px] bg-[#D4A359] hover:scale-125 transition-transform cursor-pointer"
-                />
-              );
-            })}
-
+          {hoverTime && (
             <div
-              style={{ left: `${progressPct}%` }}
-              className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-[3px] bg-[#FFFFFF] shadow"
+              style={{ left: `${Math.max(4, Math.min(96, hoverTime.pct))}%` }}
+              className="hidden sm:block pointer-events-none absolute -top-7 -translate-x-1/2 bg-[#0B0D12] border border-white/[0.18] text-[#FFFFFF] text-[0.65rem] px-1.5 py-0.5 rounded-[4px] tabular-nums"
+            >
+              {formatTime(hoverTime.sec)}
+            </div>
+          )}
+
+          <div className="relative h-[4px] sm:h-[3px] w-full bg-white/[0.2] rounded-[2px] overflow-hidden">
+            <div
+              style={{ width: `${bufferedPct}%` }}
+              className="absolute inset-y-0 left-0 bg-white/[0.22]"
+            />
+            <div
+              style={{ width: `${progressPct}%` }}
+              className="absolute inset-y-0 left-0 bg-[#2563EB]"
             />
           </div>
 
-          {/* Controls Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.72rem] text-[#E5E7EB]">
-            <div className="flex items-center gap-1.5">
+          {chapters.map((ch) => {
+            const dotPct = duration > 0 ? Math.min(99, (ch.time / duration) * 100) : 0;
+            return (
               <button
+                key={ch.label}
                 type="button"
-                onClick={togglePlay}
-                aria-label={playing ? pauseLabel : playLabel}
-                className="inline-flex items-center gap-1.5 bg-white/[0.1] hover:bg-white/[0.2] text-[#FFFFFF] px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer"
-              >
-                {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                {!compact && <span>{playing ? pauseLabel : playLabel}</span>}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  seekTo(0);
-                  if (videoRef.current) {
-                    videoRef.current.muted = muted;
-                    void videoRef.current.play();
-                    setPlaying(true);
-                    setHasEnded(false);
-                  }
+                title={ch.label}
+                aria-label={ch.label}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  seekTo(ch.time);
                 }}
-                aria-label={replayLabel}
+                style={{ left: `${dotPct}%` }}
+                className="absolute h-2 w-2 -translate-x-1/2 rounded-[2px] bg-[#D4A359] hover:scale-125 transition-transform cursor-pointer"
+              />
+            );
+          })}
+
+          <div
+            style={{ left: `${progressPct}%` }}
+            className="pointer-events-none absolute h-3.5 w-3.5 sm:h-3 sm:w-3 -translate-x-1/2 rounded-[3px] bg-[#FFFFFF] shadow"
+          />
+        </div>
+
+        {/* Strictly Single-Row Controls (never wraps on 360px-390px phones) */}
+        <div className="flex flex-nowrap items-center justify-between gap-2 text-[0.7rem] sm:text-[0.72rem] text-[#E5E7EB]">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={playing ? pauseLabel : playLabel}
+              className="inline-flex items-center justify-center gap-1.5 bg-white/[0.1] hover:bg-white/[0.2] text-[#FFFFFF] p-1.5 sm:px-2.5 sm:py-1 rounded-[4px] transition-colors cursor-pointer shrink-0"
+            >
+              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              {!compact && <span className="hidden sm:inline">{playing ? pauseLabel : playLabel}</span>}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                seekTo(0);
+                if (videoRef.current) {
+                  videoRef.current.muted = muted;
+                  void videoRef.current.play();
+                  setPlaying(true);
+                  setHasEnded(false);
+                }
+              }}
+              aria-label={replayLabel}
+              className="p-1.5 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#D1D5DB] cursor-pointer shrink-0"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+
+            {/* Volume Button + Pointer-Drag Volume Bar */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={muted ? "Unmute" : "Mute"}
                 className="p-1.5 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#D1D5DB] cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-
-              {/* Volume Button + Pointer-Drag Volume Bar */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={muted ? "Unmute" : "Mute"}
-                  className="p-1.5 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#D1D5DB] cursor-pointer"
-                >
-                  {effectiveVolume === 0 ? (
-                    <VolumeX className="h-3.5 w-3.5" />
-                  ) : (
-                    <Volume2 className="h-3.5 w-3.5" />
-                  )}
-                </button>
-                <div
-                  ref={volRef}
-                  role="slider"
-                  tabIndex={0}
-                  aria-label="Volume"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(effectiveVolume * 100)}
-                  onPointerDown={(e) => {
-                    e.currentTarget.setPointerCapture(e.pointerId);
-                    updateVolumeFromClientX(e.clientX);
-                  }}
-                  onPointerMove={(e) => {
-                    if (e.buttons === 1) updateVolumeFromClientX(e.clientX);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      const next = Math.min(1, effectiveVolume + 0.1);
-                      setVolume(next);
-                      setMuted(false);
-                      if (videoRef.current) {
-                        videoRef.current.volume = next;
-                        videoRef.current.muted = false;
-                      }
-                    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      const next = Math.max(0, effectiveVolume - 0.1);
-                      setVolume(next);
-                      setMuted(next === 0);
-                      if (videoRef.current) {
-                        videoRef.current.volume = next;
-                        videoRef.current.muted = next === 0;
-                      }
-                    }
-                  }}
-                  className="hidden sm:flex items-center w-16 h-5 cursor-pointer select-none touch-none"
-                >
-                  <div className="relative w-full h-[3px] bg-white/[0.2] rounded-[2px]">
-                    <div
-                      style={{ width: `${effectiveVolume * 100}%` }}
-                      className="h-full bg-[#FFFFFF] rounded-[2px]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <span className="tabular-nums text-[#D1D5DB] ml-1.5">
-                {formatTime(currentTime)} / {formatTime(duration)}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={cycleSpeed}
-                aria-label="Playback speed"
-                className="px-2 py-1 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#E5E7EB] text-[0.68rem] font-semibold cursor-pointer tabular-nums"
-              >
-                {playbackRate}x
-              </button>
-
-              <button
-                type="button"
-                onClick={() => void toggleFullscreen()}
-                aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-                className="p-1.5 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#FFFFFF] cursor-pointer"
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5" />
+                {effectiveVolume === 0 ? (
+                  <VolumeX className="h-3.5 w-3.5" />
                 ) : (
-                  <Maximize2 className="h-3.5 w-3.5" />
+                  <Volume2 className="h-3.5 w-3.5" />
                 )}
               </button>
+              <div
+                ref={volRef}
+                role="slider"
+                tabIndex={0}
+                aria-label="Volume"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(effectiveVolume * 100)}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  updateVolumeFromClientX(e.clientX);
+                }}
+                onPointerMove={(e) => {
+                  if (e.buttons === 1) updateVolumeFromClientX(e.clientX);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const next = Math.min(1, effectiveVolume + 0.1);
+                    setVolume(next);
+                    setMuted(false);
+                    if (videoRef.current) {
+                      videoRef.current.volume = next;
+                      videoRef.current.muted = false;
+                    }
+                  } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const next = Math.max(0, effectiveVolume - 0.1);
+                    setVolume(next);
+                    setMuted(next === 0);
+                    if (videoRef.current) {
+                      videoRef.current.volume = next;
+                      videoRef.current.muted = next === 0;
+                    }
+                  }
+                }}
+                className="hidden sm:flex items-center w-16 h-5 cursor-pointer select-none touch-none"
+              >
+                <div className="relative w-full h-[3px] bg-white/[0.2] rounded-[2px]">
+                  <div
+                    style={{ width: `${effectiveVolume * 100}%` }}
+                    className="h-full bg-[#FFFFFF] rounded-[2px]"
+                  />
+                </div>
+              </div>
             </div>
+
+            <span className="tabular-nums text-[#D1D5DB] ml-1 whitespace-nowrap text-[0.68rem] sm:text-[0.72rem]">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={cycleSpeed}
+              aria-label="Playback speed"
+              className="px-2 py-1 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#E5E7EB] text-[0.68rem] font-semibold cursor-pointer tabular-nums"
+            >
+              {playbackRate}x
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void toggleFullscreen()}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              className="p-1.5 rounded-[4px] bg-white/[0.08] hover:bg-white/[0.18] text-[#FFFFFF] cursor-pointer"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" />
+              )}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Architectural Chapter Bar (below video on full-size player) */}
+      {/* Architectural Chapter Bar (single-row horizontal scroll on mobile, wrapped row on desktop) */}
       {chapters.length > 0 && !compact && (
         <div
-          className="px-4 sm:px-5 py-2.5 bg-[#0B0D12] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[0.7rem]"
+          className="px-3 sm:px-5 py-2 sm:py-2.5 bg-[#0B0D12] border-t border-white/[0.08] flex items-center justify-between gap-3 text-[0.68rem] sm:text-[0.7rem]"
           style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
         >
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto exomind-scroll py-0.5 min-w-0">
             {chapters.map((ch, idx) => {
               const nextTime = chapters[idx + 1]?.time ?? Infinity;
               const isActive = currentTime >= ch.time && currentTime < nextTime;
@@ -499,7 +515,7 @@ export function ExoMindVideoPlayer({
                   key={ch.label}
                   type="button"
                   onClick={() => seekTo(ch.time)}
-                  className={`px-2.5 py-1 rounded-[4px] border transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[4px] border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
                       ? "bg-white/[0.08] text-[#FFFFFF] border-[#2563EB]/70 font-semibold"
                       : "border-transparent text-[#9CA3AF] hover:text-[#FFFFFF] hover:bg-white/[0.05]"
@@ -510,7 +526,7 @@ export function ExoMindVideoPlayer({
               );
             })}
           </div>
-          {badgeText && <span className="text-[#7D8594]">{badgeText}</span>}
+          {badgeText && <span className="hidden sm:inline text-[#7D8594] shrink-0">{badgeText}</span>}
         </div>
       )}
     </div>
