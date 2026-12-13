@@ -29,12 +29,37 @@ body:has(.exomind-root),
   outline: none;
 }
 
-/* Enforce Fira Code over Tailwind v4 preflight monospace fallback */
+/* Enforce Fira Code over Tailwind v4 preflight monospace fallback and disable OpenType ligatures/calt for exact CLI flag readability */
 .exomind-root code,
 .exomind-root pre,
 .exomind-root kbd,
-.exomind-root samp {
+.exomind-root samp,
+.exomind-root .font-mono {
   font-family: var(--font-exomind-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0;
+}
+
+/* Subtle horizontal scrollbars on code blocks and CLI tables */
+.exomind-root pre::-webkit-scrollbar,
+.exomind-root .exomind-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.exomind-root pre::-webkit-scrollbar-track,
+.exomind-root .exomind-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.exomind-root pre::-webkit-scrollbar-thumb,
+.exomind-root .exomind-scroll::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.28);
+  border-radius: 3px;
+}
+
+.exomind-root pre::-webkit-scrollbar-thumb:hover,
+.exomind-root .exomind-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.45);
 }
 
 /* Override SiteChrome skip link rendered above #main when on /exomind routes */

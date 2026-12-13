@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
   },
   description:
-    "Local setup, CLI reference, native stdio MCP server, automatic agent hooks, Python SDK, and plain Markdown workspace documentation for ExoMind v0.3.0.",
+    "Local setup, CLI reference, 10-tool native stdio MCP server, read-only truth audit, safe self-update and rollback, automatic agent hooks, Python SDK, and plain Markdown workspace documentation for ExoMind v0.4.0.",
 };
 
 export default function ExoMindDocsPage() {

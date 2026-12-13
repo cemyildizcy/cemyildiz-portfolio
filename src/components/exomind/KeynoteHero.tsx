@@ -11,7 +11,7 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.3.0 · YEREL BELLEK MOTORU",
+    eyebrow: "EXOMIND v0.4.0 · YEREL BELLEK MOTORU",
     title: "Kodlama ajanları için yerel bellek.",
     subtitle:
       "ExoMind, proje bağlamını düz Markdown ve SQLite içinde puanlar, ilişkilendirir ve zamanla süzer. Değişmez kuralların her oturumda sabit kalır; token bütçesi hiç aşılmaz.",
@@ -20,13 +20,13 @@ const HERO_COPY = {
     copyCmd: "Kopyala",
     specs: [
       { label: "Çekirdek", value: "<50 MB · Python 3.11+" },
-      { label: "Protokol", value: "Native stdio MCP" },
-      { label: "Depolama", value: "Düz Markdown + SQLite FTS5" },
+      { label: "Protokol", value: "Native stdio MCP · 10 araç" },
+      { label: "Güvence", value: "Salt-okunur audit · rollback" },
       { label: "Lisans", value: "MIT · TÜBİTAK 2209-A" },
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.3.0 · LOCAL MEMORY ENGINE",
+    eyebrow: "EXOMIND v0.4.0 · LOCAL MEMORY ENGINE",
     title: "Local-first memory for coding agents.",
     subtitle:
       "ExoMind scores, links, and decays project context in plain Markdown and SQLite. Invariant rules stay pinned across sessions inside a strict token budget.",
@@ -35,8 +35,8 @@ const HERO_COPY = {
     copyCmd: "Copy",
     specs: [
       { label: "Core", value: "<50 MB · Python 3.11+" },
-      { label: "Protocol", value: "Native stdio MCP" },
-      { label: "Storage", value: "Plain Markdown + SQLite FTS5" },
+      { label: "Protocol", value: "Native stdio MCP · 10 tools" },
+      { label: "Safety", value: "Read-only audit · safe rollback" },
       { label: "License", value: "MIT · TÜBİTAK 2209-A" },
     ],
   },
@@ -117,7 +117,7 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
 
           <h1
             id="exomind-hero-title"
-            className="text-[clamp(2.5rem,5.8vw,4.75rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF]"
+            className="text-[clamp(2.5rem,5.8vw,4.75rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] text-balance"
           >
             {t.title}
           </h1>
@@ -137,23 +137,27 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
             </a>
 
             <div
-              className="inline-flex items-center justify-between gap-4 border border-white/[0.14] bg-[#11141C] px-3.5 py-2.5 rounded-[6px] min-w-[260px]"
+              className="inline-flex items-center justify-between gap-4 border border-white/[0.14] hover:border-white/[0.24] bg-[#11141C] px-3.5 py-2.5 rounded-[6px] min-w-[260px] transition-colors duration-150"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
-              <div className="flex items-center gap-2 text-[0.84rem] text-[#F9FAFB] min-w-0">
+              <div className="flex items-center gap-2 text-[0.84rem] text-[#F9FAFB] min-w-0 overflow-x-auto exomind-scroll whitespace-nowrap">
                 <span className="text-[#60A5FA] select-none">$</span>
-                <code className="truncate">pip install exomind</code>
+                <code>pip install exomind</code>
               </div>
               <button
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy pip install exomind"
-                className="inline-flex items-center gap-1.5 border border-white/[0.12] bg-white/[0.05] hover:bg-white/[0.12] text-[#F9FAFB] text-[0.72rem] font-medium px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer shrink-0"
+                className={`inline-flex items-center gap-1.5 border text-[0.72rem] font-medium px-2.5 py-1 rounded-[4px] transition-colors duration-150 cursor-pointer shrink-0 ${
+                  copied
+                    ? "border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]"
+                    : "border-white/[0.12] bg-white/[0.05] hover:bg-white/[0.12] text-[#F9FAFB]"
+                }`}
               >
                 {copied ? (
                   <>
                     <Check className="h-3 w-3 text-[#34D399]" />
-                    <span className="text-[#34D399]">{t.copyDone}</span>
+                    <span>{t.copyDone}</span>
                   </>
                 ) : (
                   <>

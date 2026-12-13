@@ -98,7 +98,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
           </p>
           <h2
             id="exomind-bento-title"
-            className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12]"
+            className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12] text-balance"
           >
             {t.heading}
           </h2>
@@ -147,7 +147,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
           </article>
 
           {/* TILE 2: 5-col Pinned Rule Lane & Supersede Spec (replaces fake 30-day mini-game) */}
-          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-2.5">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#8C6220]"
@@ -185,7 +185,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
                 <div className="whitespace-pre-wrap break-words">
-                  <span className="text-[#60A5FA] mr-1.5">$</span>
+                  <span className="text-[#60A5FA] mr-1.5 select-none">$</span>
                   <code>{t.tileB.cmdLine}</code>
                 </div>
                 <div className="text-[#D4A359] text-[0.7rem] leading-[1.5]">
@@ -196,7 +196,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
           </article>
 
           {/* TILE 3: 5-col Verified 3-Axis Attribution Breakdown */}
-          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-2.5">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#2563EB]"

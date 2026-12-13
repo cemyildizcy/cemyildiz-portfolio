@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind — Local-First Memory for Coding Agents",
   },
   description:
-    "Open-source local memory engine for coding agents. ExoMind scores, links, and decays project context in plain Markdown and SQLite with pinned rules, native stdio MCP, and strict token budgets (pip install exomind).",
+    "Open-source local memory engine for coding agents. ExoMind v0.4.0 scores, links, and decays project context in plain Markdown and SQLite with pinned rules, 10-tool native stdio MCP, read-only truth audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://exomind.tr",
   },

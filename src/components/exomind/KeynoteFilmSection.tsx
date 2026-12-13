@@ -64,21 +64,24 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "Python 3.11+ · <50 MB minimal kurulum" },
+      { key: "Çekirdek Paket", val: "v0.4.0 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
-      { key: "MCP Sunucusu", val: "Native stdio JSON-RPC (exomind mcp)" },
-      { key: "Kurulum Sihirbazı", val: "6 adımlık TR/EN proje kurulumu (exomind init)" },
+      { key: "MCP Sunucusu", val: "Native stdio JSON-RPC · 10 araç" },
+      { key: "Kurulum & Kancalar", val: "exomind init [--non-interactive]" },
+      { key: "Güncelleme & Denetim", val: "update · rollback · audit · doctor --fix" },
       { key: "İsteğe Bağlı Ekler", val: "exomind[dense] · exomind[nlp] · --obsidian" },
-      { key: "Lisans", val: "MIT Açık Kaynak" },
     ],
     walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
 ${installCmd}
 
-# 2. 6 adımlık TR/EN sihirbazla .exomind/ çalışma alanını başlat
+# 2. .exomind/ çalışma alanını başlat (non-TTY ortamda otomatik non-interactive)
 exomind init
 
-# 3. Kurulu ajanları algıla, kancaları ve native MCP'yi bağla
-exomind hooks install --auto --mcp`,
+# 3. Kurulu ajanları algıla, kancaları ve 10 araçlı MCP'yi bağla
+exomind hooks install --auto --mcp
+
+# 4. Salt-okunur doğruluk denetimi ve canlı sağlık kontrolü çalıştır
+exomind audit && exomind doctor`,
   },
   en: {
     eyebrow: "OVERVIEW & LOCAL SETUP",
@@ -134,21 +137,24 @@ exomind hooks install --auto --mcp`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "Python 3.11+ · <50 MB lean install" },
+      { key: "Core Package", val: "v0.4.0 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
-      { key: "MCP Server", val: "Native stdio JSON-RPC (exomind mcp)" },
-      { key: "Setup Wizard", val: "6-step EN/TR workspace init (exomind init)" },
+      { key: "MCP Server", val: "Native stdio JSON-RPC · 10 tools" },
+      { key: "Setup & Hooks", val: "exomind init [--non-interactive]" },
+      { key: "Update & Audit", val: "update · rollback · audit · doctor --fix" },
       { key: "Optional Extras", val: "exomind[dense] · exomind[nlp] · --obsidian" },
-      { key: "License", val: "MIT Open Source" },
     ],
     walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
 ${installCmd}
 
-# 2. Initialize .exomind/ with the 6-step EN/TR wizard
+# 2. Initialize .exomind/ (auto non-interactive fallback on non-TTY)
 exomind init
 
-# 3. Auto-detect installed agents and wire hooks + native MCP
-exomind hooks install --auto --mcp`,
+# 3. Auto-detect installed agents and wire hooks + 10-tool MCP
+exomind hooks install --auto --mcp
+
+# 4. Run read-only truth audit and live health diagnostics
+exomind audit && exomind doctor`,
   },
 } as const;
 
@@ -203,7 +209,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             </p>
             <h2
               id="exomind-film-title"
-              className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12]"
+              className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12] text-balance"
             >
               {t.title}
             </h2>
@@ -294,12 +300,16 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyWalkthrough}
-                  className="inline-flex items-center gap-1.5 text-[0.72rem] text-[#D1D5DB] hover:text-[#FFFFFF] px-2 py-1 rounded-[4px] bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 text-[0.72rem] px-2.5 py-1 rounded-[4px] border transition-colors duration-150 cursor-pointer ${
+                    copiedBlock
+                      ? "border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]"
+                      : "border-transparent text-[#D1D5DB] hover:text-[#FFFFFF] bg-white/[0.05] hover:bg-white/[0.12]"
+                  }`}
                 >
                   {copiedBlock ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-[#34D399]" />
-                      <span className="text-[#34D399]">{t.copied}</span>
+                      <span>{t.copied}</span>
                     </>
                   ) : (
                     <>

@@ -129,7 +129,7 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
           </p>
           <h2
             id="exomind-proof-title"
-            className="text-[clamp(2rem,4.2vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12]"
+            className="text-[clamp(2rem,4.2vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12] text-balance"
           >
             {t.heading}
           </h2>
@@ -182,12 +182,16 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
             <button
               type="button"
               onClick={handleCopyBib}
-              className="inline-flex items-center gap-1.5 border border-[#E5E7EB] hover:border-[#0B0D12] px-3.5 py-2 rounded-[6px] text-[0.8rem] font-semibold text-[#374151] transition-colors cursor-pointer"
+              className={`inline-flex items-center gap-1.5 border px-3.5 py-2 rounded-[6px] text-[0.8rem] font-semibold transition-colors duration-150 cursor-pointer ${
+                bibCopied
+                  ? "border-[#15803D]/40 bg-[#F0FDF4] text-[#15803D]"
+                  : "border-[#E5E7EB] hover:border-[#0B0D12] text-[#374151]"
+              }`}
             >
               {bibCopied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[#15803D]" />
-                  <span className="text-[#15803D]">{t.bibDone}</span>
+                  <span>{t.bibDone}</span>
                 </>
               ) : (
                 <>

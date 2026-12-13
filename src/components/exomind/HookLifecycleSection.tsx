@@ -16,54 +16,57 @@ const HOOK_COPY = {
     stages: [
       {
         num: "01",
-        title: "Oturum Başlangıcı",
+        title: "Oturum Başlangıcı & Hijyen",
         cmd: "exomind hook session-start",
-        desc: "Oturum açıldığında Core.md, sabit Rules.md kısıtları, son devir kartı ve açık başlıklar bütçe içinde enjekte edilir.",
+        desc: "Açılışta Core.md, sabit Rules.md, son devir kartı ve açık konular bütçe içinde yüklenir; ağ çağrısı yapmadan pasif Memory hygiene ve önbellek sürüm uyarısı üretir.",
         files: ["Core.md", "Rules.md", "Last-Session.md"],
       },
       {
         num: "02",
-        title: "Native MCP & Hatırlama",
+        title: "10 Araçlı Native MCP",
         cmd: "exomind mcp",
-        desc: "Ajanlar kabuk komutu yazmadan doğrudan stdio MCP araçlarıyla (exomind_recall, exomind_remember) hibrit FTS5 + nedensel sorgu çalıştırır.",
+        desc: "Ajanlar kabuk komutu yazmadan 10 tipli stdio MCP aracıyla (recall, remember, threads, thread_close, audit, doctor) doğrudan hibrit sorgu çalıştırır.",
         files: ["memory.sqlite", "Threads.md"],
       },
       {
         num: "03",
-        title: "Oturum Kapanışı & Kayıt",
-        cmd: "exomind hook session-end",
-        desc: "Ajan kancasından gelen stdin JSON ve transkript yolunu okur; oturum kimliğiyle tekilleştirilmiş devir kartı, daily/ kaydı ve fiş yazar.",
+        title: "Okunabilir Devir & Konular",
+        cmd: "session-end · threads · thread close",
+        desc: "Rastgele hex yerine insan okunur fiş adları (2026-12-13_0634_paycore-stripe-webhook.md) yazar; açık iş başlıklarını Threads.md içinde takip eder ve kapatır.",
         files: ["daily/YYYY-MM-DD.md", "receipts/"],
       },
       {
         num: "04",
-        title: "Eşitleme & Kural Döngüsü",
-        cmd: "exomind sync · doctor --fix",
-        desc: "Elle düzenlediğin Markdown dosyalarını SQLite diziniyle çift yönlü eşitler; supersede ve forget komutlarıyla eski kuralları arşivler.",
-        files: ["Rules.md", "archive/"],
+        title: "Denetim, Güncelleme & Rollback",
+        cmd: "audit · doctor --fix · update · rollback",
+        desc: "exomind audit SQLite'ı salt-okunur (?mode=ro) denetler; doctor --fix canlı MCP el sıkışmasını sınar; update & rollback kullanıcı Markdown notlarına asla dokunmaz.",
+        files: ["version.json", "backups/"],
       },
     ],
-    markdownEyebrow: "İSTEĞE BAĞLI GÖRSEL KATMAN",
-    markdownTitle: "Düz Markdown gerçek kaynaktır; dilersen Obsidian ile gez.",
+    markdownEyebrow: "KULLANICI VERİSİ KORUMASI & İSTEĞE BAĞLI OBSİDİAN",
+    markdownTitle: "Düz Markdown gerçek kaynaktır; güncellemeler notlarına dokunmaz.",
     markdownDesc:
-      "Obsidian zorunlu değildir; çekirdek tüm özellikleriyle yalnızca düz Markdown ve SQLite üzerinde çalışır. Kurulumda --obsidian bayrağını eklersen bağlantı haritası ve Dashboard.md hazır gelir.",
+      "Obsidian zorunlu değildir; çekirdek yalnızca düz Markdown ve SQLite ile çalışır. exomind update ve exomind rollback geçiş öncesi SHA-256 yedek alır ve kullanıcı notlarını (Core.md, Rules.md, receipts/) asla ezmez.",
     obsidianCmd: "exomind init --obsidian",
     copy: "Kopyala",
     copied: "Kopyalandı",
-    treeTitle: ".exomind/<proje>/ · Git ile izlenebilir dosya düzeni",
+    treeTitle: ".exomind/ · Git ile izlenebilir alan",
     treeCode: `.exomind/
-├── active.json            # Aktif proje işaretçisi (üst dizin araması)
+├── active.json       # Aktif proje işaretçisi
+├── version.json      # Şema v2 + 24s önbellek
+├── backups/          # SHA-256 yedekleri (rollback)
 └── orion-agent/
-    ├── profile.yaml       # Proje profili ve token bütçesi ayarları
-    ├── Core.md            # Ajan kimliği ve proje bağlamı
-    ├── Rules.md           # Sabit kurallar (değişmez şerit, ω=5.0)
-    ├── Last-Session.md    # Oturum kimliğiyle tekilleştirilmiş devir kartları
-    ├── Threads.md         # Açık iş başlıkları
-    ├── daily/             # Otomatik günlük oturum logları
-    ├── receipts/          # Kaynak dosya bağlantılı iş fişleri
-    ├── archive/           # compact ve supersede ile arşivlenen kayıtlar
-    ├── memory.sqlite      # Yerel SQLite FTS5 (WAL) + nedensel dizin
-    └── .obsidian/         # Yalnızca --obsidian ile üretilir`,
+    ├── profile.yaml  # Profil ve token bütçesi
+    ├── Core.md       # Ajan kimliği ve bağlam
+    ├── Rules.md      # Sabit kurallar (ω=5.0)
+    ├── Last-Session.md # Devir kartları (session_id)
+    ├── Threads.md    # Açık/kapalı konular
+    ├── daily/        # Günlük oturum logları
+    ├── receipts/
+    │   └── 2026-12-13_0634_paycore-stripe-webhook.md
+    ├── archive/      # compact + supersede arşivi
+    ├── memory.sqlite # SQLite FTS5 (WAL) + graf
+    └── .obsidian/    # Yalnızca --obsidian ile`,
   },
   en: {
     eyebrow: "LIFECYCLE & PLAIN MARKDOWN",
@@ -72,54 +75,57 @@ const HOOK_COPY = {
     stages: [
       {
         num: "01",
-        title: "Session Start",
+        title: "Session Start & Hygiene",
         cmd: "exomind hook session-start",
-        desc: "When a chat opens, Core.md, pinned Rules.md constraints, the latest handoff card, and open threads load within budget.",
+        desc: "Loads Core.md, pinned Rules.md, latest handoff card, and open threads within budget; emits passive Memory hygiene and cached update notices with zero network I/O.",
         files: ["Core.md", "Rules.md", "Last-Session.md"],
       },
       {
         num: "02",
-        title: "Native MCP & Recall",
+        title: "10-Tool Native MCP",
         cmd: "exomind mcp",
-        desc: "Agents call typed stdio MCP tools (exomind_recall, exomind_remember) directly for hybrid FTS5 + causal retrieval without shell overhead.",
+        desc: "Agents invoke 10 typed stdio MCP tools (recall, remember, threads, thread_close, audit, doctor) directly for hybrid FTS5 + causal retrieval without shell overhead.",
         files: ["memory.sqlite", "Threads.md"],
       },
       {
         num: "03",
-        title: "Session End & Capture",
-        cmd: "exomind hook session-end",
-        desc: "Reads hook stdin JSON and transcript_path, deduplicates by session_id, updates Last-Session.md in place, and writes daily logs and receipts.",
+        title: "Readable Slugs & Threads",
+        cmd: "session-end · threads · thread close",
+        desc: "Writes human-readable receipt filenames (2026-12-13_0634_paycore-stripe-webhook.md, zero random hex) and tracks open or closed work streams in Threads.md.",
         files: ["daily/YYYY-MM-DD.md", "receipts/"],
       },
       {
         num: "04",
-        title: "Sync & Rule Lifecycle",
-        cmd: "exomind sync · doctor --fix",
-        desc: "Reconciles manual Markdown edits with SQLite in both directions and archives retired constraints via supersede and forget.",
-        files: ["Rules.md", "archive/"],
+        title: "Audit, Update & Rollback",
+        cmd: "audit · doctor --fix · update · rollback",
+        desc: "exomind audit verifies truth via read-only SQLite (?mode=ro); doctor --fix probes live MCP/hooks; update & rollback enforce User Data Sanctuary on all Markdown notes.",
+        files: ["version.json", "backups/"],
       },
     ],
-    markdownEyebrow: "OPTIONAL VISUAL LAYER",
-    markdownTitle: "Plain Markdown is truth; browse in Obsidian when you want.",
+    markdownEyebrow: "USER DATA SANCTUARY & OPTIONAL OBSIDIAN",
+    markdownTitle: "Plain Markdown is truth; upgrades never touch your notes.",
     markdownDesc:
-      "Obsidian is never required. The core runs standalone on plain Markdown and SQLite so you can read, diff, and revert every note in Git. Pass --obsidian during init to add Graph View and Dashboard.md.",
+      "Obsidian is never required. The core runs standalone on plain Markdown and SQLite so you can diff and revert every note in Git. exomind update and rollback take SHA-256 pre-migration snapshots while keeping user Markdown files untouched.",
     obsidianCmd: "exomind init --obsidian",
     copy: "Copy",
     copied: "Copied",
-    treeTitle: ".exomind/<project>/ · Git-friendly local workspace",
+    treeTitle: ".exomind/ · Git-friendly workspace",
     treeCode: `.exomind/
-├── active.json            # Active project pointer (walks up parent dirs)
+├── active.json       # Active project pointer
+├── version.json      # Schema v2 + 24h update cache
+├── backups/          # SHA-256 snapshots (rollback)
 └── orion-agent/
-    ├── profile.yaml       # Project profile and token budget config
-    ├── Core.md            # Agent identity and project scope
-    ├── Rules.md           # Pinned invariant constraints (ω=5.0)
-    ├── Last-Session.md    # Session-ID deduplicated handoff cards
-    ├── Threads.md         # Open work streams
-    ├── daily/             # Daily session logs (YYYY-MM-DD.md)
-    ├── receipts/          # Source-linked work receipts
-    ├── archive/           # Archived cards from compact and supersede
-    ├── memory.sqlite      # Local SQLite FTS5 (WAL) + causal index
-    └── .obsidian/         # Generated only when --obsidian is passed`,
+    ├── profile.yaml  # Profile & token budget
+    ├── Core.md       # Agent identity & scope
+    ├── Rules.md      # Pinned constraints (ω=5.0)
+    ├── Last-Session.md # Deduplicated handoff cards
+    ├── Threads.md    # Open & closed streams
+    ├── daily/        # Daily session logs
+    ├── receipts/
+    │   └── 2026-12-13_0634_paycore-stripe-webhook.md
+    ├── archive/      # compact + supersede archive
+    ├── memory.sqlite # SQLite FTS5 (WAL) + graph
+    └── .obsidian/    # Only when --obsidian passed`,
   },
 } as const;
 
@@ -154,7 +160,7 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
           </p>
           <h2
             id="exomind-hooks-title"
-            className="text-[clamp(1.95rem,3.8vw,2.95rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#FFFFFF]"
+            className="text-[clamp(1.95rem,3.8vw,2.95rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#FFFFFF] text-balance"
           >
             {t.heading}
           </h2>
@@ -172,7 +178,7 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
                 idx >= 2 ? "md:border-t lg:border-t-0 border-white/[0.08]" : ""
               } ${idx > 0 ? "lg:border-l lg:border-white/[0.08]" : ""}`}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2.5 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="text-[0.72rem] font-bold text-[#D4A359]"
@@ -180,16 +186,18 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
                   >
                     {stage.num}
                   </span>
+                </div>
+                <h3 className="text-[1.02rem] font-bold tracking-[-0.02em] text-[#FFFFFF]">
+                  {stage.title}
+                </h3>
+                <div className="pt-0.5">
                   <code
-                    className="text-[0.68rem] text-[#60A5FA] truncate"
+                    className="block text-[0.7rem] leading-[1.48] text-[#60A5FA] whitespace-normal break-words"
                     style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                   >
                     {stage.cmd}
                   </code>
                 </div>
-                <h3 className="text-[1.02rem] font-bold tracking-[-0.02em] text-[#FFFFFF]">
-                  {stage.title}
-                </h3>
                 <p className="text-[0.84rem] leading-[1.62] text-[#A1A7B3] m-0">
                   {stage.desc}
                 </p>
@@ -241,12 +249,16 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
                   type="button"
                   onClick={handleCopyObsidian}
                   aria-label="Copy obsidian init command"
-                  className="inline-flex items-center gap-1 text-[0.7rem] text-[#D1D5DB] hover:text-[#FFFFFF] px-2 py-0.5 rounded-[4px] bg-white/[0.06] hover:bg-white/[0.12] transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1 text-[0.7rem] px-2 py-0.5 rounded-[4px] border transition-colors duration-150 cursor-pointer ${
+                    copiedObsidian
+                      ? "border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]"
+                      : "border-transparent text-[#D1D5DB] hover:text-[#FFFFFF] bg-white/[0.06] hover:bg-white/[0.12]"
+                  }`}
                 >
                   {copiedObsidian ? (
                     <>
                       <Check className="h-3 w-3 text-[#34D399]" />
-                      <span className="text-[#34D399]">{t.copied}</span>
+                      <span>{t.copied}</span>
                     </>
                   ) : (
                     <>
@@ -262,14 +274,14 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
           {/* Authentic Monospace Workspace Directory Tree */}
           <div className="lg:col-span-6 bg-[#080A0F] border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col">
             <div
-              className="flex items-center gap-2 px-5 py-3 bg-[#0E1118] border-b border-white/[0.08] text-[0.72rem] text-[#A1A7B3]"
+              className="flex items-center gap-2 px-5 py-3 bg-[#0E1118] border-b border-white/[0.08] text-[0.72rem] leading-[1.45] text-[#A1A7B3]"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               <FolderTree className="h-3.5 w-3.5 text-[#D4A359] shrink-0" />
-              <span className="truncate">{t.treeTitle}</span>
+              <span className="whitespace-normal break-words">{t.treeTitle}</span>
             </div>
             <pre
-              className="m-0 p-5 text-[0.74rem] leading-[1.68] text-[#D1D5DB] overflow-x-auto flex-1"
+              className="m-0 p-5 text-[0.72rem] leading-[1.68] text-[#D1D5DB] overflow-x-auto flex-1"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               <code>{t.treeCode}</code>

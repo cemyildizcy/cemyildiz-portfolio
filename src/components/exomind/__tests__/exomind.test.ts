@@ -189,7 +189,7 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   });
 });
 
-describe("ExoMind v0.3.0 brand hygiene, anti-slop & playback invariants", () => {
+describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => {
   const repoRoot = path.resolve(__dirname, "../../../..");
   const sourceFiles = [
     "src/app/exomind/layout.tsx",
@@ -277,26 +277,56 @@ describe("ExoMind v0.3.0 brand hygiene, anti-slop & playback invariants", () => 
     ]);
   });
 
-  it("reflects approved v0.3.0 hero positioning, native MCP, and 6-step init parity", () => {
+  it("reflects approved v0.4.0 hero positioning, 10-tool MCP, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
     expect(hero.content).toContain("Kodlama ajanları için yerel bellek.");
     expect(hero.content).toContain("Local-first memory for coding agents.");
+    expect(hero.content).toContain("v0.4.0");
+    expect(hero.content).not.toContain("v0.3.0");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
-    expect(docs.content).toContain("v0.3.0");
+    expect(docs.content).toContain("v0.4.0");
+    expect(docs.content).not.toContain("v0.3.0");
     expect(docs.content).toContain("exomind mcp");
     expect(docs.content).toContain("exomind hooks install --auto --mcp");
+    expect(docs.content).toContain("exomind init --non-interactive");
+    expect(docs.content).toContain("exomind update");
+    expect(docs.content).toContain("exomind rollback");
+    expect(docs.content).toContain("exomind audit");
+    expect(docs.content).toContain("exomind threads");
+    expect(docs.content).toContain("thread close");
+    expect(docs.content).toContain("exomind_threads");
+    expect(docs.content).toContain("exomind_thread_close");
+    expect(docs.content).toContain("exomind_audit");
+    expect(docs.content).toContain("Memory hygiene");
+    expect(docs.content).toContain("User Data Sanctuary");
+    expect(docs.content).toContain("137/137");
+    expect(docs.content).toContain(".codex/config.toml");
+    expect(docs.content).toContain("2026-12-13_0634_paycore-stripe-webhook.md");
     expect(docs.content).toContain("exomind sync");
     expect(docs.content).toContain("lang={lang}");
     expect(docs.content).not.toContain("5 soruluk");
     expect(docs.content).not.toContain("5-step");
 
     const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
+    expect(site.content).toContain("v0.4.0");
+    expect(site.content).not.toContain("v0.3.0");
     expect(site.content).toContain("lang={lang}");
+
+    const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
+    expect(agents.content).toContain("v0.4.0");
+    expect(agents.content).not.toContain("v0.3.0");
+    expect(agents.content).toContain("exomind init --non-interactive");
+    expect(agents.content).toContain(".codex/config.toml");
+
+    const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
+    expect(docsPage.content).toContain("v0.4.0");
+    expect(docsPage.content).not.toContain("v0.3.0");
 
     const css = sourceFiles.find((f) => f.rel.endsWith("exomind.css"))!;
     expect(css.content).toContain(".exomind-root code");
     expect(css.content).toContain("--font-exomind-mono");
+    expect(css.content).toContain('"calt" 0');
   });
 
   it("isolates exomind.tr from portfolio chrome and providers via layout segment (host-rewrite safe)", () => {
