@@ -11,51 +11,25 @@ interface KeynoteFilmSectionProps {
 
 const FILM_COPY = {
   tr: {
-    eyebrow: "ÜRÜN TANITIMI & YEREL KURULUM",
-    title: "Üç dakikada çalışma düzeni.",
+    eyebrow: "TEK FİLMDE EXOMIND",
+    title: "Tanıtım, kurulum ve canlı ajan akışı.",
     subtitle:
-      "Mimariyi kısa tanıtımda izle; ardından yerel kurulum, otomatik kancalar ve çoklu ajan akışına geç.",
+      "Promptu kopyalayıp ajana yapıştırdığın andan arka plandaki bellek motoruna ve gerçek Obsidian grafına kadar tüm akışı tek videoda izle.",
     play: "Filmi Oynat",
     pause: "Duraklat",
     replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
-    videos: {
-      teaser: {
-        tab: "01 · ExoMind Nedir?",
-        src: "/exomind/media/exomind-teaser-tr.mp4",
-        poster: "/exomind/media/teaser-poster-tr.jpg",
-        defaultDuration: 60,
-        chapters: [
-          { time: 0.0, label: "00:00 · Sorun" },
-          { time: 14.2, label: "00:14 · Üç Katman" },
-          { time: 32.9, label: "00:33 · Şeffaf Karar" },
-          { time: 49.5, label: "00:50 · Sonuçlar" },
-        ],
-      },
-      usage: {
-        tab: "02 · Kurulum & Otomatik Kancalar",
-        src: "/exomind/media/exomind-usage-tr.mp4",
-        poster: "/exomind/media/usage-poster-tr.jpg",
-        defaultDuration: 66,
-        chapters: [
-          { time: 0.0, label: "00:00 · Init" },
-          { time: 14.4, label: "00:14 · Hooks & MCP" },
-          { time: 25.9, label: "00:26 · Oturum Döngüsü" },
-          { time: 41.6, label: "00:42 · Doctor & Sync" },
-        ],
-      },
-      agents: {
-        tab: "03 · Çoklu Ajan Akışı",
-        src: "/exomind/media/exomind-agents-tr.mp4",
-        poster: "/exomind/media/agents-poster-tr.jpg",
-        defaultDuration: 75,
-        chapters: [
-          { time: 0.0, label: "00:00 · Prompt & MCP" },
-          { time: 15.0, label: "00:15 · Canlı Kurulum" },
-          { time: 35.0, label: "00:35 · Ortak Bellek" },
-          { time: 55.0, label: "00:55 · Oturum Devri" },
-        ],
-      },
+    film: {
+      src: "/exomind/media/exomind-teaser-tr.mp4",
+      poster: "/exomind/media/teaser-poster-tr.jpg",
+      defaultDuration: 100,
+      chapters: [
+        { time: 0.0, label: "00:00 · Tanıtım" },
+        { time: 12.9, label: "00:13 · Prompt Kopyala" },
+        { time: 25.4, label: "00:25 · Canlı Ajan" },
+        { time: 49.3, label: "00:49 · Bellek Motoru" },
+        { time: 74.5, label: "01:15 · Obsidian Grafı" },
+      ],
     },
     setupHeading: "Üç komutta yerel kurulum",
     setupSub:
@@ -84,51 +58,25 @@ exomind hooks install --auto --mcp
 exomind audit && exomind doctor`,
   },
   en: {
-    eyebrow: "OVERVIEW & LOCAL SETUP",
-    title: "See how it runs in three minutes.",
+    eyebrow: "EXOMIND IN ONE FILM",
+    title: "Overview, live setup, and memory engine.",
     subtitle:
-      "Watch the short overview of the scoring engine, then step through local setup, lifecycle hooks, and multi-agent sessions.",
+      "Watch the full workflow in one film: copying the setup prompt, pasting it into your agent app, seeing the scoring engine, and exploring the real Obsidian graph.",
     play: "Play Film",
     pause: "Pause",
     replay: "Watch Again",
     badge: "EN Audio · 1080p",
-    videos: {
-      teaser: {
-        tab: "01 · What is ExoMind?",
-        src: "/exomind/media/exomind-teaser-en.mp4",
-        poster: "/exomind/media/teaser-poster-en.jpg",
-        defaultDuration: 60,
-        chapters: [
-          { time: 0.0, label: "00:00 · Problem" },
-          { time: 14.3, label: "00:14 · Three Tiers" },
-          { time: 31.9, label: "00:32 · Explainable" },
-          { time: 50.2, label: "00:50 · Proof" },
-        ],
-      },
-      usage: {
-        tab: "02 · Setup & Auto-Hooks",
-        src: "/exomind/media/exomind-usage-en.mp4",
-        poster: "/exomind/media/usage-poster-en.jpg",
-        defaultDuration: 66,
-        chapters: [
-          { time: 0.0, label: "00:00 · Init" },
-          { time: 14.4, label: "00:14 · Hooks & MCP" },
-          { time: 26.2, label: "00:26 · Auto Session" },
-          { time: 41.9, label: "00:42 · Doctor & Sync" },
-        ],
-      },
-      agents: {
-        tab: "03 · Multi-Agent Workflow",
-        src: "/exomind/media/exomind-agents-en.mp4",
-        poster: "/exomind/media/agents-poster-en.jpg",
-        defaultDuration: 75,
-        chapters: [
-          { time: 0.0, label: "00:00 · Prompt & MCP" },
-          { time: 15.0, label: "00:15 · Live Setup" },
-          { time: 35.0, label: "00:35 · Shared Memory" },
-          { time: 55.0, label: "00:55 · Handoff" },
-        ],
-      },
+    film: {
+      src: "/exomind/media/exomind-teaser-en.mp4",
+      poster: "/exomind/media/teaser-poster-en.jpg",
+      defaultDuration: 96,
+      chapters: [
+        { time: 0.0, label: "00:00 · Overview" },
+        { time: 12.7, label: "00:13 · Copy Prompt" },
+        { time: 23.6, label: "00:24 · Live Agent" },
+        { time: 46.6, label: "00:47 · Memory Engine" },
+        { time: 71.6, label: "01:12 · Obsidian Graph" },
+      ],
     },
     setupHeading: "Running locally in three commands",
     setupSub:
@@ -170,13 +118,12 @@ const INSTALL_METHODS = [
 ] as const;
 
 export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
-  const [activeVideo, setActiveVideo] = useState<"teaser" | "usage" | "agents">("teaser");
   const [installMethod, setInstallMethod] =
     useState<(typeof INSTALL_METHODS)[number]["key"]>("pip");
   const [copiedBlock, setCopiedBlock] = useState(false);
 
   const t = FILM_COPY[lang];
-  const currentFilm = t.videos[activeVideo];
+  const currentFilm = t.film;
   const currentInstallCmd =
     INSTALL_METHODS.find((m) => m.key === installMethod)?.cmd ?? INSTALL_METHODS[0].cmd;
   const walkthroughCode = t.walkthrough(currentInstallCmd);
@@ -198,55 +145,26 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
       className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-        {/* Left-Aligned Editorial Header + Architectural Film Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-[620px]">
-            <p
-              className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
-              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
-            >
-              {t.eyebrow}
-            </p>
-            <h2
-              id="exomind-film-title"
-              className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12] text-balance"
-            >
-              {t.title}
-            </h2>
-            <p className="mt-3.5 text-[1rem] leading-[1.68] text-[#4B5563]">
-              {t.subtitle}
-            </p>
-          </div>
-
-          {/* Crisp Bordered Film Switcher (horizontally scrollable single-row on mobile, inline on desktop) */}
-          <div
-            role="tablist"
-            aria-label="ExoMind video selector"
-            className="flex flex-nowrap sm:inline-flex sm:flex-wrap gap-1.5 border border-[#E5E7EB] bg-[#F8F9FB] p-1 rounded-[8px] w-full sm:w-auto overflow-x-auto exomind-scroll self-start lg:self-end"
+        {/* Left-Aligned Editorial Header (Single Focused Flagship Film — zero tab clutter) */}
+        <div className="max-w-[680px] mb-8">
+          <p
+            className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
+            style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
           >
-            {(["teaser", "usage", "agents"] as const).map((key) => {
-              const active = activeVideo === key;
-              return (
-                <button
-                  key={key}
-                  role="tab"
-                  type="button"
-                  aria-selected={active}
-                  onClick={() => setActiveVideo(key)}
-                  className={`px-3 sm:px-3.5 py-2 rounded-[6px] text-[0.75rem] sm:text-[0.78rem] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#0B0D12] text-[#FFFFFF]"
-                      : "text-[#4B5563] hover:text-[#0B0D12] hover:bg-[#FFFFFF]"
-                  }`}
-                >
-                  {t.videos[key].tab}
-                </button>
-              );
-            })}
-          </div>
+            {t.eyebrow}
+          </p>
+          <h2
+            id="exomind-film-title"
+            className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#0B0D12] text-balance"
+          >
+            {t.title}
+          </h2>
+          <p className="mt-3.5 text-[1rem] leading-[1.68] text-[#4B5563]">
+            {t.subtitle}
+          </p>
         </div>
 
-        {/* Authoritative 16:9 Video Stage (single home for all 3 narrated films) */}
+        {/* Authoritative Single 16:9 Flagship Video Stage */}
         <div className="rounded-[10px] overflow-hidden border border-[#E5E7EB] shadow-[0_20px_60px_-24px_rgba(11,13,18,0.22)]">
           <ExoMindVideoPlayer
             key={currentFilm.src}

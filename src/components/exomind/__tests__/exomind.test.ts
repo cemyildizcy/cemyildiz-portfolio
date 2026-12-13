@@ -259,15 +259,15 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
     }
   });
 
-  it("enforces autoPlay={false} and loop={false} on narrated ExoMindVideoPlayer and embeds exomind-agents only once", () => {
+  it("enforces autoPlay={false} and loop={false} on narrated ExoMindVideoPlayer and uses a single focused flagship video", () => {
     const player = sourceFiles.find((f) => f.rel.endsWith("ExoMindVideoPlayer.tsx"))!;
     expect(player.content).toContain("autoPlay={false}");
     expect(player.content).toContain("loop={false}");
 
-    const agentsVideoRefs = sourceFiles.filter((f) =>
-      /exomind-agents-(?:tr|en)\.mp4/.test(f.content)
+    const teaserVideoRefs = sourceFiles.filter((f) =>
+      /exomind-teaser-(?:tr|en)\.mp4/.test(f.content)
     );
-    expect(agentsVideoRefs.map((f) => f.rel)).toEqual([
+    expect(teaserVideoRefs.map((f) => f.rel)).toEqual([
       "src/components/exomind/KeynoteFilmSection.tsx",
     ]);
 

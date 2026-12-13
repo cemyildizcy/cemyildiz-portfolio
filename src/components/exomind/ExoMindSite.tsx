@@ -21,16 +21,16 @@ export function ExoMindSite() {
     lang === "tr"
       ? [
           { href: "#film", label: "Tanıtım" },
+          { href: "#agents", label: "Prompt & Kurulum" },
           { href: "#architecture", label: "Mimari" },
-          { href: "#agents", label: "Ajanlar" },
           { href: "#lifecycle", label: "Kancalar" },
           { href: "#results", label: "Sonuçlar" },
           { href: "/exomind/docs", label: "Dokümantasyon", isRoute: true },
         ]
       : [
           { href: "#film", label: "Overview" },
+          { href: "#agents", label: "Setup Prompt" },
           { href: "#architecture", label: "Architecture" },
-          { href: "#agents", label: "Agents" },
           { href: "#lifecycle", label: "Hooks" },
           { href: "#results", label: "Benchmarks" },
           { href: "/exomind/docs", label: "Docs", isRoute: true },
@@ -173,12 +173,12 @@ export function ExoMindSite() {
           )}
         </header>
 
-        {/* Cohesive 2-Tone Architecture: Dark Hero -> Light Overview & Mechanics -> Dark Agent/Hooks Workbench -> Light Benchmarks & Footer */}
+        {/* User-First Flow: Hero -> Single Flagship Film -> Copy Prompt & Install -> Architecture -> Hooks -> Benchmarks */}
         <main id="top">
           <KeynoteHero lang={lang} />
           <KeynoteFilmSection lang={lang} />
-          <VideoBentoSection lang={lang} />
           <AgentIntegrationSection lang={lang} />
+          <VideoBentoSection lang={lang} />
           <HookLifecycleSection lang={lang} />
           <KeynoteProofSection lang={lang} />
         </main>
