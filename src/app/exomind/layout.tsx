@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       "Plain Markdown and SQLite second brain for AI agents—built for daily workflows, personal OS vaults, and software projects. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
     images: [
       {
-        url: "/exomind/media/teaser-poster-tr.jpg?v=5",
+        url: "/exomind/media/teaser-poster-tr.jpg?v=6",
         width: 1920,
         height: 1080,
         alt: "ExoMind — A Local Second Brain for Your AI Agents",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "ExoMind — A Local Second Brain for Your AI Agents",
     description:
       "pip install exomind · Open-source local second brain in plain Markdown + SQLite with native stdio MCP for your AI agents.",
-    images: ["/exomind/media/teaser-poster-tr.jpg?v=5"],
+    images: ["/exomind/media/teaser-poster-tr.jpg?v=6"],
   },
 };
 

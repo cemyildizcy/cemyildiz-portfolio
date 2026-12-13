@@ -19,6 +19,9 @@ export interface VideoChapter {
 interface ExoMindVideoPlayerProps {
   src: string;
   poster: string;
+  captionSrc?: string;
+  captionLang?: string;
+  captionLabel?: string;
   defaultDuration?: number;
   chapters?: readonly VideoChapter[];
   playLabel: string;
@@ -41,6 +44,9 @@ function formatTime(sec: number): string {
 export function ExoMindVideoPlayer({
   src,
   poster,
+  captionSrc,
+  captionLang,
+  captionLabel,
   defaultDuration = 60,
   chapters = [],
   playLabel,
@@ -67,6 +73,40 @@ export function ExoMindVideoPlayer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [hoverTime, setHoverTime] = useState<{ pct: number; sec: number } | null>(null);
+  const [captionsOn, setCaptionsOn] = useState(false);
+
+  const adjustCuePositions = useCallback((track: TextTrack | undefined, liftForControls: boolean) => {
+    if (!track || !track.cues) return;
+    const targetLine = liftForControls ? 74 : 84;
+    for (let i = 0; i < track.cues.length; i += 1) {
+      const cue = track.cues[i] as VTTCue | undefined;
+      if (cue && "snapToLines" in cue && "line" in cue) {
+        try {
+          cue.snapToLines = false;
+          cue.line = targetLine;
+        } catch {
+          // Ignore browsers that disallow mutating VTTCue.line
+        }
+      }
+    }
+  }, []);
+
+  const syncCaptionTrack = useCallback(
+    (video: HTMLVideoElement | null, enabled: boolean, liftForControls: boolean) => {
+      if (!video || !video.textTracks || video.textTracks.length === 0) return;
+      const track = video.textTracks[0];
+      if (track) {
+        track.mode = enabled ? "showing" : "hidden";
+        adjustCuePositions(track, liftForControls);
+      }
+    },
+    [adjustCuePositions]
+  );
+
+  useEffect(() => {
+    const lift = controlsVisible || !playing;
+    syncCaptionTrack(videoRef.current, captionsOn, lift);
+  }, [captionsOn, captionSrc, controlsVisible, playing, syncCaptionTrack]);
 
   const resetIdleTimer = useCallback(() => {
     setControlsVisible(true);
@@ -191,6 +231,10 @@ export function ExoMindVideoPlayer({
     } else if (e.key === "m" || e.key === "M") {
       e.preventDefault();
       toggleMute();
+    } else if ((e.key === "c" || e.key === "C") && captionSrc) {
+      e.preventDefault();
+      setCaptionsOn((prev) => !prev);
+      resetIdleTimer();
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
       seekTo(currentTime + 5);
@@ -219,88 +263,107 @@ export function ExoMindVideoPlayer({
         isFullscreen ? "h-full w-full flex flex-col justify-center" : ""
       } ${className}`}
     >
-      {/* 16:9 Video Stage (object-contain prevents cropping on mobile portrait/fullscreen) */}
-      <div className={`relative aspect-video w-full bg-[#0B0D12] ${isFullscreen ? "max-h-[calc(100vh-110px)]" : ""}`}>
-        <video
-          key={src}
-          ref={videoRef}
-          autoPlay={false}
-          loop={false}
-          playsInline
-          muted={muted}
-          preload="metadata"
-          poster={poster}
-          src={src}
-          onClick={togglePlay}
-          onLoadedMetadata={(e) => {
-            const d = e.currentTarget.duration;
-            if (d && Number.isFinite(d)) setDuration(d);
-          }}
-          onTimeUpdate={(e) => {
-            const v = e.currentTarget;
-            setCurrentTime(v.currentTime);
-            if (v.duration && Number.isFinite(v.duration)) {
-              setDuration(v.duration);
-              if (v.buffered.length > 0) {
-                const end = v.buffered.end(v.buffered.length - 1);
-                setBufferedPct(Math.min(100, (end / v.duration) * 100));
-              }
-            }
-          }}
-          onEnded={(e) => {
-            e.currentTarget.pause();
-            setPlaying(false);
-            setHasEnded(true);
-            setControlsVisible(true);
-          }}
-          className="h-full w-full object-contain cursor-pointer bg-[#0B0D12]"
-        />
-
-        {/* Unobtrusive Architectural Play / Watch Again Overlay when Paused or Ended */}
-        {!playing && (
-          <button
-            type="button"
+      {/* Video Stage Wrapper: keeps desktop absolute controls strictly inside 16:9 stage so they NEVER collide with the chapter bar below */}
+      <div className="relative">
+        {/* 16:9 Video Stage (object-contain prevents cropping on mobile portrait/fullscreen) */}
+        <div className={`relative aspect-video w-full overflow-hidden bg-[#0B0D12] ${isFullscreen ? "max-h-[calc(100vh-110px)]" : ""}`}>
+          <video
+            key={src}
+            ref={videoRef}
+            autoPlay={false}
+            loop={false}
+            playsInline
+            muted={muted}
+            preload="metadata"
+            poster={poster}
+            src={src}
             onClick={togglePlay}
-            aria-label={hasEnded ? replayLabel : playLabel}
-            className="absolute inset-0 flex items-center justify-center bg-[#0B0D12]/25 hover:bg-[#0B0D12]/12 transition-colors cursor-pointer"
+            onLoadedMetadata={(e) => {
+              const d = e.currentTarget.duration;
+              if (d && Number.isFinite(d)) setDuration(d);
+              syncCaptionTrack(e.currentTarget, captionsOn, controlsVisible || !playing);
+            }}
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              setCurrentTime(v.currentTime);
+              if (v.duration && Number.isFinite(v.duration)) {
+                setDuration(v.duration);
+                if (v.buffered.length > 0) {
+                  const end = v.buffered.end(v.buffered.length - 1);
+                  setBufferedPct(Math.min(100, (end / v.duration) * 100));
+                }
+              }
+            }}
+            onEnded={(e) => {
+              e.currentTarget.pause();
+              setPlaying(false);
+              setHasEnded(true);
+              setControlsVisible(true);
+            }}
+            className="h-full w-full object-contain cursor-pointer bg-[#0B0D12]"
           >
-            <span className="inline-flex items-center gap-2 bg-[#0B0D12]/90 hover:bg-[#0B0D12] border border-white/[0.24] backdrop-blur-md text-[#FFFFFF] font-semibold text-[0.78rem] sm:text-[0.84rem] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[6px] shadow-md transition-colors">
-              {hasEnded ? (
-                <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D4A359]" />
-              ) : (
-                <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current text-[#60A5FA]" />
-              )}
-              <span>{hasEnded ? replayLabel : playLabel}</span>
-            </span>
-          </button>
-        )}
+            {captionSrc && (
+              <track
+                kind="captions"
+                src={captionSrc}
+                srcLang={captionLang ?? "en"}
+                label={captionLabel ?? "Captions"}
+                onLoad={(e) => {
+                  adjustCuePositions(e.currentTarget.track, controlsVisible || !playing);
+                }}
+              />
+            )}
+          </video>
 
-        {/* Desktop-only Overlay Scrim behind controls (mobile uses dedicated dock below video so 0% of video is ever covered) */}
+          {/* Unobtrusive Architectural Play / Watch Again Overlay when Paused or Ended */}
+          {!playing && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={hasEnded ? replayLabel : playLabel}
+              className={`absolute inset-0 flex items-center justify-center transition-colors cursor-pointer ${
+                currentTime > 0 && !hasEnded
+                  ? "bg-transparent hover:bg-[#0B0D12]/10"
+                  : "bg-[#0B0D12]/25 hover:bg-[#0B0D12]/12"
+              }`}
+            >
+              <span className="inline-flex items-center gap-2 bg-[#0B0D12]/90 hover:bg-[#0B0D12] border border-white/[0.24] backdrop-blur-md text-[#FFFFFF] font-semibold text-[0.78rem] sm:text-[0.84rem] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[6px] shadow-md transition-colors">
+                {hasEnded ? (
+                  <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D4A359]" />
+                ) : (
+                  <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current text-[#60A5FA]" />
+                )}
+                <span>{hasEnded ? replayLabel : playLabel}</span>
+              </span>
+            </button>
+          )}
+
+          {/* Desktop-only Overlay Scrim strictly behind the control bar (short enough to stay below lifted WebVTT cues) */}
+          <div
+            aria-hidden="true"
+            className={`hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-24 transition-opacity duration-200 ${
+              controlsVisible && (playing || currentTime > 0 || hasEnded) ? "opacity-100" : "opacity-0"
+            }`}
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.78) 52%, rgba(11,13,18,0.94) 100%)",
+            }}
+          />
+        </div>
+
+        {/* Control Bar: Static clean dock BELOW video on mobile (< sm); auto-hiding overlay anchored to bottom of 16:9 stage on desktop (>= sm) */}
         <div
-          aria-hidden="true"
-          className={`hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-28 transition-opacity duration-200 ${
-            controlsVisible && (playing || currentTime > 0 || hasEnded) ? "opacity-100" : "opacity-0"
+          className={`relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 px-3 sm:px-5 py-2.5 sm:pt-3 sm:pb-3 bg-[#0E1118] sm:bg-transparent border-t border-white/[0.08] sm:border-t-0 transition-opacity duration-200 ${
+            !playing && currentTime === 0 && !hasEnded
+              ? "sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto"
+              : controlsVisible || !playing
+                ? "sm:opacity-100"
+                : "sm:opacity-0 sm:pointer-events-none"
           }`}
           style={{
-            background:
-              "linear-gradient(180deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.82) 55%, rgba(11,13,18,0.96) 100%)",
+            fontFamily: "var(--font-exomind-mono), monospace",
           }}
-        />
-      </div>
-
-      {/* Control Bar: Static clean dock BELOW video on mobile (< sm); auto-hiding overlay on desktop (>= sm) */}
-      <div
-        className={`relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 px-3 sm:px-5 py-2.5 sm:pt-3 sm:pb-3 bg-[#0E1118] sm:bg-transparent border-t border-white/[0.08] sm:border-t-0 transition-opacity duration-200 ${
-          !playing && currentTime === 0 && !hasEnded
-            ? "sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto"
-            : controlsVisible || !playing
-              ? "sm:opacity-100"
-              : "sm:opacity-0 sm:pointer-events-none"
-        } ${chapters.length > 0 && !compact ? "sm:bottom-[44px]" : ""}`}
-        style={{
-          fontFamily: "var(--font-exomind-mono), monospace",
-        }}
-      >
+        >
         {/* Interactive Scrub Bar + Hover Preview + Chapter Markers */}
         <div
           ref={scrubRef}
@@ -475,6 +538,25 @@ export function ExoMindVideoPlayer({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {captionSrc && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCaptionsOn((prev) => !prev);
+                  resetIdleTimer();
+                }}
+                aria-label={captionsOn ? "Hide captions" : "Show captions"}
+                aria-pressed={captionsOn}
+                className={`px-1.5 sm:px-2 py-1 rounded-[4px] border text-[0.68rem] font-semibold tracking-[0.02em] transition-colors cursor-pointer shrink-0 ${
+                  captionsOn
+                    ? "border-[#2563EB] bg-[#2563EB]/15 text-[#60A5FA]"
+                    : "border-transparent bg-white/[0.08] hover:bg-white/[0.18] text-[#D1D5DB]"
+                }`}
+              >
+                CC
+              </button>
+            )}
+
             <button
               type="button"
               onClick={cycleSpeed}
@@ -497,13 +579,14 @@ export function ExoMindVideoPlayer({
               )}
             </button>
           </div>
+          </div>
         </div>
       </div>
 
-      {/* Architectural Chapter Bar (single-row horizontal scroll on mobile, wrapped row on desktop) */}
+      {/* Architectural Chapter Bar (separated below the 16:9 video + controls wrapper) */}
       {chapters.length > 0 && !compact && (
         <div
-          className="px-3 sm:px-5 py-2 sm:py-2.5 bg-[#0B0D12] border-t border-white/[0.08] flex items-center justify-between gap-3 text-[0.68rem] sm:text-[0.7rem]"
+          className="relative z-20 px-3 sm:px-5 py-2 sm:py-2.5 bg-[#0B0D12] border-t border-white/[0.08] flex items-center justify-between gap-3 text-[0.68rem] sm:text-[0.7rem]"
           style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
         >
           <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto exomind-scroll py-0.5 min-w-0">

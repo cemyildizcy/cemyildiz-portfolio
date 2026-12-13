@@ -74,3 +74,14 @@ body:has(.exomind-root) .skip:focus-visible {
   outline: 2px solid #D4A359;
   outline-offset: 2px;
 }
+
+/* High-contrast, clean WebVTT captions when CC is enabled in ExoMindVideoPlayer */
+.exomind-root video::cue {
+  background-color: rgba(11, 13, 18, 0.86);
+  color: #F9FAFB;
+  font-family: var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.96em;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}

@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.741 line:-3
+Her yeni sohbette yapay
+zekâ ajanına kim olduğunu,
+
+2
+00:00:03.741 --> 00:00:07.548 line:-3
+kurallarını ve dün nerede
+kaldığını baştan anlatıyorsun.
+
+3
+00:00:07.548 --> 00:00:11.701 line:-3
+ExoMind, tüm ajanların için tek
+bir yerel ikinci beyin kurar.
+
+4
+00:00:12.447 --> 00:00:14.380 line:-3
+Komut ezberlemene gerek yok.
+
+5
+00:00:14.380 --> 00:00:16.796 line:-3
+exomind.tr sayfasında aşağı kaydır,
+
+6
+00:00:16.796 --> 00:00:21.698 line:-3
+kullandığın uygulamayı seç ve hazır
+kurulum promptunu tek tıkla kopyala.
+
+7
+00:00:22.413 --> 00:00:27.214 line:-3
+Örneğin burada Antigravity uygulamasında
+Gemini 4 Neon kullanıyoruz.
+
+8
+00:00:27.214 --> 00:00:32.588 line:-3
+Promptu yapıştırdığın anda ajan paketi
+kurar, .exomind/ ikinci beynini açar,
+
+9
+00:00:32.588 --> 00:00:35.239 line:-3
+otomatik kancaları ve 10 araçlı yerel
+
+10
+00:00:35.239 --> 00:00:38.821 line:-3
+MCP sunucusunu bağlayıp
+sağlık denetimini tamamlar.
+
+11
+00:00:39.613 --> 00:00:43.554 line:-3
+Ertesi gün bambaşka bir pencerede
+sıfırdan sohbet açtığında,
+
+12
+00:00:43.554 --> 00:00:48.898 line:-3
+tek bir hatırlatma yapmasan bile sabit
+kurallarını ve açık işlerini anında bilir.
+
+13
+00:00:49.533 --> 00:00:50.786 line:-3
+Bulut kilidi yok;
+
+14
+00:00:50.786 --> 00:00:55.504 line:-3
+tüm hafızan çalışma alanında düz
+Markdown ve SQLite olarak kalır.
+
+15
+00:00:56.000 --> 00:00:59.324 line:-3
+Değişmez kuralların ω=5.0
+ağırlıkla sabitlenirken,
+
+16
+00:00:59.324 --> 00:01:04.005 line:-3
+geçici sohbet gürültüsü Ebbinghaus
+eğrisiyle kendiliğinden sönümlenir.
+
+17
+00:01:04.500 --> 00:01:10.823 line:-3
+Nedensel kavram grafı 464 diyalogda
+doğru bağlamı 168 ms'de bulur;
+
+18
+00:01:10.823 --> 00:01:15.201 line:-3
+%57.9 token tasarrufu
+ve sıfır çelişki sağlar.
+
+19
+00:01:15.947 --> 00:01:18.816 line:-3
+Üstelik sadece tek bir
+kod deposu için değil;
+
+20
+00:01:18.816 --> 00:01:21.882 line:-3
+tüm projelerin ve günlük
+çalışma düzenin zamanla
+
+21
+00:01:21.882 --> 00:01:24.556 line:-3
+yaşayan bir Obsidian bilgi ağına dönüşür.
+
+22
+00:01:25.387 --> 00:01:27.901 line:-3
+Ajanların için yerel ikinci beyin.
+
+23
+00:01:27.901 --> 00:01:33.817 line:-3
+pip install exomind ile hemen başla; hazır
+kurulum promptun exomind.tr adresinde.

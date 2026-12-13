@@ -20,16 +20,20 @@ const FILM_COPY = {
     replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-tr.mp4?v=5",
-      poster: "/exomind/media/teaser-poster-tr.jpg?v=5",
-      defaultDuration: 116,
+      src: "/exomind/media/exomind-teaser-tr.mp4?v=6",
+      poster: "/exomind/media/teaser-poster-tr.jpg?v=6",
+      captionSrc: "/exomind/media/exomind-teaser-tr.vtt?v=6",
+      captionLang: "tr",
+      captionLabel: "Türkçe",
+      defaultDuration: 95,
       chapters: [
-        { time: 0, label: "00:00 · Tanıtım" },
-        { time: 15, label: "00:15 · Prompt Kopyala" },
-        { time: 28, label: "00:28 · Antigravity Canlı Kurulum" },
-        { time: 58, label: "00:58 · Bellek Motoru" },
-        { time: 90, label: "01:30 · Obsidian Grafı" },
-        { time: 104, label: "01:44 · Başla" },
+        { time: 0, label: "00:00 · Problem & Vizyon" },
+        { time: 12, label: "00:12 · Prompt Kopyala" },
+        { time: 22, label: "00:22 · Antigravity Kurulum" },
+        { time: 39, label: "00:39 · Ertesi Gün Hatırlama" },
+        { time: 49, label: "00:49 · Bellek Motoru" },
+        { time: 76, label: "01:16 · Obsidian Grafı" },
+        { time: 85, label: "01:25 · Başla" },
       ],
     },
     setupHeading: "Üç komutta yerel kurulum",
@@ -68,16 +72,20 @@ exomind audit && exomind doctor`,
     replay: "Watch Again",
     badge: "EN Audio · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-en.mp4?v=5",
-      poster: "/exomind/media/teaser-poster-en.jpg?v=5",
-      defaultDuration: 111,
+      src: "/exomind/media/exomind-teaser-en.mp4?v=6",
+      poster: "/exomind/media/teaser-poster-en.jpg?v=6",
+      captionSrc: "/exomind/media/exomind-teaser-en.vtt?v=6",
+      captionLang: "en",
+      captionLabel: "English",
+      defaultDuration: 93,
       chapters: [
-        { time: 0, label: "00:00 · Overview" },
-        { time: 14, label: "00:14 · Copy Prompt" },
-        { time: 26, label: "00:26 · Live Antigravity Setup" },
-        { time: 55, label: "00:55 · Memory Engine" },
-        { time: 86, label: "01:26 · Obsidian Graph" },
-        { time: 101, label: "01:41 · Get Started" },
+        { time: 0, label: "00:00 · The Problem" },
+        { time: 13, label: "00:13 · Copy Prompt" },
+        { time: 21, label: "00:21 · Antigravity Setup" },
+        { time: 38, label: "00:38 · Next-Day Recall" },
+        { time: 47, label: "00:47 · Memory Engine" },
+        { time: 73, label: "01:13 · Obsidian Graph" },
+        { time: 82, label: "01:22 · Get Started" },
       ],
     },
     setupHeading: "Running locally in three commands",
@@ -172,6 +180,9 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
             key={currentFilm.src}
             src={currentFilm.src}
             poster={currentFilm.poster}
+            captionSrc={currentFilm.captionSrc}
+            captionLang={currentFilm.captionLang}
+            captionLabel={currentFilm.captionLabel}
             defaultDuration={currentFilm.defaultDuration}
             chapters={currentFilm.chapters}
             playLabel={t.play}

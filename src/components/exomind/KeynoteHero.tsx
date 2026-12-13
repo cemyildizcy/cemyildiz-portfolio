@@ -80,9 +80,9 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
           loop
           muted
           playsInline
-          preload="metadata"
-          poster="/exomind/media/hero-poster.jpg?v=5"
-          src="/exomind/media/hero-loop.mp4?v=5"
+          preload="auto"
+          poster="/exomind/media/hero-poster.jpg?v=6"
+          src="/exomind/media/hero-loop.mp4?v=6"
           className="h-full w-full object-cover object-right opacity-85"
           aria-hidden="true"
         />
@@ -113,9 +113,9 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
             loop
             muted
             playsInline
-            preload="metadata"
-            poster="/exomind/media/hero-poster.jpg?v=5"
-            src="/exomind/media/hero-loop.mp4?v=5"
+            preload="auto"
+            poster="/exomind/media/hero-poster.jpg?v=6"
+            src="/exomind/media/hero-loop.mp4?v=6"
             className="h-full w-full object-cover object-center opacity-100"
             aria-hidden="true"
           />
