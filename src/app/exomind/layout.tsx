@@ -35,12 +35,21 @@ export const metadata: Metadata = {
     title: "ExoMind — Local-First Memory for Coding Agents",
     description:
       "Plain Markdown and SQLite memory for coding agents. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
+    images: [
+      {
+        url: "/exomind/media/teaser-poster-tr.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "ExoMind — Local-First Memory for Coding Agents",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ExoMind — Local-First Memory for Coding Agents",
     description:
       "pip install exomind · Plain Markdown + SQLite memory with native stdio MCP for coding agents.",
+    images: ["/exomind/media/teaser-poster-tr.jpg"],
   },
 };
 

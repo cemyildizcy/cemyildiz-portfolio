@@ -298,4 +298,20 @@ describe("ExoMind v0.3.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(css.content).toContain(".exomind-root code");
     expect(css.content).toContain("--font-exomind-mono");
   });
+
+  it("isolates exomind.tr from portfolio chrome and providers via layout segment (host-rewrite safe)", () => {
+    const siteChrome = fs.readFileSync(
+      path.join(repoRoot, "src/components/layout/SiteChrome.tsx"),
+      "utf8"
+    );
+    const appProviders = fs.readFileSync(
+      path.join(repoRoot, "src/components/providers/AppProviders.tsx"),
+      "utf8"
+    );
+    expect(siteChrome).toContain("useSelectedLayoutSegment");
+    expect(siteChrome).toContain('segment === "exomind"');
+    expect(siteChrome).not.toContain('pathname?.startsWith("/exomind")');
+    expect(appProviders).toContain("useSelectedLayoutSegment");
+    expect(appProviders).toContain('segment === "exomind"');
+  });
 });
