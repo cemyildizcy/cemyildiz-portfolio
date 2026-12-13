@@ -111,17 +111,17 @@ const AGENTS: AgentSpec[] = [
     key: "codex",
     name: "Codex",
     logoSrc: "/exomind/logos/openai.svg",
-    configTarget: "AGENTS.md + exomind mcp",
+    configTarget: "AGENTS.md + .codex/config.toml + .mcp.json",
     cliCommand: "exomind hooks install --agent codex --mcp",
     configPreview: {
-      tr: `<!-- AGENTS.md yönetilen bellek bloğu -->
+      tr: `<!-- AGENTS.md yönetilen bellek bloğu + .codex/config.toml -->
 <!-- exomind:hooks:start -->
 Oturum başında MCP üzerinden exomind_recall çağır
 veya çalıştır: python -m exomind hook session-start
 Rules.md içindeki sabit kısıtları koru.
 İş bitince çalıştır: python -m exomind hook session-end
 <!-- exomind:hooks:end -->`,
-      en: `<!-- AGENTS.md managed block -->
+      en: `<!-- AGENTS.md managed block + .codex/config.toml -->
 <!-- exomind:hooks:start -->
 At session start, call exomind_recall via MCP
 or run: python -m exomind hook session-start
@@ -130,14 +130,14 @@ On completion, run: python -m exomind hook session-end
 <!-- exomind:hooks:end -->`,
     },
     prompt: {
-      tr: `Bu projede ExoMind v0.3.0 yerel belleğini Codex için kur ve bağla:
+      tr: `Bu projede ExoMind yerel belleğini Codex için kur ve bağla:
 1. \`pip install -U exomind\` ile çekirdek paketi kur.
-2. \`exomind init\` ile \`.exomind/<proje>/\` alanını (Core.md, Rules.md, Last-Session.md, Threads.md) hazırla.
-3. \`exomind hooks install --agent codex --mcp\` çalıştırarak \`AGENTS.md\` bloğunu ve MCP bağlantısını yaz; \`exomind doctor\` ile doğrula.`,
-      en: `Set up ExoMind v0.3.0 local project memory for Codex:
+2. \`exomind init --non-interactive\` ile \`.exomind/<proje>/\` alanını (Core.md, Rules.md, Last-Session.md, Threads.md) hazırla.
+3. \`exomind hooks install --agent codex --mcp\` çalıştırarak \`AGENTS.md\`, \`.codex/config.toml\` ve \`.mcp.json\` bağlantısını yaz; \`exomind doctor\` ile doğrula.`,
+      en: `Set up ExoMind local project memory for Codex:
 1. Install the core package with \`pip install -U exomind\`.
-2. Run \`exomind init\` to scaffold \`.exomind/<project>/\` (Core.md, Rules.md, Last-Session.md, Threads.md).
-3. Run \`exomind hooks install --agent codex --mcp\` to wire \`AGENTS.md\` and MCP config, then verify with \`exomind doctor\`.`,
+2. Run \`exomind init --non-interactive\` to scaffold \`.exomind/<project>/\` (Core.md, Rules.md, Last-Session.md, Threads.md).
+3. Run \`exomind hooks install --agent codex --mcp\` to wire \`AGENTS.md\`, \`.codex/config.toml\`, and \`.mcp.json\`, then verify with \`exomind doctor\`.`,
     },
   },
   {
