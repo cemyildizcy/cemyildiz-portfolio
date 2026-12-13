@@ -463,13 +463,13 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             <div className="pt-2 space-y-2">
               <h3 className="text-[1.12rem] font-extrabold tracking-[-0.02em] text-[#0B0D12]">
                 {lang === "tr"
-                  ? "Tek Promptla Ajanına Kurdur (Claude Code / Codex / Cursor / OpenCode / Hermes / Antigravity)"
-                  : "Install with One Prompt in Your Coding Agent"}
+                  ? "Tek Promptla Ajanına Kurdur (Antigravity / Claude Code / Codex / Cursor / OpenCode / Hermes)"
+                  : "Install with One Prompt in Your AI Agent"}
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
                   ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.4.0 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 10 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
-                  : "Paste this prompt into your coding agent to install ExoMind v0.4.0, initialize .exomind/ non-interactively, wire hooks + the 10-tool native MCP server, and verify with exomind doctor and exomind audit:"}
+                  : "Paste this prompt into your AI agent to install ExoMind v0.4.0, initialize .exomind/ non-interactively, wire hooks + the 10-tool native MCP server, and verify with exomind doctor and exomind audit:"}
               </p>
               <CodeBlock
                 lang={lang}
@@ -496,8 +496,8 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
-                ? "Tek seferlik kısa sohbetlerde ham bağlam yeterlidir. Haftalarca süren çok oturumlu kodlama akışlarında bellek yapısı belirleyici olur:"
-                : "Raw context windows work for short one-off chats. Across multi-session coding workflows, explicit memory mechanics matter:"}
+                ? "Tek seferlik kısa sohbetlerde ham bağlam yeterlidir. Haftalarca süren günlük işlerde, araştırma kasalarında ve yazılım projelerinde ikinci beyin yapısı belirleyici olur:"
+                : "Raw context windows work for short one-off chats. Across multi-session daily workflows, personal vaults, and software projects, explicit second-brain mechanics matter:"}
             </p>
             <div className="border border-[#E5E7EB] rounded-[8px] overflow-x-auto">
               <table className="w-full text-left border-collapse text-[0.84rem] min-w-[600px]">

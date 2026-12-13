@@ -18,10 +18,10 @@ const firaCode = Fira_Code({
 export const metadata: Metadata = {
   metadataBase: new URL("https://exomind.tr"),
   title: {
-    absolute: "ExoMind — Local-First Memory for Coding Agents",
+    absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
-    "Open-source local memory engine for coding agents. ExoMind v0.4.0 scores, links, and decays project context in plain Markdown and SQLite with pinned rules, 10-tool native stdio MCP, read-only truth audit, and safe rollback (pip install exomind).",
+    "Open-source local second brain for AI agents. ExoMind v0.4.0 runs in plain Markdown and SQLite across daily workflows, personal OS vaults, and software projects with pinned rules, 10-tool native stdio MCP, read-only truth audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://exomind.tr",
   },
@@ -32,24 +32,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://exomind.tr",
     siteName: "ExoMind",
-    title: "ExoMind — Local-First Memory for Coding Agents",
+    title: "ExoMind — A Local Second Brain for Your AI Agents",
     description:
-      "Plain Markdown and SQLite memory for coding agents. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
+      "Plain Markdown and SQLite second brain for AI agents—built for daily workflows, personal OS vaults, and software projects. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
     images: [
       {
-        url: "/exomind/media/teaser-poster-tr.jpg",
+        url: "/exomind/media/teaser-poster-tr.jpg?v=5",
         width: 1920,
         height: 1080,
-        alt: "ExoMind — Local-First Memory for Coding Agents",
+        alt: "ExoMind — A Local Second Brain for Your AI Agents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ExoMind — Local-First Memory for Coding Agents",
+    title: "ExoMind — A Local Second Brain for Your AI Agents",
     description:
-      "pip install exomind · Plain Markdown + SQLite memory with native stdio MCP for coding agents.",
-    images: ["/exomind/media/teaser-poster-tr.jpg"],
+      "pip install exomind · Open-source local second brain in plain Markdown + SQLite with native stdio MCP for your AI agents.",
+    images: ["/exomind/media/teaser-poster-tr.jpg?v=5"],
   },
 };
 

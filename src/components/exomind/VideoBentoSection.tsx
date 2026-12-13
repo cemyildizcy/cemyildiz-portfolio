@@ -86,10 +86,10 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
     <section
       id="architecture"
       aria-labelledby="exomind-bento-title"
-      className="scroll-mt-16 bg-[#F8F9FB] text-[#0B0D12] py-20 lg:py-28 border-t border-[#E5E7EB]"
+      className="scroll-mt-16 bg-[#F8F9FB] text-[#0B0D12] py-14 sm:py-20 lg:py-28 border-t border-[#E5E7EB]"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-        <div className="max-w-[680px] mb-12">
+        <div className="max-w-[680px] mb-8 sm:mb-12">
           <p
             className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
@@ -132,7 +132,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 }}
               />
             </div>
-            <div className="relative z-10 p-6 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
+            <div className="relative z-10 p-5 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#60A5FA]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
@@ -149,7 +149,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
           </article>
 
           {/* TILE 2: 5-col Pinned Rule Lane & Supersede Spec (replaces fake 30-day mini-game) */}
-          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-2.5">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#8C6220]"
@@ -198,7 +198,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
           </article>
 
           {/* TILE 3: 5-col Verified 3-Axis Attribution Breakdown */}
-          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <article className="lg:col-span-5 rounded-[10px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-2.5">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#2563EB]"
@@ -260,7 +260,7 @@ export function VideoBentoSection({ lang }: VideoBentoSectionProps) {
                 }}
               />
             </div>
-            <div className="relative z-10 p-6 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
+            <div className="relative z-10 p-5 sm:p-8 max-w-[48ch] space-y-2 border-t border-white/[0.08] sm:border-t-0">
               <div
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#D4A359]"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}

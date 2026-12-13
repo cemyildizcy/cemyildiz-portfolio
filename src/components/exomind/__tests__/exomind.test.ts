@@ -279,10 +279,16 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
 
   it("reflects approved v0.4.0 hero positioning, 10-tool MCP, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
-    expect(hero.content).toContain("Kodlama ajanları için yerel bellek.");
-    expect(hero.content).toContain("Local-first memory for coding agents.");
+    expect(hero.content).toContain("Ajanların için yerel ikinci beyin.");
+    expect(hero.content).toContain("A local second brain for your AI agents.");
+    expect(hero.content).not.toContain("Kodlama ajanları için yerel bellek.");
+    expect(hero.content).not.toContain("Local-first memory for coding agents.");
     expect(hero.content).toContain("v0.4.0");
     expect(hero.content).not.toContain("v0.3.0");
+
+    const layout = sourceFiles.find((f) => f.rel.endsWith("layout.tsx"))!;
+    expect(layout.content).toContain("A Local Second Brain for Your AI Agents");
+    expect(layout.content).not.toContain("Local-First Memory for Coding Agents");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
     expect(docs.content).toContain("v0.4.0");
@@ -316,6 +322,7 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
     const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
     expect(agents.content).toContain("v0.4.0");
     expect(agents.content).not.toContain("v0.3.0");
+    expect(agents.content).toContain('useState<AgentKey>("antigravity")');
     expect(agents.content).toContain("exomind init --non-interactive");
     expect(agents.content).toContain(".codex/config.toml");
 

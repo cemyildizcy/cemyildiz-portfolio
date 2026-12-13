@@ -11,10 +11,10 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.4.0 · YEREL BELLEK MOTORU",
-    title: "Kodlama ajanları için yerel bellek.",
+    eyebrow: "EXOMIND v0.4.0 · YEREL İKİNCİ BEYİN",
+    title: "Ajanların için yerel ikinci beyin.",
     subtitle:
-      "ExoMind, proje bağlamını düz Markdown ve SQLite içinde puanlar, ilişkilendirir ve zamanla süzer. Değişmez kuralların her oturumda sabit kalır; token bütçesi hiç aşılmaz.",
+      "Tek bir projede değil, tüm günlük işlerinde ve çalışma alanında düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
     watchFilm: "Tanıtımı İzle",
     copyDone: "Kopyalandı",
     copyCmd: "Kopyala",
@@ -26,10 +26,10 @@ const HERO_COPY = {
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.4.0 · LOCAL MEMORY ENGINE",
-    title: "Local-first memory for coding agents.",
+    eyebrow: "EXOMIND v0.4.0 · LOCAL SECOND BRAIN",
+    title: "A local second brain for your AI agents.",
     subtitle:
-      "ExoMind scores, links, and decays project context in plain Markdown and SQLite. Invariant rules stay pinned across sessions inside a strict token budget.",
+      "An open-source second brain in plain Markdown and SQLite—built for daily workflows, personal OS vaults, and software projects alike. Pinned rules stay intact across every session.",
     watchFilm: "Watch Overview",
     copyDone: "Copied",
     copyCmd: "Copy",
@@ -68,12 +68,12 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
     <section
       ref={sectionRef}
       aria-labelledby="exomind-hero-title"
-      className="relative min-h-[calc(100svh-56px)] w-full flex flex-col justify-between overflow-hidden bg-[#0B0D12] text-[#F9FAFB]"
+      className="relative sm:min-h-[calc(100svh-56px)] w-full flex flex-col justify-between overflow-hidden bg-[#0B0D12] text-[#F9FAFB]"
     >
-      {/* Background 3D loop offset visually with strong directional readability scrim */}
+      {/* Desktop (>= sm): Vivid 3D crystalline background loop with lighter right-side gradient */}
       <motion.div
         style={{ scale: videoScale }}
-        className="absolute inset-0 z-0 overflow-hidden bg-[#0B0D12]"
+        className="hidden sm:block absolute inset-0 z-0 overflow-hidden bg-[#0B0D12]"
       >
         <video
           autoPlay
@@ -81,18 +81,17 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
           muted
           playsInline
           preload="metadata"
-          poster="/exomind/media/hero-poster.jpg"
-          src="/exomind/media/hero-loop.mp4"
-          className="h-full w-full object-cover object-center sm:object-right opacity-55 sm:opacity-60"
+          poster="/exomind/media/hero-poster.jpg?v=5"
+          src="/exomind/media/hero-loop.mp4?v=5"
+          className="h-full w-full object-cover object-right opacity-85"
           aria-hidden="true"
         />
-        {/* Strong left-side editorial scrim so zero wireframe lines collide with H1 text */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(95deg, rgba(11,13,18,0.97) 0%, rgba(11,13,18,0.88) 48%, rgba(11,13,18,0.42) 100%)",
+              "linear-gradient(95deg, rgba(11,13,18,0.92) 0%, rgba(11,13,18,0.68) 46%, rgba(11,13,18,0.12) 100%)",
           }}
         />
         <div
@@ -100,16 +99,39 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(11,13,18,0.5) 0%, rgba(11,13,18,0.08) 45%, rgba(11,13,18,0.96) 100%)",
+              "linear-gradient(180deg, rgba(11,13,18,0.34) 0%, rgba(11,13,18,0) 38%, rgba(11,13,18,0.88) 100%)",
           }}
         />
       </motion.div>
 
-      {/* Main Editorial Left-Aligned Composition */}
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-10 pt-10 sm:pt-24 pb-10 sm:pb-12 flex-1 flex flex-col justify-center">
+      {/* Main Editorial Composition */}
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-10 pt-5 sm:pt-24 pb-10 sm:pb-12 flex-1 flex flex-col justify-center">
+        {/* Mobile (< sm): Full-visibility 16:10 luminous Hero visual stage */}
+        <div className="sm:hidden relative aspect-[16/10] w-full rounded-[10px] overflow-hidden border border-white/[0.12] bg-[#0B0D12] mb-6">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster="/exomind/media/hero-poster.jpg?v=5"
+            src="/exomind/media/hero-loop.mp4?v=5"
+            className="h-full w-full object-cover object-center opacity-100"
+            aria-hidden="true"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.62) 100%)",
+            }}
+          />
+        </div>
+
         <div className="max-w-[680px]">
           <p
-            className="text-[0.74rem] font-semibold tracking-[0.08em] text-[#D4A359] mb-5"
+            className="text-[0.7rem] sm:text-[0.74rem] font-semibold tracking-[0.08em] text-[#D4A359] mb-3.5 sm:mb-5"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
           >
             {t.eyebrow}
@@ -117,17 +139,17 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
 
           <h1
             id="exomind-hero-title"
-            className="text-[clamp(2.5rem,5.8vw,4.75rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#FFFFFF] text-balance"
+            className="text-[clamp(2.15rem,8.4vw,4.75rem)] sm:text-[clamp(2.5rem,5.8vw,4.75rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[#FFFFFF] text-balance"
           >
             {t.title}
           </h1>
 
-          <p className="mt-6 text-[1.02rem] sm:text-[1.12rem] leading-[1.68] text-[#C8CDD6] max-w-[56ch] font-normal">
+          <p className="mt-4 sm:mt-6 text-[0.96rem] sm:text-[1.12rem] leading-[1.62] sm:leading-[1.68] text-[#C8CDD6] max-w-[56ch] font-normal">
             {t.subtitle}
           </p>
 
-          {/* Architectural Rectangular Actions (zero pill-inside-pill) */}
-          <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3">
+          {/* Architectural Rectangular Actions */}
+          <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:items-center gap-3">
             <a
               href="#film"
               className="inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#0B0D12] font-bold text-[0.9rem] px-5 py-3 rounded-[6px] transition-colors"
@@ -137,7 +159,7 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
             </a>
 
             <div
-              className="inline-flex items-center justify-between gap-4 border border-white/[0.14] hover:border-white/[0.24] bg-[#11141C] px-3.5 py-2.5 rounded-[6px] min-w-[260px] transition-colors duration-150"
+              className="inline-flex items-center justify-between gap-4 border border-white/[0.14] hover:border-white/[0.24] bg-[#11141C] px-3.5 py-2.5 rounded-[6px] w-full sm:w-auto sm:min-w-[260px] transition-colors duration-150"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               <div className="flex items-center gap-2 text-[0.84rem] text-[#F9FAFB] min-w-0 overflow-x-auto exomind-scroll whitespace-nowrap">
@@ -171,7 +193,7 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
 
           {/* Direct Source Links */}
           <div
-            className="mt-6 flex flex-wrap items-center gap-5 text-[0.8rem] font-medium text-[#9CA3AF]"
+            className="mt-5 sm:mt-6 flex flex-wrap items-center gap-5 text-[0.8rem] font-medium text-[#9CA3AF]"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
           >
             <a
@@ -205,8 +227,8 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
         </div>
       </div>
 
-      {/* Grounded Architectural Spec Strip */}
-      <div className="relative z-10 border-t border-white/[0.08] bg-[#0B0D12]/80">
+      {/* Grounded Architectural Spec Strip (desktop only so mobile stays calm and uncluttered) */}
+      <div className="hidden sm:block relative z-10 border-t border-white/[0.08] bg-[#0B0D12]/80">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-10 py-5 grid grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6">
           {t.specs.map((spec) => (
             <div key={spec.label} className="space-y-0.5">

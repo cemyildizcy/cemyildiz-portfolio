@@ -20,20 +20,21 @@ const FILM_COPY = {
     replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-tr.mp4",
-      poster: "/exomind/media/teaser-poster-tr.jpg",
-      defaultDuration: 100,
+      src: "/exomind/media/exomind-teaser-tr.mp4?v=5",
+      poster: "/exomind/media/teaser-poster-tr.jpg?v=5",
+      defaultDuration: 116,
       chapters: [
-        { time: 0.0, label: "00:00 · Tanıtım" },
-        { time: 12.9, label: "00:13 · Prompt Kopyala" },
-        { time: 25.4, label: "00:25 · Canlı Ajan" },
-        { time: 49.3, label: "00:49 · Bellek Motoru" },
-        { time: 74.5, label: "01:15 · Obsidian Grafı" },
+        { time: 0, label: "00:00 · Tanıtım" },
+        { time: 15, label: "00:15 · Prompt Kopyala" },
+        { time: 28, label: "00:28 · Antigravity Canlı Kurulum" },
+        { time: 58, label: "00:58 · Bellek Motoru" },
+        { time: 90, label: "01:30 · Obsidian Grafı" },
+        { time: 104, label: "01:44 · Başla" },
       ],
     },
     setupHeading: "Üç komutta yerel kurulum",
     setupSub:
-      "Bulut hesabı veya harici veritabanı sunucusu yok. Tüm bellek proje kökündeki .exomind/ dizininde düz Markdown ve SQLite olarak tutulur.",
+      "Bulut hesabı veya harici veritabanı sunucusu yok. Tüm ikinci beyin çalışma alanındaki .exomind/ dizininde düz Markdown ve SQLite olarak tutulur.",
     copy: "Kopyala",
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
@@ -67,20 +68,21 @@ exomind audit && exomind doctor`,
     replay: "Watch Again",
     badge: "EN Audio · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-en.mp4",
-      poster: "/exomind/media/teaser-poster-en.jpg",
-      defaultDuration: 96,
+      src: "/exomind/media/exomind-teaser-en.mp4?v=5",
+      poster: "/exomind/media/teaser-poster-en.jpg?v=5",
+      defaultDuration: 111,
       chapters: [
-        { time: 0.0, label: "00:00 · Overview" },
-        { time: 12.7, label: "00:13 · Copy Prompt" },
-        { time: 23.6, label: "00:24 · Live Agent" },
-        { time: 46.6, label: "00:47 · Memory Engine" },
-        { time: 71.6, label: "01:12 · Obsidian Graph" },
+        { time: 0, label: "00:00 · Overview" },
+        { time: 14, label: "00:14 · Copy Prompt" },
+        { time: 26, label: "00:26 · Live Antigravity Setup" },
+        { time: 55, label: "00:55 · Memory Engine" },
+        { time: 86, label: "01:26 · Obsidian Graph" },
+        { time: 101, label: "01:41 · Get Started" },
       ],
     },
     setupHeading: "Running locally in three commands",
     setupSub:
-      "No cloud account or external database server. All memory stays inside .exomind/ in your repository as plain Markdown and SQLite.",
+      "No cloud account or external database server. Your entire second brain stays inside .exomind/ in your workspace as plain Markdown and SQLite.",
     copy: "Copy",
     copied: "Copied",
     specHeading: "Runtime Specification",
@@ -142,11 +144,11 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
     <section
       id="film"
       aria-labelledby="exomind-film-title"
-      className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-20 lg:py-28"
+      className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         {/* Left-Aligned Editorial Header (Single Focused Flagship Film — zero tab clutter) */}
-        <div className="max-w-[680px] mb-8">
+        <div className="max-w-[680px] mb-6 sm:mb-8">
           <p
             className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
@@ -180,7 +182,7 @@ export function KeynoteFilmSection({ lang }: KeynoteFilmSectionProps) {
         </div>
 
         {/* Compact Local Quickstart + Hairline Runtime Spec (replaces 8-pill soup & redundant step cards) */}
-        <div className="mt-16 pt-12 border-t border-[#E5E7EB] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="mt-10 sm:mt-16 pt-8 sm:pt-12 border-t border-[#E5E7EB] grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>

@@ -117,10 +117,10 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
     <section
       id="results"
       aria-labelledby="exomind-proof-title"
-      className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-20 lg:py-28"
+      className="scroll-mt-16 bg-[#FFFFFF] text-[#0B0D12] py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
-        <div className="max-w-[680px] mb-12">
+        <div className="max-w-[680px] mb-8 sm:mb-12">
           <p
             className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#2563EB] mb-3"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
@@ -143,7 +143,7 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
           {t.metrics.map((m, idx) => (
             <div
               key={m.label}
-              className={`py-7 px-4 sm:px-6 lg:px-7 ${
+              className={`py-5 sm:py-7 px-3 sm:px-6 lg:px-7 ${
                 idx < 2 ? "border-b border-[#E5E7EB] lg:border-b-0" : ""
               } ${idx % 2 === 1 ? "border-l border-[#E5E7EB]" : ""} ${
                 idx > 0 ? "lg:border-l lg:border-[#E5E7EB]" : ""
@@ -436,7 +436,7 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
         </AnimatePresence>
 
         {/* Clean Open-Source Footer */}
-        <footer className="mt-20 pt-8 border-t border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <footer className="mt-14 sm:mt-20 pt-6 sm:pt-8 border-t border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1">
             <div className="text-[0.88rem] font-bold text-[#0B0D12]">{t.footerLine1}</div>
             <p className="text-[0.8rem] text-[#6B7280] m-0">{t.footerLine2}</p>

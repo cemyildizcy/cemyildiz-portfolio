@@ -147,9 +147,9 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
     <section
       id="lifecycle"
       aria-labelledby="exomind-hooks-title"
-      className="scroll-mt-16 bg-[#0B0D12] text-[#F9FAFB] py-20 lg:py-24 border-t border-white/[0.08]"
+      className="scroll-mt-16 bg-[#0B0D12] text-[#F9FAFB] py-14 sm:py-20 lg:py-24 border-t border-white/[0.08]"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-10 space-y-14">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-10 space-y-10 sm:space-y-14">
         {/* Header */}
         <div className="max-w-[700px]">
           <p
@@ -172,7 +172,7 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
           {t.stages.map((stage, idx) => (
             <div
               key={stage.num}
-              className={`p-6 flex flex-col justify-between gap-5 ${
+              className={`p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
                 idx > 0 ? "border-t md:border-t-0 border-white/[0.08]" : ""
               } ${idx % 2 === 1 ? "md:border-l border-white/[0.08]" : ""} ${
                 idx >= 2 ? "md:border-t lg:border-t-0 border-white/[0.08]" : ""
@@ -220,7 +220,7 @@ export function HookLifecycleSection({ lang }: HookLifecycleSectionProps) {
 
         {/* Plain Markdown Tree + Optional Obsidian Layer (replaces fake 5-circle SVG & Sparkles) */}
         <div className="rounded-[10px] overflow-hidden bg-[#11141C] border border-white/[0.1] grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 p-5 sm:p-9 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-3">
               <p
                 className="text-[0.7rem] font-semibold tracking-[0.08em] text-[#D4A359] m-0"

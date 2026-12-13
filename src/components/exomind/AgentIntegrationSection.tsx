@@ -8,7 +8,7 @@ interface AgentIntegrationSectionProps {
   lang: Lang;
 }
 
-type AgentKey = "claude" | "codex" | "cursor" | "opencode" | "hermes" | "antigravity";
+type AgentKey = "antigravity" | "claude" | "codex" | "cursor" | "opencode" | "hermes";
 
 interface AgentSpec {
   key: AgentKey;
@@ -64,6 +64,34 @@ function AgentGlyph({ agentKey, active }: { agentKey: AgentKey; active: boolean 
 }
 
 const AGENTS: AgentSpec[] = [
+  {
+    key: "antigravity",
+    name: "Antigravity",
+    configTarget: ".agents/rules/exomind.md + .mcp.json",
+    cliCommand: "exomind hooks install --agent antigravity --mcp",
+    configPreview: {
+      tr: `// Native stdio MCP + .agents/ çalışma alanı kuralı
+$ exomind hooks install --agent antigravity --mcp
+[OK] .agents/rules/exomind.md kuruldu
+[OK] exomind stdio MCP sunucusu kaydedildi
+[OK] Ortak ikinci beyin tüm yerel ajanlar için hazır`,
+      en: `// Native stdio MCP + .agents/ workspace rule
+$ exomind hooks install --agent antigravity --mcp
+[OK] Installed .agents/rules/exomind.md
+[OK] Registered exomind stdio MCP server
+[OK] Shared second brain synced across all local agents`,
+    },
+    prompt: {
+      tr: `Antigravity çalışma alanıma ExoMind v0.4.0 yerel ikinci beynini bağla:
+1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive\` ile \`.exomind/<alan>/\` dizinini oluştur.
+2. \`exomind hooks install --agent antigravity --mcp\` çalıştırarak çalışma alanı kuralını ve 10 araçlı native MCP sunucusunu ekle.
+3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
+      en: `Attach ExoMind v0.4.0 local second brain to my Antigravity workspace:
+1. Run \`pip install -U exomind\` and initialize \`.exomind/<workspace>/\` with \`exomind init --non-interactive\`.
+2. Run \`exomind hooks install --agent antigravity --mcp\` to wire workspace rules and the 10-tool native MCP server.
+3. Verify the installation with \`exomind doctor\` and \`exomind audit\`.`,
+    },
+  },
   {
     key: "claude",
     name: "Claude Code",
@@ -266,41 +294,13 @@ hooks:
 3. Verify the workspace with \`exomind doctor\` and \`exomind audit\`.`,
     },
   },
-  {
-    key: "antigravity",
-    name: "Antigravity",
-    configTarget: ".agents/rules/exomind.md + .mcp.json",
-    cliCommand: "exomind hooks install --agent antigravity --mcp",
-    configPreview: {
-      tr: `// Native stdio MCP + .agents/ çalışma alanı kuralı
-$ exomind hooks install --agent antigravity --mcp
-[OK] .agents/rules/exomind.md kuruldu
-[OK] exomind stdio MCP sunucusu kaydedildi
-[OK] Ortak bellek tüm yerel ajanlar için hazır`,
-      en: `// Native stdio MCP + .agents/ workspace rule
-$ exomind hooks install --agent antigravity --mcp
-[OK] Installed .agents/rules/exomind.md
-[OK] Registered exomind stdio MCP server
-[OK] Shared memory synced across all local agents`,
-    },
-    prompt: {
-      tr: `Antigravity çalışma alanıma ExoMind v0.4.0 yerel belleğini bağla:
-1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive\` ile \`.exomind/<proje>/\` dizinini oluştur.
-2. \`exomind hooks install --agent antigravity --mcp\` çalıştırarak ajan kuralını ve 10 araçlı native MCP sunucusunu ekle.
-3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Attach ExoMind v0.4.0 local memory to my Antigravity workspace:
-1. Run \`pip install -U exomind\` and initialize \`.exomind/<project>/\` with \`exomind init --non-interactive\`.
-2. Run \`exomind hooks install --agent antigravity --mcp\` to wire workspace rules and the 10-tool native MCP server.
-3. Verify the installation with \`exomind doctor\` and \`exomind audit\`.`,
-    },
-  },
 ];
 
 const COPY = {
   tr: {
     eyebrow: "ÇOKLU AJAN ENTEGRASYONU · NATIVE MCP",
     heading: "Kullandığın ajana tek komutta bağla.",
-    sub: "Ajanını seç, kurulum promptunu kopyala veya terminalden yerel kancaları ve native stdio MCP sunucusunu ekle. Proje kuralları ve oturum devri tüm araçlar arasında ortak kalır.",
+    sub: "Ajanını seç, kurulum promptunu kopyala veya terminalden yerel kancaları ve native stdio MCP sunucusunu ekle. Kuralların, notların ve oturum devri tüm çalışma alanlarında ortak kalır.",
     copyPrompt: "Promptu Kopyala",
     copyCmd: "Kopyala",
     copied: "Kopyalandı",
@@ -310,8 +310,8 @@ const COPY = {
   },
   en: {
     eyebrow: "MULTI-AGENT INTEGRATION · NATIVE MCP",
-    heading: "Attach to your coding agent in one step.",
-    sub: "Pick your agent, copy the setup prompt, or install native hooks and the stdio MCP server from the CLI. Project rules and session handoffs stay shared across tools.",
+    heading: "Attach to your AI agent in one step.",
+    sub: "Pick your agent, copy the setup prompt, or install native hooks and the stdio MCP server from the CLI. Rules, notes, and session handoffs stay shared across every workspace.",
     copyPrompt: "Copy Prompt",
     copyCmd: "Copy",
     copied: "Copied",
@@ -322,7 +322,7 @@ const COPY = {
 } as const;
 
 export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) {
-  const [activeKey, setActiveKey] = useState<AgentKey>("claude");
+  const [activeKey, setActiveKey] = useState<AgentKey>("antigravity");
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
 
@@ -353,11 +353,11 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
     <section
       id="agents"
       aria-labelledby="exomind-agents-title"
-      className="scroll-mt-16 bg-[#0B0D12] text-[#F9FAFB] py-20 lg:py-28"
+      className="scroll-mt-16 bg-[#0B0D12] text-[#F9FAFB] py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         {/* Header */}
-        <div className="max-w-[700px] mb-10">
+        <div className="max-w-[700px] mb-7 sm:mb-10">
           <p
             className="text-[0.72rem] font-semibold tracking-[0.08em] text-[#D4A359] mb-3"
             style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
@@ -378,8 +378,8 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
         {/* Crisp 6-Agent Architectural Tab Row */}
         <div
           role="tablist"
-          aria-label="Select AI coding agent"
-          className="flex flex-wrap gap-2 mb-6"
+          aria-label="Select AI agent"
+          className="flex flex-wrap gap-2 mb-5 sm:mb-6"
         >
           {AGENTS.map((item) => {
             const active = item.key === activeKey;
@@ -437,12 +437,16 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
                 <button
                   type="button"
                   onClick={handleCopyPrompt}
-                  className="inline-flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#0B0D12] font-bold text-[0.76rem] px-3 py-1.5 rounded-[4px] transition-colors cursor-pointer shrink-0"
+                  className={`inline-flex items-center gap-1.5 font-bold text-[0.8rem] sm:text-[0.78rem] min-h-[40px] sm:min-h-0 px-4 py-2 sm:px-3.5 sm:py-1.5 rounded-[5px] transition-colors cursor-pointer shrink-0 ${
+                    copiedPrompt
+                      ? "bg-[#DCFCE7] text-[#15803D]"
+                      : "bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#0B0D12]"
+                  }`}
                 >
                   {copiedPrompt ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-[#15803D]" />
-                      <span className="text-[#15803D]">{t.copied}</span>
+                      <span>{t.copied}</span>
                     </>
                   ) : (
                     <>
@@ -464,14 +468,14 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
             </div>
 
             <pre
-              className="m-0 p-5 text-[0.82rem] leading-[1.74] text-[#E5E7EB] whitespace-pre-wrap break-words overflow-x-auto flex-1"
+              className="m-0 p-4 sm:p-5 text-[0.8rem] sm:text-[0.82rem] leading-[1.7] sm:leading-[1.74] text-[#E5E7EB] whitespace-pre-wrap break-words overflow-x-auto flex-1"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               {agent.prompt[lang]}
             </pre>
 
             <div
-              className="px-5 py-3 border-t border-white/[0.08] bg-[#0D1017] text-[0.74rem] leading-[1.55] text-[#9CA3AF] whitespace-normal break-words"
+              className="px-4 sm:px-5 py-3 border-t border-white/[0.08] bg-[#0D1017] text-[0.74rem] leading-[1.55] text-[#9CA3AF] whitespace-normal break-words"
               style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
             >
               {t.autoHint}
