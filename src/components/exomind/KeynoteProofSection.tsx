@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Copy, Download, ExternalLink, Info } from "lucide-react";
 import {
@@ -95,8 +94,6 @@ const PROOF_COPY = {
 } as const;
 
 export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
-  const pathname = usePathname();
-  const docsHref = pathname?.startsWith("/exomind") ? "/exomind/docs" : "/docs";
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [tab, setTab] = useState<BenchTab>("ablation");
   const [selectedBudget, setSelectedBudget] = useState<500 | 1000 | 1500 | 2000>(1000);
@@ -445,7 +442,7 @@ export function KeynoteProofSection({ lang }: KeynoteProofSectionProps) {
             <p className="text-[0.8rem] text-[#6B7280] m-0">{t.footerLine2}</p>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-[0.82rem] font-semibold text-[#374151]">
-            <Link href={docsHref} className="hover:text-[#2563EB] transition-colors">
+            <Link href="/docs" className="hover:text-[#2563EB] transition-colors">
               {t.docsLabel}
             </Link>
             <a

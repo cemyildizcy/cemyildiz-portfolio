@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
 import { ExternalLink, Menu, X } from "lucide-react";
 import { ExoMindMark } from "./ExoMindMark";
@@ -15,8 +14,6 @@ import { KeynoteProofSection } from "./KeynoteProofSection";
 import type { Lang } from "./exomindData";
 
 export function ExoMindSite() {
-  const pathname = usePathname();
-  const docsHref = pathname?.startsWith("/exomind") ? "/exomind/docs" : "/docs";
   const [lang, setLang] = useState<Lang>("tr");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -28,7 +25,7 @@ export function ExoMindSite() {
           { href: "#architecture", label: "Mimari" },
           { href: "#lifecycle", label: "Kancalar" },
           { href: "#results", label: "Sonuçlar" },
-          { href: docsHref, label: "Dokümantasyon", isRoute: true },
+          { href: "/docs", label: "Dokümantasyon", isRoute: true },
         ]
       : [
           { href: "#film", label: "Overview" },
@@ -36,7 +33,7 @@ export function ExoMindSite() {
           { href: "#architecture", label: "Architecture" },
           { href: "#lifecycle", label: "Hooks" },
           { href: "#results", label: "Benchmarks" },
-          { href: docsHref, label: "Docs", isRoute: true },
+          { href: "/docs", label: "Docs", isRoute: true },
         ];
 
   return (
