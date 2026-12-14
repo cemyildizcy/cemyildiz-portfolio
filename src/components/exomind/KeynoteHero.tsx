@@ -215,6 +215,15 @@ export function KeynoteHero({ lang }: KeynoteHeroProps) {
               <ExternalLink className="h-3 w-3" />
             </a>
             <a
+              href="https://www.instagram.com/exomind.tr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#FFFFFF] transition-colors"
+            >
+              <span>Instagram</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+            <a
               href="/exomind/ExoMind_TUBITAK_2209A_Paper.pdf"
               target="_blank"
               rel="noopener noreferrer"

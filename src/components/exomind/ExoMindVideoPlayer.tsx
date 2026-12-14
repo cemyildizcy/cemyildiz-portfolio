@@ -355,10 +355,10 @@ export function ExoMindVideoPlayer({
         <div
           className={`relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 px-3 sm:px-5 py-2.5 sm:pt-3 sm:pb-3 bg-[#0E1118] sm:bg-transparent border-t border-white/[0.08] sm:border-t-0 transition-opacity duration-200 ${
             !playing && currentTime === 0 && !hasEnded
-              ? "sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto"
+              ? "sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto"
               : controlsVisible || !playing
                 ? "sm:opacity-100"
-                : "sm:opacity-0 sm:pointer-events-none"
+                : "sm:opacity-0 sm:pointer-events-none sm:group-focus-within:opacity-100 sm:group-focus-within:pointer-events-auto"
           }`}
           style={{
             fontFamily: "var(--font-exomind-mono), monospace",

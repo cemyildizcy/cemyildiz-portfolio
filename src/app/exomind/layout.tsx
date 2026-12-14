@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Fira_Code, Manrope } from "next/font/google";
 import React from "react";
 import "./exomind.css";
@@ -16,39 +17,39 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://exomind.tr"),
+  metadataBase: new URL("https://www.exomind.tr"),
   title: {
     absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
     "Open-source local second brain for AI agents. ExoMind v0.4.0 runs in plain Markdown and SQLite across daily workflows, personal OS vaults, and software projects with pinned rules, 10-tool native stdio MCP, read-only truth audit, and safe rollback (pip install exomind).",
   alternates: {
-    canonical: "https://exomind.tr",
+    canonical: "https://www.exomind.tr",
   },
   icons: {
     icon: "/exomind/logo.svg",
   },
   openGraph: {
     type: "website",
-    url: "https://exomind.tr",
+    url: "https://www.exomind.tr",
     siteName: "ExoMind",
-    title: "ExoMind — A Local Second Brain for Your AI Agents",
+    title: "ExoMind — Ajanların için yerel ikinci beyin.",
     description:
-      "Plain Markdown and SQLite second brain for AI agents—built for daily workflows, personal OS vaults, and software projects. Pinned rules, native stdio MCP, +0.1876 MRR over Vector RAG, 94.77% LoCoMo TCR, 19.8 ms mean latency.",
+      "Düz Markdown ve SQLite içinde çalışan açık kaynaklı yerel ikinci beyin. Sabit kurallar, 10 araçlı native stdio MCP, Vector RAG üzerinde +0.1876 MRR, %94.77 LoCoMo TCR, 19.8 ms ortalama gecikme (pip install exomind).",
     images: [
       {
         url: "/exomind/media/teaser-poster-tr.jpg?v=6",
         width: 1920,
         height: 1080,
-        alt: "ExoMind — A Local Second Brain for Your AI Agents",
+        alt: "ExoMind — Ajanların için yerel ikinci beyin.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ExoMind — A Local Second Brain for Your AI Agents",
+    title: "ExoMind — Ajanların için yerel ikinci beyin.",
     description:
-      "pip install exomind · Open-source local second brain in plain Markdown + SQLite with native stdio MCP for your AI agents.",
+      "pip install exomind · Ajanların için düz Markdown + SQLite yerel ikinci beyin ve native stdio MCP.",
     images: ["/exomind/media/teaser-poster-tr.jpg?v=6"],
   },
 };
@@ -68,6 +69,7 @@ export default function ExoMindLayout({
       }}
     >
       {children}
+      <Analytics />
     </div>
   );
 }

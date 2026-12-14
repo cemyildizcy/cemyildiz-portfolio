@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowLeft, BookOpen, Check, Copy, ExternalLink, FileText, Search } from "lucide-react";
 import { ExoMindMark } from "./ExoMindMark";
 import type { Lang } from "./exomindData";
@@ -105,6 +106,8 @@ const DOCS_NAV = {
 } as const;
 
 export function ExoMindDocs() {
+  const pathname = usePathname();
+  const homeHref = pathname?.startsWith("/exomind") ? "/exomind" : "/";
   const [lang, setLang] = useState<Lang>("tr");
   const [searchQuery, setSearchQuery] = useState("");
   const [installKey, setInstallKey] = useState<(typeof INSTALL_TABS)[number]["key"]>("pip");
@@ -280,7 +283,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
         <div className="mx-auto max-w-[1220px] h-full px-4 sm:px-10 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link
-              href="/exomind"
+              href={homeHref}
               className="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#4B5563] hover:text-[#0B0D12] transition-colors shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
