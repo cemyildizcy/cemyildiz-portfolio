@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "ExoMind v0.5.0: düz Markdown ve SQLite içinde çalışan açık kaynaklı yerel ikinci beyin. Sabit kurallar, 6 kanca, 10 araçlı native stdio MCP, opsiyonel fail-open Jev taraması, Vector RAG üzerinde +0.1876 MRR ve 19.8 ms ortalama gecikme.",
     images: [
       {
-        url: "/exomind/media/teaser-poster-tr.jpg?v=6",
+        url: "/exomind/media/teaser-poster-tr.jpg?v=7",
         width: 1920,
         height: 1080,
         alt: "ExoMind — Ajanların için yerel ikinci beyin.",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "ExoMind — Ajanların için yerel ikinci beyin.",
     description:
       "pip install exomind · ExoMind v0.5.0: düz Markdown + SQLite yerel ikinci beyin, 6 kanca, 10 araçlı stdio MCP ve opsiyonel Jev katmanı.",
-    images: ["/exomind/media/teaser-poster-tr.jpg?v=6"],
+    images: ["/exomind/media/teaser-poster-tr.jpg?v=7"],
   },
 };
 
