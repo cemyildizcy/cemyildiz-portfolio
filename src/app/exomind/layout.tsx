@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
-    "Open-source local second brain for AI agents. ExoMind v0.4.0 runs in plain Markdown and SQLite across daily workflows, personal OS vaults, and software projects with pinned rules, 10-tool native stdio MCP, read-only truth audit, and safe rollback (pip install exomind).",
+    "Open-source local second brain for AI agents. ExoMind v0.5.0 runs in plain Markdown and SQLite across daily workflows, personal OS vaults, and software projects with pinned rules, 6 lifecycle hooks, 10-tool native stdio MCP, optional fail-open Jev screening, read-only truth audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://www.exomind.tr",
   },

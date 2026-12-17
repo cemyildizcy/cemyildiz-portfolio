@@ -11,7 +11,7 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.4.0 · YEREL İKİNCİ BEYİN",
+    eyebrow: "EXOMIND v0.5.0 · YEREL İKİNCİ BEYİN",
     title: "Ajanların için yerel ikinci beyin.",
     subtitle:
       "Tek bir projede değil, tüm günlük işlerinde ve çalışma alanında düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
@@ -21,12 +21,12 @@ const HERO_COPY = {
     specs: [
       { label: "Çekirdek", value: "<50 MB · Python 3.11+" },
       { label: "Protokol", value: "Native stdio MCP · 10 araç" },
-      { label: "Güvence", value: "Salt-okunur audit · rollback" },
+      { label: "Güvence", value: "6 kanca · audit · opsiyonel Jev" },
       { label: "Lisans", value: "MIT · TÜBİTAK 2209-A" },
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.4.0 · LOCAL SECOND BRAIN",
+    eyebrow: "EXOMIND v0.5.0 · LOCAL SECOND BRAIN",
     title: "A local second brain for your AI agents.",
     subtitle:
       "An open-source second brain in plain Markdown and SQLite—built for daily workflows, personal OS vaults, and software projects alike. Pinned rules stay intact across every session.",
@@ -36,7 +36,7 @@ const HERO_COPY = {
     specs: [
       { label: "Core", value: "<50 MB · Python 3.11+" },
       { label: "Protocol", value: "Native stdio MCP · 10 tools" },
-      { label: "Safety", value: "Read-only audit · safe rollback" },
+      { label: "Safety", value: "6 hooks · audit · optional Jev" },
       { label: "License", value: "MIT · TÜBİTAK 2209-A" },
     ],
   },

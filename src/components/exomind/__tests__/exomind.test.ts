@@ -189,7 +189,7 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   });
 });
 
-describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => {
+describe("ExoMind v0.5.0 brand hygiene, anti-slop & playback invariants", () => {
   const repoRoot = path.resolve(__dirname, "../../../..");
   const sourceFiles = [
     "src/app/exomind/layout.tsx",
@@ -277,22 +277,22 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
     ]);
   });
 
-  it("reflects approved v0.4.0 hero positioning, 10-tool MCP, audit, rollback, and non-interactive init parity", () => {
+  it("reflects approved v0.5.0 hero positioning, 6 lifecycle hooks, optional Jev, 10-tool MCP, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
     expect(hero.content).toContain("Ajanların için yerel ikinci beyin.");
     expect(hero.content).toContain("A local second brain for your AI agents.");
     expect(hero.content).not.toContain("Kodlama ajanları için yerel bellek.");
     expect(hero.content).not.toContain("Local-first memory for coding agents.");
-    expect(hero.content).toContain("v0.4.0");
-    expect(hero.content).not.toContain("v0.3.0");
+    expect(hero.content).toContain("v0.5.0");
+    expect(hero.content).not.toContain("v0.4.0");
 
     const layout = sourceFiles.find((f) => f.rel.endsWith("layout.tsx"))!;
     expect(layout.content).toContain("A Local Second Brain for Your AI Agents");
     expect(layout.content).not.toContain("Local-First Memory for Coding Agents");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
-    expect(docs.content).toContain("v0.4.0");
-    expect(docs.content).not.toContain("v0.3.0");
+    expect(docs.content).toContain("v0.5.0");
+    expect(docs.content).not.toContain("v0.4.0");
     expect(docs.content).toContain("exomind mcp");
     expect(docs.content).toContain("exomind hooks install --auto --mcp");
     expect(docs.content).toContain("exomind init --non-interactive");
@@ -306,7 +306,12 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).toContain("exomind_audit");
     expect(docs.content).toContain("Memory hygiene");
     expect(docs.content).toContain("User Data Sanctuary");
-    expect(docs.content).toContain("137/137");
+    expect(docs.content).toContain("144/144");
+    expect(docs.content).toContain("--jev");
+    expect(docs.content).toContain("user-prompt");
+    expect(docs.content).toContain("post-tool");
+    expect(docs.content).toContain("pre-compact");
+    expect(docs.content).toContain("stop");
     expect(docs.content).toContain(".codex/config.toml");
     expect(docs.content).toContain("2026-12-13_0634_paycore-stripe-webhook.md");
     expect(docs.content).toContain("exomind sync");
@@ -315,20 +320,20 @@ describe("ExoMind v0.4.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("5-step");
 
     const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
-    expect(site.content).toContain("v0.4.0");
-    expect(site.content).not.toContain("v0.3.0");
+    expect(site.content).toContain("v0.5.0");
+    expect(site.content).not.toContain("v0.4.0");
     expect(site.content).toContain("lang={lang}");
 
     const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
-    expect(agents.content).toContain("v0.4.0");
-    expect(agents.content).not.toContain("v0.3.0");
+    expect(agents.content).toContain("v0.5.0");
+    expect(agents.content).not.toContain("v0.4.0");
     expect(agents.content).toContain('useState<AgentKey>("antigravity")');
     expect(agents.content).toContain("exomind init --non-interactive");
     expect(agents.content).toContain(".codex/config.toml");
 
     const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
-    expect(docsPage.content).toContain("v0.4.0");
-    expect(docsPage.content).not.toContain("v0.3.0");
+    expect(docsPage.content).toContain("v0.5.0");
+    expect(docsPage.content).not.toContain("v0.4.0");
 
     const css = sourceFiles.find((f) => f.rel.endsWith("exomind.css"))!;
     expect(css.content).toContain(".exomind-root code");

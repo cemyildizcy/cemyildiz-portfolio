@@ -43,12 +43,12 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "v0.4.0 · Python 3.11+ · <50 MB" },
+      { key: "Çekirdek Paket", val: "v0.5.0 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Sunucusu", val: "Native stdio JSON-RPC · 10 araç" },
-      { key: "Kurulum & Kancalar", val: "exomind init [--non-interactive]" },
+      { key: "Yaşam Döngüsü", val: "6 kanca · init [--non-interactive]" },
       { key: "Güncelleme & Denetim", val: "update · rollback · audit · doctor --fix" },
-      { key: "İsteğe Bağlı Ekler", val: "exomind[dense] · exomind[nlp] · --obsidian" },
+      { key: "İsteğe Bağlı Ekler", val: "exomind[dense] · --jev · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
 ${installCmd}
@@ -95,12 +95,12 @@ exomind audit && exomind doctor`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "v0.4.0 · Python 3.11+ · <50 MB" },
+      { key: "Core Package", val: "v0.5.0 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Server", val: "Native stdio JSON-RPC · 10 tools" },
-      { key: "Setup & Hooks", val: "exomind init [--non-interactive]" },
+      { key: "Lifecycle Hooks", val: "6 hooks · init [--non-interactive]" },
       { key: "Update & Audit", val: "update · rollback · audit · doctor --fix" },
-      { key: "Optional Extras", val: "exomind[dense] · exomind[nlp] · --obsidian" },
+      { key: "Optional Extras", val: "exomind[dense] · --jev · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
 ${installCmd}

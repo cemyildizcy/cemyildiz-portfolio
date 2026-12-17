@@ -9,10 +9,10 @@ import { useApp } from "@/components/providers/AppProviders";
 const BASE_PROMPTS: Record<Locale, string> = {
   tr: `https://cemyildiz.net/os.md adresindeki CemYildizOS kurulum protokolünü eksiksiz oku ve sadece özetlemek yerine içindeki 5 adımlı interaktif kurulum sihirbazını doğrudan başlat.
 
-Önce ortamı sessizce kontrol et, ardından bana kişiselleştirme sorularını (sistem adım, düşünme ortağımın adı/tonu, odak alanlarım, kurulum klasörü ve araçlarım) sor. Cevaplarıma göre kendi adımla ikinci beyin kasamı, tüm klasör/hafıza dosyalarını, AGENTS.md/CLAUDE.md süreklilik protokolünü ve global ajan bağlantısını otomatik kurup doğrula.`,
+Önce ortamı sessizce kontrol et, ardından bana kişiselleştirme sorularını (sistem adım, düşünme ortağımın adı/tonu, odak alanlarım, kurulum klasörü ve araçlarım) sor. Cevaplarıma göre kendi adımla ikinci beyin kasamı, ExoMind v0.5.0 (.exomind/) bellek motorunu, 6 yaşam döngüsü kancasını, 10 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md süreklilik protokolünü ve global ajan bağlantısını otomatik kurup doğrula.`,
   en: `Read the full CemYildizOS setup protocol at https://cemyildiz.net/os.md and instead of summarizing it, start the 5-step interactive setup wizard directly.
 
-First silently inspect my environment, then ask me the personalization questions (my system name, companion name/tone, focus domains, install path, and installed tools). Based on my answers, build and verify my named second-brain vault, all folder/memory files, AGENTS.md/CLAUDE.md continuity rules, and global agent links.`,
+First silently inspect my environment, then ask me the personalization questions (my system name, companion name/tone, focus domains, install path, and installed tools). Based on my answers, build and verify my named second-brain vault, initialize the ExoMind v0.5.0 (.exomind/) memory engine, wire the 6 lifecycle hooks and 10-tool native MCP server, write AGENTS.md/CLAUDE.md continuity rules, and link my global agents.`,
 };
 
 const PILLARS: {
@@ -27,8 +27,8 @@ const PILLARS: {
       en: "Cross-Session Continuity",
     },
     desc: {
-      tr: "Her anlamlı oturum sonunda ne yaptığını, ne karar verdiğini ve sonraki adımı otomatik olarak devir kartına yazar.",
-      en: "At the end of meaningful work, it logs what shipped, key decisions, and the next action into a handoff card.",
+      tr: "ExoMind v0.5.0'ın 6 yaşam döngüsü kancası (session-start, user-prompt, post-tool, pre-compact, stop, session-end) ve 10 araçlı MCP sunucusu oturum bağlamını, kararları ve sonraki adımı otomatik korur.",
+      en: "ExoMind v0.5.0 runs 6 lifecycle hooks (session-start, user-prompt, post-tool, pre-compact, stop, session-end) and a 10-tool MCP server to preserve session context, decisions, and next steps.",
     },
   },
   {
@@ -45,12 +45,12 @@ const PILLARS: {
   {
     code: "03",
     title: {
-      tr: "%100 Yerel Markdown & Git",
-      en: "100% Local Markdown & Git",
+      tr: "%100 Yerel Markdown & 3 Yönlü Git Sync",
+      en: "100% Local Markdown & 3-Way Git Sync",
     },
     desc: {
-      tr: "Kapalı bulut hafızası yok. Tüm hafızan kendi bilgisayarında, Obsidian ile gezilebilir ve Git ile yedeklenebilir.",
-      en: "No closed cloud lock-in. Your entire memory lives locally as plain Markdown, browsable in Obsidian and backed by Git.",
+      tr: "Kapalı bulut hafızası yok. Tüm hafızan .exomind/ altında düz Markdown + SQLite FTS5 olarak yaşar; recall sırasında kartları kirletmez ve bilgisayar ↔ GitHub ↔ uzak ajan arasında 3 yönlü eşitlenir.",
+      en: "No closed cloud lock-in. Memory lives under .exomind/ as plain Markdown + SQLite FTS5; recall never dirties card files and syncs cleanly across local machine ↔ GitHub ↔ remote agent.",
     },
   },
 ];
@@ -80,16 +80,16 @@ const STEPS: {
     num: "03",
     title: { tr: "Kasa & Klasör Mimarisi", en: "Vault & Folder Architecture" },
     desc: {
-      tr: "Obsidian uyumlu 7 ana klasörü, Komuta Merkezi'ni, günlük logları ve Companion hafıza katmanını sıfırdan oluşturur.",
-      en: "Scaffolds 7 Obsidian-ready folders, Command Center, daily logs, and the Companion memory layer from scratch.",
+      tr: "Obsidian uyumlu kasa klasörlerini, Komuta Merkezi'ni ve ExoMind v0.5.0 (.exomind/<proje>/) aktif bellek katmanını (Core.md, Rules.md, Goals.md, cards/, memory.sqlite) kurar.",
+      en: "Scaffolds Obsidian-ready vault folders, Command Center, and the ExoMind v0.5.0 (.exomind/<project>/) memory engine (Core.md, Rules.md, Goals.md, cards/, memory.sqlite).",
     },
   },
   {
     num: "04",
-    title: { tr: "Otomatik Süreklilik Motoru", en: "Continuity Protocol" },
+    title: { tr: "ExoMind Kancaları & MCP", en: "ExoMind Hooks & MCP" },
     desc: {
-      tr: "AGENTS.md, CLAUDE.md ve global ajan köprüsünü yazar; her oturum sonunda hafızanın kendi kendini güncellemesini bağlar.",
-      en: "Writes AGENTS.md, CLAUDE.md, and global agent bridges so memory updates automatically at session handoff.",
+      tr: "exomind hooks install --auto --mcp ile 6 yaşam döngüsü kancasını, 10 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md ve global ajan köprüsünü bağlar.",
+      en: "Runs exomind hooks install --auto --mcp to wire the 6 lifecycle hooks, 10-tool native MCP server, AGENTS.md/CLAUDE.md, and global agent bridges.",
     },
   },
   {
@@ -108,7 +108,7 @@ const MEMORY_LAYERS: {
   desc: { tr: string; en: string };
 }[] = [
   {
-    file: "Core.md",
+    file: ".exomind/.../Core.md",
     role: { tr: "Derin Kimlik Çapası", en: "Deep Identity Anchor" },
     desc: {
       tr: "Seni, çalışma biçimini, hedeflerini ve asistanın asla unutmaması gereken temel doğruları taşır.",
@@ -116,7 +116,7 @@ const MEMORY_LAYERS: {
     },
   },
   {
-    file: "Last-Session.md",
+    file: ".exomind/.../Last-Session.md",
     role: { tr: "Oturum Devir Kartı", en: "Session Handoff Card" },
     desc: {
       tr: "Her anlamlı iş bittiğinde en üste yeni kart açar: ne yapıldı, hangi karar verildi, sonraki adım ne.",
@@ -124,7 +124,7 @@ const MEMORY_LAYERS: {
     },
   },
   {
-    file: "Threads.md",
+    file: ".exomind/.../Threads.md",
     role: { tr: "Açık Konular Takibi", en: "Active Thread Tracker" },
     desc: {
       tr: "Devam eden işlerini tek blokta yerinde güncel tutar; bitenleri Kapananlar arşivine taşır.",
@@ -132,76 +132,89 @@ const MEMORY_LAYERS: {
     },
   },
   {
-    file: "Kurallar.md",
-    role: { tr: "Bağlayıcı Düzeltmeler", en: "Binding Corrections" },
+    file: ".exomind/.../Rules.md",
+    role: { tr: "Sabit Değişmez Kurallar", en: "Pinned Invariant Rules" },
     desc: {
-      tr: "“Bunu böyle yapma” dediğin anda kural tarihli olarak buraya yazılır; aynı hata tekrarlanmaz.",
-      en: "Whenever you correct the agent, the scoped rule is recorded with a date so mistakes do not repeat.",
+      tr: "“Bunu böyle yapma” dediğin anda exomind remember --rule ile buraya sabitlenir; zaman bozunmasından muaf tutulur ve her oturum başında yüklenir.",
+      en: "Whenever you correct the agent, exomind remember --rule pins it here—exempt from decay and injected at every session start.",
     },
   },
   {
-    file: "knowledge/index.md",
-    role: { tr: "Derlenmiş Bilgi Tabanı", en: "Compiled Knowledge Base" },
+    file: ".exomind/.../cards/ + memory.sqlite",
+    role: { tr: "Artımlı Bellek & FTS5", en: "Incremental Memory & FTS5" },
     desc: {
-      tr: "Tekrar kullanılabilir kalıcı kavramlar ve aralarındaki gerekçeli bağlantılar burada birikir.",
-      en: "Accumulates reusable permanent concepts and source-backed connections between them.",
+      tr: "Düz Markdown bellek kartları ve yerel SQLite FTS5 indeksi. recall() telemetrisi yalnızca SQLite'a yazılır; exomind sync Git'ten gelen kartları artımlı indeksler.",
+      en: "Plain Markdown memory cards backed by local SQLite FTS5. recall() telemetry stays strictly in SQLite; exomind sync indexes Git-pulled cards incrementally.",
     },
   },
   {
-    file: "Journal.md",
-    role: { tr: "Dönüm Noktaları", en: "Milestones" },
+    file: ".exomind/.../knowledge/ & daily/",
+    role: { tr: "Bilgi Tabanı & Günlükler", en: "Knowledge & Daily Logs" },
     desc: {
-      tr: "Her sohbette değil, yalnız önemli ortak öğrenim ve kırılma anlarında kısa tarihli iz bırakır.",
-      en: "Records brief dated entries only at genuine turning points or shared breakthroughs.",
+      tr: "Derlenmiş kavramlar, bağlantılar, günlük oturum logları (YYYY-MM-DD.md), Journal.md dönüm noktaları ve arşiv burada tutulur.",
+      en: "Compiled concepts, connections, daily session logs (YYYY-MM-DD.md), Journal.md milestones, and archived history live here.",
     },
   },
 ];
 
 const VAULT_TREES: Record<Locale, string> = {
   tr: `<Adın>OS/
+├── .exomind/
+│   ├── active.json              # Aktif proje işaretçisi
+│   └── <proje>/                 # Tek aktif bellek motoru (ExoMind v0.5.0)
+│       ├── Core.md              # Kimlik çapası
+│       ├── Rules.md             # Sabit kurallar (zaman bozunmasından muaf)
+│       ├── Goals.md             # Aktif hedefler
+│       ├── Last-Session.md      # Oturum devir kartları
+│       ├── Threads.md           # Açık konular
+│       ├── Journal.md           # Dönüm noktaları
+│       ├── cards/               # Markdown bellek kartları (git-sync-safe)
+│       ├── knowledge/           # Derlenmiş kavramlar ve bağlantılar
+│       ├── daily/YYYY-MM-DD.md  # Günlük oturum kayıtları
+│       ├── archive/             # Arşivlenen eski kayıtlar
+│       └── memory.sqlite        # SQLite FTS5 + telemetri (yerel)
 ├── 000-Inbox/Dump/              # Hızlı fikirler, ham yakalamalar
 ├── 100-Command-Center/
 │   └── Dashboard.md             # Günlük ana sayfa ve aktif odak
 ├── 300-Projects/                # Proje notları, kararlar, yol haritaları
-├── 500-Knowledge/               # Kalıcı notlar ve ders/iş bilgisi
+├── 500-Knowledge/               # İnsan yazımı kalıcı notlar
 ├── 600-Arsenal/                 # Araçlar, rehberler, kaynaklar
-├── 850-Companion/               # İlişkisel hafıza ve süreklilik
-│   ├── Core.md                  # Kimlik çapası
-│   ├── Last-Session.md          # Oturum devir kartları
-│   ├── Threads.md               # Açık konular
-│   ├── Kurallar.md              # Bağlayıcı kurallar
-│   └── Journal.md               # Dönüm noktaları
 ├── 900-Archive/                 # Biten veya park edilen işler
-├── daily/YYYY-MM-DD.md          # Günlük oturum kayıtları
-├── knowledge/                   # Derlenmiş kavramlar ve bağlantılar
-├── AGENTS.md & CLAUDE.md        # Otomatik süreklilik protokolü
+├── AGENTS.md & CLAUDE.md        # ExoMind 6-hook protokolü
 └── README.md                    # Kasa rehberi (cemyildiz.net/os)`,
   en: `<Name>OS/
+├── .exomind/
+│   ├── active.json              # Active project pointer
+│   └── <project>/               # Sole memory engine (ExoMind v0.5.0)
+│       ├── Core.md              # Identity anchor
+│       ├── Rules.md             # Pinned invariant rules (exempt from decay)
+│       ├── Goals.md             # Active goals
+│       ├── Last-Session.md      # Session handoff cards
+│       ├── Threads.md           # Active threads
+│       ├── Journal.md           # Milestones
+│       ├── cards/               # Plain Markdown memory cards (git-sync-safe)
+│       ├── knowledge/           # Compiled concepts & connections
+│       ├── daily/YYYY-MM-DD.md  # Daily session logs
+│       ├── archive/             # Archived history
+│       └── memory.sqlite        # SQLite FTS5 + telemetry (local)
 ├── 000-Inbox/Dump/              # Quick captures, raw notes
 ├── 100-Command-Center/
 │   └── Dashboard.md             # Daily home view & active focus
 ├── 300-Projects/                # Project notes, decisions, roadmaps
-├── 500-Knowledge/               # Evergreen notes & domain knowledge
+├── 500-Knowledge/               # Human-written evergreen notes
 ├── 600-Arsenal/                 # Tools, guides, references
-├── 850-Companion/               # Relational memory & continuity
-│   ├── Core.md                  # Identity anchor
-│   ├── Last-Session.md          # Session handoff cards
-│   ├── Threads.md               # Active threads
-│   ├── Kurallar.md              # Binding rules
-│   └── Journal.md               # Milestones
 ├── 900-Archive/                 # Completed or parked work
-├── daily/YYYY-MM-DD.md          # Daily session logs
-├── knowledge/                   # Compiled concepts & connections
-├── AGENTS.md & CLAUDE.md        # Continuity protocol
+├── AGENTS.md & CLAUDE.md        # ExoMind 6-hook protocol
 └── README.md                    # Vault guide (cemyildiz.net/os)`,
 };
 
 const TOOLS = [
+  "ExoMind v0.5.0",
   "Antigravity",
   "Claude Code",
   "Codex CLI",
   "Cursor",
-  "Gemini CLI",
+  "Hermes",
   "Obsidian",
   "Git",
 ];
@@ -246,7 +259,7 @@ export function OsInstallClient() {
       {/* Hero */}
       <section className="border-b border-[var(--border-hairline)] pb-12">
         <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-          CEMYILDIZ.NET/OS · {locale === "tr" ? "BEYİN V3" : "BRAIN V3"} ·{" "}
+          CEMYILDIZ.NET/OS · EXOMIND V0.5.0 ·{" "}
           {locale === "tr" ? "TASARIM: CEM YILDIZ" : "DESIGN: CEM YILDIZ"}
         </p>
 
@@ -270,7 +283,7 @@ export function OsInstallClient() {
               Her yeni sohbette seni unutan yapay zekâ yerine; kararlarını, projelerini,
               kurallarını ve öğrenimlerini düz Markdown dosyalarında tutan,{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
-                Obsidian + AI Ajan
+                ExoMind v0.5.0 + Obsidian + AI Ajan
               </strong>{" "}
               uyumlu kişisel işletim sistemi. Aşağıdaki tek promptu ajanına yapıştır; sistem kendi
               adınla (
@@ -284,7 +297,7 @@ export function OsInstallClient() {
               Instead of an AI that forgets you every chat, keep decisions, projects, rules, and
               learnings in plain Markdown files with an{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
-                Obsidian + AI Agent
+                ExoMind v0.5.0 + Obsidian + AI Agent
               </strong>{" "}
               operating system. Paste the single prompt below into your agent to bootstrap your own
               named system (

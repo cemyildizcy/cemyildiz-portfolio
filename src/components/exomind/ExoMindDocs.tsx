@@ -89,18 +89,18 @@ const DOCS_NAV = {
   tr: [
     { id: "quickstart", label: "1. Hızlı Kurulum", keywords: "kurulum quickstart pip uv init non-interactive mcp hooks" },
     { id: "when-to-use", label: "2. Mimari Karşılaştırma", keywords: "karşılaştırma vector rag sliding window fark audit rollback" },
-    { id: "cli", label: "3. CLI & MCP Referansı", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall" },
+    { id: "cli", label: "3. CLI & MCP Referansı", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev" },
     { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8" },
-    { id: "release", label: "6. Sürüm v0.4.0, Lisans & Atıf", keywords: "v0.4.0 mit bibtex pdf katkı" },
+    { id: "workspace", label: "5. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
+    { id: "release", label: "6. Sürüm v0.5.0, Lisans & Atıf", keywords: "v0.5.0 mit bibtex pdf katkı jev" },
   ],
   en: [
     { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv init non-interactive mcp hooks" },
     { id: "when-to-use", label: "2. Architecture Comparison", keywords: "comparison vector rag sliding window audit rollback" },
-    { id: "cli", label: "3. CLI & MCP Reference", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall" },
+    { id: "cli", label: "3. CLI & MCP Reference", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev" },
     { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8" },
-    { id: "release", label: "6. Release v0.4.0, License & Cite", keywords: "v0.4.0 mit bibtex pdf contribute" },
+    { id: "workspace", label: "5. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
+    { id: "release", label: "6. Release v0.5.0, License & Cite", keywords: "v0.5.0 mit bibtex pdf contribute jev" },
   ],
 } as const;
 
@@ -146,6 +146,7 @@ exomind remember "PgBouncer bağlantı havuzu testi 19.8 ms ortalama gecikme ver
 exomind hooks install --auto --mcp
 
 # 4. 1000 token bütçesi içinde üç eksenli skoruyla hatırlama sorgusu çalıştır
+# (isteğe bağlı fail-open Jev yeniden sıralama & injection taraması için --jev ekleyin)
 exomind recall "Üretim veritabanı olarak ne seçmeliyiz?"
 
 # 5. Açık iş başlıklarını yönet, salt-okunur doğruluk denetimi ve sürüm kontrolü yap
@@ -164,6 +165,7 @@ exomind remember "PgBouncer pooling benchmark measured 19.8 ms mean query latenc
 exomind hooks install --auto --mcp
 
 # 4. Run a budgeted recall with three-axis score attribution
+# (pass --jev for optional fail-open Jev reranking & injection screening)
 exomind recall "Which database should we use in production?"
 
 # 5. Manage threads, run read-only truth audit, live diagnostics, and safe update check
@@ -296,7 +298,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.4.0
+                v0.5.0
               </span>
             </div>
           </div>
@@ -414,7 +416,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr" ? (
                 <>
-                  ExoMind v0.4.0 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
+                  ExoMind v0.5.0 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
                   Yoğun vektör gömme (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -423,7 +425,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 </>
               ) : (
                 <>
-                  The ExoMind v0.4.0 core install is under 50 MB with zero external database
+                  The ExoMind v0.5.0 core install is under 50 MB with zero external database
                   servers. Dense embedding (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -468,19 +470,19 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.4.0 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 10 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
-                  : "Paste this prompt into your AI agent to install ExoMind v0.4.0, initialize .exomind/ non-interactively, wire hooks + the 10-tool native MCP server, and verify with exomind doctor and exomind audit:"}
+                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.5.0 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 10 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
+                  : "Paste this prompt into your AI agent to install ExoMind v0.5.0, initialize .exomind/ non-interactively, wire hooks + the 10-tool native MCP server, and verify with exomind doctor and exomind audit:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `Bu projeye ExoMind v0.4.0 yerel belleğini, kancalarını ve 10 araçlı native MCP sunucusunu kur:
+                    ? `Bu projeye ExoMind v0.5.0 yerel belleğini, kancalarını ve 10 araçlı native MCP sunucusunu kur:
 1. Terminalde \`pip install -U exomind\` çalıştır.
 2. Proje kökünde \`exomind init --non-interactive\` çalıştır ve değişmez kurallarımızı \`Rules.md\` dosyasına sabitle.
 3. \`exomind hooks install --auto --mcp\` ile yerel kancaları ve native stdio MCP sunucusunu (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`) bağla, ardından \`exomind doctor\` ve \`exomind audit\` ile doğrula.`
-                    : `Install and wire ExoMind v0.4.0 local memory, hooks, and the 10-tool native MCP server for this repository:
+                    : `Install and wire ExoMind v0.5.0 local memory, hooks, and the 10-tool native MCP server for this repository:
 1. Run \`pip install -U exomind\` in the terminal.
 2. Run \`exomind init --non-interactive\` in the project root and pin our invariant rules in \`Rules.md\`.
 3. Run \`exomind hooks install --auto --mcp\` to wire local lifecycle hooks and the stdio MCP server (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`), then verify with \`exomind doctor\` and \`exomind audit\`.`
@@ -506,7 +508,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Özellik" : "Capability"}</th>
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Kayan Pencere" : "Sliding Window"}</th>
                     <th className="py-3 px-4 font-bold">Vector RAG</th>
-                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.4.0</th>
+                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.5.0</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
@@ -548,6 +550,14 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                       lang === "tr"
                         ? "Salt-okunur audit + SHA-256 rollback"
                         : "Read-only audit + SHA-256 rollback",
+                    ],
+                    [
+                      lang === "tr" ? "Kancalar & injection taraması" : "Hooks & injection screening",
+                      lang === "tr" ? "Yok" : "None",
+                      lang === "tr" ? "Yok" : "None",
+                      lang === "tr"
+                        ? "6 yaşam döngüsü kancası + opsiyonel fail-open Jev"
+                        : "6 lifecycle hooks + optional fail-open Jev",
                     ],
                   ].map(([feat, sw, rag, exo]) => (
                     <tr key={feat}>
@@ -614,8 +624,8 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   [
                     "exomind mcp [--dir PATH]",
                     lang === "tr"
-                      ? "Sıfır ağır bağımlılıkla 10 araçlı native stdio JSON-RPC 2.0 MCP sunucusunu başlatır (exomind_recall, exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, exomind_audit)."
-                      : "Starts the 10-tool native stdio JSON-RPC 2.0 MCP server exposing exomind_recall, exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, and exomind_audit.",
+                      ? "Sıfır ağır bağımlılıkla 10 araçlı native stdio JSON-RPC 2.0 MCP sunucusunu başlatır (exomind_recall opsiyonel jev parametresi alır; ayrıca exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, exomind_audit)."
+                      : "Starts the 10-tool native stdio JSON-RPC 2.0 MCP server exposing exomind_recall (with optional jev parameter), exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, and exomind_audit.",
                   ],
                   [
                     "exomind hooks install --auto [--mcp] / detect / uninstall",
@@ -624,10 +634,10 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                       : "Detects installed agents (claude, codex, cursor, opencode, hermes, antigravity) and installs or uninstalls venv-safe hooks + MCP config (.mcp.json, .codex/config.toml, .cursor/mcp.json).",
                   ],
                   [
-                    "exomind hook session-start / session-end",
+                    "exomind hook session-start | user-prompt | post-tool | pre-compact | stop | session-end",
                     lang === "tr"
-                      ? "Açılışta bütçeli bağlam + pasif Memory hygiene ve önbellek sürüm uyarısı (0 ağ çağrısı) verir; kapanışta insan okunur fiş adları (2026-12-13_0634_paycore-stripe-webhook.md) ve devir kartı yazar."
-                      : "Injects budgeted context plus passive Memory hygiene and cached update notices (zero network I/O) on start; writes human-readable receipt slugs (2026-12-13_0634_paycore-stripe-webhook.md) and handoff cards on exit.",
+                      ? "6 yaşam döngüsü kancası: açılışta bütçeli bağlam + pasif Memory hygiene ve önbellek sürüm uyarısı (0 ağ çağrısı); tur içi prompt, araç düzenlemesi, sıkıştırma öncesi, durdurma ve kapanışta okunabilir fiş adları (2026-12-13_0634_paycore-stripe-webhook.md) yazar."
+                      : "6 lifecycle hooks: injects budgeted context plus passive Memory hygiene and cached update notices (zero network I/O) on start; tracks prompts, tool edits, pre-compact snapshots, stops, and writes human-readable receipt slugs (2026-12-13_0634_paycore-stripe-webhook.md) on exit.",
                   ],
                   [
                     lang === "tr"
@@ -658,8 +668,8 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   [
                     "exomind sync / doctor [--fix] [--json]",
                     lang === "tr"
-                      ? "Rules.md ile SQLite'ı çift yönlü eşitler; canlı stdio MCP (initialize+ping) ve kanca çalıştırılabilirliğini, Rules.md 250-token sınırını, kilit ve git çakışma işaretlerini denetler (--fix ile güvenli onarım)."
-                      : "Reconciles Rules.md and SQLite in both directions; probes live stdio MCP (initialize+ping) and hook executability, Rules.md 250-token cap, locks, and git conflict markers (--fix applies safe repairs).",
+                      ? "Rules.md ile SQLite'ı çift yönlü eşitler ve sağlam SQLite varken bile Git'ten gelen yeni/değişmiş cards/*.md dosyalarını artımlı işler; doctor canlı stdio MCP (initialize+ping), kanca çalıştırılabilirliği, Rules.md 250-token sınırı, kilit ve git çakışma işaretlerini denetler (--fix ile güvenli onarım)."
+                      : "Reconciles Rules.md and SQLite in both directions and incrementally indexes new or changed cards/*.md pulled from Git even when SQLite is healthy; doctor probes live stdio MCP (initialize+ping), hook executability, Rules.md 250-token cap, locks, and git conflict markers (--fix applies safe repairs).",
                   ],
                   [
                     lang === "tr"
@@ -671,11 +681,11 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   ],
                   [
                     lang === "tr"
-                      ? 'exomind recall "<sorgu>" [--budget 1000]'
-                      : 'exomind recall "<query>" [--budget 1000]',
+                      ? 'exomind recall "<sorgu>" [--budget 1000] [--jev]'
+                      : 'exomind recall "<query>" [--budget 1000] [--jev]',
                     lang === "tr"
-                      ? "Hibrit SQLite FTS5 BM25 + semantik + gerçek saat Ebbinghaus puanlamasıyla bütçe içi kartları ve katkı paylarını döndürür."
-                      : "Runs hybrid SQLite FTS5 BM25 + semantic + wall-clock Ebbinghaus recall within budget with score breakdowns.",
+                      ? "Hibrit SQLite FTS5 BM25 + semantik + gerçek saat Ebbinghaus puanlamasıyla bütçe içi kartları döndürür; telemetriyi yalnızca SQLite'ta günceller (cards/*.md kirlenmez). Opsiyonel --jev (veya EXOMIND_JEV_ENABLED / profile.yaml) ile fail-open Jev yeniden sıralama ve prompt injection karantinası uygular."
+                      : "Runs hybrid SQLite FTS5 BM25 + semantic + wall-clock Ebbinghaus recall within budget, updating telemetry strictly in SQLite (cards/*.md stay untouched). Optional --jev (or EXOMIND_JEV_ENABLED / profile.yaml) applies fail-open Jev reranking and prompt-injection quarantine.",
                   ],
                   [
                     "exomind list / inspect / supersede / forget",
@@ -765,8 +775,24 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 <li>
                   <strong className="text-[#0B0D12]">Windows UTF-8:</strong>{" "}
                   {lang === "tr"
-                    ? "v0.4.0 giriş noktasında stdout/stderr otomatik UTF-8'e alınır; cp857/cp1252 Windows konsollarında Türkçe karakterler hata vermez."
-                    : "ExoMind v0.4.0 reconfigures stdout/stderr to UTF-8 at CLI entry so Windows cp857/cp1252 consoles never crash on Unicode characters."}
+                    ? "Giriş noktasında stdout/stderr otomatik UTF-8'e alınır; cp857/cp1252 Windows konsollarında Türkçe karakterler hata vermez."
+                    : "ExoMind reconfigures stdout/stderr to UTF-8 at CLI entry so Windows cp857/cp1252 consoles never crash on Unicode characters."}
+                </li>
+                <li>
+                  <strong className="text-[#0B0D12]">
+                    {lang === "tr" ? "İsteğe Bağlı Fail-Open Jev Katmanı (--jev):" : "Optional Fail-Open Jev Layer (--jev):"}
+                  </strong>{" "}
+                  {lang === "tr"
+                    ? "Varsayılan kapalıdır (sıfır bağımlılık, offline-first). --jev, EXOMIND_JEV_ENABLED veya profile.yaml ile açıldığında recall() çıktısını jev rerank ile yeniden sıralar ve prompt injection bayraklı kartları (dropped_injection_ids / local_screen_ids) karantinaya alır; M_rule sabit kurallarına dokunmaz. Jev yoksa, hata verirse veya zaman aşımına uğrarsa sessizce yerel MCDM'ye döner."
+                    : "Disabled by default (zero extra dependencies, offline-first). When enabled via --jev, EXOMIND_JEV_ENABLED, or profile.yaml, recall() reranks results with jev rerank and quarantines prompt-injection flagged cards (dropped_injection_ids / local_screen_ids) without touching pinned M_rule entries. Falls back silently to local MCDM if Jev is missing, errors, or times out."}
+                </li>
+                <li>
+                  <strong className="text-[#0B0D12]">
+                    {lang === "tr" ? "Git-Sync-Safe Recall & Artımlı Sync:" : "Git-Sync-Safe Recall & Incremental Sync:"}
+                  </strong>{" "}
+                  {lang === "tr"
+                    ? "recall() çağrıları cards/*.md dosyalarını değiştirmez; erişim telemetrisi yalnızca memory.sqlite içinde tutulur. exomind sync ise sağlam SQLite varken bile Git'ten gelen yeni veya güncellenmiş Markdown kartlarını artımlı indeksler."
+                    : "recall() never mutates cards/*.md; access telemetry is stored strictly inside memory.sqlite. exomind sync incrementally indexes added or edited Markdown cards pulled from Git even when SQLite is healthy."}
                 </li>
                 <li>
                   <strong className="text-[#0B0D12]">
@@ -807,12 +833,12 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   className="text-[0.72rem] font-bold px-2 py-0.5 rounded-[4px] bg-[#0B0D12] text-[#FFFFFF] tabular-nums"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v0.4.0
+                  v0.5.0
                 </span>
                 <span className="font-semibold text-[#0B0D12]">
                   {lang === "tr"
-                    ? "Güvenli Self-Update & Rollback (User Data Sanctuary), Salt-Okunur Audit, Canlı MCP/Kanca Denetimli Doctor, Okunabilir Fiş Adları, Threads CLI, Pasif Memory Hygiene ve 10 Araçlı Native MCP (137/137 test · %90 kapsam)"
-                    : "Safe Self-Update & Rollback (User Data Sanctuary), Read-Only Audit, Live MCP/Hook Probing Doctor, Human-Readable Slugs, Threads CLI, Passive Memory Hygiene & 10-Tool Native MCP (137/137 tests · 90% coverage)"}
+                    ? "Opsiyonel Fail-Open Jev Katmanı (--jev rerank & prompt injection karantinası), 6 Yaşam Döngüsü Kancası (Claude, Hermes, Codex, Antigravity), Git-Sync-Safe Recall & Artımlı Sync, 10 Araçlı Native MCP (exomind_recall jev parametresi) (144/144 test)"
+                    : "Optional Fail-Open Jev Layer (--jev rerank & prompt-injection quarantine), 6 Lifecycle Hooks (Claude, Hermes, Codex, Antigravity), Git-Sync-Safe Recall & Incremental Sync, 10-Tool Native MCP (exomind_recall jev parameter) (144/144 tests)"}
                 </span>
               </div>
               <p className="m-0 leading-[1.65]">

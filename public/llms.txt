@@ -42,7 +42,8 @@
 ## Archive & Secondary Routes
 
 - Archive Case Studies: `/work/wc2026-ai-simulator`, `/work/sleepinfo`
-- Second Brain Architecture (Beyin v3): `/os` (`/os.md`)
+- Second Brain Architecture (ExoMind v0.5.0, `.exomind/`, 6 hooks, 10-tool MCP, 3-way Git sync): `/os` (`/os.md`)
+- ExoMind — Local-First AI Agent Memory (`v0.5.0`, `144/144` pytest): `/exomind` (`https://exomind.tr`)
 - Rover Showcase: `/rover`
 - Work Journal: `/updates`
 - Technical Writing: `/blog` (ML evaluation metrics, overfitting, cross-validation strategy, probability calibration, data leakage)

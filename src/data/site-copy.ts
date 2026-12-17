@@ -23,11 +23,11 @@ export const topologyNodes: TopologyNode[] = [
     x: 84,
     y: 66,
     summary: {
-      tr: "Google Play üretimindeki GündemAI (Kotlin, Compose, Room), kendi VPS'imde Node 24 + Fastify + PostgreSQL API geçişi ve CemYildizOS (Beyin v3).",
-      en: "GündemAI on Google Play (Kotlin, Compose, Room), self-hosted Node 24 + Fastify + PostgreSQL VPS migration, and CemYildizOS (Beyin v3).",
+      tr: "Google Play üretimindeki GündemAI (Kotlin, Compose, Room), kendi VPS'imde Node 24 + Fastify + PostgreSQL API geçişi ve ExoMind v0.5.0 tabanlı CemYildizOS.",
+      en: "GündemAI on Google Play (Kotlin, Compose, Room), self-hosted Node 24 + Fastify + PostgreSQL VPS migration, and CemYildizOS powered by ExoMind v0.5.0.",
     },
     metrics: { tr: "562+ test / 76 paket · 0 lintDebug", en: "562+ tests / 76 suites · 0 lintDebug" },
-    projects: ["GündemAI", "CemYildizOS"],
+    projects: ["GündemAI", "CemYildizOS", "ExoMind"],
   },
   {
     id: "rover-sw",
@@ -150,17 +150,17 @@ export const timelineEntries: TimelineEntry[] = [
       en: "Eskişehir · Open Source & Production Releases",
     },
     summary: {
-      tr: "GündemAI (Google Play + Fastify/PostgreSQL VPS yeniden inşası), CemYildizOS (Beyin v3), Türkiye Deprem EEWS ve sızıntısız ML deneyleri.",
-      en: "GündemAI (Google Play + Fastify/PostgreSQL VPS rebuild), CemYildizOS (Beyin v3), Türkiye Earthquake EEWS, and leakage-free ML studies.",
+      tr: "GündemAI (Google Play + Fastify/PostgreSQL VPS yeniden inşası), ExoMind v0.5.0 / CemYildizOS, Türkiye Deprem EEWS ve sızıntısız ML deneyleri.",
+      en: "GündemAI (Google Play + Fastify/PostgreSQL VPS rebuild), ExoMind v0.5.0 / CemYildizOS, Türkiye Earthquake EEWS, and leakage-free ML studies.",
     },
     details: {
       tr: [
         "GündemAI Android uygulamasını Kotlin, Jetpack Compose, Room, WorkManager ve Media3 ile Google Play production kanalına çıkardım; sunucu tarafını kendi VPS'imde Node 24 + Fastify + PostgreSQL API'ye taşıyarak yeniden inşa ediyorum.",
-        "CemYildizOS (Beyin v3) kaynak bağlantılı Markdown süreklilik protokolünü, Türkiye Deprem EEWS 53 bloklu Simulink modelini ve sızıntısız ML deneylerini (Bike Demand MAE 77.79, saf NumPy MLP %87.03) yayımladım.",
+        "ExoMind v0.5.0 (6 yaşam döngüsü kancası, 10 araçlı MCP, opsiyonel fail-open Jev, 144/144 test) ve CemYildizOS yerel süreklilik mimarisini, Türkiye Deprem EEWS 53 bloklu Simulink modelini ve sızıntısız ML deneylerini (Bike Demand MAE 77.79, saf NumPy MLP %87.03) yayımladım.",
       ],
       en: [
         "Shipped GündemAI to Google Play production using Kotlin, Jetpack Compose, Room, WorkManager, and Media3; currently rebuilding the UI and migrating the backend to a self-hosted Node 24 + Fastify + PostgreSQL VPS API.",
-        "Published the CemYildizOS (Beyin v3) source-backed Markdown continuity protocol, the 53-block Türkiye Earthquake EEWS Simulink pipeline, and leakage-free ML benchmarks (Bike Demand MAE 77.79, pure NumPy MLP 87.03%).",
+        "Published ExoMind v0.5.0 (6 lifecycle hooks, 10-tool MCP, optional fail-open Jev, 144/144 tests) and the CemYildizOS local continuity architecture, the 53-block Türkiye Earthquake EEWS Simulink pipeline, and leakage-free ML benchmarks (Bike Demand MAE 77.79, pure NumPy MLP 87.03%).",
       ],
     },
     tags: ["Kotlin", "Fastify", "PostgreSQL", "Python", "MATLAB / Simulink", "NumPy"],
@@ -207,7 +207,7 @@ export const competencyMatrix: CompetencyColumn[] = [
     items: [
       {
         name: { tr: "Süreklilik Mimarisi", en: "Continuity Architecture" },
-        detail: { tr: "CemYildizOS (Beyin v3) · Markdown", en: "CemYildizOS (Beyin v3) · Markdown" },
+        detail: { tr: "ExoMind v0.5.0 · CemYildizOS · MCP", en: "ExoMind v0.5.0 · CemYildizOS · MCP" },
       },
       {
         name: { tr: "Sekans & Regresyon", en: "Sequence & Regression" },
@@ -301,7 +301,7 @@ export const currentFocusItems = [
   },
   {
     label: { tr: "AI & Sistem", en: "AI & Systems" },
-    value: { tr: "CemYildizOS v3 · GündemAI VPS v2", en: "CemYildizOS v3 · GündemAI VPS v2" },
+    value: { tr: "ExoMind v0.5.0 · CemYildizOS · GündemAI VPS v2", en: "ExoMind v0.5.0 · CemYildizOS · GündemAI VPS v2" },
   },
   {
     label: { tr: "Akademik", en: "Academic" },
@@ -454,7 +454,7 @@ export const uiCopy = {
     },
   },
   footer: {
-    updated: { tr: "Son güncelleme: 03.12.2026", en: "Last updated: 03.12.2026" },
+    updated: { tr: "Son güncelleme: 17.12.2026", en: "Last updated: 17.12.2026" },
     location: { tr: "Cem Yıldız · Eskişehir, TR", en: "Cem Yıldız · Eskişehir, TR" },
     copyEmail: { tr: "E-postayı kopyala", en: "Copy email" },
     copied: { tr: "Kopyalandı", en: "Copied" },

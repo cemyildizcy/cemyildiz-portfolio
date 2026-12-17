@@ -2,6 +2,50 @@
   "version": 1,
   "entries": [
     {
+      "id": "exomind-v050-ve-cemyildizos-gecisi",
+      "type": "update",
+      "title": "ExoMind v0.5.0 Yayını ve CemYildizOS Bellek Motoru Geçişi",
+      "summary": "ExoMind v0.5.0 opsiyonel fail-open Jev katmanı, 6 yaşam döngüsü kancası ve git-sync-safe recall ile yayımlandı (144/144 pytest); CemYildizOS tamamen .exomind/ mimarisine geçti.",
+      "date": "2026-12-17",
+      "status": "published",
+      "tags": [
+        "ExoMind",
+        "CemYildizOS",
+        "MCP",
+        "Python"
+      ],
+      "problem": "Çoklu cihaz ve uzak ajan (PC ↔ GitHub ↔ VPS) kullanımında recall sırasında Markdown kartlarının kirlenmesi, yalnızca 2 yaşam döngüsü kancasının bulunması ve prompt injection taraması için isteğe bağlı bir güvenlik katmanı eksikliği bulunuyordu.",
+      "outcomes": [
+        "ExoMind v0.5.0 (144/144 pytest): varsayılan kapalı fail-open Jev rerank & prompt injection karantinası (--jev / EXOMIND_JEV_ENABLED / profile.yaml; M_rule dokunulmaz), hata/timeout durumunda yerel MCDM'ye sessiz dönüş.",
+        "Yaşam döngüsü kancaları 2'den 6'ya çıktı: session-start, user-prompt, post-tool, pre-compact, stop, session-end (Claude Code, Hermes, Codex, Antigravity).",
+        "Git-sync-safe recall telemetrisi (yalnız SQLite güncellenir, cards/*.md kirlenmez) ve sağlam SQLite varken bile Git'ten gelen yeni/değişmiş kartları işleyen artımlı exomind sync eklendi; 10 MCP aracında exomind_recall opsiyonel jev parametresi aldı.",
+        "CemYildizOS eski bellek katmanından tamamen ayrılarak tek aktif motor olarak ExoMind v0.5.0 (.exomind/) ve 3 yönlü otomatik Git + ExoMind sync yapısına geçti."
+      ],
+      "contribution": [
+        "ExoMind v0.5.0 sürümünü, 6 kanca entegrasyonunu, git-sync-safe telemetri/artımlı sync mimarisini ve CemYildizOS geçişini tasarlayıp doğruladım."
+      ],
+      "aiRole": "Kod geliştirme, test genişletme (144/144), dokümantasyon ve çoklu ajan doğrulama akışlarında yapay zekâ desteği kullanıldı; tüm olgular canlı test ve commit çıktılarından doğrulandı.",
+      "limitations": "Opsiyonel Jev katmanı varsayılan kapalıdır ve harici jev CLI kurulumu gerektirir; kurulu olmadığında sistem yerel MCDM puanlamasıyla çevrimdışı çalışmaya devam eder.",
+      "paragraphs": [
+        "ExoMind v0.5.0 ile çekirdek sıfır-bağımlılık ve çevrimdışı ilkesini korurken, isteyen kullanıcılar için fail-open Jev yeniden sıralama ve prompt injection karantina katmanı eklendi.",
+        "CemYildizOS tarafında eski companion/beyin katmanı tamamen kaldırılarak tüm aktif hafıza, sabit kurallar, günlük loglar ve derlenmiş bilgi tabanı .exomind/ altında birleştirildi."
+      ],
+      "links": [
+        {
+          "label": "ExoMind ürün sayfası",
+          "href": "https://cemyildiz.net/exomind"
+        },
+        {
+          "label": "ExoMind GitHub deposu",
+          "href": "https://github.com/cemyildizcy/exomind"
+        },
+        {
+          "label": "CemYildizOS protokolü",
+          "href": "https://cemyildiz.net/os"
+        }
+      ]
+    },
+    {
       "id": "marka-kimligi-ve-site-yenileme",
       "type": "update",
       "title": "Saha & Atölye Editoryali: Marka Kimliği ve İçerik Temizliği",
