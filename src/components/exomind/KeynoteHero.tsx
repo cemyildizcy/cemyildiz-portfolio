@@ -11,7 +11,7 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.6.0 · YEREL İKİNCİ BEYİN",
+    eyebrow: "EXOMIND v0.6.1 · YEREL İKİNCİ BEYİN",
     title: "Ajanların için yerel ikinci beyin.",
     subtitle:
       "Masaüstü kodlama ajanlarından mobil Claude, ChatGPT ve Gemini uygulamalarına kadar düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
@@ -22,11 +22,11 @@ const HERO_COPY = {
       { label: "Çekirdek", value: "<50 MB · Python 3.11+" },
       { label: "Protokol", value: "12 araçlı MCP · Mobil Köprü" },
       { label: "Uzak Erişim", value: "Remote HTTP · OpenAPI 3.1 · OAuth 2.1" },
-      { label: "Doğrulama", value: "156/156 test · MIT · TÜBİTAK 2209-A" },
+      { label: "Doğrulama", value: "162/162 test · MIT · TÜBİTAK 2209-A" },
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.6.0 · LOCAL SECOND BRAIN",
+    eyebrow: "EXOMIND v0.6.1 · LOCAL SECOND BRAIN",
     title: "A local second brain for your AI agents.",
     subtitle:
       "An open-source second brain in plain Markdown and SQLite—bridging desktop coding agents and native mobile Claude, ChatGPT, and Gemini apps. Pinned rules stay intact across every session.",
@@ -37,7 +37,7 @@ const HERO_COPY = {
       { label: "Core", value: "<50 MB · Python 3.11+" },
       { label: "Protocol", value: "12-tool MCP · Mobile Bridge" },
       { label: "Remote", value: "Remote HTTP · OpenAPI 3.1 · OAuth 2.1" },
-      { label: "Verified", value: "156/156 tests · MIT · TÜBİTAK 2209-A" },
+      { label: "Verified", value: "162/162 tests · MIT · TÜBİTAK 2209-A" },
     ],
   },
 } as const;

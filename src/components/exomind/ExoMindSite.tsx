@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "motion/react";
 import { ExternalLink, Menu, X } from "lucide-react";
@@ -14,8 +14,43 @@ import { KeynoteProofSection } from "./KeynoteProofSection";
 import type { Lang } from "./exomindData";
 
 export function ExoMindSite() {
-  const [lang, setLang] = useState<Lang>("tr");
+  const [lang, setLang] = useState<Lang>("en");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramLang = params.get("lang")?.toLowerCase();
+      if (paramLang === "tr" || paramLang === "en") {
+        setLang(paramLang);
+        window.localStorage.setItem("exomind-lang", paramLang);
+        return;
+      }
+      const stored = window.localStorage.getItem("exomind-lang");
+      if (stored === "tr" || stored === "en") {
+        setLang(stored);
+        return;
+      }
+      const browserLang = window.navigator.language.toLowerCase().startsWith("tr")
+        ? "tr"
+        : "en";
+      setLang(browserLang);
+    } catch {
+      // Fallback to SSR default ("en")
+    }
+  }, []);
+
+  const handleSelectLang = (nextLang: Lang) => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem("exomind-lang", nextLang);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", nextLang);
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      // Ignore storage/history failures in restricted contexts
+    }
+  };
 
   const navLinks =
     lang === "tr"
@@ -54,7 +89,7 @@ export function ExoMindSite() {
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-1.5 py-0.5 rounded-[4px] border bg-white/[0.04] border-white/[0.12] text-[#A1A7B3] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.6.0
+                v0.6.1
               </span>
             </div>
 
@@ -106,7 +141,7 @@ export function ExoMindSite() {
                     <button
                       key={code}
                       type="button"
-                      onClick={() => setLang(code)}
+                      onClick={() => handleSelectLang(code)}
                       className={`text-[0.68rem] font-bold uppercase px-2 py-1 rounded-[4px] transition-colors cursor-pointer ${
                         active
                           ? "bg-[#FFFFFF] text-[#0B0D12]"

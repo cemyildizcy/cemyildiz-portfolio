@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
+import { proxy } from "@/proxy";
+import { GET as getRobots } from "@/app/robots.txt/route";
+import { GET as getSitemap } from "@/app/sitemap.xml/route";
 import {
   ABLATION_ARMS,
   BENCHMARK_META,
@@ -190,7 +194,7 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   });
 });
 
-describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => {
+describe("ExoMind v0.6.1 brand hygiene, anti-slop & playback invariants", () => {
   const repoRoot = path.resolve(__dirname, "../../../..");
   const sourceFiles = [
     "src/app/exomind/layout.tsx",
@@ -278,36 +282,43 @@ describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => 
     ]);
   });
 
-  it("reflects approved v0.6.0 hero positioning, 6 lifecycle hooks, 12-tool MCP, mobile bridge (serve/export/ingest/prompt), audit, rollback, and non-interactive init parity", () => {
+  it("reflects approved v0.6.1 hero positioning, 6 lifecycle hooks, 12-tool MCP, exomind import, mobile bridge, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
     expect(hero.content).toContain("Ajanların için yerel ikinci beyin.");
     expect(hero.content).toContain("A local second brain for your AI agents.");
     expect(hero.content).not.toContain("Kodlama ajanları için yerel bellek.");
     expect(hero.content).not.toContain("Local-first memory for coding agents.");
-    expect(hero.content).toContain("v0.6.0");
+    expect(hero.content).toContain("v0.6.1");
     expect(hero.content).not.toContain("v0.5.0");
     expect(hero.content).not.toContain("v0.4.0");
     expect(hero.content).not.toContain("optional Jev");
     expect(hero.content).not.toContain("opsiyonel Jev");
     expect(hero.content).toContain("OpenAPI 3.1");
     expect(hero.content).toContain("OAuth 2.1");
-    expect(hero.content).toContain("156/156");
+    expect(hero.content).toContain("162/162");
 
     const layout = sourceFiles.find((f) => f.rel.endsWith("layout.tsx"))!;
     expect(layout.content).toContain("A Local Second Brain for Your AI Agents");
     expect(layout.content).not.toContain("Local-First Memory for Coding Agents");
-    expect(layout.content).toContain("v0.6.0");
+    expect(layout.content).toContain("v0.6.1");
+    expect(layout.content).toContain("SoftwareApplication");
+    expect(layout.content).toContain("teaser-poster-en.jpg?v=8");
     expect(layout.content).not.toContain("v0.5.0");
 
     const film = sourceFiles.find((f) => f.rel.endsWith("KeynoteFilmSection.tsx"))!;
-    expect(film.content).toContain("v0.6.0");
+    expect(film.content).toContain("v0.6.1");
+    expect(film.content).toContain("exomind import");
+    expect(film.content).toContain("exomind-teaser-en.mp4?v=8");
+    expect(film.content).toContain("exomind-teaser-tr.mp4?v=8");
     expect(film.content).not.toContain("v0.5.0");
     expect(film.content).not.toContain("exomind audit && exomind doctor");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
-    expect(docs.content).toContain("v0.6.0");
+    expect(docs.content).toContain("v0.6.1");
     expect(docs.content).not.toContain("v0.5.0");
     expect(docs.content).not.toContain("v0.4.0");
+    expect(docs.content).toContain('useState<Lang>("en")');
+    expect(docs.content).toContain("exomind import");
     expect(docs.content).toContain("uv tool install exomind");
     expect(docs.content).toContain("cd exomind");
     expect(docs.content).not.toContain('git clone https://github.com/cemyildizcy/exomind.git && uv pip install');
@@ -330,7 +341,7 @@ describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).toContain("exomind_audit");
     expect(docs.content).toContain("Memory hygiene");
     expect(docs.content).toContain("User Data Sanctuary");
-    expect(docs.content).toContain("156/156");
+    expect(docs.content).toContain("162/162");
     expect(docs.content).not.toContain("144/144");
     expect(docs.content).toContain("--jev");
     expect(docs.content).toContain("user-prompt");
@@ -345,16 +356,18 @@ describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("5-step");
 
     const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
-    expect(site.content).toContain("v0.6.0");
+    expect(site.content).toContain("v0.6.1");
+    expect(site.content).toContain('useState<Lang>("en")');
     expect(site.content).not.toContain("v0.5.0");
     expect(site.content).not.toContain("v0.4.0");
     expect(site.content).toContain("lang={lang}");
 
     const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
-    expect(agents.content).toContain("v0.6.0");
+    expect(agents.content).toContain("v0.6.1");
     expect(agents.content).not.toContain("v0.5.0");
     expect(agents.content).not.toContain("v0.4.0");
-    expect(agents.content).toContain('useState<AgentKey>("antigravity")');
+    expect(agents.content).toContain('useState<AgentKey>("claude")');
+    expect(agents.content).toContain("Windsurf");
     expect(agents.content).toContain("exomind init --non-interactive");
     expect(agents.content).toContain(".codex/config.toml");
     expect(agents.content).toContain("exomind serve");
@@ -365,7 +378,9 @@ describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).toContain("exomind_session_end");
 
     const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
-    expect(docsPage.content).toContain("v0.6.0");
+    expect(docsPage.content).toContain("v0.6.1");
+    expect(docsPage.content).toContain("SoftwareApplication");
+    expect(docsPage.content).toContain("teaser-poster-en.jpg?v=8");
     expect(docsPage.content).not.toContain("v0.5.0");
     expect(docsPage.content).not.toContain("v0.4.0");
 
@@ -389,5 +404,152 @@ describe("ExoMind v0.6.0 brand hygiene, anti-slop & playback invariants", () => 
     expect(siteChrome).not.toContain('pathname?.startsWith("/exomind")');
     expect(appProviders).toContain("useSelectedLayoutSegment");
     expect(appProviders).toContain('segment === "exomind"');
+  });
+});
+
+describe("exomind.tr 100% host isolation (proxy, robots.txt, sitemap.xml)", () => {
+  const makeRequest = (host: string, pathnameWithSearch: string) =>
+    new NextRequest(`https://${host}${pathnameWithSearch}`, {
+      headers: { host },
+    });
+
+  it("rewrites valid exomind.tr / www.exomind.tr routes without apex<->www redirect loops", () => {
+    for (const host of ["exomind.tr", "www.exomind.tr"]) {
+      const rootRes = proxy(makeRequest(host, "/"));
+      expect(rootRes.status).toBe(200);
+      expect(rootRes.headers.get("location")).toBeNull();
+      expect(rootRes.headers.get("x-middleware-rewrite")).toMatch(/\/exomind$/);
+
+      const docsRes = proxy(makeRequest(host, "/docs"));
+      expect(docsRes.headers.get("x-middleware-rewrite")).toMatch(/\/exomind\/docs$/);
+
+      const docsSlashRes = proxy(makeRequest(host, "/docs/"));
+      expect(docsSlashRes.headers.get("x-middleware-rewrite")).toMatch(/\/exomind\/docs$/);
+
+      const paperRes = proxy(makeRequest(host, "/paper.pdf"));
+      expect(paperRes.headers.get("x-middleware-rewrite")).toMatch(
+        /\/exomind\/ExoMind_TUBITAK_2209A_Paper\.pdf$/
+      );
+
+      for (const iconPath of ["/favicon.ico", "/icon.svg", "/apple-touch-icon.png"]) {
+        const iconRes = proxy(makeRequest(host, iconPath));
+        expect(iconRes.headers.get("x-middleware-rewrite")).toMatch(/\/exomind\/logo\.svg$/);
+      }
+
+      for (const passPath of [
+        "/robots.txt",
+        "/sitemap.xml",
+        "/_next/static/chunks/main.js",
+        "/exomind/media/exomind-teaser-en.mp4",
+        "/exomind/logos/claude.svg",
+        "/exomind/logo.svg",
+      ]) {
+        const passRes = proxy(makeRequest(host, passPath));
+        expect(passRes.headers.get("x-middleware-next")).toBe("1");
+      }
+    }
+  });
+
+  it("canonicalizes /exomind and /exomind/docs via 308 on exomind.tr", () => {
+    const res1 = proxy(makeRequest("www.exomind.tr", "/exomind?lang=tr"));
+    expect(res1.status).toBe(308);
+    expect(res1.headers.get("location")).toBe("https://www.exomind.tr/?lang=tr");
+
+    const res2 = proxy(makeRequest("www.exomind.tr", "/exomind/docs?lang=en"));
+    expect(res2.status).toBe(308);
+    expect(res2.headers.get("location")).toBe("https://www.exomind.tr/docs?lang=en");
+  });
+
+  it("returns standalone #0B0D12 ExoMind 404 for all portfolio/API paths on www.exomind.tr", async () => {
+    const blockedPaths = [
+      "/ilactakip",
+      "/ilactakip/dashboard",
+      "/api/ilactakip/status",
+      "/erasmus",
+      "/blog",
+      "/updates",
+      "/work/exomind",
+      "/rover",
+      "/os",
+      "/nonexistent-page",
+    ];
+
+    for (const p of blockedPaths) {
+      const res = proxy(makeRequest("www.exomind.tr", p));
+      expect(res.status, `Expected 404 for ${p}`).toBe(404);
+      const html = await res.text();
+      expect(html).toContain("#0B0D12");
+      expect(html).toContain("ExoMind");
+      expect(html).not.toContain("cemyildiz.net");
+      expect(html).not.toContain("ilactakip");
+      expect(html).not.toContain("erasmus");
+    }
+  });
+
+  it("308 redirects legacy exomind.cemyildiz.net and cemyildiz.net/exomind* to www.exomind.tr", () => {
+    const legacyRoot = proxy(makeRequest("exomind.cemyildiz.net", "/docs?lang=en"));
+    expect(legacyRoot.status).toBe(308);
+    expect(legacyRoot.headers.get("location")).toBe("https://www.exomind.tr/docs?lang=en");
+
+    const portRoot = proxy(makeRequest("cemyildiz.net", "/exomind?lang=en"));
+    expect(portRoot.status).toBe(308);
+    expect(portRoot.headers.get("location")).toBe("https://www.exomind.tr/?lang=en");
+
+    const portDocs = proxy(makeRequest("www.cemyildiz.net", "/exomind/docs"));
+    expect(portDocs.status).toBe(308);
+    expect(portDocs.headers.get("location")).toBe("https://www.exomind.tr/docs");
+
+    const portBlog = proxy(makeRequest("cemyildiz.net", "/blog"));
+    expect(portBlog.headers.get("x-middleware-next")).toBe("1");
+  });
+
+  it("serves host-isolated robots.txt with zero cross-domain leaks", async () => {
+    const exoRes = getRobots(
+      new Request("https://www.exomind.tr/robots.txt", {
+        headers: { host: "www.exomind.tr" },
+      })
+    );
+    const exoText = await exoRes.text();
+    expect(exoText).toBe("User-agent: *\nAllow: /\n\nSitemap: https://www.exomind.tr/sitemap.xml\n");
+    expect(exoText).not.toContain("cemyildiz.net");
+    expect(exoText).not.toContain("ilactakip");
+    expect(exoText).not.toContain("erasmus");
+
+    const portRes = getRobots(
+      new Request("https://cemyildiz.net/robots.txt", {
+        headers: { host: "cemyildiz.net" },
+      })
+    );
+    const portText = await portRes.text();
+    expect(portText).toContain("Disallow: /ilactakip");
+    expect(portText).toContain("Disallow: /erasmus");
+    expect(portText).toContain("Disallow: /exomind");
+    expect(portText).toContain("Sitemap: https://cemyildiz.net/sitemap.xml");
+  });
+
+  it("serves host-isolated sitemap.xml with zero cross-domain leaks", async () => {
+    const exoRes = getSitemap(
+      new Request("https://www.exomind.tr/sitemap.xml", {
+        headers: { host: "www.exomind.tr" },
+      })
+    );
+    const exoXml = await exoRes.text();
+    expect(exoXml).toContain("<loc>https://www.exomind.tr</loc>");
+    expect(exoXml).toContain("<loc>https://www.exomind.tr/docs</loc>");
+    expect(exoXml).toContain("<loc>https://www.exomind.tr/paper.pdf</loc>");
+    expect(exoXml).not.toContain("cemyildiz.net");
+    expect(exoXml).not.toContain("ilactakip");
+    expect(exoXml).not.toContain("erasmus");
+
+    const portRes = getSitemap(
+      new Request("https://cemyildiz.net/sitemap.xml", {
+        headers: { host: "cemyildiz.net" },
+      })
+    );
+    const portXml = await portRes.text();
+    expect(portXml).toContain("<loc>https://cemyildiz.net</loc>");
+    expect(portXml).toContain("<loc>https://cemyildiz.net/blog</loc>");
+    expect(portXml).not.toContain("/exomind");
+    expect(portXml).not.toContain("exomind.tr");
   });
 });

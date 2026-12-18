@@ -20,9 +20,9 @@ const FILM_COPY = {
     replay: "Tekrar İzle",
     badge: "TR Sesli · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-tr.mp4?v=7",
-      poster: "/exomind/media/teaser-poster-tr.jpg?v=7",
-      captionSrc: "/exomind/media/exomind-teaser-tr.vtt?v=7",
+      src: "/exomind/media/exomind-teaser-tr.mp4?v=8",
+      poster: "/exomind/media/teaser-poster-tr.jpg?v=8",
+      captionSrc: "/exomind/media/exomind-teaser-tr.vtt?v=8",
       captionLang: "tr",
       captionLabel: "Türkçe",
       defaultDuration: 124.77,
@@ -44,18 +44,19 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "v0.6.0 · Python 3.11+ · <50 MB" },
+      { key: "Çekirdek Paket", val: "v0.6.1 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Sunucusu", val: "12 araç · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobil Köprü", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
       { key: "Yaşam Döngüsü", val: "6 kanca · audit · doctor --fix · rollback" },
-      { key: "Doğrulama", val: "156/156 test · exomind[dense] · --obsidian" },
+      { key: "Doğrulama", val: "162/162 test · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
 ${installCmd}
 
-# 2. .exomind/ çalışma alanını başlat (non-TTY ortamda otomatik non-interactive)
+# 2. .exomind/ çalışma alanını başlat ve varsa CLAUDE.md / .cursorrules kurallarını içe aktar
 exomind init
+exomind import
 
 # 3. Kurulu ajanları algıla, kancaları ve 12 araçlı MCP'yi bağla
 exomind hooks install --auto --mcp
@@ -74,9 +75,9 @@ exomind doctor`,
     replay: "Watch Again",
     badge: "EN Audio · 1080p",
     film: {
-      src: "/exomind/media/exomind-teaser-en.mp4?v=7",
-      poster: "/exomind/media/teaser-poster-en.jpg?v=7",
-      captionSrc: "/exomind/media/exomind-teaser-en.vtt?v=7",
+      src: "/exomind/media/exomind-teaser-en.mp4?v=8",
+      poster: "/exomind/media/teaser-poster-en.jpg?v=8",
+      captionSrc: "/exomind/media/exomind-teaser-en.vtt?v=8",
       captionLang: "en",
       captionLabel: "English",
       defaultDuration: 139.77,
@@ -98,18 +99,19 @@ exomind doctor`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "v0.6.0 · Python 3.11+ · <50 MB" },
+      { key: "Core Package", val: "v0.6.1 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Server", val: "12 tools · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobile Bridge", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
       { key: "Lifecycle & Audit", val: "6 hooks · audit · doctor --fix · rollback" },
-      { key: "Verified", val: "156/156 tests · exomind[dense] · --obsidian" },
+      { key: "Verified", val: "162/162 tests · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
 ${installCmd}
 
-# 2. Initialize .exomind/ (auto non-interactive fallback on non-TTY)
+# 2. Initialize .exomind/ and auto-import existing CLAUDE.md / .cursorrules rules
 exomind init
+exomind import
 
 # 3. Auto-detect installed agents and wire hooks + 12-tool MCP
 exomind hooks install --auto --mcp

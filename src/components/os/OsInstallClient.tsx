@@ -9,10 +9,10 @@ import { useApp } from "@/components/providers/AppProviders";
 const BASE_PROMPTS: Record<Locale, string> = {
   tr: `https://cemyildiz.net/os.md adresindeki CemYildizOS kurulum protokolünü eksiksiz oku ve sadece özetlemek yerine içindeki 5 adımlı interaktif kurulum sihirbazını doğrudan başlat.
 
-Önce ortamı sessizce kontrol et, ardından bana kişiselleştirme sorularını (sistem adım, düşünme ortağımın adı/tonu, odak alanlarım, kurulum klasörü ve araçlarım) sor. Cevaplarıma göre kendi adımla ikinci beyin kasamı, ExoMind v0.5.0 (.exomind/) bellek motorunu, 6 yaşam döngüsü kancasını, 10 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md süreklilik protokolünü ve global ajan bağlantısını otomatik kurup doğrula.`,
+Önce ortamı sessizce kontrol et, ardından bana kişiselleştirme sorularını (sistem adım, düşünme ortağımın adı/tonu, odak alanlarım, kurulum klasörü ve araçlarım) sor. Cevaplarıma göre kendi adımla ikinci beyin kasamı, ExoMind v0.6.1 (.exomind/) bellek motorunu, 6 yaşam döngüsü kancasını, 12 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md süreklilik protokolünü ve global ajan bağlantısını otomatik kurup doğrula.`,
   en: `Read the full CemYildizOS setup protocol at https://cemyildiz.net/os.md and instead of summarizing it, start the 5-step interactive setup wizard directly.
 
-First silently inspect my environment, then ask me the personalization questions (my system name, companion name/tone, focus domains, install path, and installed tools). Based on my answers, build and verify my named second-brain vault, initialize the ExoMind v0.5.0 (.exomind/) memory engine, wire the 6 lifecycle hooks and 10-tool native MCP server, write AGENTS.md/CLAUDE.md continuity rules, and link my global agents.`,
+First silently inspect my environment, then ask me the personalization questions (my system name, companion name/tone, focus domains, install path, and installed tools). Based on my answers, build and verify my named second-brain vault, initialize the ExoMind v0.6.1 (.exomind/) memory engine, wire the 6 lifecycle hooks and 12-tool native MCP server, write AGENTS.md/CLAUDE.md continuity rules, and link my global agents.`,
 };
 
 const PILLARS: {
@@ -27,8 +27,8 @@ const PILLARS: {
       en: "Cross-Session Continuity",
     },
     desc: {
-      tr: "ExoMind v0.5.0'ın 6 yaşam döngüsü kancası (session-start, user-prompt, post-tool, pre-compact, stop, session-end) ve 10 araçlı MCP sunucusu oturum bağlamını, kararları ve sonraki adımı otomatik korur.",
-      en: "ExoMind v0.5.0 runs 6 lifecycle hooks (session-start, user-prompt, post-tool, pre-compact, stop, session-end) and a 10-tool MCP server to preserve session context, decisions, and next steps.",
+      tr: "ExoMind v0.6.1'ın 6 yaşam döngüsü kancası (session-start, user-prompt, post-tool, pre-compact, stop, session-end) ve 12 araçlı MCP sunucusu oturum bağlamını, kararları ve sonraki adımı otomatik korur.",
+      en: "ExoMind v0.6.1 runs 6 lifecycle hooks (session-start, user-prompt, post-tool, pre-compact, stop, session-end) and a 12-tool MCP server to preserve session context, decisions, and next steps.",
     },
   },
   {
@@ -80,16 +80,16 @@ const STEPS: {
     num: "03",
     title: { tr: "Kasa & Klasör Mimarisi", en: "Vault & Folder Architecture" },
     desc: {
-      tr: "Obsidian uyumlu kasa klasörlerini, Komuta Merkezi'ni ve ExoMind v0.5.0 (.exomind/<proje>/) aktif bellek katmanını (Core.md, Rules.md, Goals.md, cards/, memory.sqlite) kurar.",
-      en: "Scaffolds Obsidian-ready vault folders, Command Center, and the ExoMind v0.5.0 (.exomind/<project>/) memory engine (Core.md, Rules.md, Goals.md, cards/, memory.sqlite).",
+      tr: "Obsidian uyumlu kasa klasörlerini, Komuta Merkezi'ni ve ExoMind v0.6.1 (.exomind/<proje>/) aktif bellek katmanını (Core.md, Rules.md, Goals.md, cards/, memory.sqlite) kurar.",
+      en: "Scaffolds Obsidian-ready vault folders, Command Center, and the ExoMind v0.6.1 (.exomind/<project>/) memory engine (Core.md, Rules.md, Goals.md, cards/, memory.sqlite).",
     },
   },
   {
     num: "04",
     title: { tr: "ExoMind Kancaları & MCP", en: "ExoMind Hooks & MCP" },
     desc: {
-      tr: "exomind hooks install --auto --mcp ile 6 yaşam döngüsü kancasını, 10 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md ve global ajan köprüsünü bağlar.",
-      en: "Runs exomind hooks install --auto --mcp to wire the 6 lifecycle hooks, 10-tool native MCP server, AGENTS.md/CLAUDE.md, and global agent bridges.",
+      tr: "exomind hooks install --auto --mcp ile 6 yaşam döngüsü kancasını, 12 araçlı native MCP sunucusunu, AGENTS.md/CLAUDE.md ve global ajan köprüsünü bağlar.",
+      en: "Runs exomind hooks install --auto --mcp to wire the 6 lifecycle hooks, 12-tool native MCP server, AGENTS.md/CLAUDE.md, and global agent bridges.",
     },
   },
   {
@@ -161,7 +161,7 @@ const VAULT_TREES: Record<Locale, string> = {
   tr: `<Adın>OS/
 ├── .exomind/
 │   ├── active.json              # Aktif proje işaretçisi
-│   └── <proje>/                 # Tek aktif bellek motoru (ExoMind v0.5.0)
+│   └── <proje>/                 # Tek aktif bellek motoru (ExoMind v0.6.1)
 │       ├── Core.md              # Kimlik çapası
 │       ├── Rules.md             # Sabit kurallar (zaman bozunmasından muaf)
 │       ├── Goals.md             # Aktif hedefler
@@ -185,7 +185,7 @@ const VAULT_TREES: Record<Locale, string> = {
   en: `<Name>OS/
 ├── .exomind/
 │   ├── active.json              # Active project pointer
-│   └── <project>/               # Sole memory engine (ExoMind v0.5.0)
+│   └── <project>/               # Sole memory engine (ExoMind v0.6.1)
 │       ├── Core.md              # Identity anchor
 │       ├── Rules.md             # Pinned invariant rules (exempt from decay)
 │       ├── Goals.md             # Active goals
@@ -209,7 +209,7 @@ const VAULT_TREES: Record<Locale, string> = {
 };
 
 const TOOLS = [
-  "ExoMind v0.5.0",
+  "ExoMind v0.6.1",
   "Antigravity",
   "Claude Code",
   "Codex CLI",
@@ -259,7 +259,7 @@ export function OsInstallClient() {
       {/* Hero */}
       <section className="border-b border-[var(--border-hairline)] pb-12">
         <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-          CEMYILDIZ.NET/OS · EXOMIND V0.5.0 ·{" "}
+          CEMYILDIZ.NET/OS · EXOMIND V0.6.1 ·{" "}
           {locale === "tr" ? "TASARIM: CEM YILDIZ" : "DESIGN: CEM YILDIZ"}
         </p>
 
@@ -283,7 +283,7 @@ export function OsInstallClient() {
               Her yeni sohbette seni unutan yapay zekâ yerine; kararlarını, projelerini,
               kurallarını ve öğrenimlerini düz Markdown dosyalarında tutan,{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
-                ExoMind v0.5.0 + Obsidian + AI Ajan
+                ExoMind v0.6.1 + Obsidian + AI Ajan
               </strong>{" "}
               uyumlu kişisel işletim sistemi. Aşağıdaki tek promptu ajanına yapıştır; sistem kendi
               adınla (
@@ -297,7 +297,7 @@ export function OsInstallClient() {
               Instead of an AI that forgets you every chat, keep decisions, projects, rules, and
               learnings in plain Markdown files with an{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
-                ExoMind v0.5.0 + Obsidian + AI Agent
+                ExoMind v0.6.1 + Obsidian + AI Agent
               </strong>{" "}
               operating system. Paste the single prompt below into your agent to bootstrap your own
               named system (

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
   },
   description:
-    "ExoMind v0.6.0 local second brain documentation: setup, CLI reference, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), exomind serve/export/ingest/prompt, 6 lifecycle hooks, read-only truth audit, safe rollback, Python SDK, and plain Markdown workspace.",
+    "ExoMind v0.6.1 local MCP memory and second brain documentation: setup, exomind import (CLAUDE.md / .cursorrules), CLI reference, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), 6 lifecycle hooks, read-only truth audit, safe rollback, and Python SDK.",
   alternates: {
     canonical: "https://www.exomind.tr/docs",
   },
@@ -15,27 +15,61 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.exomind.tr/docs",
     siteName: "ExoMind",
-    title: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
+    title: "ExoMind — Local MCP Memory & Second Brain for AI Agents (Docs)",
     description:
-      "ExoMind v0.6.0 local second brain documentation: setup, CLI reference, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge (serve/export/ingest/prompt), 6 lifecycle hooks, read-only truth audit, safe rollback, and Python SDK.",
+      "ExoMind v0.6.1 documentation: CLI reference, exomind import, 12-tool MCP server (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, read-only audit, safe rollback, and Python SDK.",
     images: [
       {
-        url: "/exomind/media/teaser-poster-tr.jpg?v=7",
+        url: "/exomind/media/teaser-poster-en.jpg?v=8",
         width: 1920,
         height: 1080,
-        alt: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
+        alt: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
+    title: "ExoMind — Local MCP Memory & Second Brain for AI Agents (Docs)",
     description:
-      "ExoMind v0.6.0 CLI, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, read-only truth audit, safe rollback, and Python SDK documentation.",
-    images: ["/exomind/media/teaser-poster-tr.jpg?v=7"],
+      "ExoMind v0.6.1 CLI, exomind import, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, audit, rollback, and Python SDK.",
+    images: ["/exomind/media/teaser-poster-en.jpg?v=8"],
   },
 };
 
+const EXOMIND_DOCS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "ExoMind",
+      applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "AI Agent Memory & MCP Server",
+      operatingSystem: "Windows, macOS, Linux",
+      softwareRequirements: "Python 3.11+",
+      softwareVersion: "0.6.1",
+      license: "https://opensource.org/licenses/MIT",
+      url: "https://www.exomind.tr/docs",
+      downloadUrl: "https://pypi.org/project/exomind/",
+      codeRepository: "https://github.com/cemyildizcy/exomind",
+      description:
+        "Technical documentation for ExoMind: local MCP memory server, CLI reference, exomind import, 6 lifecycle hooks, and Python SDK.",
+    },
+    {
+      "@type": "WebSite",
+      name: "ExoMind",
+      url: "https://www.exomind.tr",
+    },
+  ],
+};
+
 export default function ExoMindDocsPage() {
-  return <ExoMindDocs />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(EXOMIND_DOCS_JSON_LD) }}
+      />
+      <ExoMindDocs />
+    </>
+  );
 }

@@ -22,36 +22,70 @@ export const metadata: Metadata = {
     absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
-    "Open-source local second brain for AI agents. ExoMind v0.6.0 runs in plain Markdown and SQLite across desktop coding agents and native mobile Claude, ChatGPT, and Gemini apps with pinned rules, 6 lifecycle hooks, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), portable export/ingest, read-only truth audit, and safe rollback (pip install exomind).",
+    "Open-source local MCP memory and second brain for AI agents. ExoMind v0.6.1 runs in plain Markdown and SQLite across Claude Code, Codex, Cursor, OpenCode, Hermes, Antigravity, and mobile AI apps with pinned rules, 6 lifecycle hooks, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), exomind import, read-only audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://www.exomind.tr",
   },
   icons: {
     icon: "/exomind/logo.svg",
+    shortcut: "/exomind/logo.svg",
   },
   openGraph: {
     type: "website",
     url: "https://www.exomind.tr",
     siteName: "ExoMind",
-    title: "ExoMind — Ajanların için yerel ikinci beyin.",
+    title: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
     description:
-      "ExoMind v0.6.0: düz Markdown ve SQLite içinde çalışan açık kaynaklı yerel ikinci beyin. Sabit kurallar, 6 kanca, 12 araçlı MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobil köprü, Vector RAG üzerinde +0.1876 MRR ve 19.8 ms ortalama gecikme.",
+      "ExoMind v0.6.1: open-source local MCP memory and second brain in plain Markdown + SQLite for Claude Code, Codex, Cursor, and mobile AI apps. Pinned rules, 6 lifecycle hooks, 12-tool MCP, exomind import, +0.1876 MRR over Vector RAG at 19.8 ms latency.",
     images: [
       {
-        url: "/exomind/media/teaser-poster-tr.jpg?v=7",
+        url: "/exomind/media/teaser-poster-en.jpg?v=8",
         width: 1920,
         height: 1080,
-        alt: "ExoMind — Ajanların için yerel ikinci beyin.",
+        alt: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ExoMind — Ajanların için yerel ikinci beyin.",
+    title: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
     description:
-      "pip install exomind · ExoMind v0.6.0: düz Markdown + SQLite yerel ikinci beyin, 6 kanca, 12 araçlı MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1) ve mobil köprü.",
-    images: ["/exomind/media/teaser-poster-tr.jpg?v=7"],
+      "pip install exomind · ExoMind v0.6.1: local Markdown + SQLite MCP memory & second brain for AI agents with 6 hooks, 12-tool MCP (stdio + Remote HTTP / OAuth 2.1), and exomind import.",
+    images: ["/exomind/media/teaser-poster-en.jpg?v=8"],
   },
+};
+
+const EXOMIND_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "ExoMind",
+      applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "AI Agent Memory & MCP Server",
+      operatingSystem: "Windows, macOS, Linux",
+      softwareRequirements: "Python 3.11+",
+      softwareVersion: "0.6.1",
+      license: "https://opensource.org/licenses/MIT",
+      url: "https://www.exomind.tr",
+      downloadUrl: "https://pypi.org/project/exomind/",
+      codeRepository: "https://github.com/cemyildizcy/exomind",
+      description:
+        "Open-source local MCP memory and second brain for AI coding agents in plain Markdown and SQLite with pinned rules, 6 lifecycle hooks, and 12-tool MCP server.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: "ExoMind",
+      url: "https://www.exomind.tr",
+      description:
+        "ExoMind — Local MCP Memory & Second Brain for AI Agents (Python 3.11+, MIT).",
+    },
+  ],
 };
 
 export default function ExoMindLayout({
@@ -69,6 +103,10 @@ export default function ExoMindLayout({
       }}
     >
       {children}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(EXOMIND_JSON_LD) }}
+      />
       <Analytics />
     </div>
   );
