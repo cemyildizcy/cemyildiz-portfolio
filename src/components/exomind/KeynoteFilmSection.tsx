@@ -44,12 +44,12 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "v0.5.0 · Python 3.11+ · <50 MB" },
+      { key: "Çekirdek Paket", val: "v0.6.0 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
-      { key: "MCP Sunucusu", val: "Native stdio JSON-RPC · 10 araç" },
-      { key: "Yaşam Döngüsü", val: "6 kanca · init [--non-interactive]" },
-      { key: "Güncelleme & Denetim", val: "update · rollback · audit · doctor --fix" },
-      { key: "İsteğe Bağlı Ekler", val: "exomind[dense] · --jev · --obsidian" },
+      { key: "MCP Sunucusu", val: "12 araç · stdio + Remote HTTP / OAuth 2.1" },
+      { key: "Mobil Köprü", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
+      { key: "Yaşam Döngüsü", val: "6 kanca · audit · doctor --fix · rollback" },
+      { key: "Doğrulama", val: "156/156 test · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
 ${installCmd}
@@ -57,11 +57,12 @@ ${installCmd}
 # 2. .exomind/ çalışma alanını başlat (non-TTY ortamda otomatik non-interactive)
 exomind init
 
-# 3. Kurulu ajanları algıla, kancaları ve 10 araçlı MCP'yi bağla
+# 3. Kurulu ajanları algıla, kancaları ve 12 araçlı MCP'yi bağla
 exomind hooks install --auto --mcp
 
 # 4. Salt-okunur doğruluk denetimi ve canlı sağlık kontrolü çalıştır
-exomind audit && exomind doctor`,
+exomind audit
+exomind doctor`,
   },
   en: {
     eyebrow: "EXOMIND IN ONE FILM",
@@ -97,12 +98,12 @@ exomind audit && exomind doctor`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "v0.5.0 · Python 3.11+ · <50 MB" },
+      { key: "Core Package", val: "v0.6.0 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
-      { key: "MCP Server", val: "Native stdio JSON-RPC · 10 tools" },
-      { key: "Lifecycle Hooks", val: "6 hooks · init [--non-interactive]" },
-      { key: "Update & Audit", val: "update · rollback · audit · doctor --fix" },
-      { key: "Optional Extras", val: "exomind[dense] · --jev · --obsidian" },
+      { key: "MCP Server", val: "12 tools · stdio + Remote HTTP / OAuth 2.1" },
+      { key: "Mobile Bridge", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
+      { key: "Lifecycle & Audit", val: "6 hooks · audit · doctor --fix · rollback" },
+      { key: "Verified", val: "156/156 tests · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
 ${installCmd}
@@ -110,17 +111,18 @@ ${installCmd}
 # 2. Initialize .exomind/ (auto non-interactive fallback on non-TTY)
 exomind init
 
-# 3. Auto-detect installed agents and wire hooks + 10-tool MCP
+# 3. Auto-detect installed agents and wire hooks + 12-tool MCP
 exomind hooks install --auto --mcp
 
 # 4. Run read-only truth audit and live health diagnostics
-exomind audit && exomind doctor`,
+exomind audit
+exomind doctor`,
   },
 } as const;
 
 const INSTALL_METHODS = [
   { key: "pip", label: "pip", cmd: "pip install exomind" },
-  { key: "uv", label: "uv", cmd: "uv pip install exomind" },
+  { key: "uv", label: "uv tool", cmd: "uv tool install exomind" },
   { key: "dense", label: "pip[dense]", cmd: 'pip install "exomind[dense]"' },
   {
     key: "github",

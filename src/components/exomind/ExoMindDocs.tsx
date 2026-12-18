@@ -76,31 +76,34 @@ const BIBTEX = `@inproceedings{yildiz2026exomind,
 
 const INSTALL_TABS = [
   { key: "pip", label: "pip", cmd: "pip install exomind" },
-  { key: "uv", label: "uv", cmd: "uv pip install exomind" },
+  { key: "uv-tool", label: "uv tool", cmd: "uv tool install exomind" },
+  { key: "uv", label: "uv pip", cmd: "uv pip install exomind" },
   { key: "dense", label: "pip[dense]", cmd: 'pip install "exomind[dense]"' },
   {
     key: "dev",
     label: "Dev",
-    cmd: 'git clone https://github.com/cemyildizcy/exomind.git && uv pip install -e ".[dev,research]"',
+    cmd: 'git clone https://github.com/cemyildizcy/exomind.git\ncd exomind\nuv pip install -e ".[dev,research]"',
   },
 ] as const;
 
 const DOCS_NAV = {
   tr: [
-    { id: "quickstart", label: "1. Hızlı Kurulum", keywords: "kurulum quickstart pip uv init non-interactive mcp hooks" },
+    { id: "quickstart", label: "1. Hızlı Kurulum", keywords: "kurulum quickstart pip uv tool init non-interactive mcp hooks" },
     { id: "when-to-use", label: "2. Mimari Karşılaştırma", keywords: "karşılaştırma vector rag sliding window fark audit rollback" },
-    { id: "cli", label: "3. CLI & MCP Referansı", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev" },
-    { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "6. Sürüm v0.5.0, Lisans & Atıf", keywords: "v0.5.0 mit bibtex pdf katkı jev" },
+    { id: "cli", label: "3. CLI & 12-Araç MCP", keywords: "init mcp serve export ingest prompt hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev exomind_context exomind_session_end" },
+    { id: "mobile", label: "4. Mobil & Remote HTTP", keywords: "mobil mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
+    { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
+    { id: "workspace", label: "6. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
+    { id: "release", label: "7. Sürüm v0.6.0, Lisans & Atıf", keywords: "v0.6.0 156 mit bibtex pdf katkı jev" },
   ],
   en: [
-    { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv init non-interactive mcp hooks" },
+    { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv tool init non-interactive mcp hooks" },
     { id: "when-to-use", label: "2. Architecture Comparison", keywords: "comparison vector rag sliding window audit rollback" },
-    { id: "cli", label: "3. CLI & MCP Reference", keywords: "init mcp hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev" },
-    { id: "python", label: "4. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
-    { id: "workspace", label: "5. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "6. Release v0.5.0, License & Cite", keywords: "v0.5.0 mit bibtex pdf contribute jev" },
+    { id: "cli", label: "3. CLI & 12-Tool MCP", keywords: "init mcp serve export ingest prompt hooks list inspect supersede forget sync doctor audit update rollback threads thread close compact remember recall jev exomind_context exomind_session_end" },
+    { id: "mobile", label: "4. Mobile & Remote HTTP", keywords: "mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
+    { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
+    { id: "workspace", label: "6. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
+    { id: "release", label: "7. Release v0.6.0, License & Cite", keywords: "v0.6.0 156 mit bibtex pdf contribute jev" },
   ],
 } as const;
 
@@ -142,7 +145,7 @@ exomind init
 exomind remember "Üretimde daima PostgreSQL kullan, asla SQLite kullanma." --rule
 exomind remember "PgBouncer bağlantı havuzu testi 19.8 ms ortalama gecikme verdi."
 
-# 3. Kurulu ajanları algıla, yerel kancaları ve 10 araçlı stdio MCP sunucusunu bağla
+# 3. Kurulu ajanları algıla, yerel kancaları ve 12 araçlı stdio MCP sunucusunu bağla
 exomind hooks install --auto --mcp
 
 # 4. 1000 token bütçesi içinde üç eksenli skoruyla hatırlama sorgusu çalıştır
@@ -161,7 +164,7 @@ exomind init
 exomind remember "Always use PostgreSQL in production; never use SQLite." --rule
 exomind remember "PgBouncer pooling benchmark measured 19.8 ms mean query latency."
 
-# 3. Auto-detect installed agents and wire hooks + 10-tool stdio MCP
+# 3. Auto-detect installed agents and wire hooks + 12-tool stdio MCP
 exomind hooks install --auto --mcp
 
 # 4. Run a budgeted recall with three-axis score attribution
@@ -298,7 +301,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.5.0
+                v0.6.0
               </span>
             </div>
           </div>
@@ -403,8 +406,8 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             </h1>
             <p className="text-[1rem] leading-[1.7] text-[#4B5563] m-0">
               {lang === "tr"
-                ? "Yerel kurulum, CLI komutları, native stdio MCP sunucusu, kanca yaşam döngüsü, Python SDK ve düz Markdown çalışma alanı dosya düzeni."
-                : "Local setup, CLI commands, native stdio MCP server, agent lifecycle hooks, Python SDK, and plain Markdown workspace layout."}
+                ? "Yerel kurulum, CLI komutları, 12 araçlı MCP sunucusu (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobil köprü, kanca yaşam döngüsü, Python SDK ve düz Markdown çalışma alanı."
+                : "Local setup, CLI commands, 12-tool MCP server (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, agent lifecycle hooks, Python SDK, and plain Markdown workspace layout."}
             </p>
           </div>
 
@@ -416,7 +419,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr" ? (
                 <>
-                  ExoMind v0.5.0 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
+                  ExoMind v0.6.0 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
                   Yoğun vektör gömme (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -425,7 +428,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 </>
               ) : (
                 <>
-                  The ExoMind v0.5.0 core install is under 50 MB with zero external database
+                  The ExoMind v0.6.0 core install is under 50 MB with zero external database
                   servers. Dense embedding (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -470,19 +473,19 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.5.0 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 10 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
-                  : "Paste this prompt into your AI agent to install ExoMind v0.5.0, initialize .exomind/ non-interactively, wire hooks + the 10-tool native MCP server, and verify with exomind doctor and exomind audit:"}
+                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.0 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 12 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
+                  : "Paste this prompt into your AI agent to install ExoMind v0.6.0, initialize .exomind/ non-interactively, wire hooks + the 12-tool native MCP server, and verify with exomind doctor and exomind audit:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `Bu projeye ExoMind v0.5.0 yerel belleğini, kancalarını ve 10 araçlı native MCP sunucusunu kur:
+                    ? `Bu projeye ExoMind v0.6.0 yerel belleğini, kancalarını ve 12 araçlı native MCP sunucusunu kur:
 1. Terminalde \`pip install -U exomind\` çalıştır.
 2. Proje kökünde \`exomind init --non-interactive\` çalıştır ve değişmez kurallarımızı \`Rules.md\` dosyasına sabitle.
 3. \`exomind hooks install --auto --mcp\` ile yerel kancaları ve native stdio MCP sunucusunu (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`) bağla, ardından \`exomind doctor\` ve \`exomind audit\` ile doğrula.`
-                    : `Install and wire ExoMind v0.5.0 local memory, hooks, and the 10-tool native MCP server for this repository:
+                    : `Install and wire ExoMind v0.6.0 local memory, hooks, and the 12-tool native MCP server for this repository:
 1. Run \`pip install -U exomind\` in the terminal.
 2. Run \`exomind init --non-interactive\` in the project root and pin our invariant rules in \`Rules.md\`.
 3. Run \`exomind hooks install --auto --mcp\` to wire local lifecycle hooks and the stdio MCP server (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`), then verify with \`exomind doctor\` and \`exomind audit\`.`
@@ -508,7 +511,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Özellik" : "Capability"}</th>
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Kayan Pencere" : "Sliding Window"}</th>
                     <th className="py-3 px-4 font-bold">Vector RAG</th>
-                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.5.0</th>
+                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.6.0</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
@@ -575,7 +578,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
           {/* 3. CLI & MCP REFERENCE */}
           <section id="cli" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
-              {lang === "tr" ? "3. CLI & MCP Referansı" : "3. CLI & MCP Reference"}
+              {lang === "tr" ? "3. CLI & 12-Araç MCP Referansı" : "3. CLI & 12-Tool MCP Reference"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr" ? (
@@ -624,8 +627,32 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   [
                     "exomind mcp [--dir PATH]",
                     lang === "tr"
-                      ? "Sıfır ağır bağımlılıkla 10 araçlı native stdio JSON-RPC 2.0 MCP sunucusunu başlatır (exomind_recall opsiyonel jev parametresi alır; ayrıca exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, exomind_audit)."
-                      : "Starts the 10-tool native stdio JSON-RPC 2.0 MCP server exposing exomind_recall (with optional jev parameter), exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, and exomind_audit.",
+                      ? "Sıfır ağır bağımlılıkla 12 araçlı native stdio JSON-RPC 2.0 MCP sunucusunu başlatır: exomind_recall (opsiyonel jev parametreli), exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, exomind_audit, exomind_context (tek çağrılık bağlam paketi) ve exomind_session_end (oturum devir kaydı)."
+                      : "Starts the 12-tool native stdio JSON-RPC 2.0 MCP server exposing exomind_recall (with optional jev parameter), exomind_remember, exomind_list, exomind_supersede, exomind_forget, exomind_status, exomind_doctor, exomind_threads, exomind_thread_close, exomind_audit, exomind_context (1-call compiled bundle), and exomind_session_end (handoff persistence).",
+                  ],
+                  [
+                    "exomind serve [--public-url URL] [--generate-token] [--read-only] [--rate-limit 60]",
+                    lang === "tr"
+                      ? "Saf Python stdlib ThreadingHTTPServer ile Remote HTTP MCP (/mcp), OpenAPI 3.1 (/openapi.json, x-openai-isConsequential: false) ve OAuth 2.1 PKCE/DCR sunucusunu başlatır. Loopback dışı veya --public-url kullanıldığında token zorunludur; 64 KB gövde sınırı ve IP başına hız sınırlaması uygular."
+                      : "Starts the pure-stdlib ThreadingHTTPServer exposing Streamable HTTP MCP (/mcp), OpenAPI 3.1 (/openapi.json with x-openai-isConsequential: false), and OAuth 2.1 PKCE/DCR. Enforces a mandatory token on non-loopback or --public-url binds, 64 KB body cap, and per-IP rate limiting.",
+                  ],
+                  [
+                    "exomind export [--out PATH] [--budget 12000] [--format md|json] [--no-redact] [--query Q]",
+                    lang === "tr"
+                      ? "Rules, Core, Goals, açık Threads, son oturumlar ve kartları orantılı token bütçesiyle tek dosyada derler. sk-, ghp_, AIza ve Bearer gizli anahtarlarını varsayılan olarak sansürler; EXOMIND_EXPORT_PATH veya profile.yaml ile otomatik dışa aktarır."
+                      : "Compiles Rules, Core, Goals, open Threads, recent sessions, and top cards into a proportional token-budgeted bundle. Redacts sk-, ghp_, AIza, and Bearer secrets by default; supports automatic fail-open export via EXOMIND_EXPORT_PATH or profile.yaml.",
+                  ],
+                  [
+                    "exomind ingest <inbox.md> [--clear] [--json]",
+                    lang === "tr"
+                      ? "Mobilden toplanan düz Markdown notlarını SHA-256 tekilleştirme ile (ingested-hashes.json) yerel belleğe aktarır. RULE:/KURAL: satırlarını sabit kurala, THREAD:/KONU: satırlarını açık başlığa yönlendirir."
+                      : "Ingests mobile-captured Markdown notes with SHA-256 idempotency (ingested-hashes.json). Routes RULE:/KURAL: lines to pinned rules and THREAD:/KONU: lines to open threads.",
+                  ],
+                  [
+                    "exomind prompt [--agent TARGET] [--lang en|tr] [--public-url URL]",
+                    lang === "tr"
+                      ? "6 masaüstü (claude, codex, cursor, opencode, hermes, antigravity) ve 3 mobil hedef (chatgpt-mobile, gemini-mobile, claude-mobile) için kopyala-yapıştır kurulum promptu üretir."
+                      : "Generates ready-to-paste setup prompts for 6 desktop coding agents (claude, codex, cursor, opencode, hermes, antigravity) and 3 mobile targets (chatgpt-mobile, gemini-mobile, claude-mobile).",
                   ],
                   [
                     "exomind hooks install --auto [--mcp] / detect / uninstall",
@@ -719,10 +746,83 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             </div>
           </section>
 
-          {/* 4. PYTHON SDK */}
+          {/* 4. MOBILE & REMOTE HTTP BRIDGE (v0.6.0) */}
+          <section id="mobile" className="scroll-mt-20 space-y-4">
+            <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
+              {lang === "tr"
+                ? "4. Mobil & Remote HTTP Köprüsü (v0.6.0)"
+                : "4. Mobile & Remote HTTP Bridge (v0.6.0)"}
+            </h2>
+            <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
+              {lang === "tr"
+                ? "ExoMind v0.6.0, sıfır yeni çalışma zamanı bağımlılığıyla (saf Python stdlib) aynı yerel Markdown + SQLite belleğini mobil Claude, ChatGPT ve Gemini uygulamalarına bağlar:"
+                : "ExoMind v0.6.0 bridges your local Markdown + SQLite vault to native mobile Claude, ChatGPT, and Gemini apps with zero new runtime dependencies (pure Python stdlib):"}
+            </p>
+            <CodeBlock
+              lang={lang}
+              label={
+                lang === "tr"
+                  ? "v0.6.0 · mobil köprü (serve / export / ingest / prompt)"
+                  : "v0.6.0 · mobile bridge (serve / export / ingest / prompt)"
+              }
+              code={
+                lang === "tr"
+                  ? `# 1. Canlı Remote HTTP MCP (OAuth 2.1) + OpenAPI 3.1 (ChatGPT / Claude / Gemini Mobil)
+exomind serve --public-url https://exomind.example.com --generate-token
+
+# 2. Sunucusuz Gemini Mobil akışı: gizli anahtarları sansürlenmiş bağlam paketi + mobil not alımı
+exomind export --out ~/GoogleDrive/ExoMind-Context.md --budget 12000
+exomind ingest ~/GoogleDrive/Mobile-Inbox.md --clear
+
+# 3. Terminal yazmadan 9 hedef için kopyala-yapıştır kurulum promptu üret
+exomind prompt --agent claude-mobile --lang tr
+exomind prompt --agent chatgpt-mobile --lang tr
+exomind prompt --agent gemini-mobile --lang tr`
+                  : `# 1. Live Remote HTTP MCP (OAuth 2.1) + OpenAPI 3.1 (ChatGPT / Claude / Gemini Mobile)
+exomind serve --public-url https://exomind.example.com --generate-token
+
+# 2. Zero-server Gemini Mobile flow: secret-redacted bundle + SHA-256 deduped mobile ingest
+exomind export --out ~/GoogleDrive/ExoMind-Context.md --budget 12000
+exomind ingest ~/GoogleDrive/Mobile-Inbox.md --clear
+
+# 3. Generate copy-paste setup prompts for all 9 desktop + mobile targets
+exomind prompt --agent claude-mobile --lang en
+exomind prompt --agent chatgpt-mobile --lang en
+exomind prompt --agent gemini-mobile --lang en`
+              }
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[0.84rem]">
+              <div className="border border-[#E5E7EB] bg-[#F8F9FB] rounded-[8px] p-4 space-y-1.5">
+                <div className="font-bold text-[#0B0D12]">Mobile Gemini</div>
+                <p className="m-0 text-[#4B5563] leading-[1.6]">
+                  {lang === "tr"
+                    ? "Sunucusuz: exomind export ile Google Drive üzerinden canlı Skill/Gem. Canlı: exomind serve ile OAuth 2.1 PKCE/DCR Remote MCP."
+                    : "Zero-server: exomind export to a Google Drive live Skill/Gem. Live: exomind serve Remote MCP with OAuth 2.1 PKCE/DCR."}
+                </p>
+              </div>
+              <div className="border border-[#E5E7EB] bg-[#F8F9FB] rounded-[8px] p-4 space-y-1.5">
+                <div className="font-bold text-[#0B0D12]">Mobile ChatGPT</div>
+                <p className="m-0 text-[#4B5563] leading-[1.6]">
+                  {lang === "tr"
+                    ? "Cloudflare Tunnel veya Tailscale Funnel arkasında /openapi.json Custom GPT Action. x-openai-isConsequential: false ile Always Allow destekler."
+                    : "Custom GPT Action via /openapi.json behind Cloudflare Tunnel or Tailscale Funnel. Sets x-openai-isConsequential: false for Always Allow."}
+                </p>
+              </div>
+              <div className="border border-[#E5E7EB] bg-[#F8F9FB] rounded-[8px] p-4 space-y-1.5">
+                <div className="font-bold text-[#0B0D12]">Mobile Claude</div>
+                <p className="m-0 text-[#4B5563] leading-[1.6]">
+                  {lang === "tr"
+                    ? "claude.ai Özel Bağlayıcı üzerinden Streamable HTTP (/mcp) + OAuth 2.1; iOS/Android uygulamasına otomatik senkronlanır ve exomind_context ile tek çağrıda bağlam yükler."
+                    : "Streamable HTTP (/mcp) + OAuth 2.1 Custom Connector on claude.ai; auto-syncs to iOS/Android and loads full state in 1 call via exomind_context."}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 5. PYTHON SDK */}
           <section id="python" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
-              {lang === "tr" ? "4. Python SDK" : "4. Python SDK"}
+              {lang === "tr" ? "5. Python SDK" : "5. Python SDK"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
@@ -741,10 +841,10 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             />
           </section>
 
-          {/* 5. WORKSPACE LAYOUT & NOTES */}
+          {/* 6. WORKSPACE LAYOUT & NOTES */}
           <section id="workspace" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
-              {lang === "tr" ? "5. Çalışma Alanı & Pratik Notlar" : "5. Workspace Layout & Practical Notes"}
+              {lang === "tr" ? "6. Çalışma Alanı & Pratik Notlar" : "6. Workspace Layout & Practical Notes"}
             </h2>
             <CodeBlock
               lang={lang}
@@ -822,10 +922,10 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             </div>
           </section>
 
-          {/* 6. RELEASE NOTES, LICENSE & CITE */}
+          {/* 7. RELEASE NOTES, LICENSE & CITE */}
           <section id="release" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
-              {lang === "tr" ? "6. Sürüm Notları, Lisans & Atıf" : "6. Release Notes, License & Citation"}
+              {lang === "tr" ? "7. Sürüm Notları, Lisans & Atıf" : "7. Release Notes, License & Citation"}
             </h2>
             <div className="border border-[#E5E7EB] rounded-[8px] p-5 space-y-3 text-[0.88rem] text-[#4B5563]">
               <div className="flex flex-wrap items-center gap-2">
@@ -833,12 +933,12 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                   className="text-[0.72rem] font-bold px-2 py-0.5 rounded-[4px] bg-[#0B0D12] text-[#FFFFFF] tabular-nums"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v0.5.0
+                  v0.6.0
                 </span>
                 <span className="font-semibold text-[#0B0D12]">
                   {lang === "tr"
-                    ? "Opsiyonel Fail-Open Jev Katmanı (--jev rerank & prompt injection karantinası), 6 Yaşam Döngüsü Kancası (Claude, Hermes, Codex, Antigravity), Git-Sync-Safe Recall & Artımlı Sync, 10 Araçlı Native MCP (exomind_recall jev parametresi) (144/144 test)"
-                    : "Optional Fail-Open Jev Layer (--jev rerank & prompt-injection quarantine), 6 Lifecycle Hooks (Claude, Hermes, Codex, Antigravity), Git-Sync-Safe Recall & Incremental Sync, 10-Tool Native MCP (exomind_recall jev parameter) (144/144 tests)"}
+                    ? "Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), Gizli Anahtar Sansürlü Taşınabilir Paket & Mobil Alım (exomind export / ingest), 9 Hedefli Kurulum Promptu (exomind prompt), 12 Araçlı MCP (exomind_context, exomind_session_end) (156/156 test)"
+                    : "Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), Secret-Redacted Portable Export & Mobile Ingest (exomind export / ingest), 9-Target Setup Prompt Generator (exomind prompt), 12-Tool MCP (exomind_context, exomind_session_end) (156/156 tests)"}
                 </span>
               </div>
               <p className="m-0 leading-[1.65]">

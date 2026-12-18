@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, FileCode2, Terminal } from "lucide-react";
+import { Check, Copy, FileCode2, Smartphone, Terminal } from "lucide-react";
 import type { Lang } from "./exomindData";
 
 interface AgentIntegrationSectionProps {
@@ -82,13 +82,13 @@ $ exomind hooks install --agent antigravity --mcp
 [OK] Shared second brain synced across all local agents`,
     },
     prompt: {
-      tr: `Antigravity çalışma alanıma ExoMind v0.5.0 yerel ikinci beynini bağla:
+      tr: `Antigravity çalışma alanıma ExoMind v0.6.0 yerel ikinci beynini bağla:
 1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive\` ile \`.exomind/<alan>/\` dizinini oluştur.
-2. \`exomind hooks install --agent antigravity --mcp\` çalıştırarak çalışma alanı kuralını ve 10 araçlı native MCP sunucusunu ekle.
+2. \`exomind hooks install --agent antigravity --mcp\` çalıştırarak çalışma alanı kuralını ve 12 araçlı native MCP sunucusunu ekle.
 3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Attach ExoMind v0.5.0 local second brain to my Antigravity workspace:
+      en: `Attach ExoMind v0.6.0 local second brain to my Antigravity workspace:
 1. Run \`pip install -U exomind\` and initialize \`.exomind/<workspace>/\` with \`exomind init --non-interactive\`.
-2. Run \`exomind hooks install --agent antigravity --mcp\` to wire workspace rules and the 10-tool native MCP server.
+2. Run \`exomind hooks install --agent antigravity --mcp\` to wire workspace rules and the 12-tool native MCP server.
 3. Verify the installation with \`exomind doctor\` and \`exomind audit\`.`,
     },
   },
@@ -99,7 +99,7 @@ $ exomind hooks install --agent antigravity --mcp
     configTarget: ".claude/settings.json + .mcp.json + CLAUDE.md",
     cliCommand: "exomind hooks install --agent claude --mcp",
     configPreview: {
-      tr: `// .mcp.json (10 native stdio MCP aracı)
+      tr: `// .mcp.json (12 native stdio MCP aracı)
 {
   "mcpServers": {
     "exomind": {
@@ -111,7 +111,7 @@ $ exomind hooks install --agent antigravity --mcp
 
 // .claude/settings.json -> 6 event (SessionStart, UserPromptSubmit,
 // PostToolUse, PreCompact, Stop, SessionEnd) · stdin JSON okunur`,
-      en: `// .mcp.json (10 native stdio MCP tools)
+      en: `// .mcp.json (12 native stdio MCP tools)
 {
   "mcpServers": {
     "exomind": {
@@ -125,11 +125,11 @@ $ exomind hooks install --agent antigravity --mcp
 // PostToolUse, PreCompact, Stop, SessionEnd) · reads stdin JSON`,
     },
     prompt: {
-      tr: `Bu projeye ExoMind v0.5.0 yerel belleğini, 10 araçlı native MCP sunucusunu ve otomatik oturum kancalarını kur:
+      tr: `Bu projeye ExoMind v0.6.0 yerel belleğini, 12 araçlı native MCP sunucusunu ve otomatik oturum kancalarını kur:
 1. Terminalde \`pip install -U exomind\` çalıştır (<50 MB çekirdek paket).
 2. Proje kökünde \`exomind init --non-interactive\` çalıştır (non-TTY ortamda otomatik geçer; isteğe bağlı Obsidian Graph View için \`--obsidian\` eklenebilir).
 3. \`exomind hooks install --agent claude --mcp\` ile \`.claude/settings.json\`, \`.mcp.json\` ve \`CLAUDE.md\` dosyalarını bağla; \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Install ExoMind v0.5.0 local memory, 10-tool native MCP server, and lifecycle hooks for this repository:
+      en: `Install ExoMind v0.6.0 local memory, 12-tool native MCP server, and lifecycle hooks for this repository:
 1. Run \`pip install -U exomind\` in the terminal (<50 MB core package).
 2. Run \`exomind init --non-interactive\` in the project root (auto non-TTY fallback; pass \`--obsidian\` only for optional Graph View).
 3. Run \`exomind hooks install --agent claude --mcp\` to wire \`.claude/settings.json\`, \`.mcp.json\`, and \`CLAUDE.md\`, then verify with \`exomind doctor\` and \`exomind audit\`.`,
@@ -166,11 +166,11 @@ args = ["-m", "exomind", "mcp"]
 <!-- exomind:hooks:end -->`,
     },
     prompt: {
-      tr: `Bu projede ExoMind v0.5.0 yerel belleğini Codex için kur ve bağla:
+      tr: `Bu projede ExoMind v0.6.0 yerel belleğini Codex için kur ve bağla:
 1. \`pip install -U exomind\` ile çekirdek paketi kur.
 2. \`exomind init --non-interactive\` ile \`.exomind/<proje>/\` alanını (Core.md, Rules.md, Last-Session.md, Threads.md) hazırla.
 3. \`exomind hooks install --agent codex --mcp\` çalıştırarak \`AGENTS.md\`, \`.codex/config.toml\` ve \`.mcp.json\` bağlantısını yaz; \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Set up ExoMind v0.5.0 local project memory for Codex:
+      en: `Set up ExoMind v0.6.0 local project memory for Codex:
 1. Install the core package with \`pip install -U exomind\`.
 2. Run \`exomind init --non-interactive\` to scaffold \`.exomind/<project>/\` (Core.md, Rules.md, Last-Session.md, Threads.md).
 3. Run \`exomind hooks install --agent codex --mcp\` to wire \`AGENTS.md\`, \`.codex/config.toml\`, and \`.mcp.json\`, then verify with \`exomind doctor\` and \`exomind audit\`.`,
@@ -182,7 +182,7 @@ args = ["-m", "exomind", "mcp"]
     configTarget: ".cursor/mcp.json + .cursor/rules/exomind.mdc",
     cliCommand: "exomind hooks install --agent cursor --mcp",
     configPreview: {
-      tr: `// .cursor/mcp.json (10 native stdio MCP aracı)
+      tr: `// .cursor/mcp.json (12 native stdio MCP aracı)
 {
   "mcpServers": {
     "exomind": {
@@ -193,9 +193,9 @@ args = ["-m", "exomind", "mcp"]
 }
 
 // exomind_recall, exomind_remember, exomind_list, exomind_supersede,
-// exomind_forget, exomind_status, exomind_doctor,
-// exomind_threads, exomind_thread_close, exomind_audit`,
-      en: `// .cursor/mcp.json (10 native stdio MCP tools)
+// exomind_forget, exomind_status, exomind_doctor, exomind_threads,
+// exomind_thread_close, exomind_audit, exomind_context, exomind_session_end`,
+      en: `// .cursor/mcp.json (12 native stdio MCP tools)
 {
   "mcpServers": {
     "exomind": {
@@ -206,15 +206,15 @@ args = ["-m", "exomind", "mcp"]
 }
 
 // exomind_recall, exomind_remember, exomind_list, exomind_supersede,
-// exomind_forget, exomind_status, exomind_doctor,
-// exomind_threads, exomind_thread_close, exomind_audit`,
+// exomind_forget, exomind_status, exomind_doctor, exomind_threads,
+// exomind_thread_close, exomind_audit, exomind_context, exomind_session_end`,
     },
     prompt: {
-      tr: `Cursor çalışma alanıma ExoMind v0.5.0 yerel belleğini ve 10 MCP aracını bağla:
+      tr: `Cursor çalışma alanıma ExoMind v0.6.0 yerel belleğini ve 12 MCP aracını bağla:
 1. \`pip install -U exomind\` kur ve proje kökünde \`exomind init --non-interactive\` çalıştır.
 2. \`exomind hooks install --agent cursor --mcp\` ile \`.cursor/mcp.json\` ve \`.cursor/rules/exomind.mdc\` dosyalarını oluştur.
 3. \`exomind doctor\` ve \`exomind audit\` ile canlı MCP bağlantısını ve çalışma alanını doğrula.`,
-      en: `Wire ExoMind v0.5.0 local memory and 10 MCP tools into my Cursor workspace:
+      en: `Wire ExoMind v0.6.0 local memory and 12 MCP tools into my Cursor workspace:
 1. Run \`pip install -U exomind\` and initialize \`.exomind/\` with \`exomind init --non-interactive\`.
 2. Run \`exomind hooks install --agent cursor --mcp\` to generate \`.cursor/mcp.json\` and \`.cursor/rules/exomind.mdc\`.
 3. Verify live MCP connectivity and workspace truth with \`exomind doctor\` and \`exomind audit\`.`,
@@ -251,11 +251,11 @@ export const ExoMindPlugin = async ({ $ }) => ({
 });`,
     },
     prompt: {
-      tr: `OpenCode çalışma alanıma ExoMind v0.5.0 yerel belleğini bağla:
+      tr: `OpenCode çalışma alanıma ExoMind v0.6.0 yerel belleğini bağla:
 1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive\` ile \`.exomind/<proje>/\` alanını oluştur.
 2. \`exomind hooks install --agent opencode --mcp\` çalıştırarak \`.opencode/plugins/exomind.js\` eklentisini ve MCP tanımını kur.
 3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Wire ExoMind v0.5.0 local memory into my OpenCode workspace:
+      en: `Wire ExoMind v0.6.0 local memory into my OpenCode workspace:
 1. Run \`pip install -U exomind\` and initialize \`.exomind/<project>/\` with \`exomind init --non-interactive\`.
 2. Run \`exomind hooks install --agent opencode --mcp\` to install \`.opencode/plugins/exomind.js\` and MCP config.
 3. Verify the setup with \`exomind doctor\` and \`exomind audit\`.`,
@@ -288,11 +288,11 @@ hooks:
 # Resolves active venv executable on Windows & POSIX`,
     },
     prompt: {
-      tr: `Hermes ortamıma ExoMind v0.5.0 yerel belleğini bağla:
+      tr: `Hermes ortamıma ExoMind v0.6.0 yerel belleğini bağla:
 1. \`pip install -U exomind\` kur ve proje klasöründe \`exomind init --non-interactive\` çalıştır.
 2. \`exomind hooks install --agent hermes\` ile \`.hermes/exomind-hooks.yaml\` kancalarını oluştur.
 3. \`exomind doctor\` ve \`exomind audit\` ile çalışma alanını doğrula.`,
-      en: `Connect ExoMind v0.5.0 local memory to my Hermes workspace:
+      en: `Connect ExoMind v0.6.0 local memory to my Hermes workspace:
 1. Run \`pip install -U exomind\` and initialize \`.exomind/\` with \`exomind init --non-interactive\`.
 2. Run \`exomind hooks install --agent hermes\` to generate \`.hermes/exomind-hooks.yaml\`.
 3. Verify the workspace with \`exomind doctor\` and \`exomind audit\`.`,
@@ -300,28 +300,106 @@ hooks:
   },
 ];
 
+interface MobileTargetSpec {
+  key: "gemini-mobile" | "chatgpt-mobile" | "claude-mobile";
+  name: string;
+  protocol: string;
+  summary: { tr: string; en: string };
+  cliCmd: string;
+  prompt: { tr: string; en: string };
+}
+
+const MOBILE_TARGETS: MobileTargetSpec[] = [
+  {
+    key: "gemini-mobile",
+    name: "Mobile Gemini",
+    protocol: "Drive Skill / OAuth 2.1 MCP",
+    summary: {
+      tr: "Sunucusuz modda exomind export ile gizli anahtarları sansürlenmiş bağlamı Google Drive üzerinden Gemini Skill/Gem'e bağla veya exomind serve ile canlı Remote MCP (OAuth 2.1 PKCE/DCR) kullan.",
+      en: "Zero-server mode: run exomind export to sync a secret-redacted bundle to a live Google Drive Gemini Skill/Gem, or use exomind serve for live Remote MCP over OAuth 2.1 (PKCE/DCR).",
+    },
+    cliCmd: "exomind prompt --agent gemini-mobile",
+    prompt: {
+      tr: `ExoMind v0.6.0 yerel belleğimi Mobile Gemini'ye bağla:
+1. Sunucusuz mod için: \`exomind export --out <GoogleDrive>/ExoMind-Context.md\` çalıştır (gizli anahtarlar otomatik sansürlenir) ve dosyayı Gemini Skill/Gem içine bağla; mobilden alınan notları \`exomind ingest <inbox.md>\` ile geri al.
+2. Canlı Remote MCP için: \`exomind serve --public-url https://<alan> --generate-token\` başlat ve OAuth 2.1 (PKCE/DCR) ile \`https://<alan>/mcp\` uç noktasını bağla.
+3. Hazır yönerge için \`exomind prompt --agent gemini-mobile --lang tr\` çalıştır.`,
+      en: `Connect my ExoMind v0.6.0 local second brain to Mobile Gemini:
+1. Zero-server mode: run \`exomind export --out <GoogleDrive>/ExoMind-Context.md\` (secrets redacted automatically) and attach it to a live Gemini Skill/Gem; merge mobile captures back with \`exomind ingest <inbox.md>\`.
+2. Live Remote MCP mode: run \`exomind serve --public-url https://<host> --generate-token\` and connect \`https://<host>/mcp\` via OAuth 2.1 (PKCE/DCR).
+3. Print the full setup instructions with \`exomind prompt --agent gemini-mobile --lang en\`.`,
+    },
+  },
+  {
+    key: "chatgpt-mobile",
+    name: "Mobile ChatGPT",
+    protocol: "OpenAPI 3.1 · Custom GPT",
+    summary: {
+      tr: "exomind serve ile Cloudflare Tunnel veya Tailscale Funnel arkasında OpenAPI 3.1 (/openapi.json) sun. x-openai-isConsequential: false sayesinde mobilde tek dokunuşla Always Allow çalışır.",
+      en: "Run exomind serve behind Cloudflare Tunnel or Tailscale Funnel to expose OpenAPI 3.1 (/openapi.json) for a Custom GPT Action with x-openai-isConsequential: false for Always Allow.",
+    },
+    cliCmd: "exomind prompt --agent chatgpt-mobile",
+    prompt: {
+      tr: `ExoMind v0.6.0 yerel belleğimi Mobile ChatGPT Custom GPT Action olarak bağla:
+1. Cloudflare Tunnel veya Tailscale Funnel ile HTTPS adresi aç ve \`exomind serve --public-url https://<alan> --generate-token\` çalıştır.
+2. Custom GPT -> Actions -> Import from URL alanına \`https://<alan>/openapi.json\` gir ve Bearer Token kimlik doğrulaması ekle (\`x-openai-isConsequential: false\` ile Always Allow desteklenir).
+3. Sistem promptunu almak için \`exomind prompt --agent chatgpt-mobile --lang tr\` çalıştır.`,
+      en: `Connect my ExoMind v0.6.0 local second brain to Mobile ChatGPT via a Custom GPT Action:
+1. Expose HTTPS via Cloudflare Tunnel or Tailscale Funnel and run \`exomind serve --public-url https://<host> --generate-token\`.
+2. In Custom GPT -> Actions -> Import from URL, import \`https://<host>/openapi.json\` with Bearer token auth (\`x-openai-isConsequential: false\` enables Always Allow).
+3. Generate the ready-to-paste Custom GPT system prompt with \`exomind prompt --agent chatgpt-mobile --lang en\`.`,
+    },
+  },
+  {
+    key: "claude-mobile",
+    name: "Mobile Claude",
+    protocol: "Streamable HTTP · OAuth 2.1",
+    summary: {
+      tr: "exomind serve ile saf Python stdlib Streamable HTTP Remote MCP (/mcp) ve OAuth 2.1 başlat; claude.ai Özel Bağlayıcı eklediğinde iOS ve Android uygulamalarına otomatik senkronlanır.",
+      en: "Run exomind serve for pure-stdlib Streamable HTTP Remote MCP (/mcp) + OAuth 2.1; adding the Custom Connector on claude.ai syncs directly to Claude iOS and Android.",
+    },
+    cliCmd: "exomind prompt --agent claude-mobile",
+    prompt: {
+      tr: `ExoMind v0.6.0 yerel belleğimi Mobile Claude'a bağla:
+1. \`exomind serve --public-url https://<alan> --generate-token\` komutunu Cloudflare Tunnel veya Tailscale Funnel arkasında çalıştır.
+2. \`claude.ai\` -> Settings -> Connectors -> Add custom connector adımında \`https://<alan>/mcp\` adresini ekle ve OAuth 2.1 onay ekranında sahip anahtarını gir (otomatik olarak iOS/Android uygulamasına yansır).
+3. Hazır kurulum metni için \`exomind prompt --agent claude-mobile --lang tr\` çalıştır.`,
+      en: `Connect my ExoMind v0.6.0 local second brain to Mobile Claude:
+1. Run \`exomind serve --public-url https://<host> --generate-token\` behind Cloudflare Tunnel or Tailscale Funnel.
+2. Open \`claude.ai\` -> Settings -> Connectors -> Add custom connector, enter \`https://<host>/mcp\`, and approve OAuth 2.1 with your owner token (auto-syncs to iOS & Android).
+3. Print the full copy-paste guide with \`exomind prompt --agent claude-mobile --lang en\`.`,
+    },
+  },
+];
+
 const COPY = {
   tr: {
-    eyebrow: "ÇOKLU AJAN ENTEGRASYONU · NATIVE MCP",
+    eyebrow: "ÇOKLU AJAN ENTEGRASYONU · 12 ARAÇLI MCP",
     heading: "Kullandığın ajana tek komutta bağla.",
-    sub: "Ajanını seç, kurulum promptunu kopyala veya terminalden yerel kancaları ve native stdio MCP sunucusunu ekle. Kuralların, notların ve oturum devri tüm çalışma alanlarında ortak kalır.",
+    sub: "Ajanını seç, kurulum promptunu kopyala veya terminalden yerel kancaları ve 12 araçlı MCP sunucusunu ekle. Kuralların, notların ve oturum devri masaüstü ve mobil arasında ortak kalır.",
     copyPrompt: "Promptu Kopyala",
     copyCmd: "Kopyala",
     copied: "Kopyalandı",
     targetLabel: "Hedef:",
     previewTitle: "Otomatik Oluşturulan Yapılandırma",
-    autoHint: "Veya tüm kurulu ajanları otomatik algıla: exomind hooks install --auto --mcp",
+    autoHint: "Veya tüm kurulu ajanları otomatik algıla: exomind hooks install --auto --mcp · exomind prompt --agent <hedef>",
+    mobileEyebrow: "MOBİL & ÇAPRAZ UYGULAMA SÜREKLİLİĞİ (v0.6.0)",
+    mobileHeading: "Aynı yerel beyin, telefonundaki AI uygulamalarında.",
+    mobileSub: "Aylık $19+ bulut aboneliği yok. Saf Python stdlib ile çalışan exomind serve, exomind export ve exomind prompt komutlarıyla terminal yazmadan tek tıkla kurulum promptunu kopyala.",
   },
   en: {
-    eyebrow: "MULTI-AGENT INTEGRATION · NATIVE MCP",
+    eyebrow: "MULTI-AGENT INTEGRATION · 12-TOOL MCP",
     heading: "Attach to your AI agent in one step.",
-    sub: "Pick your agent, copy the setup prompt, or install native hooks and the stdio MCP server from the CLI. Rules, notes, and session handoffs stay shared across every workspace.",
+    sub: "Pick your agent, copy the setup prompt, or install native hooks and the 12-tool MCP server from the CLI. Rules, notes, and session handoffs stay shared across desktop and mobile.",
     copyPrompt: "Copy Prompt",
     copyCmd: "Copy",
     copied: "Copied",
     targetLabel: "Target:",
     previewTitle: "Generated Config & MCP Wiring",
-    autoHint: "Or auto-detect every installed agent: exomind hooks install --auto --mcp",
+    autoHint: "Or auto-detect every installed agent: exomind hooks install --auto --mcp · exomind prompt --agent <target>",
+    mobileEyebrow: "MOBILE & CROSS-APP CONTINUITY (v0.6.0)",
+    mobileHeading: "The same local second brain inside your mobile AI apps.",
+    mobileSub: "Zero $19/mo cloud memory paywall. Powered by pure-stdlib exomind serve, exomind export, and exomind prompt—copy a 1-click setup prompt below without typing terminal commands manually.",
   },
 } as const;
 
@@ -329,6 +407,7 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
   const [activeKey, setActiveKey] = useState<AgentKey>("antigravity");
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
+  const [copiedMobileKey, setCopiedMobileKey] = useState<string | null>(null);
 
   const t = COPY[lang];
   const agent = AGENTS.find((a) => a.key === activeKey) ?? AGENTS[0];
@@ -350,6 +429,16 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
       setTimeout(() => setCopiedCli(false), 1600);
     } catch {
       setCopiedCli(false);
+    }
+  };
+
+  const handleCopyMobilePrompt = async (target: MobileTargetSpec) => {
+    try {
+      await navigator.clipboard.writeText(target.prompt[lang]);
+      setCopiedMobileKey(target.key);
+      setTimeout(() => setCopiedMobileKey((prev) => (prev === target.key ? null : prev)), 1600);
+    } catch {
+      setCopiedMobileKey(null);
     }
   };
 
@@ -536,6 +625,86 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
             >
               <code>{agent.configPreview[lang]}</code>
             </pre>
+          </div>
+        </div>
+
+        {/* Mobile & Cross-App Continuity Strip (v0.6.0) */}
+        <div className="mt-10 sm:mt-14 pt-8 sm:pt-12 border-t border-white/[0.08]">
+          <div className="max-w-[700px] mb-6 sm:mb-8">
+            <p
+              className="inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.08em] text-[#60A5FA] mb-2.5"
+              style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+            >
+              <Smartphone className="h-3.5 w-3.5" />
+              <span>{t.mobileEyebrow}</span>
+            </p>
+            <h3 className="text-[1.45rem] sm:text-[1.85rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#FFFFFF]">
+              {t.mobileHeading}
+            </h3>
+            <p className="mt-2.5 text-[0.92rem] leading-[1.65] text-[#A1A7B3] m-0">
+              {t.mobileSub}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {MOBILE_TARGETS.map((target) => {
+              const isCopied = copiedMobileKey === target.key;
+              return (
+                <article
+                  key={target.key}
+                  className="border border-white/[0.1] bg-[#11141C] rounded-[8px] p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-[1.02rem] font-bold tracking-[-0.02em] text-[#FFFFFF] m-0">
+                        {target.name}
+                      </h4>
+                      <span
+                        className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-[4px] bg-white/[0.05] border border-white/[0.1] text-[#D4A359] shrink-0"
+                        style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                      >
+                        {target.protocol}
+                      </span>
+                    </div>
+                    <p className="text-[0.84rem] leading-[1.62] text-[#A1A7B3] m-0">
+                      {target.summary[lang]}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5 pt-3 border-t border-white/[0.08]">
+                    <div
+                      className="px-3 py-2 rounded-[5px] bg-[#080A0F] border border-white/[0.08] text-[0.72rem] text-[#D1D5DB] overflow-x-auto"
+                      style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
+                    >
+                      <span className="text-[#60A5FA] mr-1.5 select-none">$</span>
+                      <code>{target.cliCmd}</code>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopyMobilePrompt(target)}
+                      className={`w-full inline-flex items-center justify-center gap-1.5 font-bold text-[0.78rem] px-3.5 py-2 rounded-[5px] transition-colors cursor-pointer ${
+                        isCopied
+                          ? "bg-[#DCFCE7] text-[#15803D]"
+                          : "bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#0B0D12]"
+                      }`}
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#15803D]" />
+                          <span>{t.copied}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>{t.copyPrompt}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

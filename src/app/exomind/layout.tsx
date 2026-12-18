@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
-    "Open-source local second brain for AI agents. ExoMind v0.5.0 runs in plain Markdown and SQLite across daily workflows, personal OS vaults, and software projects with pinned rules, 6 lifecycle hooks, 10-tool native stdio MCP, optional fail-open Jev screening, read-only truth audit, and safe rollback (pip install exomind).",
+    "Open-source local second brain for AI agents. ExoMind v0.6.0 runs in plain Markdown and SQLite across desktop coding agents and native mobile Claude, ChatGPT, and Gemini apps with pinned rules, 6 lifecycle hooks, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), portable export/ingest, read-only truth audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://www.exomind.tr",
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "ExoMind",
     title: "ExoMind — Ajanların için yerel ikinci beyin.",
     description:
-      "ExoMind v0.5.0: düz Markdown ve SQLite içinde çalışan açık kaynaklı yerel ikinci beyin. Sabit kurallar, 6 kanca, 10 araçlı native stdio MCP, opsiyonel fail-open Jev taraması, Vector RAG üzerinde +0.1876 MRR ve 19.8 ms ortalama gecikme.",
+      "ExoMind v0.6.0: düz Markdown ve SQLite içinde çalışan açık kaynaklı yerel ikinci beyin. Sabit kurallar, 6 kanca, 12 araçlı MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobil köprü, Vector RAG üzerinde +0.1876 MRR ve 19.8 ms ortalama gecikme.",
     images: [
       {
         url: "/exomind/media/teaser-poster-tr.jpg?v=7",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ExoMind — Ajanların için yerel ikinci beyin.",
     description:
-      "pip install exomind · ExoMind v0.5.0: düz Markdown + SQLite yerel ikinci beyin, 6 kanca, 10 araçlı stdio MCP ve opsiyonel Jev katmanı.",
+      "pip install exomind · ExoMind v0.6.0: düz Markdown + SQLite yerel ikinci beyin, 6 kanca, 12 araçlı MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1) ve mobil köprü.",
     images: ["/exomind/media/teaser-poster-tr.jpg?v=7"],
   },
 };

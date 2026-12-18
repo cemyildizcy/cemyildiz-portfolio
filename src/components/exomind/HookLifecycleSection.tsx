@@ -23,9 +23,9 @@ const HOOK_COPY = {
       },
       {
         num: "02",
-        title: "10 MCP Aracı & Opsiyonel Jev",
-        cmd: "exomind mcp · recall --jev",
-        desc: "Ajanlar 10 tipli stdio MCP aracıyla doğrudan hibrit sorgu çalıştırır. Varsayılan kapalı Jev katmanı açıldığında sonuçları yeniden sıralar ve prompt injection bayraklı kartları karantinaya alır (M_rule dokunulmaz).",
+        title: "12 MCP Aracı & Uzak Köprü",
+        cmd: "exomind mcp · exomind serve",
+        desc: "Ajanlar 12 tipli MCP aracıyla (exomind_context ve exomind_session_end dahil) yerel stdio veya Remote HTTP / OpenAPI 3.1 / OAuth 2.1 üzerinden çalışır; opsiyonel Jev katmanı gerektiğinde sonuçları yeniden sıralar.",
         files: ["memory.sqlite", "Threads.md"],
       },
       {
@@ -82,9 +82,9 @@ const HOOK_COPY = {
       },
       {
         num: "02",
-        title: "10-Tool MCP & Optional Jev",
-        cmd: "exomind mcp · recall --jev",
-        desc: "Agents invoke 10 typed stdio MCP tools directly. When enabled, the fail-open Jev layer reranks recall output and quarantines prompt-injection flagged cards while leaving M_rule untouched.",
+        title: "12-Tool MCP & Remote Bridge",
+        cmd: "exomind mcp · exomind serve",
+        desc: "Agents invoke 12 typed MCP tools (including exomind_context and exomind_session_end) over local stdio or Remote HTTP / OpenAPI 3.1 / OAuth 2.1; optional fail-open Jev screening is documented in /docs.",
         files: ["memory.sqlite", "Threads.md"],
       },
       {

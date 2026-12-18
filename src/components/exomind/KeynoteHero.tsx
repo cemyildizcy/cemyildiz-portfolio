@@ -11,33 +11,33 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.5.0 · YEREL İKİNCİ BEYİN",
+    eyebrow: "EXOMIND v0.6.0 · YEREL İKİNCİ BEYİN",
     title: "Ajanların için yerel ikinci beyin.",
     subtitle:
-      "Tek bir projede değil, tüm günlük işlerinde ve çalışma alanında düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
+      "Masaüstü kodlama ajanlarından mobil Claude, ChatGPT ve Gemini uygulamalarına kadar düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
     watchFilm: "Tanıtımı İzle",
     copyDone: "Kopyalandı",
     copyCmd: "Kopyala",
     specs: [
       { label: "Çekirdek", value: "<50 MB · Python 3.11+" },
-      { label: "Protokol", value: "Native stdio MCP · 10 araç" },
-      { label: "Güvence", value: "6 kanca · audit · opsiyonel Jev" },
-      { label: "Lisans", value: "MIT · TÜBİTAK 2209-A" },
+      { label: "Protokol", value: "12 araçlı MCP · Mobil Köprü" },
+      { label: "Uzak Erişim", value: "Remote HTTP · OpenAPI 3.1 · OAuth 2.1" },
+      { label: "Doğrulama", value: "156/156 test · MIT · TÜBİTAK 2209-A" },
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.5.0 · LOCAL SECOND BRAIN",
+    eyebrow: "EXOMIND v0.6.0 · LOCAL SECOND BRAIN",
     title: "A local second brain for your AI agents.",
     subtitle:
-      "An open-source second brain in plain Markdown and SQLite—built for daily workflows, personal OS vaults, and software projects alike. Pinned rules stay intact across every session.",
+      "An open-source second brain in plain Markdown and SQLite—bridging desktop coding agents and native mobile Claude, ChatGPT, and Gemini apps. Pinned rules stay intact across every session.",
     watchFilm: "Watch Overview",
     copyDone: "Copied",
     copyCmd: "Copy",
     specs: [
       { label: "Core", value: "<50 MB · Python 3.11+" },
-      { label: "Protocol", value: "Native stdio MCP · 10 tools" },
-      { label: "Safety", value: "6 hooks · audit · optional Jev" },
-      { label: "License", value: "MIT · TÜBİTAK 2209-A" },
+      { label: "Protocol", value: "12-tool MCP · Mobile Bridge" },
+      { label: "Remote", value: "Remote HTTP · OpenAPI 3.1 · OAuth 2.1" },
+      { label: "Verified", value: "156/156 tests · MIT · TÜBİTAK 2209-A" },
     ],
   },
 } as const;

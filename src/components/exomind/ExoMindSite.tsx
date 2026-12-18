@@ -54,7 +54,7 @@ export function ExoMindSite() {
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-1.5 py-0.5 rounded-[4px] border bg-white/[0.04] border-white/[0.12] text-[#A1A7B3] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.5.0
+                v0.6.0
               </span>
             </div>
 
