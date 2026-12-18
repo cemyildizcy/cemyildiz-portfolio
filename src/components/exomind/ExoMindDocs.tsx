@@ -94,7 +94,7 @@ const DOCS_NAV = {
     { id: "mobile", label: "4. Mobil & Remote HTTP", keywords: "mobil mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
     { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
     { id: "workspace", label: "6. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "7. Sürüm v0.6.1, Lisans & Atıf", keywords: "v0.6.1 162 mit bibtex pdf katkı jev" },
+    { id: "release", label: "7. Sürüm v0.6.2, Lisans & Atıf", keywords: "v0.6.2 162 mit bibtex pdf katkı jev" },
   ],
   en: [
     { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv tool init non-interactive mcp hooks" },
@@ -103,7 +103,7 @@ const DOCS_NAV = {
     { id: "mobile", label: "4. Mobile & Remote HTTP", keywords: "mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
     { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
     { id: "workspace", label: "6. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "7. Release v0.6.1, License & Cite", keywords: "v0.6.1 162 mit bibtex pdf contribute jev" },
+    { id: "release", label: "7. Release v0.6.2, License & Cite", keywords: "v0.6.2 162 mit bibtex pdf contribute jev" },
   ],
 } as const;
 
@@ -342,7 +342,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.6.1
+                v0.6.2
               </span>
             </div>
           </div>
@@ -460,7 +460,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr" ? (
                 <>
-                  ExoMind v0.6.1 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
+                  ExoMind v0.6.2 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
                   Yoğun vektör gömme (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -469,7 +469,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                 </>
               ) : (
                 <>
-                  The ExoMind v0.6.1 core install is under 50 MB with zero external database
+                  The ExoMind v0.6.2 core install is under 50 MB with zero external database
                   servers. Dense embedding (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -514,19 +514,19 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.1 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 12 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
-                  : "Paste this prompt into your AI agent to install ExoMind v0.6.1, initialize .exomind/ non-interactively, wire hooks + the 12-tool native MCP server, and verify with exomind doctor and exomind audit:"}
+                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.2 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 12 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
+                  : "Paste this prompt into your AI agent to install ExoMind v0.6.2, initialize .exomind/ non-interactively, wire hooks + the 12-tool native MCP server, and verify with exomind doctor and exomind audit:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `Bu projeye ExoMind v0.6.1 yerel belleğini, kancalarını ve 12 araçlı native MCP sunucusunu kur:
+                    ? `Bu projeye ExoMind v0.6.2 yerel belleğini, kancalarını ve 12 araçlı native MCP sunucusunu kur:
 1. Terminalde \`pip install -U exomind\` çalıştır.
 2. Proje kökünde \`exomind init --non-interactive\` çalıştır ve değişmez kurallarımızı \`Rules.md\` dosyasına sabitle.
 3. \`exomind hooks install --auto --mcp\` ile yerel kancaları ve native stdio MCP sunucusunu (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`) bağla, ardından \`exomind doctor\` ve \`exomind audit\` ile doğrula.`
-                    : `Install and wire ExoMind v0.6.1 local memory, hooks, and the 12-tool native MCP server for this repository:
+                    : `Install and wire ExoMind v0.6.2 local memory, hooks, and the 12-tool native MCP server for this repository:
 1. Run \`pip install -U exomind\` in the terminal.
 2. Run \`exomind init --non-interactive\` in the project root and pin our invariant rules in \`Rules.md\`.
 3. Run \`exomind hooks install --auto --mcp\` to wire local lifecycle hooks and the stdio MCP server (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`), then verify with \`exomind doctor\` and \`exomind audit\`.`
@@ -552,7 +552,7 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Özellik" : "Capability"}</th>
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Kayan Pencere" : "Sliding Window"}</th>
                     <th className="py-3 px-4 font-bold">Vector RAG</th>
-                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.6.1</th>
+                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.6.2</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
@@ -793,24 +793,24 @@ backend = OllamaLlamaCppBackend(model_name="llama3:8b")
             </div>
           </section>
 
-          {/* 4. MOBILE & REMOTE HTTP BRIDGE (v0.6.1) */}
+          {/* 4. MOBILE & REMOTE HTTP BRIDGE (v0.6.2) */}
           <section id="mobile" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
               {lang === "tr"
-                ? "4. Mobil & Remote HTTP Köprüsü (v0.6.1)"
-                : "4. Mobile & Remote HTTP Bridge (v0.6.1)"}
+                ? "4. Mobil & Remote HTTP Köprüsü (v0.6.2)"
+                : "4. Mobile & Remote HTTP Bridge (v0.6.2)"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
-                ? "ExoMind v0.6.1, sıfır yeni çalışma zamanı bağımlılığıyla (saf Python stdlib) aynı yerel Markdown + SQLite belleğini mobil Claude, ChatGPT ve Gemini uygulamalarına bağlar:"
-                : "ExoMind v0.6.1 bridges your local Markdown + SQLite vault to native mobile Claude, ChatGPT, and Gemini apps with zero new runtime dependencies (pure Python stdlib):"}
+                ? "ExoMind v0.6.2, sıfır yeni çalışma zamanı bağımlılığıyla (saf Python stdlib) aynı yerel Markdown + SQLite belleğini mobil Claude, ChatGPT ve Gemini uygulamalarına bağlar:"
+                : "ExoMind v0.6.2 bridges your local Markdown + SQLite vault to native mobile Claude, ChatGPT, and Gemini apps with zero new runtime dependencies (pure Python stdlib):"}
             </p>
             <CodeBlock
               lang={lang}
               label={
                 lang === "tr"
-                  ? "v0.6.1 · mobil köprü (serve / export / ingest / prompt)"
-                  : "v0.6.1 · mobile bridge (serve / export / ingest / prompt)"
+                  ? "v0.6.2 · mobil köprü (serve / export / ingest / prompt)"
+                  : "v0.6.2 · mobile bridge (serve / export / ingest / prompt)"
               }
               code={
                 lang === "tr"
@@ -980,7 +980,7 @@ exomind prompt --agent gemini-mobile --lang en`
                   className="text-[0.72rem] font-bold px-2 py-0.5 rounded-[4px] bg-[#0B0D12] text-[#FFFFFF] tabular-nums"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v0.6.1
+                  v0.6.2
                 </span>
                 <span className="font-semibold text-[#0B0D12]">
                   {lang === "tr"

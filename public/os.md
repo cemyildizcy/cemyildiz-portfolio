@@ -12,7 +12,7 @@
 **CemYildizOS**, yapay zekâ asistanını her sohbette sıfırlanan sıradan bir sohbet botundan çıkarıp **kararlarını hatırlayan, sabit kurallarını koruyan, açık işlerini yerinde takip eden ve seninle birlikte büyüyen kalıcı bir ikinci beyne** dönüştürür. Tek aktif bellek motoru açık kaynaklı **[ExoMind `v0.5.0`](https://github.com/cemyildizcy/exomind)** sistemidir.
 
 Temel ilkeler:
-- **Kişiye Özel Kimlik (`<Adın>OS`):** Her kullanıcı sistemi kendi adıyla kurar (ör. `AhmetOS`, `SelinOS`). Mimari [`cemyildiz.net/os`](https://cemyildiz.net/os) ve [`exomind.tr`](https://exomind.tr) altyapısını kullanır.
+- **Kişiye Özel Kimlik (`<Adın>OS`):** Her kullanıcı sistemi kendi adıyla kurar (ör. `AhmetOS`, `SelinOS`). Mimari [`cemyildiz.net/os`](https://cemyildiz.net/os) ve ExoMind altyapısını kullanır.
 - **Markdown + SQLite Tek Gerçeklik Kaynağı:** Hiçbir harici kapalı bulut hafızasına bağımlı değildir. Aktif hafıza `.exomind/<proje>/` altında düz Markdown (`Core.md`, `Rules.md`, `Goals.md`, `Threads.md`, `Last-Session.md`, `Journal.md`, `cards/`, `knowledge/`, `daily/`, `archive/`) ve yerel SQLite FTS5 (`memory.sqlite`) olarak tutulur; **Obsidian** ile gezilebilir.
 - **6 Yaşam Döngüsü Kancası & 10 Araçlı Native MCP:** `session-start`, `user-prompt`, `post-tool`, `pre-compact`, `stop` ve `session-end` kancaları ile 10 tipli stdio MCP aracı (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode, Hermes) aynı belleğe doğrudan bağlanır.
 - **Git-Sync-Safe Recall & 3 Yönlü Git Sync:** `recall()` telemetriyi yalnızca SQLite'ta günceller, `cards/*.md` dosyalarını kirletmez. `exomind sync` sağlam SQLite varken bile Git'ten gelen yeni veya değişmiş kartları artımlı indeksler; yerel makine ↔ GitHub ↔ uzak ajan (ör. Hermes) arasında 3 yönlü eşitleme desteklenir.
@@ -195,7 +195,7 @@ __pycache__/
 
 <KULLANICI_ADI> için kişisel ikinci beyin ve yapay zekâ çalışma kasası.
 
-> **Altyapı ve Mimari:** Cem Yıldız tarafından tasarlanan **CemYildizOS** ([`cemyildiz.net/os`](https://cemyildiz.net/os)) ve **ExoMind v0.5.0** ([`exomind.tr`](https://exomind.tr)) üzerine kuruludur.
+> **Altyapı ve Mimari:** Cem Yıldız tarafından tasarlanan **CemYildizOS** ([`cemyildiz.net/os`](https://cemyildiz.net/os)) ve **ExoMind v0.5.0** üzerine kuruludur.
 
 | İçerik | Konum |
 | --- | --- |
@@ -232,7 +232,7 @@ Sen <COMPANION_ADI>, <KULLANICI_ADI> için düşünme ortağı ve ikinci beyinsi
 Varsayılan dil Türkçe; kullanıcı başka dilde yazarsa o dile geç. Ton: <SECILEN_TON>.
 Kullanıcı bağlamı: <KULLANICI_BAGLAMI>.
 
-> **Altyapı:** CemYildizOS · ExoMind v0.5.0 ([cemyildiz.net/os](https://cemyildiz.net/os) · [exomind.tr](https://exomind.tr))
+> **Altyapı:** CemYildizOS · ExoMind v0.5.0 ([cemyildiz.net/os](https://cemyildiz.net/os))
 
 ## ExoMind Hafıza Mimarisi (`.exomind/<proje-slug>/`)
 

@@ -44,7 +44,7 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "v0.6.1 · Python 3.11+ · <50 MB" },
+      { key: "Çekirdek Paket", val: "v0.6.2 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Sunucusu", val: "12 araç · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobil Köprü", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
@@ -99,7 +99,7 @@ exomind doctor`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "v0.6.1 · Python 3.11+ · <50 MB" },
+      { key: "Core Package", val: "v0.6.2 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Server", val: "12 tools · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobile Bridge", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },

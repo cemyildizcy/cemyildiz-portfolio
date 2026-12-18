@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Fira_Code, Manrope } from "next/font/google";
 import React from "react";
+import "../../globals.css";
 import "./exomind.css";
 
 const manrope = Manrope({
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind — A Local Second Brain for Your AI Agents",
   },
   description:
-    "Open-source local MCP memory and second brain for AI agents. ExoMind v0.6.1 runs in plain Markdown and SQLite across Claude Code, Codex, Cursor, OpenCode, Hermes, Antigravity, and mobile AI apps with pinned rules, 6 lifecycle hooks, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), exomind import, read-only audit, and safe rollback (pip install exomind).",
+    "Open-source local MCP memory and second brain for AI agents. ExoMind v0.6.2 runs in plain Markdown and SQLite across Claude Code, Codex, Cursor, OpenCode, Hermes, Antigravity, and mobile AI apps with pinned rules, 6 lifecycle hooks, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), exomind import, read-only audit, and safe rollback (pip install exomind).",
   alternates: {
     canonical: "https://www.exomind.tr",
   },
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "ExoMind",
     title: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
     description:
-      "ExoMind v0.6.1: open-source local MCP memory and second brain in plain Markdown + SQLite for Claude Code, Codex, Cursor, and mobile AI apps. Pinned rules, 6 lifecycle hooks, 12-tool MCP, exomind import, +0.1876 MRR over Vector RAG at 19.8 ms latency.",
+      "ExoMind v0.6.2: open-source local MCP memory and second brain in plain Markdown + SQLite for Claude Code, Codex, Cursor, and mobile AI apps. Pinned rules, 6 lifecycle hooks, 12-tool MCP, exomind import, +0.1876 MRR over Vector RAG at 19.8 ms latency.",
     images: [
       {
         url: "/exomind/media/teaser-poster-en.jpg?v=8",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ExoMind — Local MCP Memory & Second Brain for AI Agents",
     description:
-      "pip install exomind · ExoMind v0.6.1: local Markdown + SQLite MCP memory & second brain for AI agents with 6 hooks, 12-tool MCP (stdio + Remote HTTP / OAuth 2.1), and exomind import.",
+      "pip install exomind · ExoMind v0.6.2: local Markdown + SQLite MCP memory & second brain for AI agents with 6 hooks, 12-tool MCP (stdio + Remote HTTP / OAuth 2.1), and exomind import.",
     images: ["/exomind/media/teaser-poster-en.jpg?v=8"],
   },
 };
@@ -65,7 +66,7 @@ const EXOMIND_JSON_LD = {
       applicationSubCategory: "AI Agent Memory & MCP Server",
       operatingSystem: "Windows, macOS, Linux",
       softwareRequirements: "Python 3.11+",
-      softwareVersion: "0.6.1",
+      softwareVersion: "0.6.2",
       license: "https://opensource.org/licenses/MIT",
       url: "https://www.exomind.tr",
       downloadUrl: "https://pypi.org/project/exomind/",
@@ -94,20 +95,23 @@ export default function ExoMindLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={`${manrope.variable} ${firaCode.variable} exomind-root`}
-      style={{
-        fontFamily: "var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif",
-        backgroundColor: "#0B0D12",
-        color: "#F9FAFB",
-      }}
-    >
-      {children}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(EXOMIND_JSON_LD) }}
-      />
-      <Analytics />
-    </div>
+    <html lang="en" className={`${manrope.variable} ${firaCode.variable}`}>
+      <body
+        className="exomind-root"
+        style={{
+          fontFamily: "var(--font-exomind-sans), ui-sans-serif, system-ui, sans-serif",
+          backgroundColor: "#0B0D12",
+          color: "#F9FAFB",
+          margin: 0,
+        }}
+      >
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(EXOMIND_JSON_LD) }}
+        />
+        <Analytics />
+      </body>
+    </html>
   );
 }

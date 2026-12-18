@@ -169,25 +169,15 @@ export function proxy(request: NextRequest) {
     return buildExoMind404Response();
   }
 
-  if (hostname === "exomind.cemyildiz.net") {
-    return NextResponse.redirect(
-      new URL(`https://www.exomind.tr${pathname}${search}`),
-      308
-    );
-  }
-
   if (PORTFOLIO_HOSTS.has(hostname)) {
-    if (pathname === "/exomind" || pathname === "/exomind/") {
-      return NextResponse.redirect(
-        new URL(`https://www.exomind.tr/${search}`),
-        308
-      );
-    }
-    if (pathname === "/exomind/docs" || pathname === "/exomind/docs/") {
-      return NextResponse.redirect(
-        new URL(`https://www.exomind.tr/docs${search}`),
-        308
-      );
+    if (pathname === "/exomind" || pathname.startsWith("/exomind/")) {
+      return new NextResponse("Not Found", {
+        status: 404,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+        },
+      });
     }
   }
 
