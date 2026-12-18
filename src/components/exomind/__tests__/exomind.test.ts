@@ -194,7 +194,7 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   });
 });
 
-describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => {
+describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => {
   const repoRoot = path.resolve(__dirname, "../../../..");
   const sourceFiles = [
     "src/app/(exomind)/exomind/layout.tsx",
@@ -282,13 +282,13 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     ]);
   });
 
-  it("reflects approved v0.6.2 hero positioning, 6 lifecycle hooks, 12-tool MCP, exomind import, mobile bridge, audit, rollback, and non-interactive init parity", () => {
+  it("reflects approved v0.6.3 hero positioning, 6 lifecycle hooks, 12-tool MCP, exomind import, mobile bridge, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
     expect(hero.content).toContain("Ajanların için yerel ikinci beyin.");
     expect(hero.content).toContain("A local second brain for your AI agents.");
     expect(hero.content).not.toContain("Kodlama ajanları için yerel bellek.");
     expect(hero.content).not.toContain("Local-first memory for coding agents.");
-    expect(hero.content).toContain("v0.6.2");
+    expect(hero.content).toContain("v0.6.3");
     expect(hero.content).not.toContain("v0.6.1");
     expect(hero.content).not.toContain("v0.5.0");
     expect(hero.content).not.toContain("v0.4.0");
@@ -296,7 +296,7 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(hero.content).not.toContain("opsiyonel Jev");
     expect(hero.content).toContain("OpenAPI 3.1");
     expect(hero.content).toContain("OAuth 2.1");
-    expect(hero.content).toContain("162/162");
+    expect(hero.content).toContain("176/176");
 
     const layout = sourceFiles.find((f) => f.rel.endsWith("layout.tsx"))!;
     expect(layout.content).toContain("A Local Second Brain for Your AI Agents");
@@ -304,14 +304,14 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(layout.content).toContain('<html lang="en"');
     expect(layout.content).not.toContain("cemyildiz.net");
     expect(layout.content).not.toContain("cemyildiz-theme");
-    expect(layout.content).toContain("v0.6.2");
+    expect(layout.content).toContain("v0.6.3");
     expect(layout.content).not.toContain("v0.6.1");
     expect(layout.content).toContain("SoftwareApplication");
     expect(layout.content).toContain("teaser-poster-en.jpg?v=8");
     expect(layout.content).not.toContain("v0.5.0");
 
     const film = sourceFiles.find((f) => f.rel.endsWith("KeynoteFilmSection.tsx"))!;
-    expect(film.content).toContain("v0.6.2");
+    expect(film.content).toContain("v0.6.3");
     expect(film.content).not.toContain("v0.6.1");
     expect(film.content).toContain("exomind import");
     expect(film.content).toContain("exomind-teaser-en.mp4?v=8");
@@ -320,7 +320,7 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(film.content).not.toContain("exomind audit && exomind doctor");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
-    expect(docs.content).toContain("v0.6.2");
+    expect(docs.content).toContain("v0.6.3");
     expect(docs.content).not.toContain("v0.6.1");
     expect(docs.content).not.toContain("v0.5.0");
     expect(docs.content).not.toContain("v0.4.0");
@@ -337,7 +337,16 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).toContain("exomind_context");
     expect(docs.content).toContain("exomind_session_end");
     expect(docs.content).toContain("exomind hooks install --auto --mcp");
-    expect(docs.content).toContain("exomind init --non-interactive");
+    expect(docs.content).toContain('init_exomind_workspace("./my-project", profile)');
+    expect(docs.content).toContain("decision.ranked_breakdowns");
+    expect(docs.content).toContain("decision.vault_hits");
+    expect(docs.content).toContain("load_active_workspace");
+    expect(docs.content).not.toContain("pipeline.query");
+    expect(docs.content).not.toContain("card.score");
+    expect(docs.content).not.toContain("card.content");
+    expect(docs.content).toContain("# 6. Açık iş başlıklarını yönet");
+    expect(docs.content).toContain("# 6. Manage threads");
+    expect(docs.content).toContain("exomind init --non-interactive --import-existing");
     expect(docs.content).toContain("exomind update");
     expect(docs.content).toContain("exomind rollback");
     expect(docs.content).toContain("exomind audit");
@@ -348,7 +357,7 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).toContain("exomind_audit");
     expect(docs.content).toContain("Memory hygiene");
     expect(docs.content).toContain("User Data Sanctuary");
-    expect(docs.content).toContain("162/162");
+    expect(docs.content).toContain("176/176");
     expect(docs.content).not.toContain("144/144");
     expect(docs.content).toContain("--jev");
     expect(docs.content).toContain("user-prompt");
@@ -363,7 +372,7 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("5-step");
 
     const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
-    expect(site.content).toContain("v0.6.2");
+    expect(site.content).toContain("v0.6.3");
     expect(site.content).toContain('useState<Lang>("en")');
     expect(site.content).not.toContain("v0.6.1");
     expect(site.content).not.toContain("v0.5.0");
@@ -371,13 +380,17 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(site.content).toContain("lang={lang}");
 
     const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
-    expect(agents.content).toContain("v0.6.2");
+    expect(agents.content).toContain("v0.6.3");
     expect(agents.content).not.toContain("v0.6.1");
     expect(agents.content).not.toContain("v0.5.0");
     expect(agents.content).not.toContain("v0.4.0");
     expect(agents.content).toContain('useState<AgentKey>("claude")');
     expect(agents.content).toContain("Windsurf");
-    expect(agents.content).toContain("exomind init --non-interactive");
+    expect(agents.content).toContain(".agents/skills/exomind/SKILL.md");
+    expect(agents.content).not.toContain(".agents/rules/exomind.md");
+    expect(agents.content).toContain(".cursor/rules/exomind.mdc + .cursor/mcp.json + .mcp.json");
+    expect(agents.content).toContain("Codex sandbox");
+    expect(agents.content).toContain("exomind init --non-interactive --import-existing");
     expect(agents.content).toContain(".codex/config.toml");
     expect(agents.content).toContain("exomind serve");
     expect(agents.content).toContain("exomind export");
@@ -387,7 +400,7 @@ describe("ExoMind v0.6.2 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).toContain("exomind_session_end");
 
     const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
-    expect(docsPage.content).toContain("v0.6.2");
+    expect(docsPage.content).toContain("v0.6.3");
     expect(docsPage.content).not.toContain("v0.6.1");
     expect(docsPage.content).toContain("SoftwareApplication");
     expect(docsPage.content).toContain("teaser-poster-en.jpg?v=8");

@@ -44,12 +44,12 @@ const FILM_COPY = {
     copied: "Kopyalandı",
     specHeading: "Çalışma Ortamı Özellikleri",
     specs: [
-      { key: "Çekirdek Paket", val: "v0.6.2 · Python 3.11+ · <50 MB" },
+      { key: "Çekirdek Paket", val: "v0.6.3 · Python 3.11+ · <50 MB" },
       { key: "Depolama", val: "Düz Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Sunucusu", val: "12 araç · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobil Köprü", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
       { key: "Yaşam Döngüsü", val: "6 kanca · audit · doctor --fix · rollback" },
-      { key: "Doğrulama", val: "162/162 test · exomind[dense] · --obsidian" },
+      { key: "Doğrulama", val: "176/176 test · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Çekirdek paketi kur (<50 MB)
 ${installCmd}
@@ -99,12 +99,12 @@ exomind doctor`,
     copied: "Copied",
     specHeading: "Runtime Specification",
     specs: [
-      { key: "Core Package", val: "v0.6.2 · Python 3.11+ · <50 MB" },
+      { key: "Core Package", val: "v0.6.3 · Python 3.11+ · <50 MB" },
       { key: "Storage", val: "Plain Markdown + SQLite FTS5 (WAL)" },
       { key: "MCP Server", val: "12 tools · stdio + Remote HTTP / OAuth 2.1" },
       { key: "Mobile Bridge", val: "serve · export · ingest · prompt (OpenAPI 3.1)" },
       { key: "Lifecycle & Audit", val: "6 hooks · audit · doctor --fix · rollback" },
-      { key: "Verified", val: "162/162 tests · exomind[dense] · --obsidian" },
+      { key: "Verified", val: "176/176 tests · exomind[dense] · --obsidian" },
     ],
     walkthrough: (installCmd: string) => `# 1. Install lean core package (<50 MB)
 ${installCmd}
