@@ -360,7 +360,7 @@ export function packTokenBudget(
 
 /**
  * 100% verified benchmark summaries from
- * C:\Users\Cem\Projects\cogmem-mcdm\results\tables\statistical_summary.json
+ * results/tables/statistical_summary.json
  */
 export interface MetricCI {
   mean: number;

@@ -85,7 +85,8 @@ describe("ExoMind strict token budget & pinned rule packing", () => {
 
 describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   const summaryPath = path.resolve(
-    "C:/Users/Cem/Projects/cogmem-mcdm/results/tables/statistical_summary.json"
+    process.env.EXOMIND_SUMMARY_PATH ??
+      path.resolve(__dirname, "../../../../../exomind/results/tables/statistical_summary.json")
   );
 
   it("matches frozen parameters and verified hold-out numbers from statistical_summary.json", () => {
