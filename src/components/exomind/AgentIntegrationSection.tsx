@@ -67,27 +67,33 @@ function buildDesktopAgentPrompt(
   agentLabel: string,
   hookCmd: string,
   extraInstallTr = "",
-  extraInstallEn = ""
+  extraInstallEn = "",
+  extraWireTr = "",
+  extraWireEn = ""
 ): { tr: string; en: string } {
   return {
-    tr: `${agentLabel} için ExoMind v0.6.3 yerel ikinci beynini kur ve bağla:
-1. \`uv tool install exomind\` (veya \`pip install -U exomind\`) ile çekirdek paketi kur.${extraInstallTr}
-2. **Kurulum sihirbazını çalıştır — varsayılanlarla sessizce ATLAMA!** Önce kullanıcıya sohbet içinde adım adım sor:
-   - Dil (\`tr\`/\`en\`), adın ve kısa bağlamın.
-   - **Kurulum klasörü:** Mevcut klasörde mi kurulsun, yoksa yeni bir kişisel ikinci beyin klasörü mü açılsın? Yeni klasör istenirse kullanıcının adına göre \`<AdSoyad>OS\` formatında öner (örn. \`CemYildizOS\` gibi, Türkçe karakterler ASCII + PascalCase + \`OS\`), tam yolu onaylat ve klasörü oluştur.
-   - Ajan adı/rolü/tonu, proje adı, ana hedefler, başlangıç değişmez kuralları (\`omega=5.0\`) ve isteğe bağlı Obsidian Vault modu.
-   Kullanıcı yanıtladıktan sonra gerçek değerlerle başlat: \`exomind init --dir "<hedef_klasor>" --lang tr --user "<ad>" --context "<baglam>" --agent "<ajan>" --role "<rol>" --tone "<ton>" --project "<proje>" --goal "<hedefler>" --rules "<kurallar>" --import-existing --non-interactive\` (Obsidian istendiyse \`--obsidian\` ekle).
-3. \`${hookCmd} --dir "<hedef_klasor>"\` ile yerel kancaları ve MCP bağlantısını kur; \`exomind doctor --dir "<hedef_klasor>"\` ve \`exomind audit --dir "<hedef_klasor>"\` ile doğrula.
-4. Kurulum sonunda kullanıcıya net ilk açılış özetini ver: ${agentLabel} içinde bundan sonra **hangi ana klasörü açacağını** (\`<hedef_klasor>\`), bellek dosyalarının **nerede tutulduğunu** (\`<hedef_klasor>/.exomind/<proje>/\`) ve Obsidian açıldıysa hangi klasörü vault olarak açacağını göster.`,
-    en: `Set up and wire ExoMind v0.6.3 local second brain for ${agentLabel}:
-1. Install the core package with \`uv tool install exomind\` (or \`pip install -U exomind\`).${extraInstallEn}
-2. **Run the setup wizard — do NOT silently skip it with defaults!** Ask the user step-by-step in chat first:
-   - Language (\`en\`/\`tr\`), your name, and short context.
-   - **Workspace folder:** Initialize in the current folder, or create a dedicated personal second-brain folder? If creating a new folder, suggest \`<NameSurname>OS\` in ASCII PascalCase based on the user's name (e.g. \`CemYildizOS\`, \`AliceSmithOS\`), confirm the full path, and create it.
-   - Agent name/role/tone, project name, primary goals, initial invariant rules (\`omega=5.0\`), and optional Obsidian Vault mode.
-   Once answered, initialize with their real values: \`exomind init --dir "<target_folder>" --lang en --user "<name>" --context "<context>" --agent "<agent>" --role "<role>" --tone "<tone>" --project "<project>" --goal "<goals>" --rules "<rules>" --import-existing --non-interactive\` (add \`--obsidian\` if requested).
-3. Run \`${hookCmd} --dir "<target_folder>"\` to wire local hooks and MCP, then verify with \`exomind doctor --dir "<target_folder>"\` and \`exomind audit --dir "<target_folder>"\`.
-4. Finish with a clear first-launch summary: tell the user **which folder to open** in ${agentLabel} from now on (\`<target_folder>\`), **where ExoMind stores memory files** (\`<target_folder>/.exomind/<project>/\`), and which folder to open in Obsidian if enabled.`,
+    tr: `${agentLabel} için ExoMind v0.6.3 yerel ikinci beynini temiz ve düzenli şekilde kur:
+1. **ExoMind'ı global olarak kur:** \`uv tool install exomind\` (veya \`pip install -U exomind\`) çalıştır. Geçici sohbet klasörüne \`.venv\` açıp hapsetme.${extraInstallTr}
+2. **Kurulum sihirbazını sohbet içinde çalıştır — varsayılanlarla ASLA atlama!**
+   Geçici/tarihli sohbet klasöründe (\`Documents/Codex/2026-...\` veya \`work/exomind-sihirbaz...\` gibi) ASLA \`.exomind/\` oluşturma. Önce kullanıcıya adım adım sor ve **her adımda kısa, pratik önerilerde bulun**:
+   - Dil (\`tr\`/\`en\`), adın ve kısa bağlamın (örneklerle yardımcı ol).
+   - Ajan adı (örn. \`Oryen\` / \`Nova\` / \`Atlas\`), rolü, tonu; bağlamına göre 2-3 hedef önerisi, 2-3 başlangıç değişmez kuralı (\`omega=5.0\`) ve isteğe bağlı Obsidian Vault modu.
+3. **Ana klasörü Dokümanlar (Documents) altında belirle ve tek temiz kurulumu yap:**
+   Kullanıcının adına göre \`~/Documents/<AdSoyad>OS\` (Türkçe karakterler ASCII + PascalCase + \`OS\`, örn. \`~/Documents/CemYildizOS\` veya \`~/Documents/OnurOS\`) yolunu öner ve onaylat. Klasörü oluşturup gerçek yanıtlarla tek seferde başlat:
+   \`exomind init --dir "<ana_klasor>" --lang tr --user "<ad>" --context "<baglam>" --agent "<ajan>" --role "<rol>" --tone "<ton>" --project "<klasor_adi>" --goal "<hedefler>" --rules "<kurallar>" --import-existing --non-interactive\` (Obsidian seçildiyse \`--obsidian\` ekle).
+4. **Ajan bağlantısını \`<ana_klasor>\` içinde kur ve doğrula:** \`${hookCmd} --dir "<ana_klasor>"\` çalıştır${extraWireTr}; ardından \`exomind doctor --dir "<ana_klasor>"\` ve \`exomind audit --dir "<ana_klasor>"\` ile doğrula.
+5. **Net ilk açılış yönergesiyle bitir:** Kullanıcıya \`<ana_klasor>\` tam yolunu ve \`<ana_klasor>/.exomind/<proje>/\` bellek konumunu göster. **Bu kurulum sohbetini kapatıp ${agentLabel} içinde \`<ana_klasor>\` klasörünü açarak YENİ BİR SOHBET başlatmasını söyle** — tüm ExoMind hafızası bundan sonra düzenli şekilde yalnızca bu klasörde birikecek.`,
+    en: `Set up ExoMind v0.6.3 local second brain for ${agentLabel}:
+1. **Install ExoMind globally:** Run \`uv tool install exomind\` (or \`pip install -U exomind\`). Do not trap it inside a temporary chat \`.venv\`.${extraInstallEn}
+2. **Run the setup wizard in chat — NEVER silently skip it with defaults!**
+   NEVER create \`.exomind/\` inside a disposable/dated chat folder (like \`Documents/Codex/2026-...\` or \`work/exomind-wizard...\`). Ask the user step-by-step and **offer helpful suggestions at each step**:
+   - Language (\`en\`/\`tr\`), your name, and short context (with examples).
+   - Agent name (e.g. \`Oryen\` / \`Nova\` / \`Atlas\`), role, tone; 2-3 tailored goal suggestions, 2-3 starter invariant rules (\`omega=5.0\`), and optional Obsidian Vault mode.
+3. **Set the main folder inside Documents and initialize once:**
+   Propose \`~/Documents/<NameSurname>OS\` in ASCII PascalCase based on the user's name (e.g. \`~/Documents/CemYildizOS\`, \`~/Documents/AliceSmithOS\`) and confirm the path. Create it and initialize once with their real answers:
+   \`exomind init --dir "<main_folder>" --lang en --user "<name>" --context "<context>" --agent "<agent>" --role "<role>" --tone "<tone>" --project "<folder_name>" --goal "<goals>" --rules "<rules>" --import-existing --non-interactive\` (add \`--obsidian\` if requested).
+4. **Wire ${agentLabel} inside \`<main_folder>\` and verify:** Run \`${hookCmd} --dir "<main_folder>"\`${extraWireEn}, then verify with \`exomind doctor --dir "<main_folder>"\` and \`exomind audit --dir "<main_folder>"\`.
+5. **Finish with a clear first-launch instruction:** Show the exact \`<main_folder>\` path and \`<main_folder>/.exomind/<project>/\` memory location. **Tell the user to close this setup chat, open \`<main_folder>\` in ${agentLabel}, and start a NEW CHAT there** — all ExoMind memory stays organized in that single folder.`,
   };
 }
 
@@ -185,7 +191,9 @@ args = ["-m", "exomind", "mcp"]
       "Codex",
       "exomind hooks install --agent codex --mcp",
       " (Codex sandbox ağ erişimini kısıtlıyorsa bu komutu kullanıcıya terminalde bir kez çalıştırt.)",
-      " (If Codex sandbox restricts network access, ask the user to run this once in their terminal.)"
+      " (If Codex sandbox restricts network access, ask the user to run this once in their terminal.)",
+      ' ve `~/.codex/config.toml` içinde `<ana_klasor>` yolunu `trust_level = "trusted"` olarak işaretle (böylece 12 MCP aracı otomatik yüklenir)',
+      ' and mark `<main_folder>` as `trust_level = "trusted"` in `~/.codex/config.toml` (so all 12 MCP tools auto-load)'
     ),
   },
   {
