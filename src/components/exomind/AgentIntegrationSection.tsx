@@ -63,6 +63,34 @@ function AgentGlyph({ agentKey, active }: { agentKey: AgentKey; active: boolean 
   return null;
 }
 
+function buildDesktopAgentPrompt(
+  agentLabel: string,
+  hookCmd: string,
+  extraInstallTr = "",
+  extraInstallEn = ""
+): { tr: string; en: string } {
+  return {
+    tr: `${agentLabel} için ExoMind v0.6.3 yerel ikinci beynini kur ve bağla:
+1. \`uv tool install exomind\` (veya \`pip install -U exomind\`) ile çekirdek paketi kur.${extraInstallTr}
+2. **Kurulum sihirbazını çalıştır — varsayılanlarla sessizce ATLAMA!** Önce kullanıcıya sohbet içinde adım adım sor:
+   - Dil (\`tr\`/\`en\`), adın ve kısa bağlamın.
+   - **Kurulum klasörü:** Mevcut klasörde mi kurulsun, yoksa yeni bir kişisel ikinci beyin klasörü mü açılsın? Yeni klasör istenirse kullanıcının adına göre \`<AdSoyad>OS\` formatında öner (örn. \`CemYildizOS\` gibi, Türkçe karakterler ASCII + PascalCase + \`OS\`), tam yolu onaylat ve klasörü oluştur.
+   - Ajan adı/rolü/tonu, proje adı, ana hedefler, başlangıç değişmez kuralları (\`omega=5.0\`) ve isteğe bağlı Obsidian Vault modu.
+   Kullanıcı yanıtladıktan sonra gerçek değerlerle başlat: \`exomind init --dir "<hedef_klasor>" --lang tr --user "<ad>" --context "<baglam>" --agent "<ajan>" --role "<rol>" --tone "<ton>" --project "<proje>" --goal "<hedefler>" --rules "<kurallar>" --import-existing --non-interactive\` (Obsidian istendiyse \`--obsidian\` ekle).
+3. \`${hookCmd} --dir "<hedef_klasor>"\` ile yerel kancaları ve MCP bağlantısını kur; \`exomind doctor --dir "<hedef_klasor>"\` ve \`exomind audit --dir "<hedef_klasor>"\` ile doğrula.
+4. Kurulum sonunda kullanıcıya net ilk açılış özetini ver: ${agentLabel} içinde bundan sonra **hangi ana klasörü açacağını** (\`<hedef_klasor>\`), bellek dosyalarının **nerede tutulduğunu** (\`<hedef_klasor>/.exomind/<proje>/\`) ve Obsidian açıldıysa hangi klasörü vault olarak açacağını göster.`,
+    en: `Set up and wire ExoMind v0.6.3 local second brain for ${agentLabel}:
+1. Install the core package with \`uv tool install exomind\` (or \`pip install -U exomind\`).${extraInstallEn}
+2. **Run the setup wizard — do NOT silently skip it with defaults!** Ask the user step-by-step in chat first:
+   - Language (\`en\`/\`tr\`), your name, and short context.
+   - **Workspace folder:** Initialize in the current folder, or create a dedicated personal second-brain folder? If creating a new folder, suggest \`<NameSurname>OS\` in ASCII PascalCase based on the user's name (e.g. \`CemYildizOS\`, \`AliceSmithOS\`), confirm the full path, and create it.
+   - Agent name/role/tone, project name, primary goals, initial invariant rules (\`omega=5.0\`), and optional Obsidian Vault mode.
+   Once answered, initialize with their real values: \`exomind init --dir "<target_folder>" --lang en --user "<name>" --context "<context>" --agent "<agent>" --role "<role>" --tone "<tone>" --project "<project>" --goal "<goals>" --rules "<rules>" --import-existing --non-interactive\` (add \`--obsidian\` if requested).
+3. Run \`${hookCmd} --dir "<target_folder>"\` to wire local hooks and MCP, then verify with \`exomind doctor --dir "<target_folder>"\` and \`exomind audit --dir "<target_folder>"\`.
+4. Finish with a clear first-launch summary: tell the user **which folder to open** in ${agentLabel} from now on (\`<target_folder>\`), **where ExoMind stores memory files** (\`<target_folder>/.exomind/<project>/\`), and which folder to open in Obsidian if enabled.`,
+  };
+}
+
 const AGENTS: AgentSpec[] = [
   {
     key: "antigravity",
@@ -81,16 +109,10 @@ $ exomind hooks install --agent antigravity --mcp
 [OK] Registered exomind stdio MCP server
 [OK] Shared second brain synced across all local agents`,
     },
-    prompt: {
-      tr: `Antigravity çalışma alanıma ExoMind v0.6.3 yerel ikinci beynini bağla:
-1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive --import-existing\` ile \`.exomind/<alan>/\` dizinini oluştur.
-2. \`exomind hooks install --agent antigravity --mcp\` çalıştırarak çalışma alanı kuralını ve 12 araçlı native MCP sunucusunu ekle.
-3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Attach ExoMind v0.6.3 local second brain to my Antigravity workspace:
-1. Run \`pip install -U exomind\` and initialize \`.exomind/<workspace>/\` with \`exomind init --non-interactive --import-existing\`.
-2. Run \`exomind hooks install --agent antigravity --mcp\` to wire workspace rules and the 12-tool native MCP server.
-3. Verify the installation with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "Antigravity",
+      "exomind hooks install --agent antigravity --mcp"
+    ),
   },
   {
     key: "claude",
@@ -124,16 +146,10 @@ $ exomind hooks install --agent antigravity --mcp
 // .claude/settings.json -> 6 events (SessionStart, UserPromptSubmit,
 // PostToolUse, PreCompact, Stop, SessionEnd) · reads stdin JSON`,
     },
-    prompt: {
-      tr: `Bu projeye ExoMind v0.6.3 yerel belleğini, 12 araçlı native MCP sunucusunu ve otomatik oturum kancalarını kur:
-1. Terminalde \`pip install -U exomind\` çalıştır (<50 MB çekirdek paket).
-2. Proje kökünde \`exomind init --non-interactive --import-existing\` çalıştır (non-TTY ortamda otomatik geçer; isteğe bağlı Obsidian Graph View için \`--obsidian\` eklenebilir).
-3. \`exomind hooks install --agent claude --mcp\` ile \`.claude/settings.json\`, \`.mcp.json\` ve \`CLAUDE.md\` dosyalarını bağla; \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Install ExoMind v0.6.3 local memory, 12-tool native MCP server, and lifecycle hooks for this repository:
-1. Run \`pip install -U exomind\` in the terminal (<50 MB core package).
-2. Run \`exomind init --non-interactive --import-existing\` in the project root (auto non-TTY fallback; pass \`--obsidian\` only for optional Graph View).
-3. Run \`exomind hooks install --agent claude --mcp\` to wire \`.claude/settings.json\`, \`.mcp.json\`, and \`CLAUDE.md\`, then verify with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "Claude Code",
+      "exomind hooks install --agent claude --mcp"
+    ),
   },
   {
     key: "codex",
@@ -165,16 +181,12 @@ args = ["-m", "exomind", "mcp"]
 4. Verify: exomind doctor · exomind audit
 <!-- exomind:hooks:end -->`,
     },
-    prompt: {
-      tr: `Bu projede ExoMind v0.6.3 yerel belleğini Codex için kur ve bağla:
-1. \`pip install -U exomind\` ile çekirdek paketi kur (Codex sandbox ağ erişimini kısıtlıyorsa pip komutunu terminalde bir kez çalıştırın).
-2. \`exomind init --non-interactive --import-existing\` ile \`.exomind/<proje>/\` alanını (Core.md, Rules.md, Last-Session.md, Threads.md) hazırla.
-3. \`exomind hooks install --agent codex --mcp\` çalıştırarak \`AGENTS.md\`, \`.codex/config.toml\` ve \`.mcp.json\` bağlantısını yaz; \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Set up ExoMind v0.6.3 local project memory for Codex:
-1. Install the core package with \`pip install -U exomind\` (run pip once in your terminal if Codex sandbox restricts network).
-2. Run \`exomind init --non-interactive --import-existing\` to scaffold \`.exomind/<project>/\` (Core.md, Rules.md, Last-Session.md, Threads.md).
-3. Run \`exomind hooks install --agent codex --mcp\` to wire \`AGENTS.md\`, \`.codex/config.toml\`, and \`.mcp.json\`, then verify with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "Codex",
+      "exomind hooks install --agent codex --mcp",
+      " (Codex sandbox ağ erişimini kısıtlıyorsa bu komutu kullanıcıya terminalde bir kez çalıştırt.)",
+      " (If Codex sandbox restricts network access, ask the user to run this once in their terminal.)"
+    ),
   },
   {
     key: "cursor",
@@ -209,16 +221,10 @@ args = ["-m", "exomind", "mcp"]
 // exomind_forget, exomind_status, exomind_doctor, exomind_threads,
 // exomind_thread_close, exomind_audit, exomind_context, exomind_session_end`,
     },
-    prompt: {
-      tr: `Cursor çalışma alanıma ExoMind v0.6.3 yerel belleğini ve 12 MCP aracını bağla:
-1. \`pip install -U exomind\` kur ve proje kökünde \`exomind init --non-interactive --import-existing\` çalıştır.
-2. \`exomind hooks install --agent cursor --mcp\` ile \`.cursor/mcp.json\` ve \`.cursor/rules/exomind.mdc\` dosyalarını oluştur.
-3. \`exomind doctor\` ve \`exomind audit\` ile canlı MCP bağlantısını ve çalışma alanını doğrula.`,
-      en: `Wire ExoMind v0.6.3 local memory and 12 MCP tools into my Cursor workspace:
-1. Run \`pip install -U exomind\` and initialize \`.exomind/\` with \`exomind init --non-interactive --import-existing\`.
-2. Run \`exomind hooks install --agent cursor --mcp\` to generate \`.cursor/mcp.json\` and \`.cursor/rules/exomind.mdc\`.
-3. Verify live MCP connectivity and workspace truth with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "Cursor",
+      "exomind hooks install --agent cursor --mcp"
+    ),
   },
   {
     key: "opencode",
@@ -250,16 +256,10 @@ export const ExoMindPlugin = async ({ $ }) => ({
   },
 });`,
     },
-    prompt: {
-      tr: `OpenCode çalışma alanıma ExoMind v0.6.3 yerel belleğini bağla:
-1. \`pip install -U exomind\` kur ve \`exomind init --non-interactive --import-existing\` ile \`.exomind/<proje>/\` alanını oluştur.
-2. \`exomind hooks install --agent opencode --mcp\` çalıştırarak \`.opencode/plugins/exomind.js\` eklentisini ve MCP tanımını kur.
-3. Kurulumu \`exomind doctor\` ve \`exomind audit\` ile doğrula.`,
-      en: `Wire ExoMind v0.6.3 local memory into my OpenCode workspace:
-1. Run \`pip install -U exomind\` and initialize \`.exomind/<project>/\` with \`exomind init --non-interactive --import-existing\`.
-2. Run \`exomind hooks install --agent opencode --mcp\` to install \`.opencode/plugins/exomind.js\` and MCP config.
-3. Verify the setup with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "OpenCode",
+      "exomind hooks install --agent opencode --mcp"
+    ),
   },
   {
     key: "hermes",
@@ -287,16 +287,10 @@ hooks:
   session_end:    { command: "python -m exomind hook session-end" }
 # Resolves active venv executable on Windows & POSIX`,
     },
-    prompt: {
-      tr: `Hermes ortamıma ExoMind v0.6.3 yerel belleğini bağla:
-1. \`pip install -U exomind\` kur ve proje klasöründe \`exomind init --non-interactive --import-existing\` çalıştır.
-2. \`exomind hooks install --agent hermes\` ile \`.hermes/exomind-hooks.yaml\` kancalarını oluştur.
-3. \`exomind doctor\` ve \`exomind audit\` ile çalışma alanını doğrula.`,
-      en: `Connect ExoMind v0.6.3 local memory to my Hermes workspace:
-1. Run \`pip install -U exomind\` and initialize \`.exomind/\` with \`exomind init --non-interactive --import-existing\`.
-2. Run \`exomind hooks install --agent hermes\` to generate \`.hermes/exomind-hooks.yaml\`.
-3. Verify the workspace with \`exomind doctor\` and \`exomind audit\`.`,
-    },
+    prompt: buildDesktopAgentPrompt(
+      "Hermes",
+      "exomind hooks install --agent hermes"
+    ),
   },
 ];
 

@@ -173,7 +173,7 @@ export function ExoMindDocs() {
 
   const walkthroughCode =
     lang === "tr"
-      ? `# 1. 6 adımlık sihirbazla .exomind/<proje>/ alanını oluştur (non-TTY ortamda --non-interactive)
+      ? `# 1. 7 adımlık kurulum sihirbazıyla mevcut klasörde veya yeni <AdSoyad>OS klasöründe başlat
 exomind init
 
 # 2. Mevcut CLAUDE.md / .cursorrules kurallarını otomatik içe aktar (varsa)
@@ -195,7 +195,7 @@ exomind threads
 exomind audit
 exomind doctor --fix
 exomind update --check`
-      : `# 1. Initialize .exomind/<project>/ (auto non-interactive fallback on non-TTY)
+      : `# 1. Run the 7-step setup wizard (current folder or new <NameSurname>OS personal folder)
 exomind init
 
 # 2. Auto-import existing CLAUDE.md / .cursorrules rules (if present)
@@ -534,22 +534,32 @@ backend = OllamaLlamaCppBackend(
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.3 paketini kursun, .exomind/ alanını non-interactive başlatsın, kancalar + 12 araçlı native MCP sunucusunu bağlasın ve exomind doctor + exomind audit ile doğrulasın:"
-                  : "Paste this prompt into your AI agent to install ExoMind v0.6.3, initialize .exomind/ non-interactively, wire hooks + the 12-tool native MCP server, and verify with exomind doctor and exomind audit:"}
+                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.3 paketini kursun, 7 adımlık kurulum sihirbazını sohbet içinde çalıştırsın (mevcut klasör veya yeni <AdSoyad>OS klasörü seçimiyle), kancalar + 12 araçlı native MCP sunucusunu bağlasın ve hangi klasörü açacağını net şekilde göstersin:"
+                  : "Paste this prompt into your AI agent to install ExoMind v0.6.3, walk you through the 7-step setup wizard (current folder or new <NameSurname>OS folder), wire hooks + the 12-tool native MCP server, and clearly show which folder to open:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `Bu projeye ExoMind v0.6.3 yerel belleğini, kancalarını ve 12 araçlı native MCP sunucusunu kur:
-1. Terminalde \`pip install -U exomind\` çalıştır.
-2. Proje kökünde \`exomind init --non-interactive --import-existing\` çalıştır ve değişmez kurallarımızı \`Rules.md\` dosyasına sabitle.
-3. \`exomind hooks install --auto --mcp\` ile yerel kancaları ve native stdio MCP sunucusunu (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`) bağla, ardından \`exomind doctor\` ve \`exomind audit\` ile doğrula.`
-                    : `Install and wire ExoMind v0.6.3 local memory, hooks, and the 12-tool native MCP server for this repository:
-1. Run \`pip install -U exomind\` in the terminal.
-2. Run \`exomind init --non-interactive --import-existing\` in the project root and pin our invariant rules in \`Rules.md\`.
-3. Run \`exomind hooks install --auto --mcp\` to wire local lifecycle hooks and the stdio MCP server (\`.mcp.json\`, \`.codex/config.toml\`, \`.cursor/mcp.json\`), then verify with \`exomind doctor\` and \`exomind audit\`.`
+                    ? `ExoMind v0.6.3 yerel ikinci beynini, kancalarını ve 12 araçlı native MCP sunucusunu benim için kur:
+1. Terminalde \`uv tool install exomind\` (veya \`pip install -U exomind\`) çalıştır.
+2. **Kurulum sihirbazını çalıştır — varsayılanlarla sessizce ATLAMA!** Önce bana sohbet içinde adım adım sor:
+   - Dil (\`tr\`/\`en\`), adım ve kısa bağlamım.
+   - **Kurulum klasörü:** Mevcut klasörde mi kurulsun, yoksa yeni bir kişisel ikinci beyin klasörü mü açılsın? Yeni klasör istersem adıma göre \`<AdSoyad>OS\` formatında öner (örn. \`CemYildizOS\`, Türkçe karakterler ASCII + PascalCase + \`OS\`), yolu onaylatıp oluştur.
+   - Ajan adı/rolü/tonu, proje adı, ana hedefler, başlangıç değişmez kuralları (\`omega=5.0\`) ve isteğe bağlı Obsidian Vault modu.
+   Yanıtlarımı aldıktan sonra gerçek bilgilerle başlat: \`exomind init --dir "<hedef_klasor>" --lang tr --user "<ad>" --context "<baglam>" --agent "<ajan>" --role "<rol>" --tone "<ton>" --project "<proje>" --goal "<hedefler>" --rules "<kurallar>" --import-existing --non-interactive\` (Obsidian istersem \`--obsidian\` ekle).
+3. \`exomind hooks install --auto --mcp --dir "<hedef_klasor>"\` ile yerel kancaları ve native stdio MCP sunucusunu bağla, ardından \`exomind doctor --dir "<hedef_klasor>"\` ve \`exomind audit --dir "<hedef_klasor>"\` ile doğrula.
+4. Sonunda bana net ilk açılış özetini ver: ajanında bundan sonra **hangi klasörü açacağımı** (\`<hedef_klasor>\`), bellek dosyalarının **nerede tutulduğunu** (\`<hedef_klasor>/.exomind/<proje>/\`) ve Obsidian açıldıysa hangi klasörü vault olarak açacağımı göster.`
+                    : `Install and wire ExoMind v0.6.3 local second brain, hooks, and the 12-tool native MCP server for me:
+1. Run \`uv tool install exomind\` (or \`pip install -U exomind\`) in the terminal.
+2. **Run the setup wizard — do NOT silently skip it with defaults!** Ask me step-by-step in chat first:
+   - Language (\`en\`/\`tr\`), my name, and short context.
+   - **Workspace folder:** Initialize in the current folder, or create a dedicated personal second-brain folder? If creating a new folder, suggest \`<NameSurname>OS\` in ASCII PascalCase based on my name (e.g. \`CemYildizOS\`, \`AliceSmithOS\`), confirm the path, and create it.
+   - Agent name/role/tone, project name, primary goals, initial invariant rules (\`omega=5.0\`), and optional Obsidian Vault mode.
+   Once I answer, initialize with my real values: \`exomind init --dir "<target_folder>" --lang en --user "<name>" --context "<context>" --agent "<agent>" --role "<role>" --tone "<tone>" --project "<project>" --goal "<goals>" --rules "<rules>" --import-existing --non-interactive\` (add \`--obsidian\` if requested).
+3. Run \`exomind hooks install --auto --mcp --dir "<target_folder>"\` to wire local lifecycle hooks and the stdio MCP server, then verify with \`exomind doctor --dir "<target_folder>"\` and \`exomind audit --dir "<target_folder>"\`.
+4. Finish with a clear first-launch summary: tell me **which folder to open** in my agent from now on (\`<target_folder>\`), **where ExoMind stores my memory files** (\`<target_folder>/.exomind/<project>/\`), and which folder to open in Obsidian if enabled.`
                 }
               />
             </div>
@@ -680,10 +690,10 @@ backend = OllamaLlamaCppBackend(
               <div className="divide-y divide-[#E5E7EB] text-[0.82rem]">
                 {[
                   [
-                    "exomind init [--non-interactive] [--import-existing] [--obsidian] [--force]",
+                    "exomind init [--dir PATH] [--non-interactive] [--import-existing] [--obsidian] [--force]",
                     lang === "tr"
-                      ? "6 adımlık sihirbazla .exomind/<proje>/ dizinini ve version.json dosyasını kurar; non-TTY ortamlarda otomatik non-interactive çalışır."
-                      : "Runs the 6-step setup wizard to scaffold .exomind/<project>/ and version.json; automatically falls back to non-interactive mode on non-TTY.",
+                      ? "7 adımlık kurulum sihirbazıyla mevcut klasörde veya yeni <AdSoyad>OS klasöründe .exomind/<proje>/ dizinini kurar ve açılacak klasör + ilk açılış yönergesini gösterir."
+                      : "Runs the 7-step setup wizard (current folder or new <NameSurname>OS folder) to scaffold .exomind/<project>/ and prints the folder to open plus first-launch instructions.",
                   ],
                   [
                     "exomind import [PATH] [--dry-run] [--json]",

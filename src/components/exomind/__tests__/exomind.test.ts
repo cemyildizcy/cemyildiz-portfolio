@@ -346,7 +346,9 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("card.content");
     expect(docs.content).toContain("# 6. Açık iş başlıklarını yönet");
     expect(docs.content).toContain("# 6. Manage threads");
-    expect(docs.content).toContain("exomind init --non-interactive --import-existing");
+    expect(docs.content).toContain("Kurulum sihirbazını çalıştır");
+    expect(docs.content).toContain("<AdSoyad>OS");
+    expect(docs.content).toContain("--import-existing --non-interactive");
     expect(docs.content).toContain("exomind update");
     expect(docs.content).toContain("exomind rollback");
     expect(docs.content).toContain("exomind audit");
@@ -390,7 +392,9 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).not.toContain(".agents/rules/exomind.md");
     expect(agents.content).toContain(".cursor/rules/exomind.mdc + .cursor/mcp.json + .mcp.json");
     expect(agents.content).toContain("Codex sandbox");
-    expect(agents.content).toContain("exomind init --non-interactive --import-existing");
+    expect(agents.content).toContain("Kurulum sihirbazını çalıştır");
+    expect(agents.content).toContain("<AdSoyad>OS");
+    expect(agents.content).toContain("--import-existing --non-interactive");
     expect(agents.content).toContain(".codex/config.toml");
     expect(agents.content).toContain("exomind serve");
     expect(agents.content).toContain("exomind export");
