@@ -534,36 +534,20 @@ backend = OllamaLlamaCppBackend(
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki promptu ajanına yapıştır; ExoMind v0.6.3 paketini global kursun, kurulum sihirbazını sohbet içinde önerilerle çalıştırsın, Dokümanlar altında ~/Documents/<AdSoyad>OS ana klasörünü oluşturup bağlasın ve yeni sohbeti o klasörde açmanı göstersin:"
-                  : "Paste this prompt into your AI agent to install ExoMind v0.6.3 globally, walk you through the setup wizard with helpful suggestions, create and wire ~/Documents/<NameSurname>OS, and guide you to open a new chat in that folder:"}
+                  ? "Aşağıdaki 3 satırlık promptu ajanına yapıştır; ajan https://www.exomind.tr/kurulum.md protokolünü okuyup ExoMind v0.6.3'ü global kursun, sihirbazı sohbet içinde önerilerle tamamlasın ve ~/Documents/<AdSoyad>OS ana klasörünü hazır etsin:"
+                  : "Paste this 3-line prompt into your AI agent; it reads https://www.exomind.tr/setup.md, installs ExoMind v0.6.3 globally, walks you through the setup wizard with suggestions, and prepares ~/Documents/<NameSurname>OS:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `ExoMind v0.6.3 yerel ikinci beynini benim için temiz ve düzenli şekilde kur:
-1. **ExoMind'ı global olarak kur:** \`uv tool install exomind\` (veya \`pip install -U exomind\`) çalıştır. Geçici sohbet klasörüne \`.venv\` açıp hapsetme.
-2. **Kurulum sihirbazını sohbet içinde çalıştır — varsayılanlarla ASLA atlama!**
-   Geçici/tarihli sohbet klasöründe (\`Documents/Codex/2026-...\` veya \`work/exomind-sihirbaz...\` gibi) ASLA \`.exomind/\` oluşturma. Önce bana adım adım sor ve **her adımda kısa önerilerde bulun**:
-   - Dil (\`tr\`/\`en\`), adım ve kısa bağlamım (örneklerle yardımcı ol).
-   - Ajan adı (örn. \`Oryen\` / \`Nova\` / \`Atlas\`), rolü, tonu; bağlamıma göre 2-3 hedef önerisi, 2-3 başlangıç değişmez kuralı (\`omega=5.0\`) ve isteğe bağlı Obsidian Vault modu.
-3. **Ana klasörü Dokümanlar (Documents) altında belirle ve tek temiz kurulumu yap:**
-   Adıma göre \`~/Documents/<AdSoyad>OS\` (Türkçe karakterler ASCII + PascalCase + \`OS\`, örn. \`~/Documents/CemYildizOS\` veya \`~/Documents/OnurOS\`) yolunu öner ve onaylat. Klasörü oluşturup gerçek yanıtlarımla başlat:
-   \`exomind init --dir "<ana_klasor>" --lang tr --user "<ad>" --context "<baglam>" --agent "<ajan>" --role "<rol>" --tone "<ton>" --project "<klasor_adi>" --goal "<hedefler>" --rules "<kurallar>" --import-existing --non-interactive\` (Obsidian istersem \`--obsidian\` ekle).
-4. \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` çalıştır (Codex kullanıyorsam \`~/.codex/config.toml\` içinde \`<ana_klasor>\` yolunu \`trust_level = "trusted"\` olarak işaretle), ardından \`exomind doctor --dir "<ana_klasor>"\` ve \`exomind audit --dir "<ana_klasor>"\` ile doğrula.
-5. Sonunda \`<ana_klasor>\` tam yolunu ve \`<ana_klasor>/.exomind/<proje>/\` bellek konumunu göster; **bu kurulum sohbetini kapatıp ajanında \`<ana_klasor>\` klasörünü açarak YENİ BİR SOHBET başlatmamı söyle** (tüm ExoMind hafızası düzenli şekilde burada birikecek).`
-                    : `Install and wire ExoMind v0.6.3 local second brain for me:
-1. **Install ExoMind globally:** Run \`uv tool install exomind\` (or \`pip install -U exomind\`). Do not trap it inside a temporary chat \`.venv\`.
-2. **Run the setup wizard in chat — NEVER silently skip it with defaults!**
-   NEVER create \`.exomind/\` inside a disposable/dated chat folder (like \`Documents/Codex/2026-...\` or \`work/exomind-wizard...\`). Ask me step-by-step and **offer helpful suggestions at each step**:
-   - Language (\`en\`/\`tr\`), my name, and short context (with examples).
-   - Agent name (e.g. \`Oryen\` / \`Nova\` / \`Atlas\`), role, tone; 2-3 tailored goal suggestions, 2-3 starter invariant rules (\`omega=5.0\`), and optional Obsidian Vault mode.
-3. **Set the main folder inside Documents and initialize once:**
-   Propose \`~/Documents/<NameSurname>OS\` in ASCII PascalCase based on my name (e.g. \`~/Documents/CemYildizOS\`, \`~/Documents/AliceSmithOS\`) and confirm the path. Create it and initialize once with my real answers:
-   \`exomind init --dir "<main_folder>" --lang en --user "<name>" --context "<context>" --agent "<agent>" --role "<role>" --tone "<tone>" --project "<folder_name>" --goal "<goals>" --rules "<rules>" --import-existing --non-interactive\` (add \`--obsidian\` if requested).
-4. Run \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (if using Codex, also mark \`<main_folder>\` as \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), then verify with \`exomind doctor --dir "<main_folder>"\` and \`exomind audit --dir "<main_folder>"\`.
-5. Finish by showing the exact \`<main_folder>\` path and \`<main_folder>/.exomind/<project>/\` memory location, and **tell me to close this setup chat, open \`<main_folder>\` in my agent, and start a NEW CHAT there** so all ExoMind memory stays organized in one place.`
+                    ? `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula.
+- Ağ erişimin kapalıysa önce kullanıcıya terminalde \`curl -fsSL https://www.exomind.tr/kurulum.md\` veya \`uv tool install exomind\` çalıştırt.
+- Kurulum sihirbazını sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
+                    : `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely.
+- If network access is restricted, ask the user to run \`curl -fsSL https://www.exomind.tr/setup.md\` or \`uv tool install exomind\` in their terminal first.
+- Run the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
                 }
               />
             </div>

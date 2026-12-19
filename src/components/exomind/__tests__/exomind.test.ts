@@ -346,10 +346,10 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("card.content");
     expect(docs.content).toContain("# 6. Açık iş başlıklarını yönet");
     expect(docs.content).toContain("# 6. Manage threads");
-    expect(docs.content).toContain("Kurulum sihirbazını sohbet içinde çalıştır");
+    expect(docs.content).toContain("https://www.exomind.tr/kurulum.md");
+    expect(docs.content).toContain("https://www.exomind.tr/setup.md");
     expect(docs.content).toContain("~/Documents/<AdSoyad>OS");
     expect(docs.content).toContain("YENİ BİR SOHBET");
-    expect(docs.content).toContain("--import-existing --non-interactive");
     expect(docs.content).toContain("exomind update");
     expect(docs.content).toContain("exomind rollback");
     expect(docs.content).toContain("exomind audit");
@@ -394,10 +394,10 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).toContain(".cursor/rules/exomind.mdc + .cursor/mcp.json + .mcp.json");
     expect(agents.content).toContain("Codex sandbox");
     expect(agents.content).toContain('trust_level = "trusted"');
-    expect(agents.content).toContain("Kurulum sihirbazını sohbet içinde çalıştır");
+    expect(agents.content).toContain("https://www.exomind.tr/kurulum.md");
+    expect(agents.content).toContain("https://www.exomind.tr/setup.md");
     expect(agents.content).toContain("~/Documents/<AdSoyad>OS");
     expect(agents.content).toContain("YENİ BİR SOHBET");
-    expect(agents.content).toContain("--import-existing --non-interactive");
     expect(agents.content).toContain(".codex/config.toml");
     expect(agents.content).toContain("exomind serve");
     expect(agents.content).toContain("exomind export");
@@ -405,6 +405,18 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).toContain("exomind prompt --agent");
     expect(agents.content).toContain("exomind_context");
     expect(agents.content).toContain("exomind_session_end");
+
+    const kurulumMd = fs.readFileSync(path.join(repoRoot, "public/exomind/kurulum.md"), "utf-8");
+    expect(kurulumMd).toContain("~/Documents/<AdSoyad>OS");
+    expect(kurulumMd).toContain('trust_level = "trusted"');
+    expect(kurulumMd).toContain("--import-existing");
+    expect(kurulumMd).toContain("YENİ BİR SOHBET");
+
+    const setupMd = fs.readFileSync(path.join(repoRoot, "public/exomind/setup.md"), "utf-8");
+    expect(setupMd).toContain("~/Documents/<NameSurname>OS");
+    expect(setupMd).toContain('trust_level = "trusted"');
+    expect(setupMd).toContain("--import-existing");
+    expect(setupMd).toContain("NEW CHAT");
 
     const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
     expect(docsPage.content).toContain("v0.6.3");
@@ -473,10 +485,21 @@ describe("exomind.tr 100% host isolation (proxy, robots.txt, sitemap.xml)", () =
         "/exomind/media/exomind-teaser-en.mp4",
         "/exomind/logos/claude.svg",
         "/exomind/logo.svg",
+        "/exomind/kurulum.md",
+        "/exomind/setup.md",
       ]) {
         const passRes = proxy(makeRequest(host, passPath));
         expect(passRes.headers.get("x-middleware-next")).toBe("1");
       }
+
+      const kurulumRes = proxy(makeRequest(host, "/kurulum.md"));
+      expect(kurulumRes.headers.get("x-middleware-rewrite")).toBe(
+        `https://${host}/exomind/kurulum.md`
+      );
+      const setupRes = proxy(makeRequest(host, "/setup.md"));
+      expect(setupRes.headers.get("x-middleware-rewrite")).toBe(
+        `https://${host}/exomind/setup.md`
+      );
     }
   });
 

@@ -14,6 +14,8 @@ const EXOMIND_STATIC_PREFIXES = [
 const EXOMIND_STATIC_EXACT = new Set([
   "/exomind/logo.svg",
   "/exomind/ExoMind_TUBITAK_2209A_Paper.pdf",
+  "/exomind/kurulum.md",
+  "/exomind/setup.md",
   "/robots.txt",
   "/sitemap.xml",
 ]);
@@ -150,6 +152,12 @@ export function proxy(request: NextRequest) {
       return NextResponse.rewrite(
         new URL("/exomind/ExoMind_TUBITAK_2209A_Paper.pdf", request.url)
       );
+    }
+    if (pathname === "/kurulum.md") {
+      return NextResponse.rewrite(new URL("/exomind/kurulum.md", request.url));
+    }
+    if (pathname === "/setup.md") {
+      return NextResponse.rewrite(new URL("/exomind/setup.md", request.url));
     }
     if (EXOMIND_ICON_PATHS.has(pathname)) {
       return NextResponse.rewrite(new URL("/exomind/logo.svg", request.url));
