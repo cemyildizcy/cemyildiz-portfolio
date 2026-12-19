@@ -534,8 +534,8 @@ backend = OllamaLlamaCppBackend(
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki 3 satırlık promptu ajanına yapıştır; ajan https://www.exomind.tr/kurulum.md protokolünü okuyup ExoMind v0.6.3'ü global kursun, sihirbazı sohbet içinde önerilerle tamamlasın ve ~/Documents/<AdSoyad>OS ana klasörünü hazır etsin:"
-                  : "Paste this 3-line prompt into your AI agent; it reads https://www.exomind.tr/setup.md, installs ExoMind v0.6.3 globally, walks you through the setup wizard with suggestions, and prepares ~/Documents/<NameSurname>OS:"}
+                  ? "Aşağıdaki 2 satırlık promptu ajanına yapıştır; ajan https://www.exomind.tr/kurulum.md protokolünü okuyup ExoMind v0.6.3'ü doğrudan kendisi kursun, sihirbazı sohbet içinde önerilerle tamamlasın ve ~/Documents/<AdSoyad>OS ana klasörünü hazır etsin:"
+                  : "Paste this 2-line prompt into your AI agent; it reads https://www.exomind.tr/setup.md, installs ExoMind v0.6.3 directly itself, walks you through the setup wizard with suggestions, and prepares ~/Documents/<NameSurname>OS:"}
               </p>
               <CodeBlock
                 lang={lang}
@@ -543,11 +543,9 @@ backend = OllamaLlamaCppBackend(
                 code={
                   lang === "tr"
                     ? `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula.
-- Ağ erişimin kapalıysa önce kullanıcıya terminalde \`curl -fsSL https://www.exomind.tr/kurulum.md\` veya \`uv tool install exomind\` çalıştırt.
-- Kurulum sihirbazını sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
+Tüm komutları doğrudan sen çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
                     : `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely.
-- If network access is restricted, ask the user to run \`curl -fsSL https://www.exomind.tr/setup.md\` or \`uv tool install exomind\` in their terminal first.
-- Run the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
+Run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
                 }
               />
             </div>

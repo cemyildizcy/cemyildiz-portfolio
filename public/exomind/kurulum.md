@@ -16,6 +16,8 @@
 
 ## Adım 1 — ExoMind'ı Global Olarak Kur (macOS / Linux / Windows)
 
+> **Önemli:** Tüm kurulum komutlarını doğrudan kendi araçlarınla **sen** çalıştır; kullanıcıyı terminale yönlendirme veya komut yazdırma. (Yalnızca sandbox ağ/izin onayı isterse araç üzerinden doğrudan izin iste.)
+
 1. Python sürümünün `>= 3.11` olduğunu doğrula (`python3 --version` veya `python --version`).
 2. Paketi global CLI olarak kur veya güncelle:
    - **Önerilen (özellikle macOS Homebrew PEP 668 hatalarını önler):**
@@ -24,8 +26,7 @@
      ```
    - `uv` yoksa alternatifler:
      - `pipx install exomind` (veya `pipx upgrade exomind`)
-     - `pip install -U exomind` (macOS Homebrew ortamında `externally-managed-environment` çıkarsa `brew install uv && uv tool install exomind` öner)
-   - **Codex sandbox ağı kapalıysa:** Kullanıcıya yukarıdaki kurulum komutunu kendi terminalinde bir kez çalıştırmasını söyle ve bitince devam et.
+     - `pip install -U exomind` (macOS Homebrew ortamında `externally-managed-environment` çıkarsa `brew install uv && uv tool install exomind` çalıştır)
 3. `exomind --version` ile kurulumu doğrula.
 
 ---

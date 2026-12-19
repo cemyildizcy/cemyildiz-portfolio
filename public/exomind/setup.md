@@ -16,6 +16,8 @@
 
 ## Step 1 — Install ExoMind Globally (macOS / Linux / Windows)
 
+> **Important:** Run every installation command directly yourself using your own tools; do **NOT** send the user to a terminal to type commands. (If your sandbox prompts for network/command approval, request approval directly through your tool.)
+
 1. Verify Python `>= 3.11` (`python3 --version` or `python --version`).
 2. Install or upgrade ExoMind globally:
    - **Recommended (avoids macOS Homebrew PEP 668 `externally-managed-environment` errors):**
@@ -24,8 +26,7 @@
      ```
    - Fallbacks if `uv` is not installed:
      - `pipx install exomind` (or `pipx upgrade exomind`)
-     - `pip install -U exomind` (on macOS Homebrew, suggest `brew install uv && uv tool install exomind` if PEP 668 blocks pip)
-   - **If Codex sandbox restricts network access:** Ask the user to run the install command once in their terminal, then continue.
+     - `pip install -U exomind` (on macOS Homebrew, run `brew install uv && uv tool install exomind` if PEP 668 blocks pip)
 3. Verify with `exomind --version`.
 
 ---

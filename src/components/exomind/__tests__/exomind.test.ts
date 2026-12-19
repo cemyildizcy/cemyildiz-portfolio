@@ -392,7 +392,7 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(agents.content).toContain(".agents/skills/exomind/SKILL.md");
     expect(agents.content).not.toContain(".agents/rules/exomind.md");
     expect(agents.content).toContain(".cursor/rules/exomind.mdc + .cursor/mcp.json + .mcp.json");
-    expect(agents.content).toContain("Codex sandbox");
+    expect(agents.content).toContain("kullanıcıyı terminale yönlendirme");
     expect(agents.content).toContain('trust_level = "trusted"');
     expect(agents.content).toContain("https://www.exomind.tr/kurulum.md");
     expect(agents.content).toContain("https://www.exomind.tr/setup.md");

@@ -66,18 +66,14 @@ function AgentGlyph({ agentKey, active }: { agentKey: AgentKey; active: boolean 
 function buildDesktopAgentPrompt(
   agentLabel: string,
   hookCmd: string,
-  extraInstallTr = "",
-  extraInstallEn = "",
   extraWireTr = "",
   extraWireEn = ""
 ): { tr: string; en: string } {
   return {
     tr: `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula (hedef ajan: ${agentLabel}).
-- Ağ erişimin kapalıysa önce kullanıcıya terminalde \`curl -fsSL https://www.exomind.tr/kurulum.md\` veya \`uv tool install exomind\` çalıştırt.${extraInstallTr}
-- Kurulum sihirbazını sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`${hookCmd} --dir "<ana_klasor>"\` ile bağla${extraWireTr} ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`,
+Tüm komutları doğrudan sen çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`${hookCmd} --dir "<ana_klasor>"\` ile bağla${extraWireTr} ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`,
     en: `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely (target agent: ${agentLabel}).
-- If network access is restricted, ask the user to run \`curl -fsSL https://www.exomind.tr/setup.md\` or \`uv tool install exomind\` in their terminal first.${extraInstallEn}
-- Run the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`${hookCmd} --dir "<main_folder>"\`${extraWireEn}, and tell the user to open a NEW CHAT in that folder.`,
+Run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`${hookCmd} --dir "<main_folder>"\`${extraWireEn}, and tell the user to open a NEW CHAT in that folder.`,
   };
 }
 
@@ -174,8 +170,6 @@ args = ["-m", "exomind", "mcp"]
     prompt: buildDesktopAgentPrompt(
       "Codex",
       "exomind hooks install --agent codex --mcp",
-      " (Codex sandbox ağ erişimini kısıtlıyorsa bu komutu kullanıcıya terminalde bir kez çalıştırt.)",
-      " (If Codex sandbox restricts network access, ask the user to run this once in their terminal.)",
       ' ve `~/.codex/config.toml` içinde `<ana_klasor>` yolunu `trust_level = "trusted"` olarak işaretle (böylece 12 MCP aracı otomatik yüklenir)',
       ' and mark `<main_folder>` as `trust_level = "trusted"` in `~/.codex/config.toml` (so all 12 MCP tools auto-load)'
     ),
