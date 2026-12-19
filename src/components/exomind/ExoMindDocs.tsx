@@ -543,9 +543,9 @@ backend = OllamaLlamaCppBackend(
                 code={
                   lang === "tr"
                     ? `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula.
-Tüm komutları doğrudan sen çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
+Eksik olan ne varsa (\`uv\`, Python 3.12, \`exomind\` dahil) tüm komutları doğrudan sen kur ve çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
                     : `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely.
-Run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
+Install anything missing (\`uv\`, Python 3.12, \`exomind\`) and run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
                 }
               />
             </div>

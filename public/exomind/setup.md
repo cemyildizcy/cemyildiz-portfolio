@@ -14,19 +14,26 @@
 
 ---
 
-## Step 1 — Install ExoMind Globally (macOS / Linux / Windows)
+## Step 1 — Auto-Install Anything Missing (`uv`, Python 3.12, ExoMind) Yourself
 
-> **Important:** Run every installation command directly yourself using your own tools; do **NOT** send the user to a terminal to type commands. (If your sandbox prompts for network/command approval, request approval directly through your tool.)
+> **Important:** Install anything missing (`uv`, Python 3.11+, `exomind`, etc.) **directly yourself** using your own tools; do **NOT** send the user to a terminal or ask them to install prerequisites manually. (If your sandbox prompts for approval, request it directly through your tool.)
 
-1. Verify Python `>= 3.11` (`python3 --version` or `python --version`).
-2. Install or upgrade ExoMind globally:
-   - **Recommended (avoids macOS Homebrew PEP 668 `externally-managed-environment` errors):**
+1. If `uv` is not installed, install it automatically:
+   - **macOS / Linux:**
      ```bash
-     uv tool install --upgrade exomind
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+     export PATH="$HOME/.local/bin:$PATH"
      ```
-   - Fallbacks if `uv` is not installed:
-     - `pipx install exomind` (or `pipx upgrade exomind`)
-     - `pip install -U exomind` (on macOS Homebrew, run `brew install uv && uv tool install exomind` if PEP 668 blocks pip)
+   - **Windows (PowerShell):**
+     ```powershell
+     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+     ```
+2. **Install Python 3.12 + ExoMind globally in one command** (`uv` automatically downloads standalone Python 3.12 if Python 3.11+ is missing — no Homebrew, no `sudo`, no PEP 668 errors):
+   ```bash
+   uv tool install --python 3.12 --upgrade exomind
+   uv tool update-shell
+   ```
+   *(Only if `uv` cannot be installed, fall back to `pipx install exomind` or `pip install -U exomind`.)*
 3. Verify with `exomind --version`.
 
 ---

@@ -14,19 +14,26 @@
 
 ---
 
-## Adım 1 — ExoMind'ı Global Olarak Kur (macOS / Linux / Windows)
+## Adım 1 — Eksik Olan Her Şeyi (`uv`, Python 3.12, ExoMind) Doğrudan Sen Kur
 
-> **Önemli:** Tüm kurulum komutlarını doğrudan kendi araçlarınla **sen** çalıştır; kullanıcıyı terminale yönlendirme veya komut yazdırma. (Yalnızca sandbox ağ/izin onayı isterse araç üzerinden doğrudan izin iste.)
+> **Önemli:** Eksik olan ne varsa (`uv`, Python 3.11+, `exomind` vb.) **sen** doğrudan kendi araçlarınla kur ve çalıştır; kullanıcıyı terminale yönlendirme veya elle komut yazdırma. (Yalnızca araç/sandbox onay isterse doğrudan onay penceresi aç.)
 
-1. Python sürümünün `>= 3.11` olduğunu doğrula (`python3 --version` veya `python --version`).
-2. Paketi global CLI olarak kur veya güncelle:
-   - **Önerilen (özellikle macOS Homebrew PEP 668 hatalarını önler):**
+1. `uv` kurulu değilse otomatik kur:
+   - **macOS / Linux:**
      ```bash
-     uv tool install --upgrade exomind
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+     export PATH="$HOME/.local/bin:$PATH"
      ```
-   - `uv` yoksa alternatifler:
-     - `pipx install exomind` (veya `pipx upgrade exomind`)
-     - `pip install -U exomind` (macOS Homebrew ortamında `externally-managed-environment` çıkarsa `brew install uv && uv tool install exomind` çalıştır)
+   - **Windows (PowerShell):**
+     ```powershell
+     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+     ```
+2. **Python 3.12 + ExoMind'ı tek komutla global kur** (`uv`, sistemde Python 3.11+ yoksa bile bağımsız Python 3.12'yi otomatik indirir; Homebrew, `sudo` veya PEP 668 sorunu çıkarmaz):
+   ```bash
+   uv tool install --python 3.12 --upgrade exomind
+   uv tool update-shell
+   ```
+   *(Sadece `uv` kurulamazsa yedek olarak `pipx install exomind` veya `pip install -U exomind` kullan.)*
 3. `exomind --version` ile kurulumu doğrula.
 
 ---
