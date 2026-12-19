@@ -1,4 +1,4 @@
-# ExoMind v0.6.3 — Ajan Kurulum Protokolü (TR)
+# ExoMind v0.6.4 — Ajan Kurulum Protokolü (TR)
 
 > Bu dosya **Codex, Claude Code, Antigravity, Cursor, OpenCode ve Hermes** için tek yetkili kurulum rehberidir.
 > Ajan: Bu protokolü baştan sona sırayla uygula. Kurulum sihirbazını varsayılanlarla **ASLA** atlama ve geçici sohbet klasörlerine **ASLA** `.exomind/` kurma.

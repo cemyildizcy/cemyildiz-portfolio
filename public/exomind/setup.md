@@ -1,4 +1,4 @@
-# ExoMind v0.6.3 — Agent Setup Protocol (EN)
+# ExoMind v0.6.4 — Agent Setup Protocol (EN)
 
 > This document is the single authoritative setup guide for **Codex, Claude Code, Antigravity, Cursor, OpenCode, and Hermes**.
 > Agent: Follow every step in order. **NEVER** skip the setup wizard with default values and **NEVER** initialize `.exomind/` inside a disposable chat folder.
