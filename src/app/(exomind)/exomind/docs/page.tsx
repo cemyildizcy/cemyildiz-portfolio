@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: "ExoMind Docs — CLI, MCP Server & Python SDK Reference",
   },
   description:
-    "ExoMind v0.6.3 local MCP memory and second brain documentation: setup, exomind import (CLAUDE.md / .cursorrules), CLI reference, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), 6 lifecycle hooks, read-only truth audit, safe rollback, and Python SDK.",
+    "ExoMind v0.6.5 local MCP memory and second brain documentation: setup, exomind import (CLAUDE.md / .cursorrules), CLI reference, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), 6 lifecycle hooks, read-only truth audit, safe rollback, and Python SDK.",
   alternates: {
     canonical: "https://www.exomind.tr/docs",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "ExoMind",
     title: "ExoMind — Local MCP Memory & Second Brain for AI Agents (Docs)",
     description:
-      "ExoMind v0.6.3 documentation: CLI reference, exomind import, 12-tool MCP server (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, read-only audit, safe rollback, and Python SDK.",
+      "ExoMind v0.6.5 documentation: CLI reference, exomind import, 12-tool MCP server (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, read-only audit, safe rollback, and Python SDK.",
     images: [
       {
         url: "/exomind/media/teaser-poster-en.jpg?v=8",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ExoMind — Local MCP Memory & Second Brain for AI Agents (Docs)",
     description:
-      "ExoMind v0.6.3 CLI, exomind import, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, audit, rollback, and Python SDK.",
+      "ExoMind v0.6.5 CLI, exomind import, 12-tool MCP (stdio + Remote HTTP / OpenAPI 3.1 / OAuth 2.1), mobile bridge, 6 lifecycle hooks, audit, rollback, and Python SDK.",
     images: ["/exomind/media/teaser-poster-en.jpg?v=8"],
   },
 };
@@ -46,7 +46,7 @@ const EXOMIND_DOCS_JSON_LD = {
       applicationSubCategory: "AI Agent Memory & MCP Server",
       operatingSystem: "Windows, macOS, Linux",
       softwareRequirements: "Python 3.11+",
-      softwareVersion: "0.6.3",
+      softwareVersion: "0.6.5",
       license: "https://opensource.org/licenses/MIT",
       url: "https://www.exomind.tr/docs",
       downloadUrl: "https://pypi.org/project/exomind/",

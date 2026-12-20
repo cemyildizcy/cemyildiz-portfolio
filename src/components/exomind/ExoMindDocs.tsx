@@ -94,7 +94,7 @@ const DOCS_NAV = {
     { id: "mobile", label: "4. Mobil & Remote HTTP", keywords: "mobil mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
     { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
     { id: "workspace", label: "6. Çalışma Alanı & Notlar", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "7. Sürüm v0.6.3, Lisans & Atıf", keywords: "v0.6.3 176 mit bibtex pdf katkı jev" },
+    { id: "release", label: "7. Sürüm v0.6.5, Lisans & Atıf", keywords: "v0.6.5 176 mit bibtex pdf katkı jev" },
   ],
   en: [
     { id: "quickstart", label: "1. Local Quickstart", keywords: "install quickstart pip uv tool init non-interactive mcp hooks" },
@@ -103,7 +103,7 @@ const DOCS_NAV = {
     { id: "mobile", label: "4. Mobile & Remote HTTP", keywords: "mobile gemini chatgpt claude serve export ingest prompt oauth 2.1 openapi 3.1 cloudflare tailscale" },
     { id: "python", label: "5. Python SDK", keywords: "pipeline memorycard memorytier ollama huggingface" },
     { id: "workspace", label: "6. Workspace Layout & Notes", keywords: "exomind rules core goals sqlite version backups hygiene obsidian windows utf-8 git sync" },
-    { id: "release", label: "7. Release v0.6.3, License & Cite", keywords: "v0.6.3 176 mit bibtex pdf contribute jev" },
+    { id: "release", label: "7. Release v0.6.5, License & Cite", keywords: "v0.6.5 176 mit bibtex pdf contribute jev" },
   ],
 } as const;
 
@@ -362,7 +362,7 @@ backend = OllamaLlamaCppBackend(
                 className="hidden sm:inline-block text-[0.68rem] font-semibold px-2 py-0.5 rounded-[4px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] tabular-nums"
                 style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
               >
-                v0.6.3
+                v0.6.5
               </span>
             </div>
           </div>
@@ -480,7 +480,7 @@ backend = OllamaLlamaCppBackend(
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr" ? (
                 <>
-                  ExoMind v0.6.3 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
+                  ExoMind v0.6.5 çekirdek paketi 50 MB altındadır ve harici veritabanı gerektirmez.
                   Yoğun vektör gömme (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -489,7 +489,7 @@ backend = OllamaLlamaCppBackend(
                 </>
               ) : (
                 <>
-                  The ExoMind v0.6.3 core install is under 50 MB with zero external database
+                  The ExoMind v0.6.5 core install is under 50 MB with zero external database
                   servers. Dense embedding (
                   <code className="bg-[#F3F4F6] px-1.5 py-0.5 rounded-[3px] text-[0.86em] text-[#0B0D12]">
                     bge-m3
@@ -534,17 +534,17 @@ backend = OllamaLlamaCppBackend(
               </h3>
               <p className="text-[0.9rem] leading-[1.65] text-[#4B5563]">
                 {lang === "tr"
-                  ? "Aşağıdaki 2 satırlık promptu ajanına yapıştır; ajan https://www.exomind.tr/kurulum.md protokolünü okuyup ExoMind v0.6.3'ü doğrudan kendisi kursun, sihirbazı sohbet içinde önerilerle tamamlasın ve ~/Documents/<AdSoyad>OS ana klasörünü hazır etsin:"
-                  : "Paste this 2-line prompt into your AI agent; it reads https://www.exomind.tr/setup.md, installs ExoMind v0.6.3 directly itself, walks you through the setup wizard with suggestions, and prepares ~/Documents/<NameSurname>OS:"}
+                  ? "Aşağıdaki 2 satırlık promptu ajanına yapıştır; ajan https://www.exomind.tr/kurulum.md protokolünü okuyup ExoMind v0.6.5'ü doğrudan kendisi kursun, sihirbazı sohbet içinde önerilerle tamamlasın ve ~/Documents/<AdSoyad>OS ana klasörünü hazır etsin:"
+                  : "Paste this 2-line prompt into your AI agent; it reads https://www.exomind.tr/setup.md, installs ExoMind v0.6.5 directly itself, walks you through the setup wizard with suggestions, and prepares ~/Documents/<NameSurname>OS:"}
               </p>
               <CodeBlock
                 lang={lang}
                 label={lang === "tr" ? "tek prompt · ajan kurulumu" : "one prompt · agent setup"}
                 code={
                   lang === "tr"
-                    ? `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula.
+                    ? `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.5 kurulum protokolünü eksiksiz uygula.
 Eksik olan ne varsa (\`uv\`, Python 3.12, \`exomind\` dahil) tüm komutları doğrudan sen kur ve çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`exomind hooks install --auto --mcp --dir "<ana_klasor>"\` ile bağla (Codex için \`~/.codex/config.toml\` içine \`trust_level = "trusted"\` ekle) ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`
-                    : `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely.
+                    : `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.5 setup protocol completely.
 Install anything missing (\`uv\`, Python 3.12, \`exomind\`) and run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`exomind hooks install --auto --mcp --dir "<main_folder>"\` (for Codex, add \`trust_level = "trusted"\` in \`~/.codex/config.toml\`), and tell the user to open a NEW CHAT in that folder.`
                 }
               />
@@ -568,7 +568,7 @@ Install anything missing (\`uv\`, Python 3.12, \`exomind\`) and run every comman
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Özellik" : "Capability"}</th>
                     <th className="py-3 px-4 font-bold">{lang === "tr" ? "Kayan Pencere" : "Sliding Window"}</th>
                     <th className="py-3 px-4 font-bold">Vector RAG</th>
-                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.6.3</th>
+                    <th className="py-3 px-4 font-bold text-[#2563EB]">ExoMind v0.6.5</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E7EB]">
@@ -809,24 +809,24 @@ Install anything missing (\`uv\`, Python 3.12, \`exomind\`) and run every comman
             </div>
           </section>
 
-          {/* 4. MOBILE & REMOTE HTTP BRIDGE (v0.6.3) */}
+          {/* 4. MOBILE & REMOTE HTTP BRIDGE (v0.6.5) */}
           <section id="mobile" className="scroll-mt-20 space-y-4">
             <h2 className="text-[1.55rem] font-extrabold tracking-[-0.03em] text-[#0B0D12]">
               {lang === "tr"
-                ? "4. Mobil & Remote HTTP Köprüsü (v0.6.3)"
-                : "4. Mobile & Remote HTTP Bridge (v0.6.3)"}
+                ? "4. Mobil & Remote HTTP Köprüsü (v0.6.5)"
+                : "4. Mobile & Remote HTTP Bridge (v0.6.5)"}
             </h2>
             <p className="text-[0.94rem] leading-[1.7] text-[#4B5563]">
               {lang === "tr"
-                ? "ExoMind v0.6.3, sıfır yeni çalışma zamanı bağımlılığıyla (saf Python stdlib) aynı yerel Markdown + SQLite belleğini mobil Claude, ChatGPT ve Gemini uygulamalarına bağlar:"
-                : "ExoMind v0.6.3 bridges your local Markdown + SQLite vault to native mobile Claude, ChatGPT, and Gemini apps with zero new runtime dependencies (pure Python stdlib):"}
+                ? "ExoMind v0.6.5, sıfır yeni çalışma zamanı bağımlılığıyla (saf Python stdlib) aynı yerel Markdown + SQLite belleğini mobil Claude, ChatGPT ve Gemini uygulamalarına bağlar:"
+                : "ExoMind v0.6.5 bridges your local Markdown + SQLite vault to native mobile Claude, ChatGPT, and Gemini apps with zero new runtime dependencies (pure Python stdlib):"}
             </p>
             <CodeBlock
               lang={lang}
               label={
                 lang === "tr"
-                  ? "v0.6.3 · mobil köprü (serve / export / ingest / prompt)"
-                  : "v0.6.3 · mobile bridge (serve / export / ingest / prompt)"
+                  ? "v0.6.5 · mobil köprü (serve / export / ingest / prompt)"
+                  : "v0.6.5 · mobile bridge (serve / export / ingest / prompt)"
               }
               code={
                 lang === "tr"
@@ -996,12 +996,12 @@ exomind prompt --agent gemini-mobile --lang en`
                   className="text-[0.72rem] font-bold px-2 py-0.5 rounded-[4px] bg-[#0B0D12] text-[#FFFFFF] tabular-nums"
                   style={{ fontFamily: "var(--font-exomind-mono), monospace" }}
                 >
-                  v0.6.3
+                  v0.6.5
                 </span>
                 <span className="font-semibold text-[#0B0D12]">
                   {lang === "tr"
-                    ? "exomind import (CLAUDE.md / .cursorrules otomatik içe aktarma), Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), Gizli Anahtar Sansürlü Taşınabilir Paket & Mobil Alım (exomind export / ingest), 9 Hedefli Kurulum Promptu (exomind prompt), 12 Araçlı MCP (exomind_context, exomind_session_end) (176/176 test)"
-                    : "exomind import (CLAUDE.md / .cursorrules auto-import), Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), Secret-Redacted Portable Export & Mobile Ingest (exomind export / ingest), 9-Target Setup Prompt Generator (exomind prompt), 12-Tool MCP (exomind_context, exomind_session_end) (176/176 tests)"}
+                    ? "Kurulum aracı farkında otomatik güncelleme (uv tool / pipx / pip: exomind update --yes), taşınabilir kanca & MCP çözümlemesi (sıfır sabit yol), yerel Hermes Agent eklentisi, Antigravity alt ajan filtreleme ve sıkıştırma algılama, atomik durum yazımı, ajan güncelleme/geri alma protokolü (exomind rollback), ayrıca exomind import, Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), exomind export / ingest ve 12 Araçlı MCP (176/176 test)"
+                    : "Installer-aware self-updater (uv tool / pipx / pip: exomind update --yes), portable hook & MCP resolution (zero hardcoded paths), native Hermes Agent plugin, Antigravity subagent suppression and compaction detection, atomic state writes, agent update/rollback protocol (exomind rollback), plus exomind import, Remote HTTP MCP + OpenAPI 3.1 + OAuth 2.1 (exomind serve), exomind export / ingest, and 12-Tool MCP (176/176 tests)"}
                 </span>
               </div>
               <p className="m-0 leading-[1.65]">

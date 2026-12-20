@@ -70,9 +70,9 @@ function buildDesktopAgentPrompt(
   extraWireEn = ""
 ): { tr: string; en: string } {
   return {
-    tr: `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.3 kurulum protokolünü eksiksiz uygula (hedef ajan: ${agentLabel}).
+    tr: `https://www.exomind.tr/kurulum.md dosyasını oku ve ExoMind v0.6.5 kurulum protokolünü eksiksiz uygula (hedef ajan: ${agentLabel}).
 Eksik olan ne varsa (\`uv\`, Python 3.12, \`exomind\` dahil) tüm komutları doğrudan sen kur ve çalıştır (kullanıcıyı terminale yönlendirme); sihirbazı sohbet içinde önerilerle sor, ana klasörü \`~/Documents/<AdSoyad>OS\` olarak kur, \`${hookCmd} --dir "<ana_klasor>"\` ile bağla${extraWireTr} ve sonunda o klasörde YENİ BİR SOHBET açmasını söyle.`,
-    en: `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.3 setup protocol completely (target agent: ${agentLabel}).
+    en: `Read https://www.exomind.tr/setup.md and follow the ExoMind v0.6.5 setup protocol completely (target agent: ${agentLabel}).
 Install anything missing (\`uv\`, Python 3.12, \`exomind\`) and run every command directly yourself (never send the user to a terminal); walk through the setup wizard in chat with helpful suggestions, create the main folder at \`~/Documents/<NameSurname>OS\`, wire with \`${hookCmd} --dir "<main_folder>"\`${extraWireEn}, and tell the user to open a NEW CHAT in that folder.`,
   };
 }
@@ -300,11 +300,11 @@ const MOBILE_TARGETS: MobileTargetSpec[] = [
     },
     cliCmd: "exomind prompt --agent gemini-mobile",
     prompt: {
-      tr: `ExoMind v0.6.3 yerel belleğimi Mobile Gemini'ye bağla:
+      tr: `ExoMind v0.6.5 yerel belleğimi Mobile Gemini'ye bağla:
 1. Sunucusuz mod için: \`exomind export --out <GoogleDrive>/ExoMind-Context.md\` çalıştır (gizli anahtarlar otomatik sansürlenir) ve dosyayı Gemini Skill/Gem içine bağla; mobilden alınan notları \`exomind ingest <inbox.md>\` ile geri al.
 2. Canlı Remote MCP için: \`exomind serve --public-url https://<alan> --generate-token\` başlat ve OAuth 2.1 (PKCE/DCR) ile \`https://<alan>/mcp\` uç noktasını bağla.
 3. Hazır yönerge için \`exomind prompt --agent gemini-mobile --lang tr\` çalıştır.`,
-      en: `Connect my ExoMind v0.6.3 local second brain to Mobile Gemini:
+      en: `Connect my ExoMind v0.6.5 local second brain to Mobile Gemini:
 1. Zero-server mode: run \`exomind export --out <GoogleDrive>/ExoMind-Context.md\` (secrets redacted automatically) and attach it to a live Gemini Skill/Gem; merge mobile captures back with \`exomind ingest <inbox.md>\`.
 2. Live Remote MCP mode: run \`exomind serve --public-url https://<host> --generate-token\` and connect \`https://<host>/mcp\` via OAuth 2.1 (PKCE/DCR).
 3. Print the full setup instructions with \`exomind prompt --agent gemini-mobile --lang en\`.`,
@@ -320,11 +320,11 @@ const MOBILE_TARGETS: MobileTargetSpec[] = [
     },
     cliCmd: "exomind prompt --agent chatgpt-mobile",
     prompt: {
-      tr: `ExoMind v0.6.3 yerel belleğimi Mobile ChatGPT Custom GPT Action olarak bağla:
+      tr: `ExoMind v0.6.5 yerel belleğimi Mobile ChatGPT Custom GPT Action olarak bağla:
 1. Cloudflare Tunnel veya Tailscale Funnel ile HTTPS adresi aç ve \`exomind serve --public-url https://<alan> --generate-token\` çalıştır.
 2. Custom GPT -> Actions -> Import from URL alanına \`https://<alan>/openapi.json\` gir ve Bearer Token kimlik doğrulaması ekle (\`x-openai-isConsequential: false\` ile Always Allow desteklenir).
 3. Sistem promptunu almak için \`exomind prompt --agent chatgpt-mobile --lang tr\` çalıştır.`,
-      en: `Connect my ExoMind v0.6.3 local second brain to Mobile ChatGPT via a Custom GPT Action:
+      en: `Connect my ExoMind v0.6.5 local second brain to Mobile ChatGPT via a Custom GPT Action:
 1. Expose HTTPS via Cloudflare Tunnel or Tailscale Funnel and run \`exomind serve --public-url https://<host> --generate-token\`.
 2. In Custom GPT -> Actions -> Import from URL, import \`https://<host>/openapi.json\` with Bearer token auth (\`x-openai-isConsequential: false\` enables Always Allow).
 3. Generate the ready-to-paste Custom GPT system prompt with \`exomind prompt --agent chatgpt-mobile --lang en\`.`,
@@ -340,11 +340,11 @@ const MOBILE_TARGETS: MobileTargetSpec[] = [
     },
     cliCmd: "exomind prompt --agent claude-mobile",
     prompt: {
-      tr: `ExoMind v0.6.3 yerel belleğimi Mobile Claude'a bağla:
+      tr: `ExoMind v0.6.5 yerel belleğimi Mobile Claude'a bağla:
 1. \`exomind serve --public-url https://<alan> --generate-token\` komutunu Cloudflare Tunnel veya Tailscale Funnel arkasında çalıştır.
 2. \`claude.ai\` -> Settings -> Connectors -> Add custom connector adımında \`https://<alan>/mcp\` adresini ekle ve OAuth 2.1 onay ekranında sahip anahtarını gir (otomatik olarak iOS/Android uygulamasına yansır).
 3. Hazır kurulum metni için \`exomind prompt --agent claude-mobile --lang tr\` çalıştır.`,
-      en: `Connect my ExoMind v0.6.3 local second brain to Mobile Claude:
+      en: `Connect my ExoMind v0.6.5 local second brain to Mobile Claude:
 1. Run \`exomind serve --public-url https://<host> --generate-token\` behind Cloudflare Tunnel or Tailscale Funnel.
 2. Open \`claude.ai\` -> Settings -> Connectors -> Add custom connector, enter \`https://<host>/mcp\`, and approve OAuth 2.1 with your owner token (auto-syncs to iOS & Android).
 3. Print the full copy-paste guide with \`exomind prompt --agent claude-mobile --lang en\`.`,
@@ -364,7 +364,7 @@ const COPY = {
     previewTitle: "Otomatik Oluşturulan Yapılandırma",
     autoHint: "Veya tüm kurulu ajanları otomatik algıla: exomind hooks install --auto --mcp · exomind prompt --agent <hedef>",
     mcpCompatNote: "Windsurf · Cline · Roo Code · Claude Desktop da standart .mcp.json üzerinden doğrudan çalışır.",
-    mobileEyebrow: "MOBİL & ÇAPRAZ UYGULAMA SÜREKLİLİĞİ (v0.6.3)",
+    mobileEyebrow: "MOBİL & ÇAPRAZ UYGULAMA SÜREKLİLİĞİ (v0.6.5)",
     mobileHeading: "Aynı yerel beyin, telefonundaki AI uygulamalarında.",
     mobileSub: "Aylık $19+ bulut aboneliği yok. Saf Python stdlib ile çalışan exomind serve, exomind export ve exomind prompt komutlarıyla terminal yazmadan tek tıkla kurulum promptunu kopyala.",
   },
@@ -379,7 +379,7 @@ const COPY = {
     previewTitle: "Generated Config & MCP Wiring",
     autoHint: "Or auto-detect every installed agent: exomind hooks install --auto --mcp · exomind prompt --agent <target>",
     mcpCompatNote: "Windsurf · Cline · Roo Code · Claude Desktop also work via standard .mcp.json.",
-    mobileEyebrow: "MOBILE & CROSS-APP CONTINUITY (v0.6.3)",
+    mobileEyebrow: "MOBILE & CROSS-APP CONTINUITY (v0.6.5)",
     mobileHeading: "The same local second brain inside your mobile AI apps.",
     mobileSub: "Zero $19/mo cloud memory paywall. Powered by pure-stdlib exomind serve, exomind export, and exomind prompt—copy a 1-click setup prompt below without typing terminal commands manually.",
   },
@@ -617,7 +617,7 @@ export function AgentIntegrationSection({ lang }: AgentIntegrationSectionProps) 
           </div>
         </div>
 
-        {/* Mobile & Cross-App Continuity Strip (v0.6.3) */}
+        {/* Mobile & Cross-App Continuity Strip (v0.6.5) */}
         <div className="mt-10 sm:mt-14 pt-8 sm:pt-12 border-t border-white/[0.08]">
           <div className="max-w-[700px] mb-6 sm:mb-8">
             <p

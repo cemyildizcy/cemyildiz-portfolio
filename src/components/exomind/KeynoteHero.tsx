@@ -11,7 +11,7 @@ interface KeynoteHeroProps {
 
 const HERO_COPY = {
   tr: {
-    eyebrow: "EXOMIND v0.6.3 · YEREL İKİNCİ BEYİN",
+    eyebrow: "EXOMIND v0.6.5 · YEREL İKİNCİ BEYİN",
     title: "Ajanların için yerel ikinci beyin.",
     subtitle:
       "Masaüstü kodlama ajanlarından mobil Claude, ChatGPT ve Gemini uygulamalarına kadar düz Markdown ve SQLite içinde çalışan açık kaynaklı ikinci beyin. Kuralların her oturumda korunur; notların zamanla birbirine bağlanır.",
@@ -26,7 +26,7 @@ const HERO_COPY = {
     ],
   },
   en: {
-    eyebrow: "EXOMIND v0.6.3 · LOCAL SECOND BRAIN",
+    eyebrow: "EXOMIND v0.6.5 · LOCAL SECOND BRAIN",
     title: "A local second brain for your AI agents.",
     subtitle:
       "An open-source second brain in plain Markdown and SQLite—bridging desktop coding agents and native mobile Claude, ChatGPT, and Gemini apps. Pinned rules stay intact across every session.",

@@ -194,7 +194,7 @@ describe("ExoMind benchmark data parity with statistical_summary.json", () => {
   });
 });
 
-describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => {
+describe("ExoMind v0.6.5 brand hygiene, anti-slop & playback invariants", () => {
   const repoRoot = path.resolve(__dirname, "../../../..");
   const sourceFiles = [
     "src/app/(exomind)/exomind/layout.tsx",
@@ -282,13 +282,13 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     ]);
   });
 
-  it("reflects approved v0.6.3 hero positioning, 6 lifecycle hooks, 12-tool MCP, exomind import, mobile bridge, audit, rollback, and non-interactive init parity", () => {
+  it("reflects approved v0.6.5 hero positioning, 6 lifecycle hooks, 12-tool MCP, exomind import, mobile bridge, audit, rollback, and non-interactive init parity", () => {
     const hero = sourceFiles.find((f) => f.rel.endsWith("KeynoteHero.tsx"))!;
     expect(hero.content).toContain("Ajanların için yerel ikinci beyin.");
     expect(hero.content).toContain("A local second brain for your AI agents.");
     expect(hero.content).not.toContain("Kodlama ajanları için yerel bellek.");
     expect(hero.content).not.toContain("Local-first memory for coding agents.");
-    expect(hero.content).toContain("v0.6.3");
+    expect(hero.content).toContain("v0.6.5");
     expect(hero.content).not.toContain("v0.6.1");
     expect(hero.content).not.toContain("v0.5.0");
     expect(hero.content).not.toContain("v0.4.0");
@@ -304,14 +304,14 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(layout.content).toContain('<html lang="en"');
     expect(layout.content).not.toContain("cemyildiz.net");
     expect(layout.content).not.toContain("cemyildiz-theme");
-    expect(layout.content).toContain("v0.6.3");
+    expect(layout.content).toContain("v0.6.5");
     expect(layout.content).not.toContain("v0.6.1");
     expect(layout.content).toContain("SoftwareApplication");
     expect(layout.content).toContain("teaser-poster-en.jpg?v=8");
     expect(layout.content).not.toContain("v0.5.0");
 
     const film = sourceFiles.find((f) => f.rel.endsWith("KeynoteFilmSection.tsx"))!;
-    expect(film.content).toContain("v0.6.3");
+    expect(film.content).toContain("v0.6.5");
     expect(film.content).not.toContain("v0.6.1");
     expect(film.content).toContain("exomind import");
     expect(film.content).toContain("exomind-teaser-en.mp4?v=8");
@@ -320,7 +320,7 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(film.content).not.toContain("exomind audit && exomind doctor");
 
     const docs = sourceFiles.find((f) => f.rel.endsWith("ExoMindDocs.tsx"))!;
-    expect(docs.content).toContain("v0.6.3");
+    expect(docs.content).toContain("v0.6.5");
     expect(docs.content).not.toContain("v0.6.1");
     expect(docs.content).not.toContain("v0.5.0");
     expect(docs.content).not.toContain("v0.4.0");
@@ -375,7 +375,7 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(docs.content).not.toContain("5-step");
 
     const site = sourceFiles.find((f) => f.rel.endsWith("ExoMindSite.tsx"))!;
-    expect(site.content).toContain("v0.6.3");
+    expect(site.content).toContain("v0.6.5");
     expect(site.content).toContain('useState<Lang>("en")');
     expect(site.content).not.toContain("v0.6.1");
     expect(site.content).not.toContain("v0.5.0");
@@ -383,7 +383,7 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(site.content).toContain("lang={lang}");
 
     const agents = sourceFiles.find((f) => f.rel.endsWith("AgentIntegrationSection.tsx"))!;
-    expect(agents.content).toContain("v0.6.3");
+    expect(agents.content).toContain("v0.6.5");
     expect(agents.content).not.toContain("v0.6.1");
     expect(agents.content).not.toContain("v0.5.0");
     expect(agents.content).not.toContain("v0.4.0");
@@ -419,7 +419,7 @@ describe("ExoMind v0.6.3 brand hygiene, anti-slop & playback invariants", () => 
     expect(setupMd).toContain("NEW CHAT");
 
     const docsPage = sourceFiles.find((f) => f.rel.endsWith("docs/page.tsx"))!;
-    expect(docsPage.content).toContain("v0.6.3");
+    expect(docsPage.content).toContain("v0.6.5");
     expect(docsPage.content).not.toContain("v0.6.1");
     expect(docsPage.content).toContain("SoftwareApplication");
     expect(docsPage.content).toContain("teaser-poster-en.jpg?v=8");
