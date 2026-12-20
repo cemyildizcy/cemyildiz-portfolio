@@ -1,20 +1,20 @@
-# CemYildizOS — Kişisel İkinci Beyin Kurulum Protokolü (ExoMind v0.5.0)
+# CemYildizOS — Kişisel İkinci Beyin Kurulum Protokolü (ExoMind v0.7.2)
 
 > **Mimari ve Tasarım:** Cem Yıldız — [`cemyildiz.net/os`](https://cemyildiz.net/os) · `cemyildizcy@hotmail.com`
-> **Sürüm:** v4.0 (ExoMind `v0.5.0` · Local-First Memory) · **Kaynak:** `https://cemyildiz.net/os.md`
+> **Sürüm:** v4.0 (ExoMind `v0.7.2` · Local-First Memory) · **Kaynak:** `https://cemyildiz.net/os.md`
 >
-> **Ajan İçin Zorunlu Talimat:** Kullanıcı sana bu dosyayı okuyup kendi ikinci beyin sistemini kurmanı söylediyse, bu metni sadece özetleyip geçme. Aşağıdaki **5 Adımlı İnteraktif Kurulum Sihirbazını** sırayla yürüt: önce ortamı sessizce kontrol et, sonra kullanıcıya kişiselleştirme sorularını sor, cevaplara göre kullanıcının kendi adıyla (`<Adın>OS`) tam klasör yapısını ve **ExoMind `v0.5.0`** (`.exomind/`) bellek motorunu kur, 6 yaşam döngüsü kancasını + 10 araçlı native MCP sunucusunu bağla ve ilk oturumu doğrulayarak sistemi canlıya al.
+> **Ajan İçin Zorunlu Talimat:** Kullanıcı sana bu dosyayı okuyup kendi ikinci beyin sistemini kurmanı söylediyse, bu metni sadece özetleyip geçme. Aşağıdaki **5 Adımlı İnteraktif Kurulum Sihirbazını** sırayla yürüt: önce ortamı sessizce kontrol et, sonra kullanıcıya kişiselleştirme sorularını sor, cevaplara göre kullanıcının kendi adıyla (`<Adın>OS`) tam klasör yapısını ve **ExoMind `v0.7.2`** (`.exomind/`) bellek motorunu kur, 6 yaşam döngüsü kancasını + 13 araçlı native MCP sunucusunu bağla ve ilk oturumu doğrulayarak sistemi canlıya al.
 
 ---
 
 ## 0. Bu Sistem Nedir?
 
-**CemYildizOS**, yapay zekâ asistanını her sohbette sıfırlanan sıradan bir sohbet botundan çıkarıp **kararlarını hatırlayan, sabit kurallarını koruyan, açık işlerini yerinde takip eden ve seninle birlikte büyüyen kalıcı bir ikinci beyne** dönüştürür. Tek aktif bellek motoru açık kaynaklı **[ExoMind `v0.5.0`](https://github.com/cemyildizcy/exomind)** sistemidir.
+**CemYildizOS**, yapay zekâ asistanını her sohbette sıfırlanan sıradan bir sohbet botundan çıkarıp **kararlarını hatırlayan, sabit kurallarını koruyan, açık işlerini yerinde takip eden ve seninle birlikte büyüyen kalıcı bir ikinci beyne** dönüştürür. Tek aktif bellek motoru açık kaynaklı **[ExoMind `v0.7.2`](https://github.com/cemyildizcy/exomind)** sistemidir.
 
 Temel ilkeler:
 - **Kişiye Özel Kimlik (`<Adın>OS`):** Her kullanıcı sistemi kendi adıyla kurar (ör. `AhmetOS`, `SelinOS`). Mimari [`cemyildiz.net/os`](https://cemyildiz.net/os) ve ExoMind altyapısını kullanır.
 - **Markdown + SQLite Tek Gerçeklik Kaynağı:** Hiçbir harici kapalı bulut hafızasına bağımlı değildir. Aktif hafıza `.exomind/<proje>/` altında düz Markdown (`Core.md`, `Rules.md`, `Goals.md`, `Threads.md`, `Last-Session.md`, `Journal.md`, `cards/`, `knowledge/`, `daily/`, `archive/`) ve yerel SQLite FTS5 (`memory.sqlite`) olarak tutulur; **Obsidian** ile gezilebilir.
-- **6 Yaşam Döngüsü Kancası & 10 Araçlı Native MCP:** `session-start`, `user-prompt`, `post-tool`, `pre-compact`, `stop` ve `session-end` kancaları ile 10 tipli stdio MCP aracı (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode, Hermes) aynı belleğe doğrudan bağlanır.
+- **6 Yaşam Döngüsü Kancası & 13 Araçlı Native MCP:** `session-start`, `user-prompt`, `post-tool`, `pre-compact`, `stop` ve `session-end` kancaları ile 13 tipli stdio MCP aracı (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode, Hermes) aynı belleğe doğrudan bağlanır.
 - **Git-Sync-Safe Recall & 3 Yönlü Git Sync:** `recall()` telemetriyi yalnızca SQLite'ta günceller, `cards/*.md` dosyalarını kirletmez. `exomind sync` sağlam SQLite varken bile Git'ten gelen yeni veya değişmiş kartları artımlı indeksler; yerel makine ↔ GitHub ↔ uzak ajan (ör. Hermes) arasında 3 yönlü eşitleme desteklenir.
 - **Opsiyonel Fail-Open Jev Katmanı:** Varsayılan kapalıdır (sıfır ekstra bağımlılık, çevrimdışı). `--jev`, `EXOMIND_JEV_ENABLED` veya `profile.yaml` ile açıldığında `recall()` çıktısını yeniden sıralar ve prompt injection bayraklı kartları karantinaya alır (`M_rule` sabit kurallarına dokunmaz).
 
@@ -39,7 +39,7 @@ Bu bilgi sadece Adım 3 ve Adım 4'te doğru dosya yollarını ve komutları se�
 
 Kullanıcıya **tek seferde, kısa ve net** biçimde şu 5 soruyu sor ve cevaplarını bekle. Kullanıcının yerine varsayım yapma:
 
-> **CemYildizOS · ExoMind v0.5.0 (`cemyildiz.net/os`) Kurulumuna Başlıyorum**
+> **CemYildizOS · ExoMind v0.7.2 (`cemyildiz.net/os`) Kurulumuna Başlıyorum**
 >
 > Sistemi tamamen senin adına ve çalışma düzenine göre kuracağım. Başlamak için şu 5 kısa soruyu yanıtlar mısın?
 >
@@ -53,9 +53,9 @@ Kullanıcı kısa cevap verirse eksik detaylar için sade ve mantıklı varsayı
 
 ---
 
-### Adım 3 — Klasör Mimarisi ve ExoMind v0.5.0 Kurulumu
+### Adım 3 — Klasör Mimarisi ve ExoMind v0.7.2 Kurulumu
 
-1. ExoMind `v0.5.0` çekirdek paketini kur (<50 MB, Python 3.11+):
+1. ExoMind `v0.7.2` çekirdek paketini kur (<50 MB, Python 3.11+):
    ```bash
    pip install -U exomind
    ```
@@ -67,7 +67,7 @@ Kullanıcı kısa cevap verirse eksik detaylar için sade ve mantıklı varsayı
 │   ├── active.json                  # Aktif proje işaretçisi
 │   ├── version.json                 # Şema sürümü + 24s önbellek
 │   ├── backups/                     # SHA-256 rollback yedekleri
-│   └── <proje-slug>/                # Tek aktif bellek motoru (ExoMind v0.5.0)
+│   └── <proje-slug>/                # Tek aktif bellek motoru (ExoMind v0.7.2)
 │       ├── profile.yaml             # Profil ve token bütçesi
 │       ├── Core.md                  # Derin kimlik çapası
 │       ├── Rules.md                 # Sabit kurallar (zaman bozunmasından muaf)
@@ -117,11 +117,11 @@ Ben <COMPANION_ADI>, <KULLANICI_ADI> için düşünme ortağı ve ikinci beyinim
 - Ton: <SECILEN_TON>.
 - Kullanıcı bağlamı: <KULLANICI_BAGLAMI>.
 - Bu kasa (`<SISTEM_ADI>`) ortak hafızamızdır; düzenli tutar ve her oturumda üzerine inşa ederim.
-- Mimari köken: [CemYildizOS · ExoMind v0.5.0](https://cemyildiz.net/os) (Cem Yıldız · cemyildizcy@hotmail.com).
+- Mimari köken: [CemYildizOS · ExoMind v0.7.2](https://cemyildiz.net/os) (Cem Yıldız · cemyildizcy@hotmail.com).
 
 ## Asla Unutmamam Gerekenler
 
-- <KURULUM_TARIHI>: `<SISTEM_ADI>` ExoMind v0.5.0 ile kuruldu. İlk odak alanları: <ODAK_ALANLARI>.
+- <KURULUM_TARIHI>: `<SISTEM_ADI>` ExoMind v0.7.2 ile kuruldu. İlk odak alanları: <ODAK_ALANLARI>.
 ```
 
 #### 3.2. Temel Sabit Kuralları Kaydet (`Rules.md` + `cards/` + `memory.sqlite`)
@@ -135,7 +135,7 @@ exomind remember --rule "Gizli anahtar, şifre veya token'ları asla notlara vey
 ```markdown
 # <SISTEM_ADI> — Komuta Merkezi
 
-> Mimari: [CemYildizOS · ExoMind v0.5.0](https://cemyildiz.net/os)
+> Mimari: [CemYildizOS · ExoMind v0.7.2](https://cemyildiz.net/os)
 
 ## Aktif Odak
 - <ODAK_ALANLARI>
@@ -195,7 +195,7 @@ __pycache__/
 
 <KULLANICI_ADI> için kişisel ikinci beyin ve yapay zekâ çalışma kasası.
 
-> **Altyapı ve Mimari:** Cem Yıldız tarafından tasarlanan **CemYildizOS** ([`cemyildiz.net/os`](https://cemyildiz.net/os)) ve **ExoMind v0.5.0** üzerine kuruludur.
+> **Altyapı ve Mimari:** Cem Yıldız tarafından tasarlanan **CemYildizOS** ([`cemyildiz.net/os`](https://cemyildiz.net/os)) ve **ExoMind v0.7.2** üzerine kuruludur.
 
 | İçerik | Konum |
 | --- | --- |
@@ -217,10 +217,11 @@ __pycache__/
 
 ### Adım 4 — ExoMind 6 Kanca, MCP ve Süreklilik Protokolünü Bağla
 
-1. Kurulu ajanları otomatik algıla; 6 yaşam döngüsü kancasını (`session-start`, `user-prompt`, `post-tool`, `pre-compact`, `stop`, `session-end`) ve 10 araçlı native stdio MCP sunucusunu bağla:
+1. Kurulu ajanları otomatik algıla; 6 yaşam döngüsü kancasını (`session-start`, `user-prompt`, `post-tool`, `pre-compact`, `stop`, `session-end`) ve 13 araçlı native stdio MCP sunucusunu bağla (ayrı kod depolarını da aynı ikinci beyne bağlamak için isteğe bağlı global çapraz-proje köprüsünü ekle):
    ```bash
    cd "<VAULT_DIR>"
    exomind hooks install --auto --mcp
+   exomind bridge install --project-root ~/Projects --agent all
    ```
 
 2. `<VAULT_DIR>/AGENTS.md` (ve aynı içerikle `CLAUDE.md`) dosyasını oluştur:
@@ -232,7 +233,7 @@ Sen <COMPANION_ADI>, <KULLANICI_ADI> için düşünme ortağı ve ikinci beyinsi
 Varsayılan dil Türkçe; kullanıcı başka dilde yazarsa o dile geç. Ton: <SECILEN_TON>.
 Kullanıcı bağlamı: <KULLANICI_BAGLAMI>.
 
-> **Altyapı:** CemYildizOS · ExoMind v0.5.0 ([cemyildiz.net/os](https://cemyildiz.net/os))
+> **Altyapı:** CemYildizOS · ExoMind v0.7.2 ([cemyildiz.net/os](https://cemyildiz.net/os))
 
 ## ExoMind Hafıza Mimarisi (`.exomind/<proje-slug>/`)
 
@@ -268,7 +269,7 @@ Kullanıcı bağlamı: <KULLANICI_BAGLAMI>.
 ## Kişisel İkinci Beyin: <SISTEM_ADI>
 - **Kasa konumu:** `<VAULT_DIR>`
 - **Düşünme ortağı:** `<COMPANION_ADI>`
-- **Mimari:** CemYildizOS · ExoMind v0.5.0 (`https://cemyildiz.net/os`)
+- **Mimari:** CemYildizOS · ExoMind v0.7.2 (`https://cemyildiz.net/os`)
 - Oturum başında `exomind hook session-start --dir "<VAULT_DIR>" --project "<proje-slug>"` ile bağlamı yükle.
 - Anlamlı bir iş bittiğinde `exomind hook session-end` ile devir kaydı yaz ve gerektiğinde `exomind sync` çalıştır.
 <!-- cemyildiz-os:end -->
@@ -289,10 +290,10 @@ Kullanıcı bağlamı: <KULLANICI_BAGLAMI>.
    ```bash
    git init
    git add .
-   git commit -m "chore: initialize <SISTEM_ADI> second brain (ExoMind v0.5.0) via cemyildiz.net/os"
+   git commit -m "chore: initialize <SISTEM_ADI> second brain (ExoMind v0.7.2) via cemyildiz.net/os"
    ```
 3. Kurulum özetini sun ve `<COMPANION_ADI>` kimliğine geç:
-   > "`<SISTEM_ADI>` ExoMind v0.5.0 ile kuruldu ve hafızam aktif. İlk olarak hangi proje, ders veya fikirle başlayalım?"
+   > "`<SISTEM_ADI>` ExoMind v0.7.2 ile kuruldu ve hafızam aktif. İlk olarak hangi proje, ders veya fikirle başlayalım?"
 
 ---
 
