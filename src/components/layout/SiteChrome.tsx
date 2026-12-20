@@ -9,13 +9,6 @@ import { SkipLink } from "@/components/layout/SkipLink";
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const segment = useSelectedLayoutSegment();
 
-  // ExoMind is an independent product site (exomind.tr). Using layout segment
-  // instead of pathname guarantees zero portfolio chrome on both SSR and client
-  // hydration even when served via host-based rewrites (/ and /docs on exomind.tr).
-  if (segment === "exomind") {
-    return <>{children}</>;
-  }
-
   const isStandaloneApp = segment === "ilactakip" || segment === "erasmus";
 
   if (isStandaloneApp) {

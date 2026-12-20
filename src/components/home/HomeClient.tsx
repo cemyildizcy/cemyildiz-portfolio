@@ -719,6 +719,8 @@ export function HomeClient({
                 </div>
 
                 <div className="py-3">
+                  {/* /rover is a static HTML app (public/rover via rewrite), so it needs a full page load. */}
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                   <a
                     href="/rover"
                     className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"

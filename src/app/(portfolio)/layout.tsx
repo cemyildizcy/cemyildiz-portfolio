@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
 };
 
-const initScript = `(function(){try{if(!/exomind\\.tr$/i.test(location.hostname)&&location.pathname.indexOf("/exomind")!==0){var t=localStorage.getItem("cemyildiz-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else{document.documentElement.setAttribute("data-theme","dark");}var l=localStorage.getItem("cemyildiz-lang");if(l==="en"||l==="tr"){document.documentElement.setAttribute("lang",l);}}}catch(e){if(!/exomind\\.tr$/i.test(location.hostname)&&location.pathname.indexOf("/exomind")!==0){document.documentElement.setAttribute("data-theme","dark");}}})();`;
+const initScript = `(function(){try{var t=localStorage.getItem("cemyildiz-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else{document.documentElement.setAttribute("data-theme","dark");}var l=localStorage.getItem("cemyildiz-lang");if(l==="en"||l==="tr"){document.documentElement.setAttribute("lang",l);}}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 
 export default function RootLayout({
   children,

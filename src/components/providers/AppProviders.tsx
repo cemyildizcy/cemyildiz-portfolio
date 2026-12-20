@@ -8,7 +8,6 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { useSelectedLayoutSegment } from "next/navigation";
 import type { Locale } from "@/data/projects";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { CvModal } from "@/components/home/CvModal";
@@ -79,22 +78,18 @@ function getServerLocale(): Locale {
 }
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
-  const segment = useSelectedLayoutSegment();
-  const isExoMind = segment === "exomind";
   const theme = useSyncExternalStore(subscribePrefs, getThemeSnapshot, getServerTheme);
   const locale = useSyncExternalStore(subscribePrefs, getLocaleSnapshot, getServerLocale);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
-    if (isExoMind) return;
     document.documentElement.setAttribute("data-theme", theme);
-  }, [theme, isExoMind]);
+  }, [theme]);
 
   useEffect(() => {
-    if (isExoMind) return;
     document.documentElement.setAttribute("lang", locale);
-  }, [locale, isExoMind]);
+  }, [locale]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     document.documentElement.setAttribute("data-theme", next);
@@ -134,7 +129,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const closeCv = useCallback(() => setCvOpen(false), []);
 
   useEffect(() => {
-    if (isExoMind) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -143,7 +137,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isExoMind]);
+  }, []);
 
   return (
     <AppContext.Provider
@@ -164,8 +158,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      {!isExoMind && <CommandPalette />}
-      {!isExoMind && <CvModal />}
+      <CommandPalette />
+      <CvModal />
     </AppContext.Provider>
   );
 }

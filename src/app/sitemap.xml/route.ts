@@ -4,20 +4,10 @@ import { getPublications } from "@/lib/publications";
 
 export const dynamic = "force-dynamic";
 
-const EXOMIND_HOSTS = new Set(["exomind.tr", "www.exomind.tr"]);
-
 interface SitemapEntry {
   url: string;
   lastModified?: Date;
   priority: number;
-}
-
-function extractHostname(request: Request): string {
-  const raw =
-    request.headers.get("x-forwarded-host") ||
-    request.headers.get("host") ||
-    "";
-  return raw.split(",")[0].trim().split(":")[0].toLowerCase();
 }
 
 function escapeXml(value: string): string {
@@ -42,25 +32,7 @@ function renderSitemapXml(entries: SitemapEntry[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-export function GET(request: Request): Response {
-  const hostname = extractHostname(request);
-
-  if (EXOMIND_HOSTS.has(hostname)) {
-    const xml = renderSitemapXml([
-      { url: "https://www.exomind.tr", priority: 1.0 },
-      { url: "https://www.exomind.tr/docs", priority: 0.9 },
-      { url: "https://www.exomind.tr/paper.pdf", priority: 0.7 },
-    ]);
-
-    return new Response(xml, {
-      status: 200,
-      headers: {
-        "content-type": "application/xml; charset=utf-8",
-        "cache-control": "public, max-age=3600",
-      },
-    });
-  }
-
+export function GET(): Response {
   const base = "https://cemyildiz.net";
   const entries: SitemapEntry[] = [
     { url: base, priority: 1.0 },
@@ -93,7 +65,7 @@ export function GET(request: Request): Response {
       lastModified: new Date(p.date),
       priority: 0.7,
     })),
-  ].filter((entry) => !entry.url.includes("/exomind"));
+  ];
 
   return new Response(renderSitemapXml(entries), {
     status: 200,
