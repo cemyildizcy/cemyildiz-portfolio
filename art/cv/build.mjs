@@ -51,13 +51,13 @@ const CV = {
         ["Nevşehir Hacı Bektaş Veli University, Mathematics", "2024 to 2025", ["First year, then transferred to Eskişehir."], ""],
       ]],
     ],
-    skillsTitle: "Tools I have used in these projects",
+    skillsTitle: "Tools",
     skills: [
-      ["Languages", "Python, TypeScript, Kotlin, SQL, MATLAB"],
+      ["Languages", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
       ["AI and data", "MCP, NumPy, scikit-learn, pandas, Simulink, Deep Learning Toolbox"],
       ["Robotics", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Apps and web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
-      ["Testing", "Git, pytest, Vitest, Playwright, GitHub Actions"],
+      ["Systems and testing", "Linux, Docker, Git, pytest, Playwright"],
       ["Spoken", "Turkish (native), English (technical reading)"],
     ],
   },
@@ -99,21 +99,21 @@ const CV = {
         ["Nevşehir Hacı Bektaş Veli Üniversitesi, Matematik", "2024 - 2025", ["Birinci sınıf, ardından Eskişehir'e yatay geçiş."], ""],
       ]],
     ],
-    skillsTitle: "Bu projelerde kullandığım araçlar",
+    skillsTitle: "Araçlar",
     skills: [
-      ["Diller", "Python, TypeScript, Kotlin, SQL, MATLAB"],
+      ["Diller", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
       ["Yapay zekâ ve veri", "MCP, NumPy, scikit-learn, pandas, Simulink, Deep Learning Toolbox"],
       ["Robotik", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Uygulama ve web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
-      ["Test", "Git, pytest, Vitest, Playwright, GitHub Actions"],
+      ["Sistem ve test", "Linux, Docker, Git, pytest, Playwright"],
       ["Konuşulan", "Türkçe (ana dil), İngilizce (teknik okuma)"],
     ],
   },
 };
 
-const css = `${fonts}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;width:210mm;height:297mm;padding:12.5mm 15mm 0;font:400 9.15pt/1.42 Mona;color:#0e1640}
+const css = `${fonts}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;width:210mm;height:297mm;padding:11.5mm 15mm 0;font:400 9.15pt/1.42 Mona;color:#0e1640}
 h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit;text-decoration:none}h1{font-size:27pt;font-weight:800;letter-spacing:-.03em;line-height:1}.role{font-size:11.5pt;font-weight:600;margin-top:2mm}.contact{margin-top:1.6mm;color:#3c456b}
-.bar{display:flex;height:2.2mm;margin:4mm 0 3.6mm}.bar i{flex:1}h2{font-size:12.5pt;font-weight:800;letter-spacing:-.015em;margin:3.9mm 0 1.5mm}
+.bar{display:flex;height:2.2mm;margin:4mm 0 3.6mm}.bar i{flex:1}h2{font-size:12.5pt;font-weight:800;letter-spacing:-.015em;margin:3.5mm 0 1.4mm}
 .item+.item{margin-top:2.3mm}.head{display:flex;justify-content:space-between;gap:6mm;align-items:baseline}h3{font-size:9.8pt;font-weight:800}.head span{white-space:nowrap;color:#3c456b}
 ul{list-style:none}li{padding-left:3.6mm;position:relative;margin-top:.5mm}li::before{content:"";position:absolute;left:0;top:1.75mm;width:1.3mm;height:1.3mm;background:#0e1640}.links{padding-left:3.6mm;color:#1b2a78;font-weight:600;margin-top:.5mm}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:.9mm 9mm}.skills b{font-weight:800}`;
