@@ -2,6 +2,215 @@
   "version": 1,
   "entries": [
     {
+      "id": "portfolio-yenileme",
+      "type": "project",
+      "title": "cemyildiz.net: her projem masada bir nesne",
+      "summary": "Bu site baştan yapıldı. Beş proje, renkli bir masanın üzerinde beş nesneye dönüştü: bir lamba, bir rover, bir okey ıstakası, bir sismograf ve bir telefon.",
+      "date": "2026-12-22",
+      "status": "published",
+      "tags": [
+        "Three.js",
+        "Blender",
+        "Next.js",
+        "Tasarım"
+      ],
+      "problem": "Eski site koyu zemin üzerinde küçük şemalar ve uzun teknik satırlardan oluşuyordu. Projeler birbirine benziyor, hangisinin güncel olduğu anlaşılmıyordu.",
+      "outcomes": [
+        "Beş nesne Blender'da modellendi ve tarayıcıda Three.js ile canlı çalışıyor. Sayfa kaydırıldıkça sıradaki set açılıp ekranı kaplıyor.",
+        "Sismograf, Ankara'daki IU.ANTO istasyonunun 6 Şubat 2023 kaydını çiziyor. Istakadaki taşlar LOBİ 6 maçındaki gerçek el, telefondaki ekran yayındaki GündemAI sürümü.",
+        "Güncelliğini yitiren iki proje sayfası ve eski kurulum sayfası kaldırıldı; ExoMind ve LOBİ 6 eklendi."
+      ],
+      "contribution": [
+        "Yönü, hangi projelerin kalacağını ve yayın kararını ben verdim."
+      ],
+      "aiRole": "Tasarım, modelleme, kod ve testler yapay zekâ ajanıyla yapıldı.",
+      "limitations": "Üç boyutlu sahne WebGL ister. Çalışmadığı cihazlarda ve azaltılmış hareket tercihinde aynı sahnenin hareketsiz görselleri gösterilir.",
+      "paragraphs": [
+        "Her projenin sayfasında neden yapıldığı, nasıl çalıştığı, neyin çıktığı ve neyi yapamadığı aynı sırayla yazıyor."
+      ],
+      "links": [
+        {
+          "label": "Site",
+          "href": "https://cemyildiz.net"
+        },
+        {
+          "label": "Kaynak kodu",
+          "href": "https://github.com/cemyildizcy/cemyildiz-portfolio"
+        }
+      ]
+    },
+    {
+      "id": "exomind-v105-karar-degisimi",
+      "type": "update",
+      "title": "ExoMind 1.0.5: karar değişince yalnız ilgili not değişiyor",
+      "summary": "1.0'dan sonraki iki günde beş küçük sürüm çıktı. Sonuncusu, ilgisiz iki kuralın birbirini kapatmasını ve içe aktarmanın kayıtlı kararları değiştirmesini önlüyor.",
+      "date": "2026-12-22",
+      "status": "published",
+      "tags": [
+        "ExoMind",
+        "Python",
+        "MCP"
+      ],
+      "problem": "Yeni bir kural bazen konusu farklı olan eski bir kuralın yerine geçebiliyordu. Dışarıdan not aktarmak da kayıtlı bir kararı sessizce değiştirebiliyordu.",
+      "outcomes": [
+        "Bir kural ancak ikisi aynı şeyden söz ediyorsa eskisinin yerine geçiyor. Emin olunamadığında iki not da duruyor ve olası çelişki bildiriliyor.",
+        "İçe aktarma, kayıtlı notlarla çelişen bilgiyi yalnızca raporluyor.",
+        "Değişen Türkçe kararlar da artık doğru tanınıyor."
+      ],
+      "contribution": [
+        "Sorunu kendi hafızamda yanlış kapanan bir kuralda gördüm; kapsamı ve yayın kararını ben verdim."
+      ],
+      "aiRole": "Analiz, düzeltme ve testler yapay zekâ ajanlarıyla yapıldı.",
+      "limitations": "Bildirilen olası çelişkilerde hangi notun geçerli olduğuna kullanıcı karar veriyor.",
+      "paragraphs": [
+        "Sürüm PyPI, MCP Registry ve GitHub'da yayında."
+      ],
+      "links": [
+        {
+          "label": "ExoMind",
+          "href": "https://www.exomind.tr"
+        },
+        {
+          "label": "1.0.5 sürüm notu",
+          "href": "https://github.com/cemyildizcy/exomind/releases/tag/v1.0.5"
+        }
+      ]
+    },
+    {
+      "id": "exomind-v100-kararli-surum",
+      "type": "update",
+      "title": "ExoMind 1.0: İlk Kararlı Sürüm",
+      "summary": "Yapay zekâ ajanları için yerel hafıza sistemi ExoMind beta dönemini kapattı. 1.0.0; PyPI, GitHub Releases ve www.exomind.tr üzerinde yayımlandı. 432 test Linux, Windows ve macOS'ta, Python 3.11-3.14 arasında geçiyor.",
+      "date": "2026-12-21",
+      "status": "published",
+      "tags": [
+        "ExoMind",
+        "AI Memory",
+        "MCP",
+        "Release",
+        "Concurrency"
+      ],
+      "problem": "Yayın öncesi uçtan uca testlerde, aynı anda biten ajanların birbirinin devir kaydını sessizce sildiği, iki kez hatırlanan bir kaydın unutturulamadığı ve mobil köprüde kayıtlı API anahtarlarının maskelenmeden döndüğü görüldü.",
+      "outcomes": [
+        "Kasa başına tek yazma kilidi ve atomik dosya yazımı: 8 paralel devirde 0.7.5 her turda 1-6 kayıt kaybederken 1.0.0 üç turda da kayıpsız.",
+        "Mobil köprüden dönen her şey maskeleniyor; tanınan anahtar biçimleri genişletildi.",
+        "50 kartlık kasada hatırlama yaklaşık 6 kat hızlı; 2.500 notun ilk indekslenmesi 47 saniyeden 5 saniyeye indi.",
+        "CLI, MCP araçları, HTTP API ve kasa biçimi için 1.x boyunca uyumluluk sözü."
+      ],
+      "contribution": [
+        "1.0 kapsamını ve yayın kapısını belirledim, sürüm kararını verdim."
+      ],
+      "aiRole": "Analiz, geliştirme, test ve bağımsız denetimde yapay zekâ ajanları kullanıldı; denetim iki kez yayını durdurdu, bulunan hatalar düzeltildikten sonra onay verdi.",
+      "limitations": "Kilit aynı makinedeki süreçleri kapsar; farklı makineler Git eşitlemesiyle birleştirilir. Hız ölçümleri tek bir Windows makinesinde alındı.",
+      "paragraphs": [
+        "ExoMind 1.0, birden çok yapay zekâ ajanının aynı hafızayı güvenle paylaşabilmesine odaklanan ilk kararlı sürüm."
+      ],
+      "links": [
+        {
+          "label": "ExoMind ürün ve dokümantasyon sitesi",
+          "href": "https://www.exomind.tr"
+        },
+        {
+          "label": "ExoMind v1.0.0 GitHub sürümü",
+          "href": "https://github.com/cemyildizcy/exomind/releases/tag/v1.0.0"
+        },
+        {
+          "label": "ExoMind PyPI paketi",
+          "href": "https://pypi.org/project/exomind/1.0.0/"
+        }
+      ]
+    },
+    {
+      "id": "exomind-v075-dogal-kullanim-testi",
+      "type": "update",
+      "title": "ExoMind v0.7.5: Gerçek Kullanıcı Testiyle Sessiz ve İsabetli Hafıza",
+      "summary": "ExoMind v0.7.5 PyPI, GitHub Releases ve www.exomind.tr üzerinde yayımlandı (406 pytest, Linux/Windows × Python 3.11/3.12 CI yeşil). Sürüm, gerçek Claude Code sohbetlerinde yalnızca doğal Türkçe kullanılarak yapılan uçtan uca kullanıcı testinde bulunan sorunları düzeltiyor.",
+      "date": "2026-12-21",
+      "status": "published",
+      "tags": [
+        "ExoMind",
+        "AI Memory",
+        "MCP",
+        "Claude Code",
+        "UX"
+      ],
+      "problem": "Gündelik cümlelerde tek bir genel kelime yüzünden alakasız hafıza kartları sohbete giriyor, 'güncelleme var mı?' sorusu yayından sonraki bir gün boyunca eski önbellekten 'güncelsin' cevabı alıyor, yapay zekâ kendi arka plan kayıt işini kullanıcıya bildiriyor ve Türkçe çoğul ekli sorular notları kaçırıyordu.",
+      "outcomes": [
+        "Önek eşleşmesi yalnızca gerçek Türkçe/İngilizce çekim ekleriyle kabul ediliyor; fiil çekimleri, deyimler ve kesme işaretli ekler konu kelimesi sayılmıyor, böylece gündelik cümleler alakasız kart çekmiyor.",
+        "Açık güncelleme isteği her zaman PyPI'a bakıyor; doğal dille 'varsa güncelle' diyen kullanıcının yapay zekâsı güncellemeyi kendisi yapıp doğruluyor.",
+        "Hafıza devir kaydı sessiz arka plan işi olarak yapılıyor, bakım uyarıları yalnızca ajana yönelik.",
+        "Türkçe kök araması ile 'çalışma saatleri' gibi çoğul sorular ilgili notu buluyor.",
+        "Üç farklı test kullanıcısıyla (biri sıfırdan site promptuyla kurulum) yeni sohbetlerde kararlar ve kurallar doğru hatırlandı."
+      ],
+      "contribution": [
+        "Kullanıcı gözünden uçtan uca test senaryolarını kurgulayıp yönettim, bulunan sorunların düzeltilmesini ve 0.7.5 yayınını tamamladım."
+      ],
+      "aiRole": "Test sohbetleri, analiz, düzeltme ve doğrulamada yapay zekâ ajanları kullanıldı; sonuçlar gerçek Claude Code oturumları, CI ve kurulum çıktılarıyla doğrulandı.",
+      "limitations": "0.7.4 kullanıcılarında yayından sonraki ilk 24 saat sürüm önbelleği nedeniyle güncelleme geç görünebilir; 'exomind update --check' taze kontrol yapar.",
+      "paragraphs": [
+        "ExoMind v0.7.5, kodu bilmeyen bir kullanıcının yapay zekâsıyla yalnızca konuşarak sistemi kurup kullanabilmesi hedefiyle, gerçek sohbetlerde yapılan uçtan uca testten çıkan bulgularla şekillendi."
+      ],
+      "links": [
+        {
+          "label": "ExoMind ürün ve dokümantasyon sitesi",
+          "href": "https://www.exomind.tr"
+        },
+        {
+          "label": "ExoMind v0.7.5 GitHub sürümü",
+          "href": "https://github.com/cemyildizcy/exomind/releases/tag/v0.7.5"
+        },
+        {
+          "label": "ExoMind PyPI paketi",
+          "href": "https://pypi.org/project/exomind/0.7.5/"
+        }
+      ]
+    },
+    {
+      "id": "exomind-v074-guvenli-guncelleme",
+      "type": "update",
+      "title": "ExoMind v0.7.4: Windows'ta Kurulumu Asla Bozmayan Güvenli Kendini Güncelleme",
+      "summary": "ExoMind v0.7.4 PyPI, GitHub Releases ve www.exomind.tr üzerinde yayımlandı (401 pytest, Linux/Windows × Python 3.11/3.12 CI yeşil): pinli ve doğrulanmış güncelleme, Windows'ta arka planda tamamlanan güvenli güncelleme ve senkron kasalarda sahte uyarı üretmeyen doctor.",
+      "date": "2026-12-21",
+      "status": "published",
+      "tags": [
+        "ExoMind",
+        "AI Memory",
+        "MCP",
+        "Python",
+        "Windows"
+      ],
+      "problem": "Windows'ta ajanlar ve MCP sunucusu açıkken exomind update, çalışan exomind.exe kilitli olduğu için paketi yarıda kaldırıp kurulumu bozabiliyor; uv tool kurulumları yanlış algılanıyor, Linux sunucu ile Windows arasında senkronlanan kasalarda doctor onlarca sahte 'eksik dosya' uyarısı veriyordu.",
+      "outcomes": [
+        "exomind update hedef sürümü pinleyip yeni süreçte doğruluyor; Windows'ta paket, çalışan süreçten değil arka planda bağımsız bir yardımcıyla değiştiriliyor ve doğrulanamazsa önceki sürüm geri kuruluyor.",
+        "uv tool ortamları yeniden kurulmadan yerinde güncelleniyor; MCP sunucusu açıkken gerçek Windows testinde pip ve uv kurulumları sorunsuz yeni sürüme geçti, indeks erişilemezken kurulum sağlam kaldı.",
+        "Temiz kurulum uçtan uca testi 31/31 kontrolü geçti (init, 7 yaşam döngüsü kancası, recall, doctor, audit, 13 araçlı MCP).",
+        "Başka makineye ait dosya yolları doctor/audit'te ev dizinine eşlenip doğrulanıyor; gerçek kasada 30 sahte uyarı sıfıra indi."
+      ],
+      "contribution": [
+        "Sürümün analizini, gerçek Windows üzerindeki güncelleme ve kurulum uçtan uca testlerini, hata düzeltmelerini ve PyPI/GitHub/www.exomind.tr yayınını yönettim."
+      ],
+      "aiRole": "Kod analizi, düzeltme, test ve bağımsız denetimde yapay zekâ ajanları kullanıldı; tüm sonuçlar gerçek CLI, CI ve kurulum çıktılarıyla doğrulandı.",
+      "limitations": "0.7.3'ü Windows'ta pip ile kuranlar 0.7.4'e geçerken bir kez exomind update yerine 'python -m pip install -U exomind' komutunu kullanmalı; eski sürümün güncelleyicisi geriye dönük düzeltilemez.",
+      "paragraphs": [
+        "ExoMind v0.7.4, yerel hafıza motorunun en kırılgan noktası olan kendini güncellemeyi güvenilir hale getirdi: güncelleme artık başarı bildirmeden önce kurulu sürümü doğruluyor ve Windows'ta açık ajanlar varken bile kurulumu bozmuyor.",
+        "Sürüm, gerçek Windows makinesinde MCP sunucusu açıkken pip ve uv kurulumlarıyla uçtan uca test edildikten ve bağımsız denetimden geçtikten sonra yayımlandı."
+      ],
+      "links": [
+        {
+          "label": "ExoMind ürün ve dokümantasyon sitesi",
+          "href": "https://www.exomind.tr"
+        },
+        {
+          "label": "ExoMind v0.7.4 GitHub sürümü",
+          "href": "https://github.com/cemyildizcy/exomind/releases/tag/v0.7.4"
+        },
+        {
+          "label": "ExoMind PyPI paketi",
+          "href": "https://pypi.org/project/exomind/0.7.4/"
+        }
+      ]
+    },
+    {
       "id": "exomind-v050-ve-cemyildizos-gecisi",
       "type": "update",
       "title": "ExoMind v0.5.0 Yayını ve CemYildizOS Bellek Motoru Geçişi",
@@ -14,11 +223,11 @@
         "MCP",
         "Python"
       ],
-      "problem": "Çoklu cihaz ve uzak ajan (PC ↔ GitHub ↔ VPS) kullanımında recall sırasında Markdown kartlarının kirlenmesi, yalnızca 2 yaşam döngüsü kancasının bulunması ve prompt injection taraması için isteğe bağlı bir güvenlik katmanı eksikliği bulunuyordu.",
+      "problem": "Çoklu cihaz ve uzak ajan (yerel makine ↔ GitHub ↔ VPS) kullanımında recall sırasında Markdown kartlarının kirlenmesi, yalnızca 2 yaşam döngüsü kancasının bulunması ve prompt injection taraması için isteğe bağlı bir güvenlik katmanı eksikliği bulunuyordu.",
       "outcomes": [
-        "ExoMind v0.5.0 (144/144 pytest): varsayılan kapalı fail-open Jev rerank & prompt injection karantinası (--jev / EXOMIND_JEV_ENABLED / profile.yaml; M_rule dokunulmaz), hata/timeout durumunda yerel MCDM'ye sessiz dönüş.",
-        "Yaşam döngüsü kancaları 2'den 6'ya çıktı: session-start, user-prompt, post-tool, pre-compact, stop, session-end (Claude Code, Hermes, Codex, Antigravity).",
-        "Git-sync-safe recall telemetrisi (yalnız SQLite güncellenir, cards/*.md kirlenmez) ve sağlam SQLite varken bile Git'ten gelen yeni/değişmiş kartları işleyen artımlı exomind sync eklendi; 10 MCP aracında exomind_recall opsiyonel jev parametresi aldı.",
+        "ExoMind v0.5.0 (commit 1b6ccb7, 144/144 pytest): varsayılan kapalı fail-open Jev rerank ve prompt injection karantinası (--jev / EXOMIND_JEV_ENABLED / profile.yaml; M_rule sabit kurallarına dokunmaz), hata veya zaman aşımında yerel MCDM'ye sessiz dönüş.",
+        "Yaşam döngüsü kancaları 2'den 6'ya çıkarıldı: session-start, user-prompt, post-tool, pre-compact, stop, session-end (Claude Code, Hermes, Codex, Antigravity).",
+        "Git-sync-safe recall telemetrisi (yalnız SQLite güncellenir, cards/*.md kirlenmez) ve sağlam SQLite varken bile Git'ten gelen yeni veya değişmiş kartları işleyen artımlı exomind sync eklendi; 10 MCP aracında exomind_recall opsiyonel jev parametresi aldı.",
         "CemYildizOS eski bellek katmanından tamamen ayrılarak tek aktif motor olarak ExoMind v0.5.0 (.exomind/) ve 3 yönlü otomatik Git + ExoMind sync yapısına geçti."
       ],
       "contribution": [
@@ -113,37 +322,6 @@
         {
           "label": "Rover vitrini",
           "href": "https://cemyildiz.net/rover"
-        }
-      ]
-    },
-    {
-      "id": "portfolio-yenileme",
-      "type": "project",
-      "title": "Kendini güncel tutan bir portföy",
-      "summary": "Projelerimi, deneylerimi ve yeni çalışmalarımı tek bir yerde topladığım kişisel sitemi yeniden tasarlıyorum.",
-      "date": "2026-11-17",
-      "status": "in-progress",
-      "tags": [
-        "Web",
-        "Otomasyon"
-      ],
-      "problem": "Bir proje bittikten sonra portföyü elle güncellemek, çalışma ile paylaşım arasında gereksiz bir boşluk bırakıyor.",
-      "outcomes": [
-        "Yeni arayüz, çalışma günlüğü ve proje sayfaları üretim derlemesinde çalışıyor; mevcut proje ve yazı arşivi korunuyor."
-      ],
-      "contribution": [
-        "Site tasarımını, içerik yapısını ve hangi çalışmaların paylaşılacağını belirliyorum."
-      ],
-      "aiRole": "Araştırma, tasarım, uygulama ve kontrol aşamalarında yapay zekâ desteği kullanıyorum.",
-      "limitations": "Yenileme çalışması sürüyor. Otomatik yayın hattının sunucu kurulumu henüz tamamlanmadı.",
-      "paragraphs": [
-        "Hedefim yalnızca yeni bir görünüm değil: yaptığım işlerin, kaynakları ve sınırlarıyla birlikte güncel kaldığı bir portföy.",
-        "Özel notlar ve konuşmalar yayımlanmayacak. Yalnız paylaşılmaya uygun proje özetleri ayrı bir yayın kuyruğuna alınacak."
-      ],
-      "links": [
-        {
-          "label": "Kaynak kodu",
-          "href": "https://github.com/cemyildizcy/cemyildiz-portfolio"
         }
       ]
     }

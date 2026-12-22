@@ -9,9 +9,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 # Portfolio protocol
-- Read `PRODUCT.md`, `DESIGN.md`, `Requirements.md`, and the active plan before edits.
-- Treat the site as an evidence notebook, not a technology résumé.
-- Feature only GündemAI, WC2026 AI Simulator, and SleepInfo unless requirements change.
-- Separate Cem's contribution, AI's role, evidence, and limitations. Never invent claims.
-- Use tests first for logic. Run audit, lint, tests, build, and E2E before completion.
-- Do not deploy or push without an explicit task instruction.
+- Read `PRODUCT.md` and `DESIGN.md` before edits. The 3D models are explained in `art/masa/README.md`.
+- Table order lives in `src/components/masa/sets.ts` and must match `tableProjects` in `src/data/projects.ts`.
+- Every project states Cem's part, AI's part and its limits. Never invent claims.
+- Before finishing: `npm run lint`, `npm test`, `npm run build`, `npx playwright test`.
+- Pushing to `master` publishes to cemyildiz.net.

@@ -1,35 +1,30 @@
-# Design System — Saha & Atölye Editoryali
+# Design: the table
 
-## Direction
+One idea: every project is a real object on a table. Five painted sets stand side by side, Cem's name hangs above them in 3D letters, and scrolling opens one set after another until it fills the screen.
 
-Editorial precision meets workshop telemetry: a warm-charcoal dark-first canvas (with an optional warm-paper light mode), sharp hairlines, restrained terracotta/amber accents, tabular monospace metadata, and real engineering artifacts instead of decorative cards or AI slop.
+## Colour
 
-## Tokens (`src/app/globals.css`)
+Colour belongs to the projects. Paint, text and letter colours are defined once, in `src/components/masa/sets.ts`.
 
-### Dark Theme (Default)
-- Canvas: `#0b0b0c` (`--bg-canvas`)
-- Surface: `#121214` (`--bg-surface`)
-- Elevated: `#161618` (`--bg-elevated`)
-- Hairline / Strong Border: `rgba(255, 255, 255, 0.09)` / `rgba(255, 255, 255, 0.2)`
-- Primary / Muted Ink: `#eeeeec` / `#93928b`
-- Accent Primary: `#e86a33` (`--accent-ink: #0b0b0c`)
-- Live Status: `#22c55e`
+| Set | Paint | Text |
+| --- | --- | --- |
+| ExoMind | `#1b2a78` | white |
+| Earendil Rover | `#86c5ec` | navy |
+| LOBİ 6 | `#14693f` | white |
+| Deprem | `#dbe2e6` | navy |
+| GündemAI | `#ff6f4d` | navy |
 
-### Light Theme
-- Canvas: `#faf9f5` (`--bg-canvas`)
-- Surface: `#f1efe9` (`--bg-surface`)
-- Elevated: `#ffffff` (`--bg-elevated`)
-- Hairline / Strong Border: `#e2dfd6` / `#bdb7a8`
-- Primary / Muted Ink: `#141413` / `#57554e`
-- Accent Primary: `#a4351d` (`--accent-ink: #ffffff`)
-- Live Status: `#166534`
+Everything else is navy `#0e1640` on white. Yellow `#f5bd1f` is for contact and the smaller studies.
 
-### Typography
-- Display & Body: self-hosted **Geist Sans** (`--font-geist-sans`), tight display tracking (`-0.03em`).
-- Technical Metadata & Metrics: self-hosted **Geist Mono** (`--font-geist-mono`) with `tabular-nums`.
+## Type
 
-## Composition & Interaction
+Mona Sans only. Headings: weight 800, width 112%. Text: weight 450, width 100%. Sentence case everywhere.
 
-- **Box-free discipline:** Hairline dividers and clean typographic hierarchy replace nested card clutter and fake skill percentage bars.
-- **Real artifacts:** Flagship exhibits show real UI screenshots (`gundem-ai`, `/rover/assets/images/gcs-console.png`), crisp SVG architecture diagrams (`ProjectDiagrams.tsx`), and live mathematical labs (`PidSimulatorLab`, `FsrsCurveLab`).
-- **Keyboard & Accessibility:** Single `h1` per route, sequential headings, 44 × 44 px minimum touch targets, `⌘K` command palette, visible `:focus-visible` outlines, `prefers-reduced-motion` compliance, zero horizontal overflow across 320px/390px/1440px and 200% zoom, and zero Axe violations.
+## Rules
+
+- An object must show something true about its project (real recording, real hand, real screen).
+- Motion answers scrolling, the pointer or a tap. Only the lamp and the drum move on their own.
+- Reduced motion, save-data and missing WebGL get stills of the same scene. Text never depends on the canvas.
+- Every project page has the same order: why, how, what came out, what it can't do, Cem's part, AI's part.
+- No gradients as decoration, blurred glass, card grids, badges, skill bars, small caps labels or arrows on links.
+- The most current project stands first on the table.

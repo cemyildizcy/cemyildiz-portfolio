@@ -10,8 +10,8 @@ const launchOptions = chromePath ? { executablePath: chromePath } : undefined;
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  webServer: {command: "npm run start -- --hostname localhost --port 3000", url: "http://localhost:3000", reuseExistingServer: true},
-  use: {baseURL: "http://localhost:3000", channel: process.env.PLAYWRIGHT_CHANNEL, trace: "retain-on-failure", screenshot: "only-on-failure"},
+  webServer: {command: "npm run start -- --hostname localhost --port 3107", url: "http://localhost:3107", reuseExistingServer: true},
+  use: {baseURL: "http://localhost:3107", channel: process.env.PLAYWRIGHT_CHANNEL, trace: "retain-on-failure", screenshot: "only-on-failure"},
   projects: [
     {name: "chromium", use: {...devices["Desktop Chrome"], ...(launchOptions ? { launchOptions } : {})}},
     {name: "mobile", use: {...devices["Desktop Chrome"], viewport: {width:390, height:844}, isMobile:true, hasTouch:true, ...(launchOptions ? { launchOptions } : {})}},

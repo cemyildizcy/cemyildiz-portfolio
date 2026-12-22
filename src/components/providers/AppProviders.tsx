@@ -5,12 +5,9 @@ import React, {
   useCallback,
   useContext,
   useEffect,
-  useState,
   useSyncExternalStore,
 } from "react";
 import type { Locale } from "@/data/projects";
-import { CommandPalette } from "@/components/command/CommandPalette";
-import { CvModal } from "@/components/home/CvModal";
 
 export type ThemeMode = "dark" | "light";
 
@@ -21,13 +18,6 @@ interface AppContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
-  paletteOpen: boolean;
-  openPalette: () => void;
-  closePalette: () => void;
-  togglePalette: () => void;
-  cvOpen: boolean;
-  openCv: () => void;
-  closeCv: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -80,8 +70,6 @@ function getServerLocale(): Locale {
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribePrefs, getThemeSnapshot, getServerTheme);
   const locale = useSyncExternalStore(subscribePrefs, getLocaleSnapshot, getServerLocale);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -121,24 +109,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     setLocale(next);
   }, [setLocale]);
 
-  const openPalette = useCallback(() => setPaletteOpen(true), []);
-  const closePalette = useCallback(() => setPaletteOpen(false), []);
-  const togglePalette = useCallback(() => setPaletteOpen((prev) => !prev), []);
-
-  const openCv = useCallback(() => setCvOpen(true), []);
-  const closeCv = useCallback(() => setCvOpen(false), []);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   return (
     <AppContext.Provider
       value={{
@@ -148,18 +118,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         locale,
         setLocale,
         toggleLocale,
-        paletteOpen,
-        openPalette,
-        closePalette,
-        togglePalette,
-        cvOpen,
-        openCv,
-        closeCv,
       }}
     >
       {children}
-      <CommandPalette />
-      <CvModal />
     </AppContext.Provider>
   );
 }

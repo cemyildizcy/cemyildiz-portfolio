@@ -1,9 +1,8 @@
 # Requirements
 
-1. Present the portfolio as an evidence notebook, not a stack CV.
-2. Feature GündemAI, Bike Demand temporal benchmark, Fashion-MNIST NumPy experiment, and WC2026 AI Simulator; keep SleepInfo as an unfeatured archived case with an explicit unvalidated-metrics limitation.
-3. Separate evidence, Cem's contribution, and AI's role.
-4. Include Home, Work, Learning/Now, and About/contact without extra catalog pages.
-5. Remove blog catalog, automatic filler, tech walls, custom cursor, generic card grids, neon gradients, and fake metrics.
-6. Meet responsive, keyboard, reduced-motion, and semantic accessibility needs.
-7. Verify lint, unit tests, Playwright accessibility checks, build, and npm audit.
+1. The home page shows what Cem makes, what he works on now, and that it is real.
+2. Projects on the table: ExoMind (current), Earendil Rover, LOBİ 6, earthquake early warning, GündemAI. Smaller studies: bike demand, NumPy network.
+3. Every project page states its limits, Cem's part and AI's part, in Turkish and English.
+4. Everything stays readable without WebGL, with reduced motion, by keyboard, at 320 px and at 200% zoom.
+5. No invented numbers and no private information.
+6. Lint, unit tests, build and Playwright (with Axe) pass before publishing.

@@ -17,7 +17,7 @@ test.describe("cemyildiz.net/ilactakip", () => {
   }, testInfo) => {
     await page.goto("/ilactakip");
 
-    // Portfolio public Navbar & Footer must be hidden on /ilactakip
+    // The public site header and footer must be absent on /ilactakip
     await expect(page.locator("header a", { hasText: "Cem Yıldız" })).toHaveCount(0);
     await expect(page.locator("footer")).toHaveCount(0);
 

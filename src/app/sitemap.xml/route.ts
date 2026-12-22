@@ -38,11 +38,11 @@ export function GET(): Response {
     { url: base, priority: 1.0 },
     { url: `${base}/blog`, priority: 0.8 },
     { url: `${base}/updates`, priority: 0.8 },
-    { url: `${base}/os`, priority: 0.9 },
     { url: `${base}/rover`, priority: 0.9 },
     ...allProjects.map((p) => ({
       url: `${base}/work/${p.slug}`,
-      priority: p.archived ? 0.6 : 0.8,
+      lastModified: new Date(p.updated),
+      priority: 0.8,
     })),
     ...getPublications().flatMap((p) => [
       {
