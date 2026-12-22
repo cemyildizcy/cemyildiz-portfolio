@@ -224,7 +224,7 @@ export function HomePage({ posts, updates }: { posts: HomeEntry[]; updates: Home
           <div>
             {c.aboutText.map((x) => <p key={x}>{x}</p>)}
             <div className="actions">
-              <a className="btn" href={CV}>{c.cv}</a>
+              <a className="btn" href={CV[locale]}>{c.cv}</a>
               <a className="link" href={`mailto:${EMAIL}`}>{c.mail}</a>
             </div>
           </div>

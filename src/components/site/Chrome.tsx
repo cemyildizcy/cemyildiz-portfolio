@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useApp } from "@/components/providers/AppProviders";
 
 export const EMAIL = "cemyildizcy@hotmail.com";
-export const CV = "/documents/Cem_Yildiz_CV.pdf";
+export const CV = { tr: "/documents/Cem_Yildiz_CV_TR.pdf", en: "/documents/Cem_Yildiz_CV.pdf" };
 
 export function Header() {
   const { locale, setLocale } = useApp();
@@ -46,7 +46,7 @@ export function Footer() {
         <a href="https://github.com/cemyildizcy">GitHub</a>
         <a href="https://www.linkedin.com/in/cemyildizcy/">LinkedIn</a>
         <a href="https://x.com/overfitcem">X</a>
-        <a href={CV}>{tr ? "Özgeçmiş (PDF)" : "CV (PDF)"}</a>
+        <a href={CV[locale]}>{tr ? "Özgeçmiş (PDF)" : "CV (PDF)"}</a>
       </nav>
     </footer>
   );

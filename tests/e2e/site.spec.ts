@@ -51,6 +51,15 @@ test("English applies everywhere and is remembered", async ({ page }) => {
   await expect(page.locator(".state")).toHaveText("First episode done, not published yet");
 });
 
+test("each language links its own CV", async ({ page, request }) => {
+  await page.goto("/");
+  const cv = page.locator("#iletisim a[href$='.pdf']");
+  await expect(cv).toHaveAttribute("href", "/documents/Cem_Yildiz_CV_TR.pdf");
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(cv).toHaveAttribute("href", "/documents/Cem_Yildiz_CV.pdf");
+  for (const f of ["Cem_Yildiz_CV", "Cem_Yildiz_CV_TR"]) expect((await request.get(`/documents/${f}.pdf`)).headers()["content-type"]).toBe("application/pdf");
+});
+
 test("the ExoMind film opens and closes", async ({ page }) => {
   await page.goto("/#exomind");
   await page.getByRole("button", { name: "Filmi izle" }).click();

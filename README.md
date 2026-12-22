@@ -20,6 +20,7 @@ npm run dev
 | `src/components/site/` | pages |
 | `content/blog`, `content/updates.json` | articles and work log |
 | `art/masa/` | Blender scripts and data sources of the scene |
+| `art/cv/build.mjs` | text and layout of both CV PDFs |
 | `src/app/(portfolio)` | two standalone tools with their own layout |
 
 ## Checks
