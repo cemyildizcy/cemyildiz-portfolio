@@ -2,6 +2,44 @@
   "version": 1,
   "entries": [
     {
+      "id": "dipses-yayinda",
+      "type": "update",
+      "title": "Dipses yayında: depremin ilk dalgasını arayan küçük sinir ağı",
+      "summary": "Kendi eğittiğim ilk deprem modeli yayında. Kandilli istasyonlarının birkaç dakika önceki kayıtlarını ziyaretçinin tarayıcısında okuyor.",
+      "date": "2026-12-22",
+      "status": "published",
+      "tags": [
+        "PyTorch",
+        "ONNX",
+        "Sismoloji",
+        "Next.js"
+      ],
+      "problem": "Depremin yeri, ilk dalganın istasyonlara vardığı anlardan hesaplanıyor. Küçük depremlerde bu an gürültünün içinde kayboluyor.",
+      "outcomes": [
+        "564.547 parametreli model 12.500 İtalya depremiyle eğitildi ve kurallar kilitlendikten sonra 2.211 Türkiye kaydında bir kez sınandı.",
+        "İki sette F1 puanı 0,570 ve 0,606. Klasik STA/LTA yöntemi 0,459 ve 0,416 aldı; yaygın kullanılan PhaseNet ile başa baş.",
+        "Sitede ziyaretçi ilk dalgayı önce kendisi arıyor, sonra modelin ve Kandilli uzmanının işaretini görüyor."
+      ],
+      "contribution": [
+        "Konuyu ve hedefi seçtim, yayınlama kararını verdim."
+      ],
+      "aiRole": "Eğitim kodu, testler ve site yapay zekâ ajanlarıyla geliştirildi; ayrı bir denetçinin bulduğu sorunlar yayından önce düzeltildi.",
+      "limitations": "Uzmanların işaretlediği dalgaların yaklaşık yarısını kaçırıyor. Uyarı sistemi değil; veri dakikalar sonra geliyor.",
+      "paragraphs": [
+        "Veri: Boğaziçi Üniversitesi Kandilli Rasathanesi (KO ağı), ORFEUS EIDA üzerinden. Eğitim verisi İtalya'nın INSTANCE kümesi."
+      ],
+      "links": [
+        {
+          "label": "Dipses",
+          "href": "https://dipses.cemyildiz.net"
+        },
+        {
+          "label": "Kaynak kodu",
+          "href": "https://github.com/cemyildizcy/dipses"
+        }
+      ]
+    },
+    {
       "id": "portfolio-yenileme",
       "type": "project",
       "title": "cemyildiz.net: her projem masada bir nesne",

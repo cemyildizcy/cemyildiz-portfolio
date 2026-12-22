@@ -27,14 +27,14 @@ const CV = {
           "Ranked the right note at 0.858 MRR on 3,257 questions, against 0.671 for semantic search alone.",
           "Version 1.0.5 is on PyPI and the MCP Registry under the MIT license, tested on Linux, Windows and macOS.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
+        ["Dipses, a neural network for earthquake recordings", "2026", [
+          "Trained a 564,547-parameter PyTorch model that finds the first wave of an earthquake, live in the browser.",
+          "On 2,211 recordings from Türkiye: F1 0.570 and 0.606 (classic method 0.459 and 0.416), level with PhaseNet.",
+        ], `${link("dipses.cemyildiz.net")}, ${link("github.com/cemyildizcy/dipses")}`],
         ["GündemAI, Android news app", "2026 to present", [
           "Collects the day's news and summarises it in Turkish with links to the sources. Published on Google Play.",
           "Writing version two with my own Node.js, Fastify and PostgreSQL server; not released yet.",
         ], link("cemyildiz.net/work/gundem-ai")],
-        ["Earthquake early warning model, course project", "2026", [
-          "53-block Simulink model with two neural networks, tested on real recordings from station IU.ANTO in Ankara.",
-          "In a replay of the M7.8 earthquake of 6 February 2023 it reached the critical level 19.95 seconds before the S wave.",
-        ], link("cemyildiz.net/work/deprem-eews")],
         ["Machine learning studies", "2026", [
           "Neural network with backpropagation written in plain NumPy: 87.03% on the Fashion-MNIST test set, against 83.56% for a linear model.",
           "Hourly bike demand with a strict time-ordered split: test error (MAE) 77.79, against a baseline of 103.54.",
@@ -55,7 +55,7 @@ const CV = {
     skillsTitle: "Tools",
     skills: [
       ["Languages", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
-      ["AI and data", "MCP, NumPy, scikit-learn, pandas, Simulink, Deep Learning Toolbox"],
+      ["AI and data", "PyTorch, ONNX, NumPy, scikit-learn, pandas, MCP, Simulink"],
       ["Robotics", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Apps and web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
       ["Systems and testing", "Linux, Docker, Git, pytest, Playwright"],
@@ -76,14 +76,14 @@ const CV = {
           "3.257 soruda doğru notu bulma puanı (MRR) 0,858; yalnız anlam aramasında 0,671.",
           "1.0.5 sürümü MIT lisansıyla PyPI ve MCP Registry'de; Linux, Windows ve macOS'ta test ediliyor.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
+        ["Dipses, deprem kayıtları için sinir ağı", "2026", [
+          "Depremin ilk dalgasını bulan 564.547 parametreli bir PyTorch modeli eğittim; tarayıcıda canlı çalışıyor.",
+          "2.211 Türkiye kaydında F1 0,570 ve 0,606 (klasik yöntem 0,459 ve 0,416), PhaseNet ile başa baş.",
+        ], `${link("dipses.cemyildiz.net")}, ${link("github.com/cemyildizcy/dipses")}`],
         ["GündemAI, Android haber uygulaması", "2026, sürüyor", [
           "Günün haberlerini toplayıp kaynak bağlantılarıyla Türkçe özetliyor. Google Play'de yayında.",
           "İkinci sürümü kendi Node.js, Fastify ve PostgreSQL sunucumla yazıyorum; henüz yayınlanmadı.",
         ], link("cemyildiz.net/work/gundem-ai")],
-        ["Deprem erken uyarı modeli, ders projesi", "2026", [
-          "İki sinir ağı içeren 53 bloklu Simulink modeli; Ankara'daki IU.ANTO istasyonunun gerçek kayıtlarıyla denendi.",
-          "6 Şubat 2023 M7,8 depreminin kaydında, S dalgasından 19,95 saniye önce kritik uyarıya geçti.",
-        ], link("cemyildiz.net/work/deprem-eews")],
         ["Makine öğrenmesi çalışmaları", "2026", [
           "Geri yayılımı yalnız NumPy ile yazılmış sinir ağı: Fashion-MNIST testinde %87,03 doğruluk, doğrusal modelde %83,56.",
           "Zaman sırasını koruyan ayrımla saatlik bisiklet talebi: test hatası (MAE) 77,79, taban çizgisi 103,54.",
@@ -104,7 +104,7 @@ const CV = {
     skillsTitle: "Araçlar",
     skills: [
       ["Diller", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
-      ["Yapay zekâ ve veri", "MCP, NumPy, scikit-learn, pandas, Simulink, Deep Learning Toolbox"],
+      ["Yapay zekâ ve veri", "PyTorch, ONNX, NumPy, scikit-learn, pandas, MCP, Simulink"],
       ["Robotik", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Uygulama ve web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
       ["Sistem ve test", "Linux, Docker, Git, pytest, Playwright"],

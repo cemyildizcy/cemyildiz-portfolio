@@ -9,7 +9,7 @@ const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], displa
 
 const TITLE = "Cem Yıldız: yapay zekâ ajanları, robotik ve uygulamalar";
 const DESCRIPTION =
-  "Eskişehir'de matematik ve bilgisayar bilimleri okuyan Cem Yıldız'ın projeleri: ExoMind, Earendil Rover, LOBİ 6, deprem erken uyarı modeli ve GündemAI.";
+  "Eskişehir'de matematik ve bilgisayar bilimleri okuyan Cem Yıldız'ın projeleri: ExoMind, Earendil Rover, LOBİ 6, Dipses ve GündemAI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cemyildiz.net"),
