@@ -28,7 +28,7 @@ const CV = {
           "Version 1.0.5 is on PyPI and the MCP Registry under the MIT license, tested on Linux, Windows and macOS.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
         ["GündemAI, Android news app", "2026 to present", [
-          "Collects the day's news and summarises it in Turkish with links to the sources. Published on Google Play (Kotlin, Jetpack Compose, Room).",
+          "Collects the day's news and summarises it in Turkish with links to the sources. Published on Google Play.",
           "Writing version two with my own Node.js, Fastify and PostgreSQL server; not released yet.",
         ], link("cemyildiz.net/work/gundem-ai")],
         ["Earthquake early warning model, course project", "2026", [
@@ -40,15 +40,16 @@ const CV = {
           "Hourly bike demand with a strict time-ordered split: test error (MAE) 77.79, against a baseline of 103.54.",
         ], `${link("github.com/cemyildizcy/fashion-mnist-numpy-capacity")}, ${link("github.com/cemyildizcy/bike-demand-temporal-ml")}`],
       ]],
-      ["Team", [
+      ["Teams", [
         ["Software team member, IEEE ESTÜ Earendil Rover Team", "October 2026 to present", [
           "Wrote the ROS 2 package for the ARC'27 autonomous mission, a mission memory that survives crashes and a Gazebo test bed. All were merged into the team's main code.",
           "Built the control station whose single safety layer handles speed limits, lost links and emergency stop. It scored 200/200 with no collisions in our ARC'26 mission simulation; field tests are still ahead.",
         ], link("cemyildiz.net/rover")],
+        ["Software team member, ESTÜ Blockchain Community", "December 2026 to present", [], ""],
       ]],
       ["Education", [
         ["Eskişehir Osmangazi University, BSc Mathematics and Computer Science", "2025 to 2028 (expected)", [], ""],
-        ["Nevşehir Hacı Bektaş Veli University, Mathematics", "2024 to 2025", ["First year, then transferred to Eskişehir."], ""],
+        ["Nevşehir Hacı Bektaş Veli University, Mathematics (first year, then transferred)", "2024 to 2025", [], ""],
       ]],
     ],
     skillsTitle: "Tools",
@@ -76,7 +77,7 @@ const CV = {
           "1.0.5 sürümü MIT lisansıyla PyPI ve MCP Registry'de; Linux, Windows ve macOS'ta test ediliyor.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
         ["GündemAI, Android haber uygulaması", "2026, sürüyor", [
-          "Günün haberlerini toplayıp kaynak bağlantılarıyla Türkçe özetliyor. Google Play'de yayında (Kotlin, Jetpack Compose, Room).",
+          "Günün haberlerini toplayıp kaynak bağlantılarıyla Türkçe özetliyor. Google Play'de yayında.",
           "İkinci sürümü kendi Node.js, Fastify ve PostgreSQL sunucumla yazıyorum; henüz yayınlanmadı.",
         ], link("cemyildiz.net/work/gundem-ai")],
         ["Deprem erken uyarı modeli, ders projesi", "2026", [
@@ -88,15 +89,16 @@ const CV = {
           "Zaman sırasını koruyan ayrımla saatlik bisiklet talebi: test hatası (MAE) 77,79, taban çizgisi 103,54.",
         ], `${link("github.com/cemyildizcy/fashion-mnist-numpy-capacity")}, ${link("github.com/cemyildizcy/bike-demand-temporal-ml")}`],
       ]],
-      ["Takım", [
+      ["Takımlar", [
         ["Yazılım ekibi üyesi, IEEE ESTÜ Earendil Rover Team", "Ekim 2026, sürüyor", [
           "ARC'27 otonom görevi için ROS 2 paketini, çökmeye dayanıklı görev hafızasını ve Gazebo test ortamını yazdım. Hepsi takımın ana koduna girdi.",
           "Hız sınırı, bağlantı kopması ve acil durdurmayı tek güvenlik katmanında toplayan kontrol istasyonunu geliştirdim. ARC'26 görev simülasyonumuzda 200/200 puan aldı, çarpışma olmadı; arazi testi sırada.",
         ], link("cemyildiz.net/rover")],
+        ["Yazılım ekibi üyesi, ESTÜ Blockchain Topluluğu", "Aralık 2026, sürüyor", [], ""],
       ]],
       ["Eğitim", [
         ["Eskişehir Osmangazi Üniversitesi, Matematik ve Bilgisayar Bilimleri (lisans)", "2025 - 2028 (beklenen)", [], ""],
-        ["Nevşehir Hacı Bektaş Veli Üniversitesi, Matematik", "2024 - 2025", ["Birinci sınıf, ardından Eskişehir'e yatay geçiş."], ""],
+        ["Nevşehir Hacı Bektaş Veli Üniversitesi, Matematik (birinci sınıf, ardından yatay geçiş)", "2024 - 2025", [], ""],
       ]],
     ],
     skillsTitle: "Araçlar",

@@ -34,6 +34,11 @@ const COPY = {
       "Yapay zekâ ajanları, makine öğrenmesi ve derin öğrenmede uzmanlaşmak istiyorum. Bu yüzden ders notu biriktirmek yerine çalışan bir şey yapıp nerede bozulduğuna bakıyorum.",
       "Kod yazarken yapay zekâ araçlarını yoğun kullanıyorum. Neyin yapılacağına, neyin doğru olduğuna ve neyin yayınlanacağına ben karar veriyorum. Her projenin sayfasında yapay zekânın ne yaptığı ve projenin neyi yapamadığı yazıyor.",
     ],
+    teams: "Yer aldığım ekipler",
+    teamList: [
+      ["IEEE ESTÜ Earendil Rover Team", "Yazılım ekibi, Ekim 2026'dan beri"],
+      ["ESTÜ Blockchain Topluluğu", "Yazılım ekibi, Aralık 2026'dan beri"],
+    ],
     cv: "Özgeçmişi aç",
     mail: "E-posta gönder",
     photo: "Cem Yıldız",
@@ -54,6 +59,11 @@ const COPY = {
       "I started university in 2024 with mathematics in Nevşehir and moved a year later to Mathematics and Computer Science at Eskişehir Osmangazi University. I'm in my third year and will graduate in 2028.",
       "I want to specialise in AI agents, machine learning and deep learning. So instead of collecting lecture notes, I build something that runs and look at where it breaks.",
       "I use AI tools heavily when I write code. I decide what gets built, what counts as correct and what gets published. Every project page says what AI did and what the project can't do.",
+    ],
+    teams: "Teams I'm on",
+    teamList: [
+      ["IEEE ESTÜ Earendil Rover Team", "Software team, since October 2026"],
+      ["ESTÜ Blockchain Community", "Software team, since December 2026"],
     ],
     cv: "Open my CV",
     mail: "Send an email",
@@ -223,6 +233,10 @@ export function HomePage({ posts, updates }: { posts: HomeEntry[]; updates: Home
           </div>
           <div>
             {c.aboutText.map((x) => <p key={x}>{x}</p>)}
+            <h3>{c.teams}</h3>
+            <ul className="teams">
+              {c.teamList.map(([name, role]) => <li key={name}><b>{name}</b> {role}</li>)}
+            </ul>
             <div className="actions">
               <a className="btn" href={CV[locale]}>{c.cv}</a>
               <a className="link" href={`mailto:${EMAIL}`}>{c.mail}</a>

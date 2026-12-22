@@ -15,6 +15,11 @@
 - [Earthquake early warning](https://cemyildiz.net/work/deprem-eews): course project in Simulink, tested on real recordings from station IU.ANTO. Not an official warning system.
 - [GündemAI](https://cemyildiz.net/work/gundem-ai): Turkish news summary app on Google Play. Version two is in progress and not released.
 
+## Teams
+
+- Software team member, IEEE ESTÜ Earendil Rover Team, since October 2026
+- Software team member, ESTÜ Blockchain Community, since December 2026
+
 ## Smaller studies
 
 - [Bike demand forecasting](https://cemyildiz.net/work/bike-demand-temporal-ml): chronological split, test MAE 77.79 against a baseline of 103.54.
