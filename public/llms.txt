@@ -11,7 +11,7 @@
 
 - [ExoMind](https://cemyildiz.net/work/exomind): the project Cem is working on now. Local, open-source memory for AI agents such as Claude Code, Codex and Cursor. Markdown files plus SQLite, 13 MCP tools. Version 1.0.5, MIT. MRR 0.858 against 0.671 for semantic search alone on 3,257 questions. Site: https://www.exomind.tr
 - [Earendil Rover](https://cemyildiz.net/work/earendil-rover): software team member at IEEE ESTÜ Earendil Rover Team. Autonomous mission package for ARC'27, mission memory and Gazebo tests. Works in simulation; field tests are still open.
-- [LOBİ 6](https://cemyildiz.net/work/lobi-6): a video series in which AI models play table games against each other. First episode finished, not published yet.
+- [Nerede yanıldım?](https://cemyildiz.net/work/nerede-yanildim) ("Where did I go wrong?"): finds the first wrong line in a worked maths solution and proves it, for Analysis III and Modern Algebra. Judged by a symbolic engine in the browser, not by a language model. Also installable as an agent skill. Site: https://yanildim.cemyildiz.net
 - [Dipses](https://cemyildiz.net/work/dipses): a small neural network Cem trained to find the first arriving wave of an earthquake. Tested once on 2,211 recordings from Türkiye: F1 0.570 and 0.606, against 0.459 and 0.416 for STA/LTA, level with PhaseNet. Runs in the browser on recordings minutes old. Not a warning system. Site: https://dipses.cemyildiz.net
 - [GündemAI](https://cemyildiz.net/work/gundem-ai): Turkish news summary app on Google Play. Version two is in progress and not released.
 

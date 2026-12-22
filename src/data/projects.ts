@@ -218,12 +218,12 @@ export const tableProjects: Project[] = [
     },
     results: {
       tr: [
-        "Denetleyiciyi görmeyen bir yardımcının yazdığı son yeni sınavlarda 461 doğru adımın hiçbirine yanlış demedi, 39 hatanın 37'sini buldu.",
-        "İki ders de ilk denemede geçmedi. Analiz III üçüncü, Modern Cebir dördüncü yeni sınavda temiz çıktı.",
+        "Yayından önceki son yeni sınavı, denetleyiciyi görmeyen bir yardımcı yazdı: 248 doğru adımın hiçbirine yanlış demedi, 30 hatanın 28'ini buldu. Doğru sandığı bir hatayı sonra düzelttik.",
+        "Buraya bir denemede gelmedik: bağımsız denetçiler iki kez doğru satırlara yanlış dendiğini buldu. O örnekler de artık 7.000'den fazla satırlık testin içinde.",
       ],
       en: [
-        "In the latest new tests, written by a helper that hadn't seen the checker, none of 461 right steps was called wrong and 37 of 39 mistakes were found.",
-        "Neither course passed at the first try. Analysis III was clean on the third new test and Modern Algebra on the fourth.",
+        "The last new test before release was written by a helper that hadn't seen the checker: none of 248 right steps was called wrong and 28 of 30 mistakes were found. One mistake it took for right was fixed afterwards.",
+        "It took more than one try: twice, independent reviewers found right lines that were called wrong. Those cases are now part of a test of more than 7,000 lines.",
       ],
     },
     mine: t(
@@ -243,7 +243,16 @@ export const tableProjects: Project[] = [
       { label: t("Siteyi aç", "Open the site"), href: "https://yanildim.cemyildiz.net" },
       { label: t("GitHub", "GitHub"), href: "https://github.com/cemyildizcy/nerede-yanildim" },
     ],
-    media: [],
+    media: [
+      {
+        kind: "image",
+        src: "/media/nerede-yanildim.webp",
+        width: 1600,
+        height: 900,
+        alt: t("Nerede yanıldım? sitesinde kırmızı kalemle işaretlenmiş bir çözüm", "A solution marked with a red pen on the Nerede yanıldım? site"),
+        note: t("Kendi çözümünü yaz, ilk yanlış satırı göster.", "Write your own solution and see the first wrong line."),
+      },
+    ],
     updated: "2026-12-23",
   },
   {

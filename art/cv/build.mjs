@@ -23,7 +23,7 @@ const CV = {
     sections: [
       ["Projects", [
         ["ExoMind, open-source memory for AI agents", "2026 to present", [
-          "Gives Claude Code, Codex, Cursor and other agents one shared memory in plain Markdown files, with SQLite full-text search, lifecycle hooks and an MCP server with 13 tools.",
+          "One shared memory for Claude Code, Codex, Cursor and others: Markdown files, SQLite search, 13 MCP tools.",
           "Ranked the right note at 0.858 MRR on 3,257 questions, against 0.671 for semantic search alone.",
           "Version 1.0.5 is on PyPI and the MCP Registry under the MIT license, tested on Linux, Windows and macOS.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
@@ -31,18 +31,20 @@ const CV = {
           "Trained a 564,547-parameter PyTorch model that finds the first wave of an earthquake, live in the browser.",
           "On 2,211 recordings from Türkiye: F1 0.570 and 0.606 (classic method 0.459 and 0.416), level with PhaseNet.",
         ], `${link("dipses.cemyildiz.net")}, ${link("github.com/cemyildizcy/dipses")}`],
+        ["Nerede yanıldım?, finds the first wrong line in a maths solution", "2026", [
+          "Symbolic engine in the browser for Analysis III and Modern Algebra; none of 248 right steps called wrong in the last blind test.",
+        ], `${link("yanildim.cemyildiz.net")}, ${link("github.com/cemyildizcy/nerede-yanildim")}`],
         ["GündemAI, Android news app", "2026 to present", [
-          "Collects the day's news and summarises it in Turkish with links to the sources. Published on Google Play.",
-          "Writing version two with my own Node.js, Fastify and PostgreSQL server; not released yet.",
+          "Turkish news summaries with links to the sources, on Google Play. Version two, with my own server, is in progress.",
         ], link("cemyildiz.net/work/gundem-ai")],
         ["Machine learning studies", "2026", [
-          "Neural network with backpropagation written in plain NumPy: 87.03% on the Fashion-MNIST test set, against 83.56% for a linear model.",
-          "Hourly bike demand with a strict time-ordered split: test error (MAE) 77.79, against a baseline of 103.54.",
-        ], `${link("github.com/cemyildizcy/fashion-mnist-numpy-capacity")}, ${link("github.com/cemyildizcy/bike-demand-temporal-ml")}`],
+          "Neural network with backpropagation written in plain NumPy: 87.03% on Fashion-MNIST (linear model 83.56%).",
+          "Hourly bike demand with a strict time-ordered split: test error (MAE) 77.79, baseline 103.54.",
+        ], ""],
       ]],
       ["Teams", [
         ["Software team member, IEEE ESTÜ Earendil Rover Team", "October 2026 to present", [
-          "Wrote the ROS 2 package for the ARC'27 autonomous mission, a mission memory that survives crashes and a Gazebo test bed. All were merged into the team's main code.",
+          "Wrote the ROS 2 mission package for ARC'27, a crash-safe mission memory and a Gazebo test bed; all merged.",
           "Built the control station whose single safety layer handles speed limits, lost links and emergency stop. It scored 200/200 with no collisions in our ARC'26 mission simulation; field tests are still ahead.",
         ], link("cemyildiz.net/rover")],
         ["Software team member, ESTÜ Blockchain Community", "December 2026 to present", [], ""],
@@ -55,7 +57,7 @@ const CV = {
     skillsTitle: "Tools",
     skills: [
       ["Languages", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
-      ["AI and data", "PyTorch, ONNX, NumPy, scikit-learn, pandas, MCP, Simulink"],
+      ["AI and data", "PyTorch, ONNX, NumPy, scikit-learn, pandas, SymPy, MCP"],
       ["Robotics", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Apps and web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
       ["Systems and testing", "Linux, Docker, Git, pytest, Playwright"],
@@ -72,7 +74,7 @@ const CV = {
     sections: [
       ["Projeler", [
         ["ExoMind, yapay zekâ ajanları için açık kaynak hafıza", "2026, sürüyor", [
-          "Claude Code, Codex, Cursor ve diğer ajanlara düz Markdown dosyalarında ortak bir hafıza veriyor. SQLite tam metin araması, yaşam döngüsü kancaları ve 13 araçlı bir MCP sunucusu var.",
+          "Claude Code, Codex, Cursor ve diğerleri için ortak hafıza: Markdown dosyaları, SQLite araması, 13 MCP aracı.",
           "3.257 soruda doğru notu bulma puanı (MRR) 0,858; yalnız anlam aramasında 0,671.",
           "1.0.5 sürümü MIT lisansıyla PyPI ve MCP Registry'de; Linux, Windows ve macOS'ta test ediliyor.",
         ], `${link("www.exomind.tr")}, ${link("github.com/cemyildizcy/exomind")}`],
@@ -80,18 +82,20 @@ const CV = {
           "Depremin ilk dalgasını bulan 564.547 parametreli bir PyTorch modeli eğittim; tarayıcıda canlı çalışıyor.",
           "2.211 Türkiye kaydında F1 0,570 ve 0,606 (klasik yöntem 0,459 ve 0,416), PhaseNet ile başa baş.",
         ], `${link("dipses.cemyildiz.net")}, ${link("github.com/cemyildizcy/dipses")}`],
+        ["Nerede yanıldım?, çözümdeki ilk yanlış satırı bulan araç", "2026", [
+          "Analiz III ve Modern Cebir için tarayıcıda çalışan sembolik motor; son kör sınavda 248 doğru adımın hiçbirine yanlış demedi.",
+        ], `${link("yanildim.cemyildiz.net")}, ${link("github.com/cemyildizcy/nerede-yanildim")}`],
         ["GündemAI, Android haber uygulaması", "2026, sürüyor", [
-          "Günün haberlerini toplayıp kaynak bağlantılarıyla Türkçe özetliyor. Google Play'de yayında.",
-          "İkinci sürümü kendi Node.js, Fastify ve PostgreSQL sunucumla yazıyorum; henüz yayınlanmadı.",
+          "Kaynak bağlantılı Türkçe haber özetleri, Google Play'de. Kendi sunucumla çalışan ikinci sürümünü yazıyorum.",
         ], link("cemyildiz.net/work/gundem-ai")],
         ["Makine öğrenmesi çalışmaları", "2026", [
-          "Geri yayılımı yalnız NumPy ile yazılmış sinir ağı: Fashion-MNIST testinde %87,03 doğruluk, doğrusal modelde %83,56.",
+          "Geri yayılımı yalnız NumPy ile yazılmış sinir ağı: Fashion-MNIST testinde %87,03 (doğrusal model %83,56).",
           "Zaman sırasını koruyan ayrımla saatlik bisiklet talebi: test hatası (MAE) 77,79, taban çizgisi 103,54.",
-        ], `${link("github.com/cemyildizcy/fashion-mnist-numpy-capacity")}, ${link("github.com/cemyildizcy/bike-demand-temporal-ml")}`],
+        ], ""],
       ]],
       ["Takımlar", [
         ["Yazılım ekibi üyesi, IEEE ESTÜ Earendil Rover Team", "Ekim 2026, sürüyor", [
-          "ARC'27 otonom görevi için ROS 2 paketini, çökmeye dayanıklı görev hafızasını ve Gazebo test ortamını yazdım. Hepsi takımın ana koduna girdi.",
+          "ARC'27 için ROS 2 görev paketini, çökmeye dayanıklı görev hafızasını ve Gazebo test ortamını yazdım; hepsi ana kodda.",
           "Hız sınırı, bağlantı kopması ve acil durdurmayı tek güvenlik katmanında toplayan kontrol istasyonunu geliştirdim. ARC'26 görev simülasyonumuzda 200/200 puan aldı, çarpışma olmadı; arazi testi sırada.",
         ], link("cemyildiz.net/rover")],
         ["Yazılım ekibi üyesi, ESTÜ Blockchain Topluluğu", "Aralık 2026, sürüyor", [], ""],
@@ -104,7 +108,7 @@ const CV = {
     skillsTitle: "Araçlar",
     skills: [
       ["Diller", "Python, C++, TypeScript, Kotlin, SQL, MATLAB"],
-      ["Yapay zekâ ve veri", "PyTorch, ONNX, NumPy, scikit-learn, pandas, MCP, Simulink"],
+      ["Yapay zekâ ve veri", "PyTorch, ONNX, NumPy, scikit-learn, pandas, SymPy, MCP"],
       ["Robotik", "ROS 2 Jazzy, Gazebo Harmonic, ESP32"],
       ["Uygulama ve web", "Jetpack Compose, Next.js, Three.js, Fastify, PostgreSQL, SQLite"],
       ["Sistem ve test", "Linux, Docker, Git, pytest, Playwright"],
