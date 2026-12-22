@@ -26,7 +26,7 @@ interface Shot {
 const SHOTS: Record<SetId, Shot> = {
   exomind: { w: 1.9, h: 2.75, pitch: 7, y: 1.22, turn: 0.26, small: 0.98 },
   rover: { w: 3.7, h: 2.35, pitch: 14, y: 0.85, turn: -0.5, small: 0.92 },
-  lobi: { w: 4.2, h: 2.3, pitch: 24, y: 0.35, turn: 0.2, small: 0.76 },
+  defter: { w: 3.1, h: 2.75, pitch: 9, y: 1.12, turn: 0.3, small: 0.86 },
   deprem: { w: 3.15, h: 2.0, pitch: 15, y: 0.68, turn: 0.36, small: 0.86 },
   gundemai: { w: 2.5, h: 2.65, pitch: 9, y: 1.02, turn: 0.38, small: 0.94 },
 };
@@ -126,7 +126,6 @@ export interface Masa {
   /** t: 0..5 along the table, hold: 0..1 progress through the rover's own section */
   set(t: number, hold: number): void;
   pointer(x: number, y: number): void;
-  poke(clientX: number, clientY: number): boolean;
   resize(): void;
   run(on: boolean): void;
   dispose(): void;
@@ -140,6 +139,93 @@ const loadTexture = async (url: string, srgb = true) => {
   return t;
 };
 
+const loadImage = async (url: string) => {
+  const i = new Image();
+  i.src = url;
+  await i.decode();
+  return i;
+};
+
+/** The solved page, corrected in red while the visitor watches. Coordinates are pixels of the page image. */
+class RedPen {
+  static W = 1200;
+  static H = 1434;
+  static TIME = 5.2;
+  readonly texture: THREE.CanvasTexture;
+  readonly tip = { x: 640, y: 1010, down: false };
+  private ctx: CanvasRenderingContext2D;
+  private last = -1;
+  /** [start, end] in seconds, then the points of one stroke */
+  private strokes: { from: number; to: number; pts: [number, number][] }[];
+  constructor(private sheet: HTMLImageElement, private note: HTMLImageElement) {
+    const c = document.createElement("canvas");
+    c.width = RedPen.W;
+    c.height = RedPen.H;
+    this.ctx = c.getContext("2d")!;
+    this.texture = new THREE.CanvasTexture(c);
+    this.texture.flipY = false;
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.anisotropy = 8;
+    const ring: [number, number][] = Array.from({ length: 40 }, (_, i) => {
+      const a = -2.2 + (i / 39) * Math.PI * 2.16;
+      const grow = 1 + i * 0.0022;
+      return [574 + Math.cos(a) * 58 * grow, 704 + Math.sin(a) * 78 * grow];
+    });
+    this.strokes = [
+      { from: 0.3, to: 0.75, pts: [[52, 452], [82, 492], [138, 400]] },
+      { from: 1.1, to: 1.35, pts: [[56, 662], [132, 746]] },
+      { from: 1.5, to: 1.75, pts: [[134, 658], [54, 750]] },
+      { from: 2.1, to: 2.9, pts: ring },
+    ];
+    this.draw(RedPen.TIME);
+  }
+  /** Draws the page as it looks after `time` seconds. */
+  draw(time: number) {
+    const now = Math.min(RedPen.TIME, Math.max(0, time));
+    if (now === this.last) return;
+    this.last = now;
+    const { ctx, tip } = this;
+    ctx.drawImage(this.sheet, 0, 0, RedPen.W, RedPen.H);
+    ctx.strokeStyle = "#b30b1a";
+    ctx.lineWidth = 13;
+    ctx.lineCap = ctx.lineJoin = "round";
+    tip.down = false;
+    let next: [number, number] | undefined;
+    for (const { from, to, pts } of this.strokes) {
+      const k = clamp((now - from) / (to - from), 0, 1) * (pts.length - 1);
+      if (now <= from) {
+        next ??= pts[0];
+        continue;
+      }
+      ctx.beginPath();
+      ctx.moveTo(...pts[0]);
+      let [x, y] = pts[0];
+      for (let i = 1; i < pts.length && i - 1 < k; i++) {
+        const f = Math.min(1, k - i + 1);
+        x = lerp(pts[i - 1][0], pts[i][0], f);
+        y = lerp(pts[i - 1][1], pts[i][1], f);
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      tip.x = x;
+      tip.y = y;
+      if (now < to) tip.down = true;
+    }
+    // two handwritten lines, revealed as they are written
+    [[3.2, 4.2, 850, 924, 880], [4.3, 5.1, 924, 1010, 755]].forEach(([from, to, top, bottom, right]) => {
+      const k = clamp((now - from) / (to - from), 0, 1);
+      if (!k) return void (next ??= [235, bottom - 20]);
+      const x = 225 + (right - 225) * k;
+      ctx.drawImage(this.note, 0, top, x, bottom - top, 0, top, x, bottom - top);
+      tip.x = x;
+      tip.y = bottom - 26 + Math.sin(now * 38) * (k < 1 ? 14 : 0);
+      if (k < 1) tip.down = true;
+    });
+    if (!tip.down && next) [tip.x, tip.y] = next;
+    this.texture.needsUpdate = true;
+  }
+}
+
 export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -149,9 +235,10 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const base = "/masa/";
-  const [gltf, tiles, news, screen, wave, ...ao] = await Promise.all([
+  const [gltf, sheet, note, news, screen, wave, ...ao] = await Promise.all([
     loader.loadAsync(`${base}masa.glb`),
-    loadTexture(`${base}tiles.webp`),
+    loadImage(`${base}defter.webp`),
+    loadImage(`${base}defter-not.webp`),
     loadTexture(`${base}news.webp`),
     loadTexture(`${base}screen.webp`),
     fetch(`${base}anto.json`).then((r) => r.json() as Promise<{ hz: number; v: number[] }>),
@@ -246,34 +333,12 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
   const pane = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.04, transparent: true, opacity: 0.1, envMapIntensity: 2.2, depthWrite: false });
   mesh("lamp_glass").material = pane;
   mesh("lamp_glass").castShadow = false;
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#eef6f4", roughness: 0.03, transparent: true, opacity: 0.13, side: THREE.DoubleSide, envMapIntensity: 2.4, depthWrite: false });
-  mesh("teaglass").material = glass;
-  mesh("teaglass").castShadow = false;
-  mesh("teaglass").renderOrder = 3;
-  mesh("tealiquid").material = new THREE.MeshPhysicalMaterial({ color: "#8a1a02", roughness: 0.08, emissive: "#3a0800", emissiveIntensity: 0.4 });
 
-  const faceNames = ["M4", "M5", "M7", "M8", "M9", "K3", "K4", "S1", "S2", "S3", "K12", "R5", "M1", "R1"];
-  const faceMat = new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.34 });
-  const tileNodes: THREE.Object3D[] = [];
-  root.traverse((o) => {
-    const m = /^face_([KSMR])(\d{1,2})(001)?$/.exec(o.name);
-    if (!m || !(o instanceof THREE.Mesh)) return;
-    const k = faceNames.indexOf(m[1] + m[2]);
-    const uv = o.geometry.getAttribute("uv");
-    const out = new Float32Array(uv.count * 2);
-    for (let i = 0; i < uv.count; i++) {
-      out[i * 2] = ((k % 7) + uv.getX(i)) / 7;
-      out[i * 2 + 1] = (Math.floor(k / 7) + uv.getY(i)) / 2;
-    }
-    o.geometry = o.geometry.clone();
-    o.geometry.setAttribute("uv", new THREE.BufferAttribute(out, 2));
-    o.material = faceMat;
-    if (o.parent?.name.startsWith("tile_")) {
-      o.parent.userData.y = o.parent.position.y;
-      o.parent.userData.lift = 0;
-      tileNodes.push(o.parent);
-    }
-  });
+  const redPen = new RedPen(sheet, note);
+  mesh("defter_page").material = new THREE.MeshStandardMaterial({ map: redPen.texture, roughness: 0.85, color: "#e9ebf0" });
+  const pencil = node("defter_pen");
+  let writing = RedPen.TIME;
+
   mesh("news_top").material = new THREE.MeshStandardMaterial({ map: news, roughness: 0.9 });
   mesh("phone_screen").material = new THREE.MeshStandardMaterial({ color: "#000", emissive: "#fff", emissiveMap: screen, emissiveIntensity: 0.95, roughness: 0.12 });
   const recorder = new Recorder(wave.v, wave.hz);
@@ -368,7 +433,6 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
   let last = 0;
   let clock = 0;
   let sample = 4200;
-  let dirty = true;
   let slow = 0;
   let ratio = 1;
 
@@ -492,11 +556,15 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
     pen.position.x = -0.12 + (recorder.x(sample) - 0.5) * 1.72;
     drum.rotation.x = Math.PI * 2 * (1 - recorder.phase(sample)) - THREE.MathUtils.degToRad(274.6);
     phone.rotation.y = near(5) ? look.x * 0.16 : 0;
-    tileNodes.forEach((n) => {
-      const u = n.userData as { y: number; lift: number; up?: boolean };
-      u.lift += ((u.up ? 1 : 0) - u.lift) * Math.min(1, dt * 9);
-      n.position.y = u.y + u.lift * 0.17;
-    });
+    // the correction starts when the notebook opens and is written again after a pause
+    if (near(3, 0.45)) writing = writing > RedPen.TIME + 6 ? 0 : writing + dt;
+    else if (near(3)) writing = t < 3 ? 0 : RedPen.TIME;
+    else writing = RedPen.TIME;
+    redPen.draw(writing);
+    const far = 1 - Math.exp(-dt * (redPen.tip.down ? 60 : 9));
+    pencil.position.x += ((redPen.tip.x / RedPen.W - 0.5) * 1.93 - pencil.position.x) * far;
+    pencil.position.y += ((1 - redPen.tip.y / RedPen.H) * 2.31 + 0.01 - pencil.position.y) * far;
+    pencil.position.z += ((redPen.tip.down ? 0.046 : 0.13) - pencil.position.z) * far;
   }
 
   function frame(now: number) {
@@ -504,14 +572,10 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     const k = 1 - Math.exp(-dt * 9);
-    const moving = Math.abs(tTarget - t) > 0.0004 || Math.abs(holdTarget - hold) > 0.0008 || look.distanceToSquared(mouse) > 0.00002;
     t = Math.abs(tTarget - t) > 0.0004 ? lerp(t, tTarget, k) : tTarget;
     hold = lerp(hold, holdTarget, k);
     look.lerp(mouse, 1 - Math.exp(-dt * 4));
     clock += dt;
-    const lively = t < 2.98 || t > 3.02 || tileNodes.some((n) => (n.userData.up ? 1 : 0) !== Math.round(n.userData.lift * 50) / 50);
-    if (!moving && !lively && !dirty) return;
-    dirty = false;
     place();
     animate(dt);
     renderer.render(scene, camera);
@@ -525,7 +589,6 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
     }
   }
 
-  const ray = new THREE.Raycaster();
   const api: Masa = {
     set(nt, nh) {
       tTarget = nt;
@@ -533,17 +596,6 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
     },
     pointer(x, y) {
       mouse.set(clamp(x, -1, 1), clamp(y, -1, 1));
-    },
-    poke(cx, cy) {
-      if (Math.abs(t - 3) > 0.3) return false;
-      const r = canvas.getBoundingClientRect();
-      ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, 1 - ((cy - r.top) / r.height) * 2), camera);
-      let n: THREE.Object3D | null = ray.intersectObject(objects[2], true)[0]?.object ?? null;
-      while (n && !n.name.startsWith("tile_")) n = n.parent;
-      if (!n) return false;
-      n.userData.up = !n.userData.up;
-      dirty = true;
-      return true;
     },
     resize() {
       W = canvas.clientWidth || 1;
@@ -555,14 +607,12 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
       typeset();
-      dirty = true;
     },
     run(on) {
       if (on === running) return;
       running = on;
       if (on) {
         last = performance.now();
-        dirty = true;
         raf = requestAnimationFrame(frame);
       } else cancelAnimationFrame(raf);
     },
@@ -573,7 +623,7 @@ export async function createMasa(canvas: HTMLCanvasElement): Promise<Masa> {
         o.geometry.dispose();
         for (const m of [o.material].flat()) m.dispose();
       });
-      for (const x of [tiles, news, screen, recorder.texture, ...ao, env, pmrem, key.shadow]) x.dispose();
+      for (const x of [news, screen, recorder.texture, redPen.texture, ...ao, env, pmrem, key.shadow]) x.dispose();
       scene.clear();
       renderer.dispose();
       renderer.forceContextLoss();

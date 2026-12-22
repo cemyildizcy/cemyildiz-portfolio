@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/providers/AppProviders";
 import { SETS } from "@/components/masa/sets";
 import type { Masa } from "@/components/masa/scene";
@@ -22,7 +22,6 @@ const COPY = {
     now: "Şu anki işim: ExoMind",
     more: "Projenin tamamı",
     film: "Filmi izle",
-    tap: "Taşlara dokunabilirsin.",
     studies: "Daha küçük işler",
     writing: "Yazılar",
     allWriting: "Bütün yazılar",
@@ -48,7 +47,6 @@ const COPY = {
     now: "My current work: ExoMind",
     more: "The full project",
     film: "Watch the film",
-    tap: "You can tap the tiles.",
     studies: "Smaller work",
     writing: "Writing",
     allWriting: "All articles",
@@ -148,8 +146,7 @@ function useTable(root: React.RefObject<HTMLDivElement | null>, canvas: React.Re
     };
   }, [root, canvas]);
 
-  const poke = useCallback((e: React.MouseEvent) => void masa.current?.poke(e.clientX, e.clientY), []);
-  return { live, poke };
+  return live;
 }
 
 function Still({ name, eager }: { name: string; eager?: boolean }) {
@@ -166,7 +163,7 @@ export function HomePage({ posts, updates }: { posts: HomeEntry[]; updates: Home
   const c = COPY[locale];
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const { live, poke } = useTable(root, canvas);
+  const live = useTable(root, canvas);
   const [film, setFilm] = useState(false);
 
   return (
@@ -185,7 +182,7 @@ export function HomePage({ posts, updates }: { posts: HomeEntry[]; updates: Home
       {tableProjects.map((p, i) => {
         const set = SETS[i];
         return (
-          <section key={p.slug} id={p.slug} data-set={set.id} className="set" style={{ "--paint": set.paint, "--ink": set.ink } as React.CSSProperties} onClick={set.id === "lobi" ? poke : undefined}>
+          <section key={p.slug} id={p.slug} data-set={set.id} className="set" style={{ "--paint": set.paint, "--ink": set.ink } as React.CSSProperties}>
             <div className="set-pin">
               <Still name={set.id} />
               <div className="set-text">
@@ -193,10 +190,7 @@ export function HomePage({ posts, updates }: { posts: HomeEntry[]; updates: Home
                 <h2>{p.name[locale]}</h2>
                 <p className="lead">{p.short[locale]}</p>
                 {p.object && (
-                  <p className="object">
-                    {p.object[locale]}
-                    {set.id === "lobi" && live ? ` ${c.tap}` : ""}
-                  </p>
+                  <p className="object">{p.object[locale]}</p>
                 )}
                 <div className="actions">
                   {p.slug === "exomind" && (
