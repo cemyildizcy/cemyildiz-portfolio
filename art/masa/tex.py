@@ -1,12 +1,6 @@
 import json,sys,random
 from PIL import Image,ImageDraw,ImageFont
 S,P=sys.argv[1:3];random.seed(3);F=lambda s:ImageFont.truetype(S+'/3d/mona.ttf',s)
-col={'K':'#C8261D','S':'#17181C','M':'#1C4FC0','R':'#D99A00'}
-names=['M4','M5','M7','M8','M9','K3','K4','S1','S2','S3','K12','R5','M1','R1']
-W,H=210,320;at=Image.new('RGB',(W*7,H*2),'#F6EFDC');d=ImageDraw.Draw(at)
-for i,n in enumerate(names):
-    x,y=i%7*W,i//7*H;c=col[n[0]];t=n[1:];d.text((x+W/2,y+118),t,font=F(170 if len(t)<2 else 140),fill=c,anchor='mm');r=30;d.ellipse((x+W/2-r,y+252-r,x+W/2+r,y+252+r),outline=c,width=12)
-at.save(S+'/3d/tex/tiles.png');json.dump(names,open(S+'/3d/tex/tiles.json','w'))
 # newspaper
 n=Image.new('RGB',(1024,680),'#DDD9CF');d=ImageDraw.Draw(n);d.text((512,70),'GÜNDEM',font=F(104),fill='#2B2A28',anchor='mm');d.rectangle((40,132,984,137),fill='#2B2A28');d.rectangle((40,160,520,400),fill='#8E8A82');d.polygon([(40,400),(190,250),(300,340),(400,230),(520,400)],fill='#5F5C56')
 def lines(x0,x1,y0,y1,h=7,g=15):

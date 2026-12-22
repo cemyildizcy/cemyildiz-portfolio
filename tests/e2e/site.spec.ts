@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const SETS = ["exomind", "earendil-rover", "lobi-6", "dipses", "gundem-ai"];
+const SETS = ["exomind", "earendil-rover", "nerede-yanildim", "dipses", "gundem-ai"];
 const PAGES = ["/", ...SETS.map((s) => `/work/${s}`), "/work/bike-demand-temporal-ml", "/work/fashion-mnist-numpy-capacity", "/work/portfolio-yenileme", "/blog", "/blog/makine-ogrenmesinde-veri-sizintisi", "/updates", "/updates/exomind-v105-karar-degisimi"];
 
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -46,9 +46,9 @@ test("English applies everywhere and is remembered", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.locator("#exomind .state")).toHaveText("What I'm working on now");
-  await page.goto("/work/lobi-6");
+  await page.goto("/work/nerede-yanildim");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator(".state")).toHaveText("First episode done, not published yet");
+  await expect(page.locator(".state")).toHaveText("Live, the first two courses are ready");
 });
 
 test("each language links its own CV", async ({ page, request }) => {
@@ -69,7 +69,7 @@ test("the ExoMind film opens and closes", async ({ page }) => {
 });
 
 test("old addresses still lead somewhere useful", async ({ request, page }) => {
-  for (const [from, to] of [["/os", "https://www.exomind.tr/"], ["/os.md", "https://www.exomind.tr/kurulum.md"], ["/work/sleepinfo", "/"], ["/work/wc2026-ai-simulator", "/"], ["/work/gundemai", "/work/gundem-ai"], ["/work/deprem-eews", "/work/dipses"]]) {
+  for (const [from, to] of [["/os", "https://www.exomind.tr/"], ["/os.md", "https://www.exomind.tr/kurulum.md"], ["/work/sleepinfo", "/"], ["/work/lobi-6", "/"], ["/work/wc2026-ai-simulator", "/"], ["/work/gundemai", "/work/gundem-ai"], ["/work/deprem-eews", "/work/dipses"]]) {
     const r = await request.get(from, { maxRedirects: 0 });
     expect(r.status(), from).toBe(308);
     expect(r.headers().location.replace(/^http:\/\/localhost:\d+/, ""), from).toBe(to);

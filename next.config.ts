@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/os.md", destination: "https://www.exomind.tr/kurulum.md", permanent: true },
       // Retired case studies
       { source: "/work/wc2026-ai-simulator", destination: "/", permanent: true },
+      { source: "/work/lobi-6", destination: "/", permanent: true },
       { source: "/work/sleepinfo", destination: "/", permanent: true },
     ];
   },

@@ -2,6 +2,44 @@
   "version": 1,
   "entries": [
     {
+      "id": "nerede-yanildim-yayinda",
+      "type": "update",
+      "title": "Nerede yanıldım? yayında: çözümdeki ilk yanlış satırı bulan defter",
+      "summary": "Matematik çözümünü satır satır yazıyorsun, ilk yanlış satırı bulup elle sınayabileceğin bir kanıtla gösteriyor. İlk iki ders Analiz III ve Modern Cebir.",
+      "date": "2026-12-23",
+      "status": "published",
+      "tags": [
+        "Matematik",
+        "SymPy",
+        "Pyodide",
+        "Next.js"
+      ],
+      "problem": "Cevap tutmayınca hatanın hangi satırda olduğunu bulmak bazen soruyu çözmekten uzun sürüyor.",
+      "outcomes": [
+        "Kararı sohbet modeli değil, tarayıcıda çalışan sembolik hesap motoru veriyor; yazılanlar cihazdan çıkmıyor ve site internetsiz de çalışıyor.",
+        "Yayından önceki yeni sınavda 248 doğru adımın hiçbirine yanlış demedi, 30 hatanın 28'ini buldu.",
+        "Soru bankası, adım adım ispatlar, hataları anlatan kısa filmler ve ajanlar için kurulabilen bir skill var."
+      ],
+      "contribution": [
+        "Fikri seçtim, yetersiz bulduğum ilk sürümü geri çevirdim ve projeyi bölümümün derslerine yönelttim."
+      ],
+      "aiRole": "Motor, sorular, filmler ve site yapay zekâ ajanlarıyla geliştirildi. Bağımsız denetçilerin bulduğu sorunlar yayından önce düzeltildi.",
+      "limitations": "Gerçek öğrencilerle geniş çapta denenmedi. Fotoğraftan el yazısı ve serbest yazılmış ispat okumuyor.",
+      "paragraphs": [
+        "Emin olamadığında yanlış demek yerine bunu söylüyor."
+      ],
+      "links": [
+        {
+          "label": "Nerede yanıldım?",
+          "href": "https://yanildim.cemyildiz.net"
+        },
+        {
+          "label": "Kaynak kodu",
+          "href": "https://github.com/cemyildizcy/nerede-yanildim"
+        }
+      ]
+    },
+    {
       "id": "dipses-yayinda",
       "type": "update",
       "title": "Dipses yayında: depremin ilk dalgasını arayan küçük sinir ağı",

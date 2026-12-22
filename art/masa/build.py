@@ -115,32 +115,28 @@ beam('fore',(0,0,0),(0,-.5,.12),.07,.08,black,el,.012);wrst=empty('arm_wrist',el
 box('palm',(.16,.08,.12),(0,-.05,-.09),black,wrst,.015)
 for x in(-1,1):beam('claw',(x*.06,-.05,-.14),(x*.075,-.07,-.3),.025,.05,alu,wrst,.006)
 tube('cable',[(-.38,-.5,bz+.2),(-.3,-.75,bz+.42),(-.4,-.7,bz+.62)],.012,rubber,V);tube('cable',[(.05,-.52,bz+.1),(.2,-.68,bz-.05),(.08,-.66,bz-.02)],.012,mat('bluecable','#1F62C9',.5),V)
-# ---------- LOBI 6: rack with the real final hand, tea, tile stacks
-O=empty('lobi');wood=mat('wood','#9A5A2E',.48);wood2=mat('wood_dark','#6E3B1D',.5);ivory=mat('ivory','#F6EFDC',.32)
-box('rackbase',(2.5,.62,.07),(0,.05,.035),wood2,O,.02);TILT=math.radians(-16)
-def tile(n,p,l,rot,face=None):
-    e=empty(n,p,l);e.rotation_euler=rot;box('tilebody',(.25,.085,.36),(0,0,0),ivory,e,.022,seg=3)
-    if face:
-        me=D.meshes.new('face');w,h=.105,.16;me.from_pydata([(-w,-.0435,-h),(w,-.0435,-h),(w,-.0435,h),(-w,-.0435,h)],[],[(0,1,2,3)]);uv=me.uv_layers.new(name='UVMap')
-        for li,c in zip(range(4),((0,0),(1,0),(1,1),(0,1))):uv.data[li].uv=c
-        o=D.objects.new('face_'+face,me);C.collection.objects.link(o);me.materials.append(mat('tileface','#F6EFDC',.32));o.parent=e
-    return e
-box('step1',(2.42,.12,.1),(0,-.16,.1),wood,O,.015);box('step2',(2.42,.3,.42),(0,.17,.27),wood,O,.02);box('stepback',(2.42,.05,.5),(0,.3,.62),wood,O,.015,rot=(TILT,0,0))
-box('lip1',(2.42,.03,.07),(0,-.235,.17),wood2,O,.008);box('lip2',(2.42,.03,.06),(0,.035,.5),wood2,O,.008)
-for x in(-1.235,1.235):box('rackend',(.05,.56,.74),(x,.06,.36),wood2,O,.02)
-hand=[['M4','M5','M7','M8','M9','K3','K4'],['S1','S2','S3','K4','K12','R5','M1']]
-for r,row in enumerate(hand):
-    for i,t in enumerate(row):
-        gap=.09 if(r==0 and i>=5)or(r==1 and i>=3)else 0
-        tile(f'tile_{r}{i}_{t}',O,(-.93+i*.27+gap+(.06 if r else 0),(-.13,.13)[r],(.325,.70)[r]),(TILT,0,0),t)
-for k in range(5):tile(f'stack{k}',O,(1.62+random.uniform(-.012,.012),.35,.046+k*.088),(math.pi/2,0,random.uniform(-.07,.07)))
-for k in range(3):tile(f'stackb{k}',O,(1.93,.38,.046+k*.088),(math.pi/2,0,random.uniform(-.09,.09)))
-tile('gosterge',O,(1.72,-.34,.046),(-math.pi/2,0,.35),'R1')
-t=empty('tea',O,(-1.75,-.12,0));lathe('saucer',[(0,.02),(.2,.02),(.24,.03),(.33,.075),(.335,.085),(.24,.045),(.19,.035),(0,.035)],mat('porcelain','#F7F7F5',.2),t)
-prof=[(.0,.045),(.115,.045),(.135,.06),(.15,.12),(.148,.2),(.118,.32),(.11,.39),(.125,.48),(.155,.58)]
-lathe('teaglass',prof+[(.147,.58),(.118,.48),(.103,.39),(.111,.32),(.14,.2),(.14,.13),(.12,.08),(0,.075)],mat('clearglass','#FFFFFF',.03),t)
-lathe('tealiquid',[(0,.08),(.118,.085),(.137,.13),(.137,.2),(.108,.32),(.1,.39),(.114,.475),(0,.475)],mat('tea_mat','#A3260C',.1),t)
-rod('spoon',(.19,-.17,.075),(-.16,-.25,.1),.011,alu,t);sph('spoonbowl',.045,(.215,-.165,.073),alu,t,(1,.7,.25),16);box('sugar',(.085,.085,.06),(.05,.24,.09),mat('sugar_mat','#FFFFFF',.8),t,.008,rot=(0,0,.5))
+# ---------- Notebook being corrected with a red pen
+O=empty('defter');cover=mat('cover','#16225e',.5);paper=mat('sheet','#F7F8FA',.8);steel=mat('ring','#D5D8DE',.25,.95);wood=mat('stand','#B57A45',.5)
+LEAN=math.radians(-17);PW,PH=1.95,2.33
+tl=empty('defter_tilt',O,(0,.12,.13));tl.rotation_euler=(LEAN,0,0)
+box('backcover',(PW+.09,.035,PH+.07),(0,.075,PH/2),cover,tl,.012);
+for k in range(5):box('leaf',(PW,.016,PH),(random.uniform(-.006,.006),.045-.02*k,PH/2+random.uniform(-.004,.004)),paper,tl,.004,seg=2)
+me=D.meshes.new('defter_page');z0,z1=.0,PH;y=-.0445;me.from_pydata([(-PW/2+.01,y,z0+.01),(PW/2-.01,y,z0+.01),(PW/2-.01,y,z1-.01),(-PW/2+.01,y,z1-.01)],[],[(0,1,2,3)]);uv=me.uv_layers.new(name='UVMap')
+for li,c in zip(range(4),((0,0),(1,0),(1,1),(0,1))):uv.data[li].uv=c
+o=D.objects.new('defter_page',me);C.collection.objects.link(o);me.materials.append(mat('defter_page_mat','#FFFFFF',.8));o.parent=tl
+for k in range(15):
+    x=-PW/2+.13+k*(PW-.26)/14
+    bpy.ops.mesh.primitive_torus_add(major_radius=.075,minor_radius=.011,major_segments=24,minor_segments=8,location=(x,.015,PH+.0),rotation=(0,math.pi/2,0));fin(C.object,'ring',steel,tl)
+box('ledge',(2.2,.34,.07),(0,.02,.09),wood,O,.02);box('lip',(2.2,.05,.13),(0,-.13,.13),wood,O,.015)
+for x in(-.62,.62):beam('strut',(x,.16,.07),(x,.72,1.65),.11,.05,wood,O,.012);beam('leg2',(x,.7,1.55),(x,1.05,.03),.09,.05,wood,O,.012)
+box('foot',(1.5,.09,.06),(0,1.05,.03),wood,O,.012)
+# pen: origin at the tip, body along +z of its own frame
+pn=empty('defter_pen',tl,(.1,y,1.2));pn.rotation_euler=(math.radians(52),math.radians(28),0);red=mat('penred','#D01528',.28)
+cyl('tip',.006,.05,(0,0,.025),steel,pn,v=16,bev=0,r2=.02);cyl('cone',.02,.13,(0,0,.115),mat('pendark','#23252B',.4),pn,v=6,bev=0,r2=.052);cyl('barrel',.052,.92,(0,0,.64),red,pn,v=6,bev=.008);cyl('pcap',.056,.1,(0,0,1.14),mat('pendark','#23252B',.4),pn,v=24,bev=.012)
+box('clip',(.022,.014,.3),(0,-.068,1.0),steel,pn,.004)
+# eraser and sharpener in front
+er=empty('eraser',O,(-1.32,-.42,0));er.rotation_euler=(0,0,.45);box('rub',(.5,.24,.13),(.06,0,.065),mat('rubber_white','#F2F1EC',.75),er,.03);box('sleeve',(.36,.25,.14),(-.08,0,.071),mat('sleeve','#2A55B8',.55),er,.012);box('stripe',(.05,.253,.143),(.02,0,.071),mat('rubber_white','#F2F1EC',.75),er,.008)
+sp=empty('sharpener',O,(1.3,-.36,0));sp.rotation_euler=(0,0,-.5);box('spb',(.3,.2,.17),(0,0,.085),mat('spmetal','#9BA1AB',.35,.85),sp,.02);box('blade',(.24,.02,.13),(0,-.02,.178),steel,sp,.003,rot=(math.radians(68),0,0));cyl('screw',.032,.02,(0,.0,.186),mat('brass','#B98A3A',.28,.95),sp,v=20,bev=.003)
 # ---------- Seismograph
 Q=empty('deprem');brass=mat('brass','#B98A3A',.28,.95)
 box('qbase',(2.7,1.15,.13),(0,.05,.065),mat('qwood','#2A2320',.42),Q,.03)
@@ -216,7 +212,7 @@ for o in [o for o in D.objects if o.type=='MESH' and o.modifiers]:
         try:bpy.ops.object.modifier_apply(modifier=m.name)
         except Exception as e:print('mod',o.name,m.name,e)
     o.select_set(False)
-keep=('lamp_plasma','lamp_glass','drum_paper','face_','screen','phone_screen','teaglass','tealiquid','news_top')
+keep=('lamp_plasma','lamp_glass','drum_paper','face_','screen','phone_screen','teaglass','tealiquid','news_top','defter_page')
 groups={}
 for o in D.objects:
     if o.type=='MESH' and not o.name.startswith(keep) and not(o.parent and o.parent.name=='letters'):

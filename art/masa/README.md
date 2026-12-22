@@ -6,7 +6,8 @@ Source of the 3D scene on the home page. The site only needs the results in `pub
 | --- | --- |
 | `build.py` | the five objects and the letters, as `masa_raw.glb` (Blender 4.5) |
 | `ao.py` | the baked contact shadow under each object |
-| `tex.py` | tile faces, newspaper and app screen textures |
+| `tex.py` | newspaper and app screen textures |
+| `page.cjs` | the notebook page and the red note (`node page.cjs <out dir> file:///<katex dist>/`) |
 | `seismogram.py` | `anto.json` from a miniSEED file |
 
 ```bash
@@ -15,12 +16,12 @@ npx @gltf-transform/cli meshopt <work dir>/masa_raw.glb public/masa/masa.glb --l
 blender -b -P ao.py -- <work dir>
 ```
 
-Node names (`lamp_plasma`, `wheel_rf`, `drum_paper`, `face_M4`, `L0` to `L8`) are used by `src/components/masa/scene.ts`.
+Node names (`lamp_plasma`, `wheel_rf`, `drum_paper`, `defter_page`, `defter_pen`, `L0` to `L8`) are used by `src/components/masa/scene.ts`.
 
 ## Real data in the scene
 
 - Seismogram: IU.ANTO.00.BHZ, 2023-02-06 01:17:00 to 01:32:00 UTC, EarthScope FDSN dataselect service, reduced to 10 samples a second.
-- Tiles: Codex's final hand in LOBİ 6 episode one.
+- Notebook: the example from the first page of Nerede yanıldım?, with the mistake it finds.
 - Phone: the published GündemAI app, August 2026.
 - Rover: modelled after the team's vehicle in `public/rover`.
 

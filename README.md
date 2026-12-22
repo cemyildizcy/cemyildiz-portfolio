@@ -2,7 +2,7 @@
 
 Portfolio of Cem Yıldız, Mathematics and Computer Science student at Eskişehir Osmangazi University.
 
-Every project is a real object on one long table: a glass lamp for ExoMind, the team's rover, an Okey rack for LOBİ 6, a seismograph for Dipses, drawing a real recording, and a phone running GündemAI. Scrolling opens one painted set after another.
+Every project is a real object on one long table: a glass lamp for ExoMind, the team's rover, a notebook corrected in red for Nerede yanıldım?, a seismograph for Dipses, drawing a real recording, and a phone running GündemAI. Scrolling opens one painted set after another.
 
 Next.js 16, React 19, TypeScript and Three.js. Models are made in Blender.
 

@@ -47,7 +47,7 @@ describe("project catalog", () => {
   });
 
   it("keeps unfinished work unfinished and private details out", () => {
-    expect(getProject("lobi-6")!.state.tr).toMatch(/henüz yayınlanmadı/);
+    expect(getProject("nerede-yanildim")!.limits.tr).toMatch(/gerçek öğrencilerin/i);
     expect(getProject("earendil-rover")!.limits.tr).toMatch(/simülasyondan/);
     expect(getProject("gundem-ai")!.limits.tr).toMatch(/henüz mağazada değil/);
     expect(JSON.stringify(allProjects)).not.toMatch(/\/home\/|\/root\/|C:\\\\|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<!\d)2[.,]60(?!\d)|cogmem/i);

@@ -6,7 +6,7 @@ It has to answer three questions quickly: what does he make, what is he working 
 
 ## Content
 
-1. **Table** (`/`): ExoMind (current work), Earendil Rover, LOBİ 6, Dipses, GündemAI. Then smaller studies, about, writing and log.
+1. **Table** (`/`): ExoMind (current work), Earendil Rover, Nerede yanıldım?, Dipses, GündemAI. Then smaller studies, about, writing and log.
 2. **Projects** (`/work/<slug>`): content in `src/data/projects.ts`, in both languages.
 3. **Log** (`/updates`): only verified public entries from `content/updates.json`, see `ops/README.md`.
 4. **Writing** (`/blog`): Markdown in `content/blog`.
